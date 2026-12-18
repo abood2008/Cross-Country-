@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Cross Country" />
+  <meta name="theme-color" content="#F2F2F7" id="theme-color-meta" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <title>Cross Country</title>
+  <style>
+    :root {
+      --bg: #F2F2F7;
+      --card: #FFFFFF;
+      --card-elevated: #FFFFFF;
+      --text: #000000;
+      --text-secondary: #6E6E73;
+      --text-tertiary: #8E8E93;
+      --border: rgba(60, 60, 67, 0.14);
+      --fill: rgba(118, 118, 128, 0.12);
+      --accent: #007AFF;
+      --green: #28A745;
+      --green-bg: rgba(52, 199, 89, 0.14);
+      --red: #FF3B30;
+      --red-bg: rgba(255, 59, 48, 0.12);
+      --amber: #D97706;
+      --amber-bg: rgba(255, 149, 0, 0.14);
+      --nav-bg: rgba(249, 249, 249, 0.92);
+      --sheet-overlay: rgba(0, 0, 0, 0.38);
+      --sold-bg: rgba(52, 199, 89, 0.08);
+      --sold-border: rgba(52, 199, 89, 0.55);
+    }
+
+    html.dark {
+      --bg: #000000;
+      --card: #1C1C1E;
+      --card-elevated: #2C2C2E;
+      --text: #FFFFFF;
+      --text-secondary: #AEAEB2;
+      --text-tertiary: #8E8E93;
+      --border: rgba(255, 255, 255, 0.14);
+      --fill: rgba(118, 118, 128, 0.28);
+      --accent: #0A84FF;
+      --green: #30D158;
+      --green-bg: rgba(48, 209, 88, 0.18);
+      --red: #FF453A;
+      --red-bg: rgba(255, 69, 58, 0.18);
+      --amber: #FF9F0A;
+      --amber-bg: rgba(255, 159, 10, 0.18);
+      --nav-bg: rgba(28, 28, 30, 0.92);
+      --sheet-overlay: rgba(0, 0, 0, 0.65);
+      --sold-bg: rgba(48, 209, 88, 0.12);
+      --sold-border: rgba(48, 209, 88, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .hidden { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tap:active { transform: scale(0.985); }
+
+    .app-shell {
+      max-width: 576px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-sub {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .offline-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .header-title {
+      margin: 2px 0 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--fill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-add {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 16px 16px 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .card-pad { padding: 14px 16px; }
+
+    .sold-card {
+      background: var(--sold-bg);
+      border-color: var(--sold-border);
+      border-left: 5px solid var(--green);
+    }
+
+    /* KPIs */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kpi-label {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .kpi-val {
+      margin: 4px 0 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    /* Inputs & Filters */
+    .input, .select {
+      width: 100%;
+      background: var(--fill);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--accent);
+      background: var(--card-elevated);
+    }
+
+    .input::placeholder { color: var(--text-tertiary); }
+
+    .search-wrap { position: relative; }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input { padding-left: 38px; }
+
+    .select {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 28px 8px 11px;
+      border-radius: 10px;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--text-tertiary) 50%), linear-gradient(135deg, var(--text-tertiary) 50%, transparent 50%);
+      background-position: calc(100% - 14px) center, calc(100% - 9px) center;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+
+    .control-field-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+      margin: 0 0 4px 2px;
+    }
+
+    .seg {
+      background: var(--fill);
+      padding: 4px;
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .seg-btn {
+      padding: 7px 6px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .seg-btn.active {
+      background: var(--card-elevated);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .active-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 0 4px;
+      color: var(--text-secondary);
+    }
+
+    .link-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Group Sections */
+    .vehicle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .group-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px;
+    }
+
+    .group-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .group-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .group-title.sold-title { color: var(--green); }
+
+    .group-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--text-secondary);
+    }
+
+    .group-subtotal {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .group-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Vehicle Card */
+    .vehicle-card {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      display: block;
+      cursor: pointer;
+    }
+
+    .vc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .vc-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-sold { background: var(--green); color: #fff; }
+    .badge-stock { background: var(--amber-bg); color: var(--amber); }
+
+    .vc-date {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .vc-name {
+      margin: 6px 0 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .vc-vin-row {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .vc-vin {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+      word-break: break-all;
+    }
+
+    .vin-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--fill);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .vin-copy-btn:active { transform: scale(0.92); }
+    .vin-copy-btn.copied {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .vc-profit-wrap {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .vc-profit-label {
+      margin: 0;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-tertiary);
+    }
+
+    .vc-profit {
+      margin: 2px 0 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .vc-footer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .vc-metric-label {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+      margin-bottom: 1px;
+    }
+
+    .vc-metric-val { font-weight: 600; }
+
+    /* Empty State */
+    .empty {
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: var(--fill);
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-tertiary);
+    }
+
+    /* List rows (Totals & Data) */
+    .list-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .list-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--fill);
+    }
+
+    .list-row {
+      width: 100%;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .list-row:last-child { border-bottom: none; }
+
+    .sold-row {
+      background: var(--sold-bg);
+      border-left: 4px solid var(--green);
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .row-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .row-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .row-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Switch */
+    .switch {
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--fill);
+      padding: 2px;
+      position: relative;
+      transition: background 0.18s ease;
+    }
+
+    .switch.on { background: var(--green); }
+
+    .switch-knob {
+      display: block;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.18s ease;
+    }
+
+    .switch.on .switch-knob { transform: translateX(20px); }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 8px 8px max(10px, env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 576px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 0;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .modal-wrap { align-items: center; padding: 16px; }
+    }
+
+    .backdrop {
+      position: absolute;
+      inset: 0;
+      background: var(--sheet-overlay);
+    }
+
+    .sheet {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--card);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (min-width: 640px) {
+      .sheet {
+        border-radius: 22px;
+        border: 1px solid var(--border);
+      }
+    }
+
+    .grabber {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--text-tertiary);
+      opacity: 0.4;
+      margin: 10px auto 0;
+    }
+
+    @media (min-width: 640px) { .grabber { display: none; } }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sheet-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .sheet-action {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--accent);
+      padding: 4px;
+    }
+
+    .sheet-action.bold { font-weight: 700; }
+
+    .form {
+      padding: 16px 16px max(18px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .field-label-row .field-label { margin-bottom: 0; }
+
+    .vin-count {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+    }
+
+    .vin-count.complete { color: var(--green); }
+
+    .vin-input-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vin-input-group .input {
+      flex: 1;
+      font-size: 14px;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-copy-modal {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-copy-modal.copied {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .costs-box {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--fill);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .costs-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .costs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cost-item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .cost-item-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .cost-item-card .input,
+    .cost-item-card .select {
+      background: var(--fill);
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 9px;
+    }
+
+    .cost-item-card .select {
+      padding-right: 26px;
+    }
+
+    .cost-amt-input {
+      width: 96px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .cost-meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .btn-remove-cost {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--red-bg);
+      color: var(--red);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-small-add {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .profit-box {
+      border-radius: 12px;
+      background: var(--fill);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-danger {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--red-bg);
+      color: var(--red);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* Confirm Modal */
+    .confirm-box {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      text-align: center;
+      margin: auto;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .confirm-body { padding: 20px 18px; }
+    .confirm-body h3 { margin: 0; font-size: 16px; font-weight: 700; }
+    .confirm-body p { margin: 6px 0 0; font-size: 13px; color: var(--text-secondary); }
+
+    .confirm-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--border);
+    }
+
+    .confirm-actions button {
+      padding: 13px;
+      font-size: 15px;
+    }
+
+    .confirm-cancel {
+      color: var(--accent);
+      font-weight: 500;
+      border-right: 1px solid var(--border);
+    }
+
+    .confirm-ok {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 92px;
+      transform: translateX(-50%);
+      z-index: 60;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(28, 28, 30, 0.94);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .status-chip.pending {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="header">
+      <div>
+        <p class="header-sub"><span class="offline-dot"></span>Cross Country</p>
+        <h1 id="header-title" class="header-title">Inventory</h1>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle-top" type="button" aria-label="Toggle theme" class="icon-btn tap"></button>
+        <button id="btn-add-top" type="button" class="btn-add tap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Add</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- TAB 1: INVENTORY -->
+      <section id="tab-inventory" class="section">
+        <div class="grid-2">
+          <div class="card card-pad">
+            <p class="kpi-label">Total Price</p>
+            <p id="kpi-price" class="kpi-val tabular">$0.00</p>
+            <p id="kpi-cost-sub" class="kpi-sub tabular">+ $0.00 cost</p>
+          </div>
+          <div class="card card-pad">
+            <p class="kpi-label">Net Profit</p>
+            <p id="kpi-profit" class="kpi-val tabular">$0.00</p>
+            <p id="kpi-sell-sub" class="kpi-sub tabular">Sell: $0.00</p>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input id="search-input" type="search" placeholder="Search vehicle, VIN, check #..." class="input search-input" />
+        </div>
+
+        <div class="seg" role="tablist" aria-label="Filter status">
+          <button type="button" data-filter="all" class="seg-btn active">All (2)</button>
+          <button type="button" data-filter="stock" class="seg-btn">In Stock</button>
+          <button type="button" data-filter="sold" class="seg-btn">Sold</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="filter-month" class="control-field-label">Month</label>
+            <select id="filter-month" class="select">
+              <option value="all">All Months</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-make" class="control-field-label">Make</label>
+            <select id="filter-make" class="select">
+              <option value="all">All Makes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="sort-by" class="control-field-label">Sort By</label>
+            <select id="sort-by" class="select">
+              <option value="date-desc">Date (Newest)</option>
+              <option value="date-asc">Date (Oldest)</option>
+              <option value="make-asc">Make (A–Z)</option>
+              <option value="make-desc">Make (Z–A)</option>
+            </select>
+          </div>
+          <div>
+            <label for="group-by" class="control-field-label">Organize By</label>
+            <select id="group-by" class="select">
+              <option value="status">Status (Stock / Sold)</option>
+              <option value="month">Month</option>
+              <option value="make">Make</option>
+              <option value="none">Flat List</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="active-filters-bar" class="active-bar hidden">
+          <span id="active-filters-label"></span>
+          <button id="btn-clear-filters" type="button" class="link-btn tap">Clear filters</button>
+        </div>
+
+        <div id="vehicle-list" class="vehicle-list"></div>
+
+        <div id="empty-state" class="card empty hidden">
+          <div class="empty-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+          </div>
+          <p style="margin:0;font-weight:600;font-size:15px;">No matching vehicles</p>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--text-secondary);">Clear filters or tap Add to log a vehicle.</p>
+        </div>
+      </section>
+
+      <!-- TAB 2: TOTALS & ANALYTICS -->
+      <section id="tab-totals" class="section hidden">
+        <div class="card" style="overflow:hidden;">
+          <div class="list-head">
+            <h2>Sheet Totals</h2>
+            <span id="totals-units-badge" class="pill">2 vehicles</span>
+          </div>
+          <div class="list-row"><span style="color:var(--text-secondary);">Total Purchase Price</span><strong id="tot-price" class="tabular">$0.00</strong></div>
+          <div class="list-row"><span style="color:var(--text-secondary);">Total Added Cost</span><strong id="tot-cost" class="tabular">$0.00</strong></div>
+          <div class="list-row"><span style="color:var(--text-secondary);">Total Invested (Price + Cost)</span><strong id="tot-invested" class="tabular">$0.00</strong></div>
+          <div class="list-row"><span style="color:var(--text-secondary);">Total Sell</span><strong id="tot-sell" class="tabular">$0.00</strong></div>
+          <div class="list-row" style="font-size:16px;"><strong>Total Profit</strong><strong id="tot-profit" class="tabular">$0.00</strong></div>
+          <div class="list-row" style="font-size:14px;"><span style="color:var(--text-secondary);">ROI on Invested</span><strong id="tot-roi" class="tabular">0.0%</strong></div>
+        </div>
+
+        <div class="card card-pad">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <h2 style="margin:0;font-size:15px;font-weight:600;">Profit Breakdown</h2>
+            <span style="font-size:11px;color:var(--text-tertiary);">Price + Cost vs. Sell</span>
+          </div>
+          <div id="chart-container" style="width:100%;"></div>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--accent);"></span>Price + Cost</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--green);"></span>Sell</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--red);"></span>Loss</span>
+          </div>
+        </div>
+
+        <div class="card" style="overflow:hidden;">
+          <div class="list-head"><h2>Per-Vehicle Summary</h2></div>
+          <div id="totals-breakdown"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: DATA & SETUP -->
+      <section id="tab-data" class="section hidden">
+        <div class="card card-pad" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="row-icon" style="background:var(--accent);color:#fff;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <div>
+                <h2 style="margin:0;font-size:15px;font-weight:600;">Offline Cache</h2>
+                <p class="row-sub">Works without internet after first load</p>
+              </div>
+            </div>
+            <span id="offline-status-chip" class="status-chip pending">Checking</span>
+          </div>
+          <ol style="margin:0;padding-left:18px;font-size:13px;color:var(--text-secondary);line-height:1.5;">
+            <li>Open your GitHub Pages link in <strong>Safari</strong> once while online.</li>
+            <li>Tap <strong>Share → Add to Home Screen → Add</strong>.</li>
+            <li>Open the icon once with internet—after that, it works in Airplane Mode with zero login.</li>
+          </ol>
+        </div>
+
+        <div class="card" style="overflow:hidden;">
+          <button id="btn-export-csv" type="button" class="list-row tap">
+            <div class="row-left">
+              <span class="row-icon" style="background:var(--green-bg);color:var(--green);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </span>
+              <div>
+                <p class="row-title">Export CSV</p>
+                <p class="row-sub">Full VIN, costs, payment method &amp; check #</p>
+              </div>
+            </div>
+            <span style="color:var(--text-tertiary);">›</span>
+          </button>
+
+          <label for="csv-import-input" class="list-row tap" style="cursor:pointer;">
+            <div class="row-left">
+              <span class="row-icon" style="background:rgba(0,122,255,0.14);color:var(--accent);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </span>
+              <div>
+                <p class="row-title">Import CSV</p>
+                <p class="row-sub">Load rows from a spreadsheet CSV</p>
+              </div>
+            </div>
+            <span style="color:var(--text-tertiary);">›</span>
+            <input id="csv-import-input" type="file" accept=".csv,text/csv" class="hidden" />
+          </label>
+
+          <button id="btn-copy-tsv" type="button" class="list-row tap">
+            <div class="row-left">
+              <span class="row-icon" style="background:var(--amber-bg);color:var(--amber);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </span>
+              <div>
+                <p class="row-title">Copy for Google Sheets</p>
+                <p class="row-sub">Ready to paste into Sheet1</p>
+              </div>
+            </div>
+            <span style="color:var(--text-tertiary);">›</span>
+          </button>
+
+          <button id="btn-reset-data" type="button" class="list-row tap">
+            <div class="row-left">
+              <span class="row-icon" style="background:var(--red-bg);color:var(--red);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              </span>
+              <div>
+                <p class="row-title" style="color:var(--red);">Reset to Original Sheet</p>
+                <p class="row-sub">Restore the 2 vehicles from Cross Country</p>
+              </div>
+            </div>
+            <span style="color:var(--text-tertiary);">›</span>
+          </button>
+        </div>
+
+        <div class="card card-pad" style="display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <p class="row-title">Dark Mode</p>
+            <p class="row-sub">Switch light and dark iOS theme</p>
+          </div>
+          <button id="theme-switch" type="button" role="switch" aria-checked="false" class="switch">
+            <span class="switch-knob"></span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button type="button" data-tab="inventory" class="tab-btn active tap">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+          <span>Inventory</span>
+        </button>
+        <button type="button" data-tab="totals" class="tab-btn tap">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Totals</span>
+        </button>
+        <button type="button" data-tab="data" class="tab-btn tap">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Data</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Add / Edit Vehicle Modal -->
+  <div id="vehicle-modal" class="modal-wrap hidden">
+    <div id="modal-backdrop" class="backdrop"></div>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-head">
+        <button id="modal-cancel" type="button" class="sheet-action tap">Cancel</button>
+        <h3 id="modal-title">Add Vehicle</h3>
+        <button id="modal-save" type="button" class="sheet-action bold tap">Save</button>
+      </div>
+      <form id="vehicle-form" class="form">
+        <input type="hidden" id="field-id" />
+        <div>
+          <label for="field-date" class="field-label">Date</label>
+          <input id="field-date" type="date" required class="input" />
+        </div>
+        <div>
+          <label for="field-vehicle" class="field-label">Vehicle</label>
+          <input id="field-vehicle" type="text" required placeholder="e.g. 2018 Kia Optima" class="input" />
+        </div>
+        <div>
+          <div class="field-label-row">
+            <label for="field-vin" class="field-label">Full VIN (17 characters)</label>
+            <span id="vin-char-count" class="vin-count tabular">0/17</span>
+          </div>
+          <div class="vin-input-group">
+            <input id="field-vin" type="text" maxlength="17" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 5XXGT4L30JG183971" class="input mono" style="text-transform:uppercase;" />
+            <button id="btn-copy-modal-vin" type="button" aria-label="Copy VIN" title="Copy VIN" class="btn-copy-modal tap">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="field-price" class="field-label">Price ($)</label>
+            <input id="field-price" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" class="input tabular" />
+          </div>
+          <div>
+            <label for="field-sell" class="field-label">Sell ($)</label>
+            <input id="field-sell" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" class="input tabular" />
+          </div>
+        </div>
+
+        <div class="costs-box">
+          <div class="costs-head">
+            <div>
+              <p style="margin:0;font-size:13px;font-weight:600;">Expenses / Added Costs</p>
+              <p style="margin:2px 0 0;font-size:11px;color:var(--text-secondary);" class="tabular">Total: <strong id="modal-costs-total">$0.00</strong></p>
+            </div>
+            <button id="btn-add-cost-item" type="button" class="btn-small-add tap">+ Add Cost</button>
+          </div>
+          <div id="cost-items-list" class="costs-list"></div>
+          <p id="cost-items-empty" style="margin:0;font-size:12px;text-align:center;color:var(--text-tertiary);padding:4px 0;">No expenses added yet. Tap Add Cost to log repairs, fees, payment method, or check #.</p>
+        </div>
+
+        <div class="profit-box">
+          <div>
+            <p style="margin:0;font-size:12px;font-weight:500;color:var(--text-secondary);">Calculated Profit</p>
+            <p style="margin:1px 0 0;font-size:11px;color:var(--text-tertiary);">Sell − Price − Cost</p>
+          </div>
+          <p id="modal-profit-preview" style="margin:0;font-size:19px;font-weight:700;" class="tabular">$0.00</p>
+        </div>
+
+        <button id="modal-delete" type="button" class="btn-danger tap hidden">Delete Vehicle</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal-wrap hidden" style="align-items:center;padding:16px;">
+    <div id="confirm-backdrop" class="backdrop"></div>
+    <div class="confirm-box">
+      <div class="confirm-body">
+        <h3 id="confirm-title">Are you sure?</h3>
+        <p id="confirm-message"></p>
+      </div>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" type="button" class="confirm-cancel tap">Cancel</button>
+        <button id="confirm-ok" type="button" class="confirm-ok tap">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'cross_country_vehicles_v1';
+    const THEME_KEY = 'cross_country_theme_v1';
+    const GROUP_KEY = 'cross_country_group_v1';
+
+    const PAYMENT_METHODS = ['', 'Cash', 'Check', 'Card', 'Zelle', 'Transfer', 'Other'];
+
+    const DEFAULT_VEHICLES = [
+      { id: 'cc-1', date: '2026-12-07', vehicle: '2018 Kia Optima', vin: 'JG183971', price: 7580.00, cost: 0.00, costs: [], sell: 0.00 },
+      { id: 'cc-2', date: '2026-12-14', vehicle: '2019 Honda Civic EX-L', vin: 'KE011819', price: 3500.00, cost: 0.00, costs: [], sell: 0.00 }
+    ];
+
+    const COPY_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    const CHECK_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+    let state = {
+      vehicles: loadVehicles(),
+      tab: 'inventory',
+      filter: 'all',
+      monthFilter: 'all',
+      makeFilter: 'all',
+      sortBy: 'date-desc',
+      groupBy: loadGroupBy(),
+      search: '',
+      dark: loadTheme()
+    };
+
+    let modalCosts = [];
+    let confirmCallback = null;
+    let toastTimer = null;
+
+    function loadVehicles() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return DEFAULT_VEHICLES.map(v => ({ ...v, costs: [] }));
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return DEFAULT_VEHICLES.map(v => ({ ...v, costs: [] }));
+        return parsed.map(sanitizeVehicle);
+      } catch (e) {
+        return DEFAULT_VEHICLES.map(v => ({ ...v, costs: [] }));
+      }
+    }
+
+    function saveVehicles() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.vehicles)); } catch (e) {}
+    }
+
+    function loadTheme() {
+      try { return localStorage.getItem(THEME_KEY) === 'dark'; } catch (e) { return false; }
+    }
+
+    function saveTheme(dark) {
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function loadGroupBy() {
+      try {
+        const val = localStorage.getItem(GROUP_KEY);
+        return ['status', 'month', 'make', 'none'].includes(val) ? val : 'status';
+      } catch (e) { return 'status'; }
+    }
+
+    function saveGroupBy(val) {
+      try { localStorage.setItem(GROUP_KEY, val); } catch (e) {}
+    }
+
+    function parseMoney(val) {
+      if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+      const num = parseFloat(String(val || '').replace(/[^0-9.-]/g, ''));
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function sanitizeCostItem(item, idx) {
+      return {
+        id: String((item && item.id) || 'c-' + Date.now() + '-' + idx + '-' + Math.random().toString(36).slice(2, 5)),
+        label: String((item && item.label) || '').trim(),
+        amount: parseMoney(item && item.amount),
+        paymentMethod: String((item && item.paymentMethod) || '').trim(),
+        checkNumber: String((item && item.checkNumber) || '').trim()
+      };
+    }
+
+    function getCostsTotal(costs, fallbackCost) {
+      if (Array.isArray(costs) && costs.length > 0) {
+        return costs.reduce((sum, item) => sum + parseMoney(item.amount), 0);
+      }
+      return parseMoney(fallbackCost);
+    }
+
+    function sanitizeVehicle(v) {
+      const rawCosts = Array.isArray(v.costs)
+        ? v.costs.map((c, i) => sanitizeCostItem(c, i)).filter(c => c.label || c.amount > 0 || c.paymentMethod || c.checkNumber)
+        : [];
+      const fallbackCost = parseMoney(v.cost);
+      if (rawCosts.length === 0 && fallbackCost > 0) {
+        rawCosts.push(sanitizeCostItem({ label: 'Initial Cost', amount: fallbackCost }, 0));
+      }
+      const totalCost = rawCosts.length > 0 ? getCostsTotal(rawCosts, 0) : fallbackCost;
+      return {
+        id: String(v.id || 'cc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+        date: String(v.date || ''),
+        vehicle: String(v.vehicle || 'Untitled Vehicle').trim(),
+        vin: String(v.vin || '').trim().toUpperCase(),
+        price: parseMoney(v.price),
+        cost: totalCost,
+        costs: rawCosts,
+        sell: parseMoney(v.sell)
+      };
+    }
+
+    function getProfit(v) { return v.sell - v.price - v.cost; }
+
+    function formatUSD(amount) {
+      const n = Number.isFinite(amount) ? amount : 0;
+      const abs = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return n < 0 ? '-$' + abs : '$' + abs;
+    }
+
+    function formatDisplayDate(iso) {
+      if (!iso) return 'No date';
+      const p = iso.split('-');
+      if (p.length !== 3) return iso;
+      const y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+      return (!y || !m || !d) ? iso : m + '/' + d + '/' + y;
+    }
+
+    function getVehicleMake(name) {
+      const tokens = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!tokens.length) return 'Other';
+      return (/^(19|20)\d{2}$/.test(tokens[0]) && tokens.length > 1) ? tokens[1] : tokens[0];
+    }
+
+    function getMonthKey(isoDate) {
+      const m = String(isoDate || '').match(/^(\d{4}-\d{2})/);
+      return m ? m[1] : '';
+    }
+
+    function formatMonthLabel(key) {
+      if (!key) return 'No Date';
+      const p = String(key || '').split('-');
+      const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      if (p.length !== 2) return key;
+      const m = parseInt(p[1], 10);
+      return (m >= 1 && m <= 12) ? names[m - 1] + ' ' + p[0] : key;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.opacity = '1';
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 2200);
+    }
+
+    function copyText(text, successMsg, onSuccess) {
+      const done = () => {
+        showToast(successMsg);
+        if (typeof onSuccess === 'function') onSuccess();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, successMsg, onSuccess));
+      } else {
+        fallbackCopy(text, successMsg, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, successMsg, onSuccess) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copied');
+        if (typeof onSuccess === 'function') onSuccess();
+      } catch (e) {
+        showToast('Could not copy');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openConfirm(title, message, onConfirm, okLabel) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      document.getElementById('confirm-ok').textContent = okLabel || 'Confirm';
+      confirmCallback = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirm() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.dark);
+      document.getElementById('theme-color-meta').setAttribute('content', state.dark ? '#000000' : '#F2F2F7');
+      const sw = document.getElementById('theme-switch');
+      sw.setAttribute('aria-checked', String(state.dark));
+      sw.classList.toggle('on', state.dark);
+      document.getElementById('theme-toggle-top').innerHTML = state.dark
+        ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+        : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      if (state.tab === 'totals') renderChart();
+    }
+
+    function computeTotals(list) {
+      return list.reduce((acc, v) => {
+        acc.price += v.price;
+        acc.cost += v.cost;
+        acc.sell += v.sell;
+        acc.profit += getProfit(v);
+        return acc;
+      }, { price: 0, cost: 0, sell: 0, profit: 0 });
+    }
+
+    function populateFilterSelects() {
+      const monthSel = document.getElementById('filter-month');
+      const makeSel = document.getElementById('filter-make');
+
+      const months = [...new Set(state.vehicles.map(v => getMonthKey(v.date)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+      if (state.monthFilter !== 'all' && !months.includes(state.monthFilter)) state.monthFilter = 'all';
+      monthSel.innerHTML = '<option value="all">All Months</option>' +
+        months.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(formatMonthLabel(m))}</option>`).join('');
+      monthSel.value = state.monthFilter;
+
+      const makes = [...new Set(state.vehicles.map(v => getVehicleMake(v.vehicle)).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      if (state.makeFilter !== 'all' && !makes.includes(state.makeFilter)) state.makeFilter = 'all';
+      makeSel.innerHTML = '<option value="all">All Makes</option>' +
+        makes.map(mk => `<option value="${escapeHtml(mk)}">${escapeHtml(mk)}</option>`).join('');
+      makeSel.value = state.makeFilter;
+
+      document.getElementById('group-by').value = state.groupBy;
+    }
+
+    function getFilteredVehicles() {
+      const q = state.search.trim().toLowerCase();
+      return state.vehicles
+        .filter(v => {
+          if (state.filter === 'stock' && v.sell > 0) return false;
+          if (state.filter === 'sold' && v.sell <= 0) return false;
+          if (state.monthFilter !== 'all' && getMonthKey(v.date) !== state.monthFilter) return false;
+          if (state.makeFilter !== 'all' && getVehicleMake(v.vehicle) !== state.makeFilter) return false;
+          if (!q) return true;
+          const costSearch = (v.costs || []).map(c =>
+            [c.label, c.paymentMethod, c.checkNumber].filter(Boolean).join(' ').toLowerCase()
+          ).join(' ');
+          return v.vehicle.toLowerCase().includes(q) ||
+            v.vin.toLowerCase().includes(q) ||
+            formatDisplayDate(v.date).includes(q) ||
+            costSearch.includes(q);
+        })
+        .sort((a, b) => {
+          if (state.sortBy === 'date-asc') return (a.date || '').localeCompare(b.date || '');
+          if (state.sortBy === 'make-asc') {
+            const cmp = getVehicleMake(a.vehicle).localeCompare(getVehicleMake(b.vehicle));
+            return cmp !== 0 ? cmp : a.vehicle.localeCompare(b.vehicle);
+          }
+          if (state.sortBy === 'make-desc') {
+            const cmp = getVehicleMake(b.vehicle).localeCompare(getVehicleMake(a.vehicle));
+            return cmp !== 0 ? cmp : b.vehicle.localeCompare(a.vehicle);
+          }
+          return (b.date || '').localeCompare(a.date || '');
+        });
+    }
+
+    function buildVehicleCardHtml(v) {
+      const profit = getProfit(v);
+      const isSold = v.sell > 0;
+      const profitColor = profit > 0 ? 'var(--green)' : profit < 0 ? 'var(--red)' : 'var(--text)';
+      const vinDisplay = v.vin ? escapeHtml(v.vin) : 'No VIN';
+      const copyBtn = v.vin
+        ? `<button type="button" class="vin-copy-btn" data-copy-vin="${escapeHtml(v.vin)}" aria-label="Copy VIN" title="Copy VIN">${COPY_ICON_SVG}</button>`
+        : '';
+
+      return `
+        <div role="button" tabindex="0" data-edit-id="${escapeHtml(v.id)}" class="card vehicle-card tap ${isSold ? 'sold-card' : ''}">
+          <div class="vc-top">
+            <div style="min-width:0;flex:1;">
+              <div class="vc-badges">
+                <span class="badge ${isSold ? 'badge-sold' : 'badge-stock'}">${isSold ? '✓ Sold' : 'In Stock'}</span>
+                <span class="vc-date tabular">${escapeHtml(formatDisplayDate(v.date))}</span>
+              </div>
+              <h3 class="vc-name">${escapeHtml(v.vehicle)}</h3>
+              <div class="vc-vin-row">
+                <p class="vc-vin mono">${vinDisplay}</p>
+                ${copyBtn}
+              </div>
+            </div>
+            <div class="vc-profit-wrap">
+              <p class="vc-profit-label">Profit</p>
+              <p class="vc-profit tabular" style="color:${profitColor};">${formatUSD(profit)}</p>
+            </div>
+          </div>
+          <div class="vc-footer">
+            <div><span class="vc-metric-label">Price</span><span class="vc-metric-val tabular">${formatUSD(v.price)}</span></div>
+            <div><span class="vc-metric-label">Cost</span><span class="vc-metric-val tabular">${formatUSD(v.cost)}</span></div>
+            <div style="text-align:right;"><span class="vc-metric-label">Sell</span><span class="vc-metric-val tabular" ${isSold ? 'style="color:var(--green);"' : ''}>${formatUSD(v.sell)}</span></div>
+          </div>
+        </div>`;
+    }
+
+    function groupVehicles(items) {
+      if (state.groupBy === 'none') {
+        return [{ key: 'all', title: '', items, isSoldGroup: false }];
+      }
+
+      if (state.groupBy === 'status') {
+        const stock = items.filter(v => v.sell <= 0);
+        const sold = items.filter(v => v.sell > 0);
+        const groups = [];
+        if (stock.length) groups.push({ key: 'stock', title: 'In Stock', items: stock, isSoldGroup: false });
+        if (sold.length) groups.push({ key: 'sold', title: 'Sold', items: sold, isSoldGroup: true });
+        return groups;
+      }
+
+      const map = new Map();
+      items.forEach(v => {
+        const rawKey = state.groupBy === 'month' ? getMonthKey(v.date) : getVehicleMake(v.vehicle);
+        const key = rawKey || 'Other';
+        if (!map.has(key)) map.set(key, []);
+        map.get(key).push(v);
+      });
+
+      const keys = [...map.keys()];
+      if (state.groupBy === 'month') {
+        keys.sort((a, b) => state.sortBy === 'date-asc' ? a.localeCompare(b) : b.localeCompare(a));
+      } else {
+        keys.sort((a, b) => state.sortBy === 'make-desc' ? b.localeCompare(a) : a.localeCompare(b));
+      }
+
+      return keys.map(k => ({
+        key: k,
+        title: state.groupBy === 'month' ? (k === 'Other' ? 'No Date' : formatMonthLabel(k)) : k,
+        items: map.get(k),
+        isSoldGroup: false
+      }));
+    }
+
+    function renderInventory() {
+      populateFilterSelects();
+      const items = getFilteredVehicles();
+      const hasSubFilter = state.monthFilter !== 'all' || state.makeFilter !== 'all' || state.search.trim().length > 0;
+      const totals = computeTotals(hasSubFilter ? items : state.vehicles);
+      const stockCount = state.vehicles.filter(v => v.sell <= 0).length;
+      const soldCount = state.vehicles.filter(v => v.sell > 0).length;
+
+      document.getElementById('kpi-price').textContent = formatUSD(totals.price);
+      document.getElementById('kpi-cost-sub').textContent = '+ ' + formatUSD(totals.cost) + ' cost';
+      const kpiProfit = document.getElementById('kpi-profit');
+      kpiProfit.textContent = formatUSD(totals.profit);
+      kpiProfit.style.color = totals.profit > 0 ? 'var(--green)' : totals.profit < 0 ? 'var(--red)' : 'var(--text)';
+      document.getElementById('kpi-sell-sub').textContent = 'Sell: ' + formatUSD(totals.sell);
+
+      const bar = document.getElementById('active-filters-bar');
+      if (hasSubFilter || state.filter !== 'all') {
+        bar.classList.remove('hidden');
+        document.getElementById('active-filters-label').textContent = 'Showing ' + items.length + ' of ' + state.vehicles.length + ' vehicles';
+      } else {
+        bar.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.seg-btn').forEach(btn => {
+        const f = btn.dataset.filter;
+        btn.classList.toggle('active', f === state.filter);
+        if (f === 'all') btn.textContent = 'All (' + state.vehicles.length + ')';
+        if (f === 'stock') btn.textContent = 'In Stock (' + stockCount + ')';
+        if (f === 'sold') btn.textContent = 'Sold (' + soldCount + ')';
+      });
+
+      const listEl = document.getElementById('vehicle-list');
+      const emptyEl = document.getElementById('empty-state');
+      if (!items.length) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      const groups = groupVehicles(items);
+
+      if (state.groupBy === 'none') {
+        listEl.innerHTML = '<div class="group-cards">' + items.map(buildVehicleCardHtml).join('') + '</div>';
+      } else {
+        listEl.innerHTML = groups.map(g => {
+          const gTotals = computeTotals(g.items);
+          const pColor = gTotals.profit > 0 ? 'var(--green)' : gTotals.profit < 0 ? 'var(--red)' : 'var(--text-secondary)';
+          return `
+            <div class="group-block">
+              <div class="group-header">
+                <div class="group-title-wrap">
+                  <h2 class="group-title ${g.isSoldGroup ? 'sold-title' : ''}">${escapeHtml(g.title)}</h2>
+                  <span class="group-count tabular">${g.items.length}</span>
+                </div>
+                <span class="group-subtotal tabular" style="color:${pColor};">${formatUSD(gTotals.profit)}</span>
+              </div>
+              <div class="group-cards">
+                ${g.items.map(buildVehicleCardHtml).join('')}
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      listEl.querySelectorAll('.vin-copy-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const vin = btn.dataset.copyVin;
+          if (!vin) return;
+          copyText(vin, 'VIN copied', () => {
+            btn.classList.add('copied');
+            btn.innerHTML = CHECK_ICON_SVG;
+            setTimeout(() => {
+              btn.classList.remove('copied');
+              btn.innerHTML = COPY_ICON_SVG;
+            }, 1400);
+          });
+        });
+      });
+
+      listEl.querySelectorAll('.vehicle-card').forEach(card => {
+        card.addEventListener('click', e => {
+          if (e.target.closest('.vin-copy-btn')) return;
+          openEditModal(card.dataset.editId);
+        });
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target.closest('.vin-copy-btn')) return;
+            e.preventDefault();
+            openEditModal(card.dataset.editId);
+          }
+        });
+      });
+    }
+
+    function renderChart() {
+      const container = document.getElementById('chart-container');
+      if (!state.vehicles.length) {
+        container.innerHTML = '<p style="text-align:center;color:var(--text-secondary);font-size:13px;padding:24px 0;">No vehicles to chart yet.</p>';
+        return;
+      }
+      const maxVal = Math.max(
+        100,
+        ...state.vehicles.map(v => Math.max(v.price + v.cost, v.sell, Math.abs(getProfit(v))))
+      );
+      const rows = state.vehicles.map(v => {
+        const inv = v.price + v.cost;
+        const sell = v.sell;
+        const profit = getProfit(v);
+        const invPct = Math.min(100, Math.round((inv / maxVal) * 100));
+        const sellPct = Math.min(100, Math.round((sell / maxVal) * 100));
+        const profPct = Math.min(100, Math.round((Math.abs(profit) / maxVal) * 100));
+        const profColor = profit >= 0 ? 'var(--green)' : 'var(--red)';
+        return `
+          <div style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px;">${escapeHtml(v.vehicle)}</strong>
+              <span class="tabular" style="font-weight:700;color:${profColor};flex-shrink:0;">${formatUSD(profit)}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="width:36px;font-size:10px;color:var(--text-tertiary);">In</span>
+                <div style="flex:1;height:10px;border-radius:999px;background:var(--fill);overflow:hidden;">
+                  <div style="width:${invPct}%;height:100%;background:var(--accent);border-radius:999px;"></div>
+                </div>
+                <span class="tabular" style="width:66px;text-align:right;font-size:10px;color:var(--text-secondary);">${formatUSD(inv)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="width:36px;font-size:10px;color:var(--text-tertiary);">Sell</span>
+                <div style="flex:1;height:10px;border-radius:999px;background:var(--fill);overflow:hidden;">
+                  <div style="width:${sellPct}%;height:100%;background:var(--green);border-radius:999px;"></div>
+                </div>
+                <span class="tabular" style="width:66px;text-align:right;font-size:10px;color:var(--text-secondary);">${formatUSD(sell)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="width:36px;font-size:10px;color:var(--text-tertiary);">${profit >= 0 ? 'Gain' : 'Loss'}</span>
+                <div style="flex:1;height:10px;border-radius:999px;background:var(--fill);overflow:hidden;">
+                  <div style="width:${profPct}%;height:100%;background:${profColor};border-radius:999px;"></div>
+                </div>
+                <span class="tabular" style="width:66px;text-align:right;font-size:10px;color:${profColor};">${formatUSD(profit)}</span>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      container.innerHTML = rows;
+    }
+
+    function renderTotals() {
+      const totals = computeTotals(state.vehicles);
+      const invested = totals.price + totals.cost;
+      const roi = invested > 0 ? (totals.profit / invested) * 100 : 0;
+
+      document.getElementById('totals-units-badge').textContent = state.vehicles.length + (state.vehicles.length === 1 ? ' vehicle' : ' vehicles');
+      document.getElementById('tot-price').textContent = formatUSD(totals.price);
+      document.getElementById('tot-cost').textContent = formatUSD(totals.cost);
+      document.getElementById('tot-invested').textContent = formatUSD(invested);
+      document.getElementById('tot-sell').textContent = formatUSD(totals.sell);
+
+      const totProfitEl = document.getElementById('tot-profit');
+      totProfitEl.textContent = formatUSD(totals.profit);
+      totProfitEl.style.color = totals.profit > 0 ? 'var(--green)' : totals.profit < 0 ? 'var(--red)' : 'var(--text)';
+
+      const totRoiEl = document.getElementById('tot-roi');
+      totRoiEl.textContent = invested > 0 ? roi.toFixed(1) + '%' : '0.0%';
+      totRoiEl.style.color = roi > 0 ? 'var(--green)' : roi < 0 ? 'var(--red)' : 'var(--text)';
+
+      const breakdownEl = document.getElementById('totals-breakdown');
+      if (!state.vehicles.length) {
+        breakdownEl.innerHTML = '<p style="text-align:center;color:var(--text-secondary);font-size:13px;padding:24px;">No vehicles logged yet.</p>';
+      } else {
+        breakdownEl.innerHTML = [...state.vehicles]
+          .sort((a, b) => getProfit(b) - getProfit(a))
+          .map(v => {
+            const p = getProfit(v);
+            const isSold = v.sell > 0;
+            const pColor = p > 0 ? 'var(--green)' : p < 0 ? 'var(--red)' : 'var(--text)';
+            return `
+              <button type="button" data-edit-id="${escapeHtml(v.id)}" class="list-row tap ${isSold ? 'sold-row' : ''}">
+                <div style="min-width:0;">
+                  <p class="row-title" style="display:flex;align-items:center;gap:6px;">
+                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(v.vehicle)}</span>
+                    ${isSold ? '<span class="badge badge-sold" style="font-size:10px;">Sold</span>' : ''}
+                  </p>
+                  <p class="row-sub tabular">In: ${formatUSD(v.price + v.cost)} · Sell: ${formatUSD(v.sell)}</p>
+                </div>
+                <strong class="tabular" style="color:${pColor};flex-shrink:0;">${formatUSD(p)}</strong>
+              </button>`;
+          }).join('');
+        breakdownEl.querySelectorAll('button[data-edit-id]').forEach(btn => {
+          btn.addEventListener('click', () => openEditModal(btn.dataset.editId));
+        });
+      }
+      renderChart();
+    }
+
+    function renderAll() {
+      renderInventory();
+      if (state.tab === 'totals') renderTotals();
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      document.getElementById('tab-inventory').classList.toggle('hidden', tab !== 'inventory');
+      document.getElementById('tab-totals').classList.toggle('hidden', tab !== 'totals');
+      document.getElementById('tab-data').classList.toggle('hidden', tab !== 'data');
+      document.getElementById('header-title').textContent = ({ inventory: 'Inventory', totals: 'Totals & Charts', data: 'Data & Setup' })[tab] || 'Inventory';
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+      if (tab === 'totals') renderTotals();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function updateVinCounter() {
+      const val = document.getElementById('field-vin').value.trim();
+      const el = document.getElementById('vin-char-count');
+      if (val.length === 17) {
+        el.textContent = '17/17 ✓';
+        el.classList.add('complete');
+      } else {
+        el.textContent = val.length + '/17';
+        el.classList.remove('complete');
+      }
+    }
+
+    function renderModalCosts() {
+      const listEl = document.getElementById('cost-items-list');
+      const emptyEl = document.getElementById('cost-items-empty');
+      if (!modalCosts.length) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        listEl.innerHTML = modalCosts.map((item, idx) => {
+          const methodOptions = PAYMENT_METHODS.map(m =>
+            `<option value="${escapeHtml(m)}" ${item.paymentMethod === m ? 'selected' : ''}>${m || 'Payment Method'}</option>`
+          ).join('');
+          const refPlaceholder = item.paymentMethod === 'Check' ? 'Check #' : 'Check # / Ref';
+          return `
+            <div class="cost-item-card">
+              <div class="cost-item-row">
+                <input type="text" data-cost-field="label" data-cost-idx="${idx}" value="${escapeHtml(item.label)}" placeholder="e.g. Tires, Detail, Oil" class="input" />
+                <input type="number" step="0.01" min="0" inputmode="decimal" data-cost-field="amount" data-cost-idx="${idx}" value="${item.amount ? item.amount : ''}" placeholder="0.00" class="input cost-amt-input tabular" />
+                <button type="button" data-remove-cost="${idx}" aria-label="Remove cost" class="btn-remove-cost tap">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                </button>
+              </div>
+              <div class="cost-meta-row">
+                <select data-cost-field="paymentMethod" data-cost-idx="${idx}" class="select">${methodOptions}</select>
+                <input type="text" data-cost-field="checkNumber" data-cost-idx="${idx}" value="${escapeHtml(item.checkNumber || '')}" placeholder="${refPlaceholder}" class="input" />
+              </div>
+            </div>`;
+        }).join('');
+
+        listEl.querySelectorAll('input[data-cost-field]').forEach(inp => {
+          inp.addEventListener('input', e => {
+            const idx = parseInt(e.target.dataset.costIdx, 10);
+            if (!modalCosts[idx]) return;
+            const field = e.target.dataset.costField;
+            if (field === 'amount') modalCosts[idx].amount = parseMoney(e.target.value);
+            else modalCosts[idx][field] = e.target.value;
+            updateModalProfitPreview();
+          });
+        });
+
+        listEl.querySelectorAll('select[data-cost-field="paymentMethod"]').forEach(sel => {
+          sel.addEventListener('change', e => {
+            const idx = parseInt(e.target.dataset.costIdx, 10);
+            if (!modalCosts[idx]) return;
+            modalCosts[idx].paymentMethod = e.target.value;
+            const refInput = listEl.querySelector(`input[data-cost-field="checkNumber"][data-cost-idx="${idx}"]`);
+            if (refInput) refInput.placeholder = e.target.value === 'Check' ? 'Check #' : 'Check # / Ref';
+          });
+        });
+
+        listEl.querySelectorAll('button[data-remove-cost]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            modalCosts.splice(parseInt(e.currentTarget.dataset.removeCost, 10), 1);
+            renderModalCosts();
+          });
+        });
+      }
+      updateModalProfitPreview();
+    }
+
+    function updateModalProfitPreview() {
+      const price = parseMoney(document.getElementById('field-price').value);
+      const cost = modalCosts.reduce((sum, item) => sum + parseMoney(item.amount), 0);
+      const sell = parseMoney(document.getElementById('field-sell').value);
+      const profit = sell - price - cost;
+      document.getElementById('modal-costs-total').textContent = formatUSD(cost);
+      const el = document.getElementById('modal-profit-preview');
+      el.textContent = formatUSD(profit);
+      el.style.color = profit > 0 ? 'var(--green)' : profit < 0 ? 'var(--red)' : 'var(--text)';
+    }
+
+    function openAddModal() {
+      document.getElementById('modal-title').textContent = 'Add Vehicle';
+      document.getElementById('field-id').value = '';
+      const today = new Date();
+      document.getElementById('field-date').value = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+      document.getElementById('field-vin').value = '';
+      document.getElementById('field-vehicle').value = '';
+      document.getElementById('field-price').value = '';
+      document.getElementById('field-sell').value = '0';
+      modalCosts = [];
+      document.getElementById('modal-delete').classList.add('hidden');
+      updateVinCounter();
+      renderModalCosts();
+      document.getElementById('vehicle-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('field-vehicle').focus(), 80);
+    }
+
+    function openEditModal(id) {
+      const v = state.vehicles.find(item => item.id === id);
+      if (!v) return;
+      document.getElementById('modal-title').textContent = 'Edit Vehicle';
+      document.getElementById('field-id').value = v.id;
+      document.getElementById('field-date').value = v.date;
+      document.getElementById('field-vin').value = v.vin;
+      document.getElementById('field-vehicle').value = v.vehicle;
+      document.getElementById('field-price').value = v.price.toFixed(2);
+      document.getElementById('field-sell').value = v.sell.toFixed(2);
+      modalCosts = (Array.isArray(v.costs) ? v.costs : []).map(c => ({ ...c }));
+      document.getElementById('modal-delete').classList.remove('hidden');
+      updateVinCounter();
+      renderModalCosts();
+      document.getElementById('vehicle-modal').classList.remove('hidden');
+    }
+
+    function closeModal() { document.getElementById('vehicle-modal').classList.add('hidden'); }
+
+    function handleSaveVehicle() {
+      const id = document.getElementById('field-id').value.trim();
+      const vehicleName = document.getElementById('field-vehicle').value.trim();
+      if (!vehicleName) {
+        showToast('Enter a vehicle name');
+        document.getElementById('field-vehicle').focus();
+        return;
+      }
+      const cleanedCosts = modalCosts
+        .map((c, idx) => sanitizeCostItem(c, idx))
+        .filter(c => c.label || c.amount > 0 || c.paymentMethod || c.checkNumber);
+      const entry = sanitizeVehicle({
+        id: id || 'cc-' + Date.now(),
+        date: document.getElementById('field-date').value.trim(),
+        vehicle: vehicleName,
+        vin: document.getElementById('field-vin').value.trim().toUpperCase(),
+        price: document.getElementById('field-price').value,
+        cost: cleanedCosts.reduce((s, c) => s + c.amount, 0),
+        costs: cleanedCosts,
+        sell: document.getElementById('field-sell').value
+      });
+      if (id) {
+        const idx = state.vehicles.findIndex(v => v.id === id);
+        if (idx !== -1) state.vehicles[idx] = entry;
+        showToast('Vehicle updated');
+      } else {
+        state.vehicles.unshift(entry);
+        showToast('Vehicle added');
+      }
+      saveVehicles();
+      closeModal();
+      renderAll();
+    }
+
+    function formatCostForCsv(c) {
+      const base = (c.label || 'Cost') + ': $' + c.amount.toFixed(2);
+      const parts = [];
+      if (c.paymentMethod) parts.push(c.paymentMethod);
+      if (c.checkNumber) parts.push('#' + c.checkNumber);
+      return parts.length ? base + ' [' + parts.join(' ') + ']' : base;
+    }
+
+    function csvEscape(val) {
+      const s = String(val ?? '');
+      return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    function exportCSV() {
+      const headers = ['Date', 'Vehicle', 'VIN', 'Price', 'Cost', 'Sell', 'Profit', 'Cost Breakdown'];
+      const rows = state.vehicles.map(v => [
+        formatDisplayDate(v.date), v.vehicle, v.vin,
+        v.price.toFixed(2), v.cost.toFixed(2), v.sell.toFixed(2), getProfit(v).toFixed(2),
+        (v.costs || []).map(formatCostForCsv).join(' | ')
+      ]);
+      const totals = computeTotals(state.vehicles);
+      rows.push(['', '', 'Total', totals.price.toFixed(2), totals.cost.toFixed(2), totals.sell.toFixed(2), totals.profit.toFixed(2), '']);
+      const csv = [headers, ...rows].map(r => r.map(csvEscape).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cross-country-vehicles.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported CSV');
+    }
+
+    function copyTSV() {
+      const headers = ['Date', 'Vehicle', 'VIN', 'Price', 'Cost', 'Sell', 'Profit'];
+      const rows = state.vehicles.map(v => [formatDisplayDate(v.date), v.vehicle, v.vin, v.price.toFixed(2), v.cost.toFixed(2), v.sell.toFixed(2), getProfit(v).toFixed(2)]);
+      const tsv = [headers, ...rows].map(r => r.join('\t')).join('\n');
+      copyText(tsv, 'Copied for Google Sheets');
+    }
+
+    function parseCSVLine(line) {
+      const res = [];
+      let cur = '', inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) { res.push(cur); cur = ''; }
+        else cur += ch;
+      }
+      res.push(cur);
+      return res;
+    }
+
+    function parseCostBreakdown(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return [];
+      return s.split('|').map((part, idx) => {
+        const t = part.trim();
+        const m = t.match(/^(.*?):\s*\$([0-9.,-]+)(?:\s*\[(.*?)\])?$/);
+        if (!m) return null;
+        let paymentMethod = '';
+        let checkNumber = '';
+        if (m[3]) {
+          const meta = m[3].trim();
+          const hashIdx = meta.indexOf('#');
+          if (hashIdx !== -1) {
+            paymentMethod = meta.slice(0, hashIdx).trim();
+            checkNumber = meta.slice(hashIdx + 1).trim();
+          } else {
+            paymentMethod = meta;
+          }
+        }
+        return sanitizeCostItem({ label: m[1].trim(), amount: parseMoney(m[2]), paymentMethod, checkNumber }, idx);
+      }).filter(Boolean);
+    }
+
+    function normalizeDate(raw) {
+      const s = String(raw || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      return m ? m[3] + '-' + m[1].padStart(2, '0') + '-' + m[2].padStart(2, '0') : s;
+    }
+
+    function handleImportCSV(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const lines = String(e.target.result || '').split(/\r?\n/).filter(l => l.trim().length > 0);
+        if (lines.length < 2) { showToast('CSV appears empty'); return; }
+        const imported = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCSVLine(lines[i]);
+          const vehicleName = (cols[1] || '').trim();
+          const vin = (cols[2] || '').trim();
+          if (!vehicleName || vin.toLowerCase() === 'total' || vehicleName.toLowerCase() === 'total') continue;
+          const parsedCosts = parseCostBreakdown(cols[7] || '');
+          imported.push(sanitizeVehicle({
+            id: 'cc-imp-' + Date.now() + '-' + i,
+            date: normalizeDate(cols[0]),
+            vehicle: vehicleName,
+            vin: vin,
+            price: cols[3],
+            cost: cols[4],
+            costs: parsedCosts,
+            sell: cols[5]
+          }));
+        }
+        if (!imported.length) { showToast('No vehicle rows found'); return; }
+        state.vehicles = imported;
+        saveVehicles();
+        switchTab('inventory');
+        renderAll();
+        showToast('Imported ' + imported.length + ' vehicles');
+      };
+      reader.readAsText(file);
+    }
+
+    // Service Worker Registration
+    function updateOfflineChip(text, ready) {
+      const chip = document.getElementById('offline-status-chip');
+      if (!chip) return;
+      chip.textContent = text;
+      chip.classList.toggle('pending', !ready);
+    }
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(() => updateOfflineChip('Ready', true))
+          .catch(() => updateOfflineChip('Needs HTTPS', false));
+      });
+    } else {
+      updateOfflineChip('Local File', false);
+    }
+
+    // Bind Events
+    document.getElementById('btn-add-top').addEventListener('click', openAddModal);
+    document.getElementById('modal-cancel').addEventListener('click', closeModal);
+    document.getElementById('modal-backdrop').addEventListener('click', closeModal);
+    document.getElementById('modal-save').addEventListener('click', handleSaveVehicle);
+    document.getElementById('vehicle-form').addEventListener('submit', e => { e.preventDefault(); handleSaveVehicle(); });
+
+    document.getElementById('field-vin').addEventListener('input', updateVinCounter);
+    document.getElementById('btn-copy-modal-vin').addEventListener('click', () => {
+      const vin = document.getElementById('field-vin').value.trim().toUpperCase();
+      if (!vin) { showToast('Enter a VIN first'); return; }
+      const btn = document.getElementById('btn-copy-modal-vin');
+      copyText(vin, 'VIN copied', () => {
+        btn.classList.add('copied');
+        btn.innerHTML = CHECK_ICON_SVG;
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = COPY_ICON_SVG;
+        }, 1400);
+      });
+    });
+
+    ['field-price', 'field-sell'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateModalProfitPreview);
+    });
+
+    document.getElementById('btn-add-cost-item').addEventListener('click', () => {
+      modalCosts.push({ id: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5), label: '', amount: 0, paymentMethod: '', checkNumber: '' });
+      renderModalCosts();
+      const inputs = document.querySelectorAll('#cost-items-list input[data-cost-field="label"]');
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    });
+
+    document.getElementById('modal-delete').addEventListener('click', () => {
+      const id = document.getElementById('field-id').value;
+      const v = state.vehicles.find(item => item.id === id);
+      if (!v) return;
+      openConfirm('Delete Vehicle', 'Remove "' + v.vehicle + '" from Cross Country?', () => {
+        state.vehicles = state.vehicles.filter(item => item.id !== id);
+        saveVehicles();
+        closeConfirm();
+        closeModal();
+        renderAll();
+        showToast('Vehicle deleted');
+      }, 'Delete');
+    });
+
+    document.getElementById('confirm-cancel').addEventListener('click', closeConfirm);
+    document.getElementById('confirm-backdrop').addEventListener('click', closeConfirm);
+    document.getElementById('confirm-ok').addEventListener('click', () => { if (typeof confirmCallback === 'function') confirmCallback(); });
+
+    document.getElementById('search-input').addEventListener('input', e => { state.search = e.target.value; renderInventory(); });
+    document.querySelectorAll('.seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => { state.filter = btn.dataset.filter; renderInventory(); });
+    });
+    document.getElementById('filter-month').addEventListener('change', e => { state.monthFilter = e.target.value; renderInventory(); });
+    document.getElementById('filter-make').addEventListener('change', e => { state.makeFilter = e.target.value; renderInventory(); });
+    document.getElementById('sort-by').addEventListener('change', e => { state.sortBy = e.target.value; renderInventory(); });
+    document.getElementById('group-by').addEventListener('change', e => {
+      state.groupBy = e.target.value;
+      saveGroupBy(state.groupBy);
+      renderInventory();
+    });
+    document.getElementById('btn-clear-filters').addEventListener('click', () => {
+      state.filter = 'all'; state.monthFilter = 'all'; state.makeFilter = 'all'; state.search = '';
+      document.getElementById('search-input').value = '';
+      renderInventory();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('theme-toggle-top').addEventListener('click', () => { state.dark = !state.dark; saveTheme(state.dark); applyTheme(); });
+    document.getElementById('theme-switch').addEventListener('click', () => { state.dark = !state.dark; saveTheme(state.dark); applyTheme(); });
+
+    document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+    document.getElementById('btn-copy-tsv').addEventListener('click', copyTSV);
+    document.getElementById('csv-import-input').addEventListener('change', e => {
+      handleImportCSV(e.target.files && e.target.files[0]);
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-reset-data').addEventListener('click', () => {
+      openConfirm('Reset to Original Sheet', 'Restore the 2 vehicles from Cross Country (2018 Kia Optima & 2019 Honda Civic EX-L)?', () => {
+        state.vehicles = DEFAULT_VEHICLES.map(v => ({ ...v, costs: [] }));
+        saveVehicles();
+        closeConfirm();
+        switchTab('inventory');
+        renderAll();
+        showToast('Reset to original sheet');
+      }, 'Reset');
+    });
+
+    applyTheme();
+    renderAll();
+  </script>
+</body>
+</html>
