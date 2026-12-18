@@ -672,6 +672,17 @@
       color: var(--text-tertiary);
     }
 
+    .stk-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
     /* Empty State */
     .empty {
       padding: 24px 16px;
@@ -1029,6 +1040,123 @@
     .confirm-cancel { color: var(--accent); font-weight: 500; border-right: 1px solid var(--border); }
     .confirm-ok { color: var(--red); font-weight: 700; }
 
+    /* VIN Scanner Modal */
+    .btn-scan-modal {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 10px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .scanner-view {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scanner-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .scanner-frame {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 34%;
+      height: 32%;
+      border: 2px solid rgba(48, 209, 88, 0.9);
+      border-radius: 10px;
+      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.42);
+      pointer-events: none;
+    }
+
+    .scanner-laser {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      top: 50%;
+      height: 2px;
+      background: #30D158;
+      box-shadow: 0 0 8px #30D158;
+    }
+
+    .scanner-tip {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      background: var(--fill);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    /* Graded Year / Make / Model template */
+    .ymm-grid {
+      display: grid;
+      grid-template-columns: 78px 1fr 1.25fr;
+      gap: 7px;
+      background: var(--fill);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+    }
+    .ymm-grid .input {
+      background: var(--card);
+      font-size: 13px;
+      padding: 7px 8px;
+      border-radius: 8px;
+    }
+    .ymm-grid .field-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 3px 2px;
+    }
+
+    .modal-wrap.top-sheet {
+      align-items: flex-start;
+    }
+    .modal-wrap.top-sheet .sheet {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      border-top: none;
+      border-bottom: 1px solid var(--border);
+      padding-top: max(6px, env(safe-area-inset-top));
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.28);
+    }
+    .modal-wrap.top-sheet .grabber { display: none; }
+    .modal-wrap.top-sheet .top-grabber {
+      display: block;
+      width: 36px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--text-tertiary);
+      opacity: 0.35;
+      margin: 2px auto 8px;
+    }
+    @media (min-width: 640px) {
+      .modal-wrap.top-sheet { align-items: flex-start; padding-top: 16px; }
+      .modal-wrap.top-sheet .sheet { border-radius: 20px; border: 1px solid var(--border); }
+      .modal-wrap.top-sheet .top-grabber { display: none; }
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1110,7 +1238,7 @@
             <span class="search-icon">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             </span>
-            <input id="search-input" type="search" placeholder="Search car, VIN, check #..." class="input search-input" />
+            <input id="search-input" type="search" placeholder="Search car, stock #, VIN..." class="input search-input" />
           </div>
           <button id="btn-open-org" type="button" class="tool-btn tap" aria-label="Organize and filter">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
@@ -1270,11 +1398,10 @@
     </nav>
   </div>
 
-  <!-- Organize & Filter Bottom Sheet -->
-  <div id="org-modal" class="modal-wrap hidden">
+  <!-- Organize & Filter Top Sheet -->
+  <div id="org-modal" class="modal-wrap top-sheet hidden">
     <div id="org-backdrop" class="backdrop"></div>
     <div class="sheet">
-      <div class="grabber"></div>
       <div class="sheet-head">
         <button id="org-reset" type="button" class="sheet-action tap">Reset</button>
         <h3>Organize &amp; Filter</h3>
@@ -1322,6 +1449,7 @@
         </div>
         <button id="btn-collapse-all" type="button" class="input tap" style="text-align:center;font-size:13px;font-weight:600;color:var(--accent);">Collapse / Expand All Groups</button>
       </div>
+      <div class="top-grabber"></div>
     </div>
   </div>
 
@@ -1337,40 +1465,63 @@
       </div>
       <form id="vehicle-form" class="form">
         <input type="hidden" id="field-id" />
-        <div class="grid-2">
-          <div>
-            <label for="field-date" class="field-label">Date</label>
-            <input id="field-date" type="date" required class="input" />
-          </div>
-          <div>
-            <label for="field-vehicle" class="field-label">Vehicle</label>
-            <input id="field-vehicle" type="text" required placeholder="2018 Kia Optima" class="input" />
-          </div>
+        <div>
+          <label for="field-date" class="field-label">Date</label>
+          <input id="field-date" type="date" required class="input" style="min-height:40px;" />
         </div>
         <div>
           <div class="field-label-row">
-            <label for="field-vin" class="field-label">Full VIN (17 characters)</label>
-            <span id="vin-char-count" class="vin-count tabular">0/17</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <label for="field-vin" class="field-label">Full VIN</label>
+              <span id="modal-stock-badge" class="stk-badge mono hidden"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button id="btn-decode-vin" type="button" class="link-btn tap" style="font-size:11.5px;font-weight:700;color:var(--accent);">Decode VIN</button>
+              <span id="vin-char-count" class="vin-count tabular">0/17</span>
+            </div>
           </div>
           <div class="vin-input-group">
             <input id="field-vin" type="text" maxlength="17" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 5XXGT4L30JG183971" class="input mono" style="text-transform:uppercase;" />
+            <button id="btn-scan-vin" type="button" aria-label="Scan VIN" class="btn-scan-modal tap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+              <span>Scan</span>
+            </button>
             <button id="btn-copy-modal-vin" type="button" aria-label="Copy VIN" class="btn-copy-modal tap">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
           </div>
+          <p id="vin-decode-status" class="hidden" style="margin:4px 0 0;font-size:11.5px;color:var(--text-secondary);"></p>
         </div>
-        <div class="grid-2">
+        <div>
+          <span class="field-label">Vehicle Details</span>
+          <div class="ymm-grid">
+            <div>
+              <label for="field-year" class="field-label">Year</label>
+              <input id="field-year" type="text" inputmode="numeric" maxlength="4" placeholder="2018" class="input tabular" />
+            </div>
+            <div>
+              <label for="field-make" class="field-label">Make</label>
+              <input id="field-make" type="text" placeholder="Kia" class="input" />
+            </div>
+            <div>
+              <label for="field-model" class="field-label">Model</label>
+              <input id="field-model" type="text" placeholder="Optima EX" class="input" />
+            </div>
+          </div>
+          <input id="field-vehicle" type="hidden" />
+        </div>
+        <div id="modal-price-grid" class="grid-2">
           <div>
             <label for="field-price" class="field-label">Price ($)</label>
             <input id="field-price" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" class="input tabular" />
           </div>
-          <div>
+          <div id="modal-sell-wrap">
             <label for="field-sell" class="field-label">Sell ($)</label>
             <input id="field-sell" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" class="input tabular" />
           </div>
         </div>
 
-        <div class="costs-box">
+        <div id="modal-costs-box" class="costs-box">
           <div class="costs-head">
             <div>
               <p style="margin:0;font-size:12.5px;font-weight:600;">Expenses / Added Costs</p>
@@ -1382,7 +1533,7 @@
           <p id="cost-items-empty" style="margin:0;font-size:11.5px;text-align:center;color:var(--text-tertiary);padding:3px 0;">Tap + Cost to log repairs, payment method, or check #.</p>
         </div>
 
-        <div class="profit-box">
+        <div id="modal-profit-box" class="profit-box">
           <div>
             <p style="margin:0;font-size:11.5px;font-weight:500;color:var(--text-secondary);">Profit</p>
             <p style="margin:0;font-size:10px;color:var(--text-tertiary);">Sell − Price − Cost</p>
@@ -1392,6 +1543,34 @@
 
         <button id="modal-delete" type="button" class="btn-danger tap hidden">Delete Vehicle</button>
       </form>
+    </div>
+  </div>
+
+  <!-- VIN Scanner Modal -->
+  <div id="vin-scanner-modal" class="modal-wrap hidden">
+    <div id="scanner-backdrop" class="backdrop"></div>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-head">
+        <button id="scanner-close" type="button" class="sheet-action tap">Close</button>
+        <h3>Scan VIN</h3>
+        <button id="scanner-live-text" type="button" class="sheet-action bold tap">Type/Text</button>
+      </div>
+      <div class="form">
+        <div id="scanner-view" class="scanner-view hidden">
+          <video id="scanner-video" class="scanner-video" playsinline muted></video>
+          <div class="scanner-frame"><div class="scanner-laser"></div></div>
+        </div>
+        <p id="scanner-status" class="scanner-tip">Aim at the windshield or door-jamb VIN barcode, or choose a photo below.</p>
+        <div class="grid-2">
+          <label for="scanner-photo-input" class="input tap" style="text-align:center;font-size:13px;font-weight:600;color:var(--accent);cursor:pointer;">
+            Take / Pick Photo
+            <input id="scanner-photo-input" type="file" accept="image/*" capture="environment" class="hidden" />
+          </label>
+          <button id="scanner-paste-btn" type="button" class="input tap" style="text-align:center;font-size:13px;font-weight:600;">Paste Clipboard</button>
+        </div>
+        <p class="scanner-tip"><strong>iPhone Live Text (100% offline):</strong> Tap <strong>Type/Text</strong> above, then tap inside the VIN box → <strong>Scan Text</strong> icon to point your camera right at printed VIN letters—no barcode needed.</p>
+      </div>
     </div>
   </div>
 
@@ -1416,7 +1595,7 @@
     const STORAGE_KEY = 'cross_country_vehicles_v1';
     const THEME_KEY = 'cross_country_theme_v1';
     const GROUP_KEY = 'cross_country_group_v1';
-    const VIEW_KEY = 'cross_country_density_v1';
+    const VIEW_KEY = 'cross_country_density_v3';
 
     const PAYMENT_METHODS = ['', 'Cash', 'Check', 'Card', 'Zelle', 'Transfer', 'Other'];
     const DENSITIES = ['mini', 'list', 'cards'];
@@ -1524,6 +1703,11 @@
 
     function getProfit(v) { return v.sell - v.price - v.cost; }
 
+    function getStockNumber(vin) {
+      const clean = String(vin || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      return clean ? clean.slice(-8) : '';
+    }
+
     function formatUSD(amount) {
       const n = Number.isFinite(amount) ? amount : 0;
       const abs = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1548,6 +1732,29 @@
       const p = iso.split('-');
       if (p.length !== 3) return iso;
       return parseInt(p[1], 10) + '/' + parseInt(p[2], 10) + '/' + parseInt(p[0], 10);
+    }
+
+    function splitVehicleName(name) {
+      const tokens = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!tokens.length) return { year: '', make: '', model: '' };
+      if (/^(19|20)\d{2}$/.test(tokens[0])) {
+        return { year: tokens[0], make: tokens[1] || '', model: tokens.slice(2).join(' ') };
+      }
+      return { year: '', make: tokens[0], model: tokens.slice(1).join(' ') };
+    }
+
+    function getComposedVehicleName() {
+      const y = document.getElementById('field-year').value.trim();
+      const mk = document.getElementById('field-make').value.trim();
+      const md = document.getElementById('field-model').value.trim();
+      return [y, mk, md].filter(Boolean).join(' ');
+    }
+
+    function setYmmFields(year, make, model) {
+      document.getElementById('field-year').value = year || '';
+      document.getElementById('field-make').value = make || '';
+      document.getElementById('field-model').value = model || '';
+      document.getElementById('field-vehicle').value = [year, make, model].filter(Boolean).join(' ');
     }
 
     function getVehicleMake(name) {
@@ -1672,19 +1879,7 @@
         `<button type="button" class="chip-pill ${state.filter === 'sold' ? 'sold-active' : ''}" data-qfilter="sold">Sold <span class="chip-count">${soldCount}</span></button>`
       ];
 
-      if (makes.length > 1) {
-        parts.push('<span class="pill-divider"></span>');
-        makes.forEach(mk => {
-          parts.push(`<button type="button" class="chip-pill ${state.makeFilter === mk ? 'active' : ''}" data-qmake="${escapeHtml(mk)}">${escapeHtml(mk)}</button>`);
-        });
-      }
 
-      if (months.length > 1) {
-        parts.push('<span class="pill-divider"></span>');
-        months.forEach(mo => {
-          parts.push(`<button type="button" class="chip-pill ${state.monthFilter === mo ? 'active' : ''}" data-qmonth="${escapeHtml(mo)}">${escapeHtml(formatMonthLabel(mo))}</button>`);
-        });
-      }
 
       const el = document.getElementById('quick-pills');
       el.innerHTML = parts.join('');
@@ -1743,8 +1938,9 @@
       const isSold = v.sell > 0;
       const profitColor = profit > 0 ? 'var(--green)' : profit < 0 ? 'var(--red)' : 'var(--text)';
       const invested = v.price + v.cost;
-      const vinChip = v.vin
-        ? `<button type="button" class="mr-vin-chip mono vin-copy-btn-inline" data-copy-vin="${escapeHtml(v.vin)}" title="Copy VIN"><span class="mr-vin-text">${escapeHtml(v.vin)}</span>${COPY_ICON_SVG}</button>`
+      const stk = getStockNumber(v.vin);
+      const vinChip = stk
+        ? `<button type="button" class="mr-vin-chip mono vin-copy-btn-inline" data-copy-vin="${escapeHtml(v.vin)}" title="Copy full VIN"><span class="mr-vin-text">#${escapeHtml(stk)}</span>${COPY_ICON_SVG}</button>`
         : '';
 
       return `
@@ -1782,6 +1978,7 @@
             <div style="min-width:0;flex:1;">
               <p class="li-name">${escapeHtml(v.vehicle)}</p>
               <div class="li-vin-row">
+                ${getStockNumber(v.vin) ? `<span class="stk-badge mono">STK #${escapeHtml(getStockNumber(v.vin))}</span>` : ''}
                 <span class="mr-date tabular">${escapeHtml(formatFullDate(v.date))}</span>
                 <span class="li-vin mono">${v.vin ? escapeHtml(v.vin) : 'No VIN'}</span>
                 ${copyBtn}
@@ -1807,8 +2004,9 @@
         <div role="button" tabindex="0" data-edit-id="${escapeHtml(v.id)}" class="card vehicle-card ${isSold ? 'sold-card' : ''}">
           <div class="vc-top">
             <div style="min-width:0;flex:1;">
-              <div style="display:flex;align-items:center;gap:6px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <span class="badge ${isSold ? 'badge-sold' : 'badge-stock'}">${isSold ? '✓ Sold' : 'In Stock'}</span>
+                ${getStockNumber(v.vin) ? `<span class="stk-badge mono">STK #${escapeHtml(getStockNumber(v.vin))}</span>` : ''}
                 <span class="mr-date tabular">${escapeHtml(formatFullDate(v.date))}</span>
               </div>
               <h3 class="vc-name">${escapeHtml(v.vehicle)}</h3>
@@ -2032,10 +2230,22 @@
     }
 
     function updateVinCounter() {
-      const len = document.getElementById('field-vin').value.trim().length;
+      const val = document.getElementById('field-vin').value.trim();
+      const len = val.length;
       const el = document.getElementById('vin-char-count');
       el.textContent = len === 17 ? '17/17 ✓' : len + '/17';
       el.classList.toggle('complete', len === 17);
+      const stk = getStockNumber(val);
+      const stkEl = document.getElementById('modal-stock-badge');
+      if (stkEl) {
+        if (stk) {
+          stkEl.textContent = 'STK #' + stk;
+          stkEl.classList.remove('hidden');
+        } else {
+          stkEl.textContent = '';
+          stkEl.classList.add('hidden');
+        }
+      }
     }
 
     function renderModalCosts() {
@@ -2111,15 +2321,23 @@
       const today = new Date();
       document.getElementById('field-date').value = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
       document.getElementById('field-vin').value = '';
-      document.getElementById('field-vehicle').value = '';
+      setYmmFields('', '', '');
       document.getElementById('field-price').value = '';
       document.getElementById('field-sell').value = '0';
       modalCosts = [];
       document.getElementById('modal-delete').classList.add('hidden');
+      document.getElementById('btn-scan-vin').classList.remove('hidden');
+      document.getElementById('btn-decode-vin').classList.remove('hidden');
+      document.getElementById('btn-copy-modal-vin').classList.add('hidden');
+      document.getElementById('modal-sell-wrap').classList.add('hidden');
+      document.getElementById('modal-price-grid').style.gridTemplateColumns = '1fr';
+      document.getElementById('modal-costs-box').classList.add('hidden');
+      document.getElementById('modal-profit-box').classList.add('hidden');
       updateVinCounter();
+      setDecodeStatus('');
       renderModalCosts();
       document.getElementById('vehicle-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('field-vehicle').focus(), 80);
+      setTimeout(() => document.getElementById('field-vin').focus(), 80);
     }
 
     function openEditModal(id) {
@@ -2129,12 +2347,21 @@
       document.getElementById('field-id').value = v.id;
       document.getElementById('field-date').value = v.date;
       document.getElementById('field-vin').value = v.vin;
-      document.getElementById('field-vehicle').value = v.vehicle;
+      const parts = splitVehicleName(v.vehicle);
+      setYmmFields(parts.year, parts.make, parts.model);
       document.getElementById('field-price').value = v.price.toFixed(2);
       document.getElementById('field-sell').value = v.sell.toFixed(2);
       modalCosts = (Array.isArray(v.costs) ? v.costs : []).map(c => ({ ...c }));
       document.getElementById('modal-delete').classList.remove('hidden');
+      document.getElementById('btn-scan-vin').classList.add('hidden');
+      document.getElementById('btn-decode-vin').classList.add('hidden');
+      document.getElementById('btn-copy-modal-vin').classList.remove('hidden');
+      document.getElementById('modal-sell-wrap').classList.remove('hidden');
+      document.getElementById('modal-price-grid').style.gridTemplateColumns = '';
+      document.getElementById('modal-costs-box').classList.remove('hidden');
+      document.getElementById('modal-profit-box').classList.remove('hidden');
       updateVinCounter();
+      setDecodeStatus('');
       renderModalCosts();
       document.getElementById('vehicle-modal').classList.remove('hidden');
     }
@@ -2143,8 +2370,8 @@
 
     function handleSaveVehicle() {
       const id = document.getElementById('field-id').value.trim();
-      const name = document.getElementById('field-vehicle').value.trim();
-      if (!name) { showToast('Enter a vehicle name'); document.getElementById('field-vehicle').focus(); return; }
+      const name = getComposedVehicleName();
+      if (!name) { showToast('Enter year, make, or model'); document.getElementById('field-make').focus(); return; }
       const cleanedCosts = modalCosts.map((c, i) => sanitizeCostItem(c, i)).filter(c => c.label || c.amount > 0 || c.paymentMethod || c.checkNumber);
       const entry = sanitizeVehicle({
         id: id || 'cc-' + Date.now(),
@@ -2183,14 +2410,14 @@
     }
 
     function exportCSV() {
-      const headers = ['Date', 'Vehicle', 'VIN', 'Price', 'Cost', 'Sell', 'Profit', 'Cost Breakdown'];
+      const headers = ['Date', 'Vehicle', 'Stock #', 'VIN', 'Price', 'Cost', 'Sell', 'Profit', 'Cost Breakdown'];
       const rows = state.vehicles.map(v => [
-        formatFullDate(v.date), v.vehicle, v.vin,
+        formatFullDate(v.date), v.vehicle, getStockNumber(v.vin), v.vin,
         v.price.toFixed(2), v.cost.toFixed(2), v.sell.toFixed(2), getProfit(v).toFixed(2),
         (v.costs || []).map(formatCostForCsv).join(' | ')
       ]);
       const t = computeTotals(state.vehicles);
-      rows.push(['', '', 'Total', t.price.toFixed(2), t.cost.toFixed(2), t.sell.toFixed(2), t.profit.toFixed(2), '']);
+      rows.push(['', '', '', 'Total', t.price.toFixed(2), t.cost.toFixed(2), t.sell.toFixed(2), t.profit.toFixed(2), '']);
       const csv = [headers, ...rows].map(r => r.map(csvEscape).join(',')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -2202,8 +2429,8 @@
     }
 
     function copyTSV() {
-      const headers = ['Date', 'Vehicle', 'VIN', 'Price', 'Cost', 'Sell', 'Profit'];
-      const rows = state.vehicles.map(v => [formatFullDate(v.date), v.vehicle, v.vin, v.price.toFixed(2), v.cost.toFixed(2), v.sell.toFixed(2), getProfit(v).toFixed(2)]);
+      const headers = ['Date', 'Vehicle', 'Stock #', 'VIN', 'Price', 'Cost', 'Sell', 'Profit'];
+      const rows = state.vehicles.map(v => [formatFullDate(v.date), v.vehicle, getStockNumber(v.vin), v.vin, v.price.toFixed(2), v.cost.toFixed(2), v.sell.toFixed(2), getProfit(v).toFixed(2)]);
       copyText([headers, ...rows].map(r => r.join('\t')).join('\n'), 'Copied for Google Sheets');
     }
 
@@ -2247,14 +2474,21 @@
         const lines = String(e.target.result || '').split(/\r?\n/).filter(l => l.trim().length > 0);
         if (lines.length < 2) { showToast('CSV appears empty'); return; }
         const imported = [];
+        const headerCols = parseCSVLine(lines[0]).map(c => c.trim().toLowerCase());
+        const hasStockCol = headerCols.includes('stock #') || headerCols.includes('stock');
+        const vinIdx = hasStockCol ? 3 : 2;
+        const priceIdx = hasStockCol ? 4 : 3;
+        const costIdx = hasStockCol ? 5 : 4;
+        const sellIdx = hasStockCol ? 6 : 5;
+        const breakdownIdx = hasStockCol ? 8 : 7;
         for (let i = 1; i < lines.length; i++) {
           const cols = parseCSVLine(lines[i]);
-          const name = (cols[1] || '').trim(), vin = (cols[2] || '').trim();
+          const name = (cols[1] || '').trim(), vin = (cols[vinIdx] || '').trim();
           if (!name || vin.toLowerCase() === 'total' || name.toLowerCase() === 'total') continue;
           imported.push(sanitizeVehicle({
             id: 'cc-imp-' + Date.now() + '-' + i,
             date: normalizeDate(cols[0]), vehicle: name, vin,
-            price: cols[3], cost: cols[4], costs: parseCostBreakdown(cols[7] || ''), sell: cols[5]
+            price: cols[priceIdx], cost: cols[costIdx], costs: parseCostBreakdown(cols[breakdownIdx] || ''), sell: cols[sellIdx]
           }));
         }
         if (!imported.length) { showToast('No rows found'); return; }
@@ -2279,6 +2513,245 @@
       });
     } else {
       updateOfflineChip('Local File', false);
+    }
+
+    // VIN Decoder: NHTSA vPIC API (online, free) + local Model Year fallback (offline)
+    const VIN_YEAR_MAP = {
+      A: 1980, B: 1981, C: 1982, D: 1983, E: 1984, F: 1985, G: 1986, H: 1987,
+      J: 1988, K: 1989, L: 1990, M: 1991, N: 1992, P: 1993, R: 1994, S: 1995,
+      T: 1996, V: 1997, W: 1998, X: 1999, Y: 2000,
+      '1': 2001, '2': 2002, '3': 2003, '4': 2004, '5': 2005, '6': 2006, '7': 2007, '8': 2008, '9': 2009
+    };
+
+    function decodeVinYearOffline(vin) {
+      if (!vin || vin.length < 10) return '';
+      const ch7 = vin[6];
+      const ch10 = vin[9];
+      const base = VIN_YEAR_MAP[ch10];
+      if (!base) return '';
+      // If 7th character is a letter (standard NHTSA rule), shift +30 years (2010–2039)
+      if (/[A-Z]/.test(ch7) && base <= 2009) return String(base + 30);
+      // If 10th is A–Y (1980–2000) and 7th is numeric, keep 1980–2000; otherwise modern A=2010
+      return String(base);
+    }
+
+    function smartTitleCase(str) {
+      const keepUpper = new Set(['BMW', 'GMC', 'RAM', 'VW', 'MINI', 'SUV', 'GT', 'EX', 'LX', 'EX-L', 'SE', 'LE', 'XLE', 'XSE', 'SR', 'SR5', 'LT', 'LS', 'LTZ', 'SS', 'RS', 'ST', 'SV', 'SL', 'SXT', 'RT', 'R/T', 'AWD', 'FWD', 'RWD', '4WD', 'EV', 'HEV', 'PHEV', 'SI', 'TRD']);
+      return String(str || '').trim().split(/\s+/).filter(Boolean).map(word => {
+        const up = word.toUpperCase();
+        if (keepUpper.has(up)) return up;
+        if (word.includes('-')) return word.split('-').map(p => keepUpper.has(p.toUpperCase()) ? p.toUpperCase() : p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join('-');
+        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+      }).join(' ');
+    }
+
+    function setDecodeStatus(msg, colorVar) {
+      const el = document.getElementById('vin-decode-status');
+      if (!el) return;
+      if (!msg) { el.classList.add('hidden'); el.textContent = ''; return; }
+      el.textContent = msg;
+      el.style.color = colorVar ? `var(${colorVar})` : 'var(--text-secondary)';
+      el.classList.remove('hidden');
+    }
+
+    let decodeInFlight = false;
+    async function decodeVin(forceOverwrite) {
+      const vinInput = document.getElementById('field-vin');
+      const vehicleInput = document.getElementById('field-vehicle');
+      const vin = cleanScannedVin(vinInput.value);
+      vinInput.value = vin;
+      updateVinCounter();
+
+      if (vin.length !== 17) {
+        if (forceOverwrite) {
+          setDecodeStatus('Enter a full 17-character VIN to decode.', '--amber');
+          showToast('Need 17-character VIN');
+        }
+        return;
+      }
+      if (decodeInFlight) return;
+      if (!forceOverwrite && getComposedVehicleName()) return;
+
+      const offlineYear = decodeVinYearOffline(vin);
+      if (!navigator.onLine) {
+        if (offlineYear && !document.getElementById('field-year').value.trim()) {
+          document.getElementById('field-year').value = offlineYear;
+          vehicleInput.value = getComposedVehicleName();
+        }
+        setDecodeStatus(offlineYear ? 'Offline · Decoded year: ' + offlineYear : 'Offline · Connect once to decode full model.', '--amber');
+        if (forceOverwrite) showToast(offlineYear ? 'Offline · Year ' + offlineYear : 'Offline');
+        return;
+      }
+
+      decodeInFlight = true;
+      setDecodeStatus('Decoding VIN…', '--accent');
+      try {
+        const res = await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/' + encodeURIComponent(vin) + '?format=json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const r = data && data.Results && data.Results[0];
+        if (!r || (!r.Make && !r.Model && !r.ModelYear)) {
+          throw new Error('No match');
+        }
+        const year = String(r.ModelYear || offlineYear || '').trim();
+        const make = smartTitleCase(r.Make || '');
+        const model = smartTitleCase(r.Model || '');
+        const trimRaw = String(r.Trim || '').trim();
+        const trim = trimRaw && !model.toLowerCase().includes(trimRaw.toLowerCase()) ? smartTitleCase(trimRaw) : '';
+        const modelWithTrim = [model, trim].filter(Boolean).join(' ');
+        const built = [year, make, modelWithTrim].filter(Boolean).join(' ');
+        if (built) {
+          setYmmFields(year, make, modelWithTrim);
+          const extra = [r.BodyClass, r.EngineCylinders ? r.EngineCylinders + '-cyl' : '', r.FuelTypePrimary].filter(Boolean).join(' · ');
+          setDecodeStatus('Decoded: ' + built + (extra ? ' (' + extra + ')' : ''), '--green');
+          showToast('Decoded: ' + built);
+        } else {
+          setDecodeStatus('No vehicle details returned for this VIN.', '--amber');
+        }
+      } catch (e) {
+        if (offlineYear && (!document.getElementById('field-year').value.trim() || forceOverwrite)) {
+          if (!document.getElementById('field-year').value.trim()) document.getElementById('field-year').value = offlineYear;
+          vehicleInput.value = getComposedVehicleName();
+          setDecodeStatus('Offline/unavailable · Year: ' + offlineYear, '--amber');
+        } else {
+          setDecodeStatus('Could not decode online right now.', '--amber');
+        }
+      } finally {
+        decodeInFlight = false;
+      }
+    }
+
+    // VIN Scanner (100% offline: BarcodeDetector + Photo + iOS Live Text helper)
+    let scannerStream = null;
+    let scannerRaf = null;
+    let scannerActive = false;
+    let vinDetector = null;
+
+    function cleanScannedVin(raw) {
+      let s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      // Many windshield Code-39 VIN barcodes prepend a leading "I" (18 chars total)
+      if (s.length === 18 && s.startsWith('I')) s = s.slice(1);
+      if (s.length > 17) {
+        const match = s.match(/[A-HJ-NPR-Z0-9]{17}/);
+        if (match) s = match[0];
+        else s = s.slice(0, 17);
+      }
+      return s;
+    }
+
+    function applyScannedVin(raw) {
+      const cleaned = cleanScannedVin(raw);
+      if (!cleaned) { showToast('No VIN found'); return false; }
+      const inp = document.getElementById('field-vin');
+      inp.value = cleaned;
+      updateVinCounter();
+      closeVinScanner();
+      showToast(cleaned.length === 17 ? 'VIN scanned (17/17)' : 'VIN captured (' + cleaned.length + ' chars)');
+      if (cleaned.length === 17) {
+        decodeVin(false);
+      }
+      return true;
+    }
+
+    function stopScannerCamera() {
+      scannerActive = false;
+      if (scannerRaf) { cancelAnimationFrame(scannerRaf); scannerRaf = null; }
+      if (scannerStream) {
+        scannerStream.getTracks().forEach(t => t.stop());
+        scannerStream = null;
+      }
+      const video = document.getElementById('scanner-video');
+      if (video) video.srcObject = null;
+    }
+
+    function closeVinScanner() {
+      stopScannerCamera();
+      document.getElementById('vin-scanner-modal').classList.add('hidden');
+    }
+
+    async function ensureDetector() {
+      if (vinDetector) return vinDetector;
+      if (!('BarcodeDetector' in window)) return null;
+      try {
+        vinDetector = new BarcodeDetector({
+          formats: ['code_39', 'code_128', 'pdf417', 'data_matrix', 'qr_code']
+        });
+        return vinDetector;
+      } catch (e) {
+        try { vinDetector = new BarcodeDetector(); return vinDetector; } catch (_) { return null; }
+      }
+    }
+
+    async function scanFrameLoop() {
+      if (!scannerActive || !vinDetector) return;
+      const video = document.getElementById('scanner-video');
+      if (video && video.readyState >= 2) {
+        try {
+          const codes = await vinDetector.detect(video);
+          if (codes && codes.length) {
+            const found = codes.find(c => cleanScannedVin(c.rawValue).length >= 8) || codes[0];
+            if (found && found.rawValue && applyScannedVin(found.rawValue)) return;
+          }
+        } catch (e) {}
+      }
+      scannerRaf = requestAnimationFrame(scanFrameLoop);
+    }
+
+    async function openVinScanner() {
+      const modal = document.getElementById('vin-scanner-modal');
+      const view = document.getElementById('scanner-view');
+      const status = document.getElementById('scanner-status');
+      modal.classList.remove('hidden');
+
+      const detector = await ensureDetector();
+      if (!detector) {
+        view.classList.add('hidden');
+        status.textContent = 'Safari on iPhone uses built-in Live Text instead of live barcode scanning. Tap Type/Text below, then tap the VIN box → Scan Text icon!';
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        view.classList.add('hidden');
+        status.textContent = 'Camera unavailable here. Use Take / Pick Photo or iPhone Scan Text.';
+        return;
+      }
+
+      try {
+        status.textContent = 'Point the green line across the VIN barcode...';
+        scannerStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
+        const video = document.getElementById('scanner-video');
+        video.srcObject = scannerStream;
+        await video.play();
+        view.classList.remove('hidden');
+        scannerActive = true;
+        scanFrameLoop();
+      } catch (e) {
+        view.classList.add('hidden');
+        status.textContent = 'Camera permission denied. Use Take / Pick Photo or tap Type/Text → Scan Text.';
+      }
+    }
+
+    async function handleScannerPhoto(file) {
+      if (!file) return;
+      const detector = await ensureDetector();
+      if (!detector) {
+        showToast('Use Type/Text → Scan Text on iPhone');
+        return;
+      }
+      try {
+        const bitmap = await createImageBitmap(file);
+        const codes = await detector.detect(bitmap);
+        if (codes && codes.length) {
+          const found = codes.find(c => cleanScannedVin(c.rawValue).length >= 8) || codes[0];
+          if (found && found.rawValue) { applyScannedVin(found.rawValue); return; }
+        }
+        showToast('No barcode found in photo');
+      } catch (e) {
+        showToast('Could not read barcode from photo');
+      }
     }
 
     // Events
@@ -2315,7 +2788,36 @@
       });
     });
 
-    document.getElementById('field-vin').addEventListener('input', updateVinCounter);
+    document.getElementById('field-vin').addEventListener('input', () => {
+      updateVinCounter();
+      const len = document.getElementById('field-vin').value.trim().length;
+      if (len === 17 && !getComposedVehicleName()) {
+        decodeVin(false);
+      }
+    });
+    document.getElementById('btn-decode-vin').addEventListener('click', () => decodeVin(true));
+    document.getElementById('btn-scan-vin').addEventListener('click', openVinScanner);
+    document.getElementById('scanner-close').addEventListener('click', closeVinScanner);
+    document.getElementById('scanner-backdrop').addEventListener('click', closeVinScanner);
+    document.getElementById('scanner-live-text').addEventListener('click', () => {
+      closeVinScanner();
+      setTimeout(() => { document.getElementById('field-vin').focus(); }, 100);
+    });
+    document.getElementById('scanner-photo-input').addEventListener('change', e => {
+      handleScannerPhoto(e.target.files && e.target.files[0]);
+      e.target.value = '';
+    });
+    document.getElementById('scanner-paste-btn').addEventListener('click', async () => {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        try {
+          const txt = await navigator.clipboard.readText();
+          applyScannedVin(txt);
+        } catch (e) { showToast('Paste directly into the VIN box'); }
+      } else {
+        showToast('Paste directly into the VIN box');
+      }
+    });
+
     document.getElementById('btn-copy-modal-vin').addEventListener('click', () => {
       const vin = document.getElementById('field-vin').value.trim().toUpperCase();
       if (!vin) { showToast('Enter a VIN first'); return; }
