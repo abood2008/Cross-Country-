@@ -155,16 +155,16 @@
     }
 
     .btn-add {
-      height: 30px;
-      padding: 0 11px;
+      height: 36px;
+      padding: 0 15px;
       border-radius: 999px;
       background: var(--accent);
       color: #fff;
-      font-size: 12px;
+      font-size: 15px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     /* Micro KPI Ticker inside Header (Inventory only) */
@@ -1293,7 +1293,7 @@
         <div class="header-actions">
           <button id="theme-toggle-top" type="button" aria-label="Toggle theme" class="icon-btn tap"></button>
           <button id="btn-add-top" type="button" class="btn-add tap">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             <span>Add</span>
           </button>
         </div>
@@ -1401,9 +1401,18 @@
 
       <!-- TAB 2: TOTALS -->
       <section id="tab-totals" class="section hidden">
+        <div class="status-seg" id="totals-period-seg" role="tablist" aria-label="Totals period">
+          <button type="button" data-tperiod="all" class="status-seg-btn active">All Time</button>
+          <button type="button" data-tperiod="monthly" class="status-seg-btn">Monthly</button>
+          <button type="button" data-tperiod="yearly" class="status-seg-btn">Yearly</button>
+        </div>
+        <div id="totals-subfilter-wrap" class="hidden">
+          <select id="totals-subfilter" class="select" aria-label="Select month or year"></select>
+        </div>
+
         <div class="card" style="overflow:hidden;">
           <div class="list-head">
-            <h2>Sheet Totals</h2>
+            <h2 id="totals-card-title">Sheet Totals</h2>
             <span id="totals-units-badge" class="pill">0 vehicles</span>
           </div>
           <div class="list-row"><span style="color:var(--text-secondary);">Purchase Price</span><strong id="tot-price" class="tabular">$0.00</strong></div>
@@ -1726,6 +1735,8 @@
       groupBy: loadGroupBy(),
       density: loadDensity(),
       collapsedGroups: {},
+      totalsPeriod: 'all',
+      totalsValue: '',
       search: '',
       dark: loadTheme()
     };
@@ -2238,14 +2249,42 @@
       });
     }
 
-    function renderChart() {
+    function getYearKey(isoDate) {
+      const m = String(isoDate || '').match(/^(\d{4})/);
+      return m ? m[1] : '';
+    }
+
+    function getTotalsFilteredVehicles() {
+      if (state.totalsPeriod === 'monthly') {
+        const months = [...new Set(state.vehicles.map(v => getMonthKey(v.date)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+        if (!months.includes(state.totalsValue)) state.totalsValue = months[0] || '';
+        return {
+          items: state.totalsValue ? state.vehicles.filter(v => getMonthKey(v.date) === state.totalsValue) : [],
+          options: months.map(m => ({ value: m, label: formatMonthLabel(m) })),
+          title: state.totalsValue ? formatMonthLabel(state.totalsValue) + ' Totals' : 'Monthly Totals'
+        };
+      }
+      if (state.totalsPeriod === 'yearly') {
+        const years = [...new Set(state.vehicles.map(v => getYearKey(v.date)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+        if (!years.includes(state.totalsValue)) state.totalsValue = years[0] || '';
+        return {
+          items: state.totalsValue ? state.vehicles.filter(v => getYearKey(v.date) === state.totalsValue) : [],
+          options: years.map(y => ({ value: y, label: y })),
+          title: state.totalsValue ? state.totalsValue + ' Totals' : 'Yearly Totals'
+        };
+      }
+      return { items: state.vehicles, options: [], title: 'Sheet Totals' };
+    }
+
+    function renderChart(list) {
+      const data = Array.isArray(list) ? list : getTotalsFilteredVehicles().items;
       const container = document.getElementById('chart-container');
-      if (!state.vehicles.length) {
-        container.innerHTML = '<p style="text-align:center;color:var(--text-secondary);font-size:12px;padding:18px 0;">No vehicles yet.</p>';
+      if (!data.length) {
+        container.innerHTML = '<p style="text-align:center;color:var(--text-secondary);font-size:12px;padding:18px 0;">No vehicles in this period.</p>';
         return;
       }
-      const maxVal = Math.max(100, ...state.vehicles.map(v => Math.max(v.price + v.cost, v.sell, Math.abs(getProfit(v)))));
-      container.innerHTML = state.vehicles.map(v => {
+      const maxVal = Math.max(100, ...data.map(v => Math.max(v.price + v.cost, v.sell, Math.abs(getProfit(v)))));
+      container.innerHTML = data.map(v => {
         const inv = v.price + v.cost, sell = v.sell, p = getProfit(v);
         const pc = p >= 0 ? 'var(--green)' : 'var(--red)';
         return `
@@ -2264,11 +2303,29 @@
     }
 
     function renderTotals() {
-      const totals = computeTotals(state.vehicles);
+      const { items, options, title } = getTotalsFilteredVehicles();
+
+      document.querySelectorAll('#totals-period-seg button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tperiod === state.totalsPeriod);
+      });
+
+      const subWrap = document.getElementById('totals-subfilter-wrap');
+      const subSel = document.getElementById('totals-subfilter');
+      if (state.totalsPeriod === 'all' || !options.length) {
+        subWrap.classList.add('hidden');
+      } else {
+        subWrap.classList.remove('hidden');
+        subSel.innerHTML = options.map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`).join('');
+        subSel.value = state.totalsValue;
+      }
+
+      document.getElementById('totals-card-title').textContent = title;
+
+      const totals = computeTotals(items);
       const invested = totals.price + totals.cost;
       const roi = invested > 0 ? (totals.profit / invested) * 100 : 0;
 
-      document.getElementById('totals-units-badge').textContent = state.vehicles.length + (state.vehicles.length === 1 ? ' vehicle' : ' vehicles');
+      document.getElementById('totals-units-badge').textContent = items.length + (items.length === 1 ? ' vehicle' : ' vehicles');
       document.getElementById('tot-price').textContent = formatUSD(totals.price);
       document.getElementById('tot-cost').textContent = formatUSD(totals.cost);
       document.getElementById('tot-invested').textContent = formatUSD(invested);
@@ -2281,10 +2338,10 @@
       tr.style.color = roi > 0 ? 'var(--green)' : roi < 0 ? 'var(--red)' : 'var(--text)';
 
       const bd = document.getElementById('totals-breakdown');
-      if (!state.vehicles.length) {
-        bd.innerHTML = '<p style="text-align:center;color:var(--text-secondary);font-size:12px;padding:18px;">No vehicles logged yet.</p>';
+      if (!items.length) {
+        bd.innerHTML = '<p style="text-align:center;color:var(--text-secondary);font-size:12px;padding:18px;">No vehicles in this period.</p>';
       } else {
-        bd.innerHTML = [...state.vehicles].sort((a, b) => getProfit(b) - getProfit(a)).map(v => {
+        bd.innerHTML = [...items].sort((a, b) => getProfit(b) - getProfit(a)).map(v => {
           const p = getProfit(v), isSold = v.sell > 0;
           const pc = p > 0 ? 'var(--green)' : p < 0 ? 'var(--red)' : 'var(--text)';
           return `
@@ -2298,7 +2355,7 @@
         }).join('');
         bd.querySelectorAll('[data-edit-id]').forEach(b => b.addEventListener('click', () => openEditModal(b.dataset.editId)));
       }
-      renderChart();
+      renderChart(items);
     }
 
     function renderAll() {
@@ -2312,6 +2369,7 @@
       document.getElementById('tab-totals').classList.toggle('hidden', tab !== 'totals');
       document.getElementById('tab-data').classList.toggle('hidden', tab !== 'data');
       document.getElementById('header-ticker').classList.toggle('hidden', tab !== 'inventory');
+      document.getElementById('btn-add-top').classList.toggle('hidden', tab !== 'inventory');
       document.getElementById('header-title').textContent = ({ inventory: 'Cross Country', totals: 'Totals', data: 'Data' })[tab] || 'Cross Country';
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
       if (tab === 'totals') renderTotals();
@@ -3167,6 +3225,17 @@
       renderInventory();
     });
 
+    document.querySelectorAll('#totals-period-seg button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.totalsPeriod = btn.dataset.tperiod;
+        state.totalsValue = '';
+        renderTotals();
+      });
+    });
+    document.getElementById('totals-subfilter').addEventListener('change', e => {
+      state.totalsValue = e.target.value;
+      renderTotals();
+    });
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     document.getElementById('theme-toggle-top').addEventListener('click', () => { state.dark = !state.dark; saveTheme(state.dark); applyTheme(); });
     document.getElementById('theme-switch').addEventListener('click', () => { state.dark = !state.dark; saveTheme(state.dark); applyTheme(); });
