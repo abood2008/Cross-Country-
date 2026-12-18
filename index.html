@@ -1029,71 +1029,6 @@
     .confirm-cancel { color: var(--accent); font-weight: 500; border-right: 1px solid var(--border); }
     .confirm-ok { color: var(--red); font-weight: 700; }
 
-    /* VIN Scanner Modal */
-    .btn-scan-modal {
-      height: 38px;
-      padding: 0 11px;
-      border-radius: 10px;
-      background: var(--accent-bg);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .scanner-view {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .scanner-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .scanner-frame {
-      position: absolute;
-      left: 8%;
-      right: 8%;
-      top: 34%;
-      height: 32%;
-      border: 2px solid rgba(48, 209, 88, 0.9);
-      border-radius: 10px;
-      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.42);
-      pointer-events: none;
-    }
-
-    .scanner-laser {
-      position: absolute;
-      left: 4px;
-      right: 4px;
-      top: 50%;
-      height: 2px;
-      background: #30D158;
-      box-shadow: 0 0 8px #30D158;
-    }
-
-    .scanner-tip {
-      margin: 0;
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--text-secondary);
-      background: var(--fill);
-      border-radius: 10px;
-      padding: 9px 11px;
-    }
-
     /* Toast */
     .toast {
       position: fixed;
@@ -1419,10 +1354,6 @@
           </div>
           <div class="vin-input-group">
             <input id="field-vin" type="text" maxlength="17" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 5XXGT4L30JG183971" class="input mono" style="text-transform:uppercase;" />
-            <button id="btn-scan-vin" type="button" aria-label="Scan VIN" class="btn-scan-modal tap">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
-              <span>Scan</span>
-            </button>
             <button id="btn-copy-modal-vin" type="button" aria-label="Copy VIN" class="btn-copy-modal tap">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
@@ -1461,34 +1392,6 @@
 
         <button id="modal-delete" type="button" class="btn-danger tap hidden">Delete Vehicle</button>
       </form>
-    </div>
-  </div>
-
-  <!-- VIN Scanner Modal -->
-  <div id="vin-scanner-modal" class="modal-wrap hidden">
-    <div id="scanner-backdrop" class="backdrop"></div>
-    <div class="sheet">
-      <div class="grabber"></div>
-      <div class="sheet-head">
-        <button id="scanner-close" type="button" class="sheet-action tap">Close</button>
-        <h3>Scan VIN</h3>
-        <button id="scanner-live-text" type="button" class="sheet-action bold tap">Type/Text</button>
-      </div>
-      <div class="form">
-        <div id="scanner-view" class="scanner-view hidden">
-          <video id="scanner-video" class="scanner-video" playsinline muted></video>
-          <div class="scanner-frame"><div class="scanner-laser"></div></div>
-        </div>
-        <p id="scanner-status" class="scanner-tip">Aim at the windshield or door-jamb VIN barcode, or choose a photo below.</p>
-        <div class="grid-2">
-          <label for="scanner-photo-input" class="input tap" style="text-align:center;font-size:13px;font-weight:600;color:var(--accent);cursor:pointer;">
-            Take / Pick Photo
-            <input id="scanner-photo-input" type="file" accept="image/*" capture="environment" class="hidden" />
-          </label>
-          <button id="scanner-paste-btn" type="button" class="input tap" style="text-align:center;font-size:13px;font-weight:600;">Paste Clipboard</button>
-        </div>
-        <p class="scanner-tip"><strong>iPhone Live Text (100% offline):</strong> Tap <strong>Type/Text</strong> above, then tap inside the VIN box → <strong>Scan Text</strong> icon to point your camera right at printed VIN letters—no barcode needed.</p>
-      </div>
     </div>
   </div>
 
@@ -2378,136 +2281,6 @@
       updateOfflineChip('Local File', false);
     }
 
-    // VIN Scanner (100% offline: BarcodeDetector + Photo + iOS Live Text helper)
-    let scannerStream = null;
-    let scannerRaf = null;
-    let scannerActive = false;
-    let vinDetector = null;
-
-    function cleanScannedVin(raw) {
-      let s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-      // Many windshield Code-39 VIN barcodes prepend a leading "I" (18 chars total)
-      if (s.length === 18 && s.startsWith('I')) s = s.slice(1);
-      if (s.length > 17) {
-        const match = s.match(/[A-HJ-NPR-Z0-9]{17}/);
-        if (match) s = match[0];
-        else s = s.slice(0, 17);
-      }
-      return s;
-    }
-
-    function applyScannedVin(raw) {
-      const cleaned = cleanScannedVin(raw);
-      if (!cleaned) { showToast('No VIN found'); return false; }
-      const inp = document.getElementById('field-vin');
-      inp.value = cleaned;
-      updateVinCounter();
-      closeVinScanner();
-      showToast(cleaned.length === 17 ? 'VIN scanned (17/17)' : 'VIN captured (' + cleaned.length + ' chars)');
-      return true;
-    }
-
-    function stopScannerCamera() {
-      scannerActive = false;
-      if (scannerRaf) { cancelAnimationFrame(scannerRaf); scannerRaf = null; }
-      if (scannerStream) {
-        scannerStream.getTracks().forEach(t => t.stop());
-        scannerStream = null;
-      }
-      const video = document.getElementById('scanner-video');
-      if (video) video.srcObject = null;
-    }
-
-    function closeVinScanner() {
-      stopScannerCamera();
-      document.getElementById('vin-scanner-modal').classList.add('hidden');
-    }
-
-    async function ensureDetector() {
-      if (vinDetector) return vinDetector;
-      if (!('BarcodeDetector' in window)) return null;
-      try {
-        vinDetector = new BarcodeDetector({
-          formats: ['code_39', 'code_128', 'pdf417', 'data_matrix', 'qr_code']
-        });
-        return vinDetector;
-      } catch (e) {
-        try { vinDetector = new BarcodeDetector(); return vinDetector; } catch (_) { return null; }
-      }
-    }
-
-    async function scanFrameLoop() {
-      if (!scannerActive || !vinDetector) return;
-      const video = document.getElementById('scanner-video');
-      if (video && video.readyState >= 2) {
-        try {
-          const codes = await vinDetector.detect(video);
-          if (codes && codes.length) {
-            const found = codes.find(c => cleanScannedVin(c.rawValue).length >= 8) || codes[0];
-            if (found && found.rawValue && applyScannedVin(found.rawValue)) return;
-          }
-        } catch (e) {}
-      }
-      scannerRaf = requestAnimationFrame(scanFrameLoop);
-    }
-
-    async function openVinScanner() {
-      const modal = document.getElementById('vin-scanner-modal');
-      const view = document.getElementById('scanner-view');
-      const status = document.getElementById('scanner-status');
-      modal.classList.remove('hidden');
-
-      const detector = await ensureDetector();
-      if (!detector) {
-        view.classList.add('hidden');
-        status.textContent = 'Safari on iPhone uses built-in Live Text instead of live barcode scanning. Tap Type/Text below, then tap the VIN box → Scan Text icon!';
-        return;
-      }
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        view.classList.add('hidden');
-        status.textContent = 'Camera unavailable here. Use Take / Pick Photo or iPhone Scan Text.';
-        return;
-      }
-
-      try {
-        status.textContent = 'Point the green line across the VIN barcode...';
-        scannerStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
-          audio: false
-        });
-        const video = document.getElementById('scanner-video');
-        video.srcObject = scannerStream;
-        await video.play();
-        view.classList.remove('hidden');
-        scannerActive = true;
-        scanFrameLoop();
-      } catch (e) {
-        view.classList.add('hidden');
-        status.textContent = 'Camera permission denied. Use Take / Pick Photo or tap Type/Text → Scan Text.';
-      }
-    }
-
-    async function handleScannerPhoto(file) {
-      if (!file) return;
-      const detector = await ensureDetector();
-      if (!detector) {
-        showToast('Use Type/Text → Scan Text on iPhone');
-        return;
-      }
-      try {
-        const bitmap = await createImageBitmap(file);
-        const codes = await detector.detect(bitmap);
-        if (codes && codes.length) {
-          const found = codes.find(c => cleanScannedVin(c.rawValue).length >= 8) || codes[0];
-          if (found && found.rawValue) { applyScannedVin(found.rawValue); return; }
-        }
-        showToast('No barcode found in photo');
-      } catch (e) {
-        showToast('Could not read barcode from photo');
-      }
-    }
-
     // Events
     document.getElementById('btn-add-top').addEventListener('click', openAddModal);
     document.getElementById('modal-cancel').addEventListener('click', closeModal);
@@ -2543,28 +2316,6 @@
     });
 
     document.getElementById('field-vin').addEventListener('input', updateVinCounter);
-    document.getElementById('btn-scan-vin').addEventListener('click', openVinScanner);
-    document.getElementById('scanner-close').addEventListener('click', closeVinScanner);
-    document.getElementById('scanner-backdrop').addEventListener('click', closeVinScanner);
-    document.getElementById('scanner-live-text').addEventListener('click', () => {
-      closeVinScanner();
-      setTimeout(() => { document.getElementById('field-vin').focus(); }, 100);
-    });
-    document.getElementById('scanner-photo-input').addEventListener('change', e => {
-      handleScannerPhoto(e.target.files && e.target.files[0]);
-      e.target.value = '';
-    });
-    document.getElementById('scanner-paste-btn').addEventListener('click', async () => {
-      if (navigator.clipboard && navigator.clipboard.readText) {
-        try {
-          const txt = await navigator.clipboard.readText();
-          applyScannedVin(txt);
-        } catch (e) { showToast('Paste directly into the VIN box'); }
-      } else {
-        showToast('Paste directly into the VIN box');
-      }
-    });
-
     document.getElementById('btn-copy-modal-vin').addEventListener('click', () => {
       const vin = document.getElementById('field-vin').value.trim().toUpperCase();
       if (!vin) { showToast('Enter a VIN first'); return; }
