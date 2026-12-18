@@ -1105,6 +1105,52 @@
       padding: 9px 11px;
     }
 
+    /* v9 comfortable sizing overrides */
+    .header-title { font-size: 20px; }
+    .kt-label { font-size: 9.5px; }
+    .kt-val { font-size: 13.5px; }
+    .search-input { height: 36px; font-size: 14px; }
+    .tool-btn { height: 36px; min-width: 36px; font-size: 12px; }
+    .chip-pill { height: 30px; padding: 0 12px; font-size: 12px; }
+    .group-title { font-size: 11.5px; }
+    .group-subtotal { font-size: 12.5px; }
+    .list-item { padding: 12px 13px; }
+    .li-name { font-size: 15.5px; }
+    .li-vin { font-size: 11.5px; }
+    .mr-profit { font-size: 15px; }
+    .mr-cost-sub { font-size: 11px; }
+    .mr-date { font-size: 11px; }
+    .stk-badge { font-size: 10.5px; padding: 2px 6px; }
+    .vin-copy-btn { width: 24px; height: 24px; }
+    .vehicle-card { padding: 14px 15px; }
+    .vc-name { font-size: 16.5px; }
+    .vc-profit { font-size: 17px; }
+    .vc-footer { font-size: 13px; }
+    .vc-metric-label { font-size: 9.5px; }
+
+    /* Graded Year / Make / Model template */
+    .ymm-grid {
+      display: grid;
+      grid-template-columns: 78px 1fr 1.25fr;
+      gap: 7px;
+      background: var(--fill);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+    }
+    .ymm-grid .input {
+      background: var(--card);
+      font-size: 14px;
+      padding: 8px 9px;
+      border-radius: 9px;
+    }
+    .ymm-grid .field-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 3px 2px;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1413,15 +1459,9 @@
       </div>
       <form id="vehicle-form" class="form">
         <input type="hidden" id="field-id" />
-        <div class="grid-2">
-          <div>
-            <label for="field-date" class="field-label">Date</label>
-            <input id="field-date" type="date" required class="input" />
-          </div>
-          <div>
-            <label for="field-vehicle" class="field-label">Vehicle</label>
-            <input id="field-vehicle" type="text" required placeholder="2018 Kia Optima" class="input" />
-          </div>
+        <div>
+          <label for="field-date" class="field-label">Date</label>
+          <input id="field-date" type="date" required class="input" style="min-height:40px;" />
         </div>
         <div>
           <div class="field-label-row">
@@ -1430,7 +1470,7 @@
               <span id="modal-stock-badge" class="stk-badge mono hidden"></span>
             </div>
             <div style="display:flex;align-items:center;gap:8px;">
-              <button id="btn-decode-vin" type="button" class="link-btn tap" style="font-size:11px;font-weight:700;color:var(--accent);">Decode VIN</button>
+              <button id="btn-decode-vin" type="button" class="link-btn tap" style="font-size:11.5px;font-weight:700;color:var(--accent);">Decode VIN</button>
               <span id="vin-char-count" class="vin-count tabular">0/17</span>
             </div>
           </div>
@@ -1444,7 +1484,25 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
           </div>
-          <p id="vin-decode-status" class="hidden" style="margin:4px 0 0;font-size:11px;color:var(--text-secondary);"></p>
+          <p id="vin-decode-status" class="hidden" style="margin:4px 0 0;font-size:11.5px;color:var(--text-secondary);"></p>
+        </div>
+        <div>
+          <span class="field-label">Vehicle Details</span>
+          <div class="ymm-grid">
+            <div>
+              <label for="field-year" class="field-label">Year</label>
+              <input id="field-year" type="text" inputmode="numeric" maxlength="4" placeholder="2018" class="input tabular" />
+            </div>
+            <div>
+              <label for="field-make" class="field-label">Make</label>
+              <input id="field-make" type="text" placeholder="Kia" class="input" />
+            </div>
+            <div>
+              <label for="field-model" class="field-label">Model</label>
+              <input id="field-model" type="text" placeholder="Optima EX" class="input" />
+            </div>
+          </div>
+          <input id="field-vehicle" type="hidden" />
         </div>
         <div id="modal-price-grid" class="grid-2">
           <div>
@@ -1531,7 +1589,7 @@
     const STORAGE_KEY = 'cross_country_vehicles_v1';
     const THEME_KEY = 'cross_country_theme_v1';
     const GROUP_KEY = 'cross_country_group_v1';
-    const VIEW_KEY = 'cross_country_density_v1';
+    const VIEW_KEY = 'cross_country_density_v2';
 
     const PAYMENT_METHODS = ['', 'Cash', 'Check', 'Card', 'Zelle', 'Transfer', 'Other'];
     const DENSITIES = ['mini', 'list', 'cards'];
@@ -1588,8 +1646,8 @@
     function loadDensity() {
       try {
         const v = localStorage.getItem(VIEW_KEY);
-        return DENSITIES.includes(v) ? v : 'mini';
-      } catch (e) { return 'mini'; }
+        return DENSITIES.includes(v) ? v : 'list';
+      } catch (e) { return 'list'; }
     }
     function saveDensity(v) { try { localStorage.setItem(VIEW_KEY, v); } catch (e) {} }
 
@@ -1668,6 +1726,29 @@
       const p = iso.split('-');
       if (p.length !== 3) return iso;
       return parseInt(p[1], 10) + '/' + parseInt(p[2], 10) + '/' + parseInt(p[0], 10);
+    }
+
+    function splitVehicleName(name) {
+      const tokens = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!tokens.length) return { year: '', make: '', model: '' };
+      if (/^(19|20)\d{2}$/.test(tokens[0])) {
+        return { year: tokens[0], make: tokens[1] || '', model: tokens.slice(2).join(' ') };
+      }
+      return { year: '', make: tokens[0], model: tokens.slice(1).join(' ') };
+    }
+
+    function getComposedVehicleName() {
+      const y = document.getElementById('field-year').value.trim();
+      const mk = document.getElementById('field-make').value.trim();
+      const md = document.getElementById('field-model').value.trim();
+      return [y, mk, md].filter(Boolean).join(' ');
+    }
+
+    function setYmmFields(year, make, model) {
+      document.getElementById('field-year').value = year || '';
+      document.getElementById('field-make').value = make || '';
+      document.getElementById('field-model').value = model || '';
+      document.getElementById('field-vehicle').value = [year, make, model].filter(Boolean).join(' ');
     }
 
     function getVehicleMake(name) {
@@ -2246,11 +2327,12 @@
       const today = new Date();
       document.getElementById('field-date').value = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
       document.getElementById('field-vin').value = '';
-      document.getElementById('field-vehicle').value = '';
+      setYmmFields('', '', '');
       document.getElementById('field-price').value = '';
       document.getElementById('field-sell').value = '0';
       modalCosts = [];
       document.getElementById('modal-delete').classList.add('hidden');
+      document.getElementById('btn-scan-vin').classList.remove('hidden');
       document.getElementById('btn-copy-modal-vin').classList.add('hidden');
       document.getElementById('modal-sell-wrap').classList.add('hidden');
       document.getElementById('modal-price-grid').style.gridTemplateColumns = '1fr';
@@ -2260,7 +2342,7 @@
       setDecodeStatus('');
       renderModalCosts();
       document.getElementById('vehicle-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('field-vehicle').focus(), 80);
+      setTimeout(() => document.getElementById('field-vin').focus(), 80);
     }
 
     function openEditModal(id) {
@@ -2270,11 +2352,13 @@
       document.getElementById('field-id').value = v.id;
       document.getElementById('field-date').value = v.date;
       document.getElementById('field-vin').value = v.vin;
-      document.getElementById('field-vehicle').value = v.vehicle;
+      const parts = splitVehicleName(v.vehicle);
+      setYmmFields(parts.year, parts.make, parts.model);
       document.getElementById('field-price').value = v.price.toFixed(2);
       document.getElementById('field-sell').value = v.sell.toFixed(2);
       modalCosts = (Array.isArray(v.costs) ? v.costs : []).map(c => ({ ...c }));
       document.getElementById('modal-delete').classList.remove('hidden');
+      document.getElementById('btn-scan-vin').classList.add('hidden');
       document.getElementById('btn-copy-modal-vin').classList.remove('hidden');
       document.getElementById('modal-sell-wrap').classList.remove('hidden');
       document.getElementById('modal-price-grid').style.gridTemplateColumns = '';
@@ -2290,8 +2374,8 @@
 
     function handleSaveVehicle() {
       const id = document.getElementById('field-id').value.trim();
-      const name = document.getElementById('field-vehicle').value.trim();
-      if (!name) { showToast('Enter a vehicle name'); document.getElementById('field-vehicle').focus(); return; }
+      const name = getComposedVehicleName();
+      if (!name) { showToast('Enter year, make, or model'); document.getElementById('field-make').focus(); return; }
       const cleanedCosts = modalCosts.map((c, i) => sanitizeCostItem(c, i)).filter(c => c.label || c.amount > 0 || c.paymentMethod || c.checkNumber);
       const entry = sanitizeVehicle({
         id: id || 'cc-' + Date.now(),
@@ -2490,12 +2574,13 @@
         return;
       }
       if (decodeInFlight) return;
-      if (!forceOverwrite && vehicleInput.value.trim()) return;
+      if (!forceOverwrite && getComposedVehicleName()) return;
 
       const offlineYear = decodeVinYearOffline(vin);
       if (!navigator.onLine) {
-        if (offlineYear && !vehicleInput.value.trim()) {
-          vehicleInput.value = offlineYear + ' ';
+        if (offlineYear && !document.getElementById('field-year').value.trim()) {
+          document.getElementById('field-year').value = offlineYear;
+          vehicleInput.value = getComposedVehicleName();
         }
         setDecodeStatus(offlineYear ? 'Offline · Decoded year: ' + offlineYear : 'Offline · Connect once to decode full model.', '--amber');
         if (forceOverwrite) showToast(offlineYear ? 'Offline · Year ' + offlineYear : 'Offline');
@@ -2517,9 +2602,10 @@
         const model = smartTitleCase(r.Model || '');
         const trimRaw = String(r.Trim || '').trim();
         const trim = trimRaw && !model.toLowerCase().includes(trimRaw.toLowerCase()) ? smartTitleCase(trimRaw) : '';
-        const built = [year, make, model, trim].filter(Boolean).join(' ');
+        const modelWithTrim = [model, trim].filter(Boolean).join(' ');
+        const built = [year, make, modelWithTrim].filter(Boolean).join(' ');
         if (built) {
-          vehicleInput.value = built;
+          setYmmFields(year, make, modelWithTrim);
           const extra = [r.BodyClass, r.EngineCylinders ? r.EngineCylinders + '-cyl' : '', r.FuelTypePrimary].filter(Boolean).join(' · ');
           setDecodeStatus('Decoded: ' + built + (extra ? ' (' + extra + ')' : ''), '--green');
           showToast('Decoded: ' + built);
@@ -2527,8 +2613,9 @@
           setDecodeStatus('No vehicle details returned for this VIN.', '--amber');
         }
       } catch (e) {
-        if (offlineYear && (!vehicleInput.value.trim() || forceOverwrite)) {
-          if (!vehicleInput.value.trim()) vehicleInput.value = offlineYear + ' ';
+        if (offlineYear && (!document.getElementById('field-year').value.trim() || forceOverwrite)) {
+          if (!document.getElementById('field-year').value.trim()) document.getElementById('field-year').value = offlineYear;
+          vehicleInput.value = getComposedVehicleName();
           setDecodeStatus('Offline/unavailable · Year: ' + offlineYear, '--amber');
         } else {
           setDecodeStatus('Could not decode online right now.', '--amber');
@@ -2708,7 +2795,7 @@
     document.getElementById('field-vin').addEventListener('input', () => {
       updateVinCounter();
       const len = document.getElementById('field-vin').value.trim().length;
-      if (len === 17 && !document.getElementById('field-vehicle').value.trim()) {
+      if (len === 17 && !getComposedVehicleName()) {
         decodeVin(false);
       }
     });
