@@ -1,4 +1,5 @@
-const CACHE_NAME = 'cross-country-v14';
+const CACHE_NAME = 'cross-country-v15';
+const ZXING_URL = 'https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';
 const ASSETS = [
   './',
   './index.html',
@@ -26,19 +27,23 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
-  if (!event.request.url.startsWith(self.location.origin)) return;
+  const url = event.request.url;
+  const isLocal = url.startsWith(self.location.origin);
+  const isZxing = url.startsWith(ZXING_URL);
+  if (!isLocal && !isZxing) return;
+
   event.respondWith(
     caches.match(event.request).then(cached => {
       if (cached) return cached;
       return fetch(event.request)
         .then(response => {
-          if (response && response.status === 200 && response.type === 'basic') {
+          if (response && (response.status === 200 || response.type === 'opaque')) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
           }
           return response;
         })
-        .catch(() => caches.match('./index.html'));
+        .catch(() => isLocal ? caches.match('./index.html') : Response.error());
     })
   );
 });

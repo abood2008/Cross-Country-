@@ -2831,6 +2831,94 @@
       document.getElementById('vin-scanner-modal').classList.add('hidden');
     }
 
+    const ZXING_CDN = 'https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';
+    let zxingLoadPromise = null;
+    let zxingReader = null;
+    let scanCanvas = null;
+    let scanCtx = null;
+    let torchOn = false;
+
+    function loadZxingLibrary() {
+      if (window.ZXing && window.ZXing.MultiFormatReader) return Promise.resolve(window.ZXing);
+      if (zxingLoadPromise) return zxingLoadPromise;
+      zxingLoadPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = ZXING_CDN;
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        s.onload = () => (window.ZXing && window.ZXing.MultiFormatReader) ? resolve(window.ZXing) : reject(new Error('ZXing unavailable'));
+        s.onerror = () => { zxingLoadPromise = null; reject(new Error('Offline')); };
+        document.head.appendChild(s);
+      });
+      return zxingLoadPromise;
+    }
+
+    async function ensureZxingReader() {
+      if (zxingReader) return zxingReader;
+      const Z = await loadZxingLibrary();
+      const hints = new Map();
+      hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [
+        Z.BarcodeFormat.CODE_39,
+        Z.BarcodeFormat.CODE_128,
+        Z.BarcodeFormat.PDF_417,
+        Z.BarcodeFormat.DATA_MATRIX,
+        Z.BarcodeFormat.QR_CODE
+      ]);
+      hints.set(Z.DecodeHintType.TRY_HARDER, true);
+      const reader = new Z.MultiFormatReader();
+      reader.setHints(hints);
+      zxingReader = { reader, Z };
+      return zxingReader;
+    }
+
+    function decodeCanvasWithZxing(canvas) {
+      if (!zxingReader) return null;
+      const { reader, Z } = zxingReader;
+      try {
+        const lum = new Z.HTMLCanvasElementLuminanceSource(canvas);
+        const bitmap = new Z.BinaryBitmap(new Z.HybridBinarizer(lum));
+        const res = reader.decode(bitmap);
+        return res && res.getText ? res.getText() : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function ensureCanvas() {
+      if (!scanCanvas) {
+        scanCanvas = document.createElement('canvas');
+        scanCtx = scanCanvas.getContext('2d', { willReadFrequently: true });
+      }
+      return { canvas: scanCanvas, ctx: scanCtx };
+    }
+
+    function decodeImageElementWithZxing(source, width, height) {
+      if (!zxingReader || !width || !height) return null;
+      const { canvas, ctx } = ensureCanvas();
+      const maxDim = 960;
+      const scale = Math.min(1, maxDim / Math.max(width, height));
+      const w = Math.max(1, Math.round(width * scale));
+      const h = Math.max(1, Math.round(height * scale));
+
+      // Pass 1: natural orientation
+      canvas.width = w;
+      canvas.height = h;
+      ctx.drawImage(source, 0, 0, w, h);
+      let hit = decodeCanvasWithZxing(canvas);
+      if (hit) return hit;
+
+      // Pass 2: 90-degree rotated (catches vertical windshield/door-jamb barcodes!)
+      canvas.width = h;
+      canvas.height = w;
+      ctx.save();
+      ctx.translate(h / 2, w / 2);
+      ctx.rotate(Math.PI / 2);
+      ctx.drawImage(source, -w / 2, -h / 2, w, h);
+      ctx.restore();
+      hit = decodeCanvasWithZxing(canvas);
+      return hit || null;
+    }
+
     async function ensureDetector() {
       if (vinDetector) return vinDetector;
       if (!('BarcodeDetector' in window)) return null;
@@ -2844,22 +2932,35 @@
       }
     }
 
-    async function scanFrameLoop() {
-      if (!scannerActive || !vinDetector) return;
+    let lastZxingTick = 0;
+    async function scanFrameLoop(ts) {
+      if (!scannerActive) return;
       const video = document.getElementById('scanner-video');
       if (video && video.readyState >= 2) {
-        try {
-          const codes = await vinDetector.detect(video);
-          if (codes && codes.length) {
-            const found = codes.find(c => cleanScannedVin(c.rawValue).length >= 8) || codes[0];
-            if (found && found.rawValue && applyScannedVin(found.rawValue)) return;
+        // Native BarcodeDetector (ultra-fast where supported)
+        if (vinDetector) {
+          try {
+            const codes = await vinDetector.detect(video);
+            if (codes && codes.length) {
+              const found = codes.find(c => cleanScannedVin(c.rawValue).length >= 8) || codes[0];
+              if (found && found.rawValue) {
+                if (navigator.vibrate) try { navigator.vibrate(60); } catch (_) {}
+                if (applyScannedVin(found.rawValue)) return;
+              }
+            }
+          } catch (e) {}
+        } else if (zxingReader && (!ts || ts - lastZxingTick > 220)) {
+          // ZXing fallback for iPhone Safari (horizontal + 90-deg rotated passes)
+          lastZxingTick = ts || performance.now();
+          const raw = decodeImageElementWithZxing(video, video.videoWidth, video.videoHeight);
+          if (raw && cleanScannedVin(raw).length >= 8) {
+            if (navigator.vibrate) try { navigator.vibrate(60); } catch (_) {}
+            if (applyScannedVin(raw)) return;
           }
-        } catch (e) {}
+        }
       }
       scannerRaf = requestAnimationFrame(scanFrameLoop);
     }
-
-    let torchOn = false;
 
     async function toggleScannerTorch() {
       if (!scannerStream) { showToast('Flashlight unavailable'); return; }
@@ -2872,7 +2973,7 @@
       } catch (e) {
         torchOn = false;
         document.getElementById('scanner-torch-btn').classList.remove('active');
-        showToast('Flashlight not supported on this browser');
+        showToast('Flashlight not supported here');
       }
     }
 
@@ -2884,49 +2985,63 @@
       document.getElementById('scanner-torch-btn').classList.remove('active');
       modal.classList.remove('hidden');
 
-      const detector = await ensureDetector();
-
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        status.textContent = 'Camera unavailable. Tap the Keyboard icon for iPhone Scan Text, or use Photo / Paste.';
+        status.textContent = 'Camera unavailable. Tap Keyboard for iPhone Scan Text, or use Photo / Paste.';
         return;
       }
 
+      status.textContent = 'Starting camera…';
       try {
-        status.textContent = detector
-          ? 'Align the vehicle barcode inside the frame.'
-          : 'Live preview ready. iPhone Safari disables auto-barcode—tap the Keyboard icon → Scan Text to read any VIN.';
         scannerStream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
           audio: false
         });
         video.srcObject = scannerStream;
         await video.play();
-        if (detector) {
-          scannerActive = true;
-          scanFrameLoop();
-        }
       } catch (e) {
-        status.textContent = 'Camera permission denied. Tap Photo, Paste, or the Keyboard icon.';
+        status.textContent = 'Camera permission denied. Tap Photo, Paste, or Keyboard.';
+        return;
+      }
+
+      const detector = await ensureDetector();
+      if (detector) {
+        status.textContent = 'Align the vehicle barcode inside the frame.';
+        scannerActive = true;
+        scanFrameLoop();
+        return;
+      }
+
+      // iPhone Safari path: load ZXing barcode engine once (cached by sw.js for offline use!)
+      status.textContent = 'Loading barcode scanner…';
+      try {
+        await ensureZxingReader();
+        status.textContent = 'Align the vehicle barcode inside the frame.';
+        scannerActive = true;
+        lastZxingTick = 0;
+        scanFrameLoop();
+      } catch (e) {
+        status.textContent = 'Connect once to enable auto-barcode—or tap Keyboard → Scan Text offline.';
       }
     }
 
     async function handleScannerPhoto(file) {
       if (!file) return;
-      const detector = await ensureDetector();
-      if (!detector) {
-        showToast('Use Type/Text → Scan Text on iPhone');
-        return;
-      }
       try {
         const bitmap = await createImageBitmap(file);
-        const codes = await detector.detect(bitmap);
-        if (codes && codes.length) {
-          const found = codes.find(c => cleanScannedVin(c.rawValue).length >= 8) || codes[0];
-          if (found && found.rawValue) { applyScannedVin(found.rawValue); return; }
+        const detector = await ensureDetector();
+        if (detector) {
+          const codes = await detector.detect(bitmap);
+          if (codes && codes.length) {
+            const found = codes.find(c => cleanScannedVin(c.rawValue).length >= 8) || codes[0];
+            if (found && found.rawValue && applyScannedVin(found.rawValue)) return;
+          }
         }
+        await ensureZxingReader();
+        const raw = decodeImageElementWithZxing(bitmap, bitmap.width, bitmap.height);
+        if (raw && applyScannedVin(raw)) return;
         showToast('No barcode found in photo');
       } catch (e) {
-        showToast('Could not read barcode from photo');
+        showToast('Could not read barcode — try Keyboard → Scan Text');
       }
     }
 
