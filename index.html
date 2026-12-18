@@ -1128,35 +1128,6 @@
       margin: 0 0 3px 2px;
     }
 
-    .modal-wrap.top-sheet {
-      align-items: flex-start;
-    }
-    .modal-wrap.top-sheet .sheet {
-      border-top-left-radius: 0;
-      border-top-right-radius: 0;
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
-      border-top: none;
-      border-bottom: 1px solid var(--border);
-      padding-top: max(6px, env(safe-area-inset-top));
-      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.28);
-    }
-    .modal-wrap.top-sheet .grabber { display: none; }
-    .modal-wrap.top-sheet .top-grabber {
-      display: block;
-      width: 36px;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--text-tertiary);
-      opacity: 0.35;
-      margin: 2px auto 8px;
-    }
-    @media (min-width: 640px) {
-      .modal-wrap.top-sheet { align-items: flex-start; padding-top: 16px; }
-      .modal-wrap.top-sheet .sheet { border-radius: 20px; border: 1px solid var(--border); }
-      .modal-wrap.top-sheet .top-grabber { display: none; }
-    }
-
     /* Toast */
     .toast {
       position: fixed;
@@ -1398,10 +1369,11 @@
     </nav>
   </div>
 
-  <!-- Organize & Filter Top Sheet -->
-  <div id="org-modal" class="modal-wrap top-sheet hidden">
+  <!-- Organize & Filter Bottom Sheet -->
+  <div id="org-modal" class="modal-wrap hidden">
     <div id="org-backdrop" class="backdrop"></div>
     <div class="sheet">
+      <div class="grabber"></div>
       <div class="sheet-head">
         <button id="org-reset" type="button" class="sheet-action tap">Reset</button>
         <h3>Organize &amp; Filter</h3>
@@ -1449,7 +1421,6 @@
         </div>
         <button id="btn-collapse-all" type="button" class="input tap" style="text-align:center;font-size:13px;font-weight:600;color:var(--accent);">Collapse / Expand All Groups</button>
       </div>
-      <div class="top-grabber"></div>
     </div>
   </div>
 
@@ -1879,7 +1850,19 @@
         `<button type="button" class="chip-pill ${state.filter === 'sold' ? 'sold-active' : ''}" data-qfilter="sold">Sold <span class="chip-count">${soldCount}</span></button>`
       ];
 
+      if (makes.length > 1) {
+        parts.push('<span class="pill-divider"></span>');
+        makes.forEach(mk => {
+          parts.push(`<button type="button" class="chip-pill ${state.makeFilter === mk ? 'active' : ''}" data-qmake="${escapeHtml(mk)}">${escapeHtml(mk)}</button>`);
+        });
+      }
 
+      if (months.length > 1) {
+        parts.push('<span class="pill-divider"></span>');
+        months.forEach(mo => {
+          parts.push(`<button type="button" class="chip-pill ${state.monthFilter === mo ? 'active' : ''}" data-qmonth="${escapeHtml(mo)}">${escapeHtml(formatMonthLabel(mo))}</button>`);
+        });
+      }
 
       const el = document.getElementById('quick-pills');
       el.innerHTML = parts.join('');
@@ -2327,7 +2310,6 @@
       modalCosts = [];
       document.getElementById('modal-delete').classList.add('hidden');
       document.getElementById('btn-scan-vin').classList.remove('hidden');
-      document.getElementById('btn-decode-vin').classList.remove('hidden');
       document.getElementById('btn-copy-modal-vin').classList.add('hidden');
       document.getElementById('modal-sell-wrap').classList.add('hidden');
       document.getElementById('modal-price-grid').style.gridTemplateColumns = '1fr';
@@ -2354,7 +2336,6 @@
       modalCosts = (Array.isArray(v.costs) ? v.costs : []).map(c => ({ ...c }));
       document.getElementById('modal-delete').classList.remove('hidden');
       document.getElementById('btn-scan-vin').classList.add('hidden');
-      document.getElementById('btn-decode-vin').classList.add('hidden');
       document.getElementById('btn-copy-modal-vin').classList.remove('hidden');
       document.getElementById('modal-sell-wrap').classList.remove('hidden');
       document.getElementById('modal-price-grid').style.gridTemplateColumns = '';
