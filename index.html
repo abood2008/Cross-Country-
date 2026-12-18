@@ -1288,6 +1288,56 @@
       background: var(--accent-bg);
     }
 
+    /* Inline Organize & Filter Panel (drops right under the Sort bar) */
+    .org-inline-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+    }
+    .org-inline-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .org-inline-head span {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Full-width iOS Segmented Status Bar (All | In Stock | Sold) */
+    .status-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--fill);
+      padding: 4px;
+      border-radius: 12px;
+      width: 100%;
+    }
+    .status-seg-btn {
+      padding: 7px 6px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: center;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .status-seg-btn.active {
+      background: var(--card-elevated);
+      color: var(--text);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1381,8 +1431,57 @@
           </button>
         </div>
 
-        <!-- Horizontal Quick Filter Pills -->
-        <div id="quick-pills" class="pills-scroll"></div>
+        <!-- Inline Organize & Filter Panel (under Sort) -->
+        <div id="org-panel" class="org-inline-panel hidden">
+          <div class="org-inline-head">
+            <button id="org-reset" type="button" class="link-btn tap" style="font-size:12px;">Reset</button>
+            <span>Organize &amp; Filter</span>
+            <button id="org-done" type="button" class="link-btn tap" style="font-size:12px;font-weight:700;">Done</button>
+          </div>
+          <div>
+            <span class="field-label">Row Density</span>
+            <div class="seg-3" id="density-seg">
+              <button type="button" data-density="mini">Mini</button>
+              <button type="button" data-density="list">List</button>
+              <button type="button" data-density="cards">Cards</button>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="group-by" class="field-label">Group By</label>
+              <select id="group-by" class="select">
+                <option value="status">Status</option>
+                <option value="month">Month</option>
+                <option value="make">Make</option>
+                <option value="none">None</option>
+              </select>
+            </div>
+            <div>
+              <label for="sort-by" class="field-label">Sort By</label>
+              <select id="sort-by" class="select">
+                <option value="date-desc">Newest</option>
+                <option value="date-asc">Oldest</option>
+                <option value="profit-desc">Profit High→Low</option>
+                <option value="make-asc">Make A–Z</option>
+                <option value="make-desc">Make Z–A</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="filter-month" class="field-label">Month</label>
+              <select id="filter-month" class="select"><option value="all">All Months</option></select>
+            </div>
+            <div>
+              <label for="filter-make" class="field-label">Make</label>
+              <select id="filter-make" class="select"><option value="all">All Makes</option></select>
+            </div>
+          </div>
+          <button id="btn-collapse-all" type="button" class="input tap" style="text-align:center;font-size:12.5px;font-weight:600;color:var(--accent);">Collapse / Expand All Groups</button>
+        </div>
+
+        <!-- Full-Width iOS Segmented Status Bar -->
+        <div id="quick-pills" class="status-seg" role="tablist" aria-label="Filter status"></div>
 
         <!-- Organized Vehicle List -->
         <div id="vehicle-list" class="vehicle-list"></div>
@@ -1527,61 +1626,6 @@
         </button>
       </div>
     </nav>
-  </div>
-
-  <!-- Organize & Filter Top Sheet -->
-  <div id="org-modal" class="modal-wrap top-sheet hidden">
-    <div id="org-backdrop" class="backdrop"></div>
-    <div class="sheet">
-      <div class="sheet-head">
-        <button id="org-reset" type="button" class="sheet-action tap">Reset</button>
-        <h3>Organize &amp; Filter</h3>
-        <button id="org-done" type="button" class="sheet-action bold tap">Done</button>
-      </div>
-      <div class="form">
-        <div>
-          <span class="field-label">Row Density</span>
-          <div class="seg-3" id="density-seg">
-            <button type="button" data-density="mini">Mini</button>
-            <button type="button" data-density="list">List</button>
-            <button type="button" data-density="cards">Cards</button>
-          </div>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label for="group-by" class="field-label">Group By</label>
-            <select id="group-by" class="select">
-              <option value="status">Status</option>
-              <option value="month">Month</option>
-              <option value="make">Make</option>
-              <option value="none">None</option>
-            </select>
-          </div>
-          <div>
-            <label for="sort-by" class="field-label">Sort By</label>
-            <select id="sort-by" class="select">
-              <option value="date-desc">Newest</option>
-              <option value="date-asc">Oldest</option>
-              <option value="profit-desc">Profit High→Low</option>
-              <option value="make-asc">Make A–Z</option>
-              <option value="make-desc">Make Z–A</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label for="filter-month" class="field-label">Month</label>
-            <select id="filter-month" class="select"><option value="all">All Months</option></select>
-          </div>
-          <div>
-            <label for="filter-make" class="field-label">Make</label>
-            <select id="filter-make" class="select"><option value="all">All Makes</option></select>
-          </div>
-        </div>
-        <button id="btn-collapse-all" type="button" class="input tap" style="text-align:center;font-size:13px;font-weight:600;color:var(--accent);">Collapse / Expand All Groups</button>
-      </div>
-      <div class="top-grabber"></div>
-    </div>
   </div>
 
   <!-- Add / Edit Vehicle Modal -->
@@ -2004,34 +2048,17 @@
       return { months, makes };
     }
 
-    function renderQuickPills(months, makes) {
+    function renderQuickPills() {
       const stockCount = state.vehicles.filter(v => v.sell <= 0).length;
       const soldCount = state.vehicles.filter(v => v.sell > 0).length;
-      const parts = [
-        `<button type="button" class="chip-pill ${state.filter === 'all' ? 'active' : ''}" data-qfilter="all">All <span class="chip-count">${state.vehicles.length}</span></button>`,
-        `<button type="button" class="chip-pill ${state.filter === 'stock' ? 'stock-active' : ''}" data-qfilter="stock">Stock <span class="chip-count">${stockCount}</span></button>`,
-        `<button type="button" class="chip-pill ${state.filter === 'sold' ? 'sold-active' : ''}" data-qfilter="sold">Sold <span class="chip-count">${soldCount}</span></button>`
-      ];
-
-
-
       const el = document.getElementById('quick-pills');
-      el.innerHTML = parts.join('');
-
+      el.innerHTML = [
+        `<button type="button" role="tab" aria-selected="${state.filter === 'all'}" class="status-seg-btn ${state.filter === 'all' ? 'active' : ''}" data-qfilter="all">All (${state.vehicles.length})</button>`,
+        `<button type="button" role="tab" aria-selected="${state.filter === 'stock'}" class="status-seg-btn ${state.filter === 'stock' ? 'active' : ''}" data-qfilter="stock">In Stock (${stockCount})</button>`,
+        `<button type="button" role="tab" aria-selected="${state.filter === 'sold'}" class="status-seg-btn ${state.filter === 'sold' ? 'active' : ''}" data-qfilter="sold">Sold (${soldCount})</button>`
+      ].join('');
       el.querySelectorAll('[data-qfilter]').forEach(b => {
         b.addEventListener('click', () => { state.filter = b.dataset.qfilter; renderInventory(); });
-      });
-      el.querySelectorAll('[data-qmake]').forEach(b => {
-        b.addEventListener('click', () => {
-          state.makeFilter = state.makeFilter === b.dataset.qmake ? 'all' : b.dataset.qmake;
-          renderInventory();
-        });
-      });
-      el.querySelectorAll('[data-qmonth]').forEach(b => {
-        b.addEventListener('click', () => {
-          state.monthFilter = state.monthFilter === b.dataset.qmonth ? 'all' : b.dataset.qmonth;
-          renderInventory();
-        });
       });
     }
 
@@ -2965,9 +2992,12 @@
     document.getElementById('modal-save').addEventListener('click', handleSaveVehicle);
     document.getElementById('vehicle-form').addEventListener('submit', e => { e.preventDefault(); handleSaveVehicle(); });
 
-    document.getElementById('btn-open-org').addEventListener('click', () => document.getElementById('org-modal').classList.remove('hidden'));
-    document.getElementById('org-backdrop').addEventListener('click', () => document.getElementById('org-modal').classList.add('hidden'));
-    document.getElementById('org-done').addEventListener('click', () => document.getElementById('org-modal').classList.add('hidden'));
+    document.getElementById('btn-open-org').addEventListener('click', () => {
+      document.getElementById('org-panel').classList.toggle('hidden');
+    });
+    document.getElementById('org-done').addEventListener('click', () => {
+      document.getElementById('org-panel').classList.add('hidden');
+    });
     document.getElementById('org-reset').addEventListener('click', () => {
       state.filter = 'all'; state.monthFilter = 'all'; state.makeFilter = 'all';
       state.sortBy = 'date-desc'; state.groupBy = 'status'; state.search = '';
