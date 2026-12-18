@@ -1105,29 +1105,6 @@
       padding: 9px 11px;
     }
 
-    /* v9 comfortable sizing overrides */
-    .header-title { font-size: 20px; }
-    .kt-label { font-size: 9.5px; }
-    .kt-val { font-size: 13.5px; }
-    .search-input { height: 36px; font-size: 14px; }
-    .tool-btn { height: 36px; min-width: 36px; font-size: 12px; }
-    .chip-pill { height: 30px; padding: 0 12px; font-size: 12px; }
-    .group-title { font-size: 11.5px; }
-    .group-subtotal { font-size: 12.5px; }
-    .list-item { padding: 12px 13px; }
-    .li-name { font-size: 15.5px; }
-    .li-vin { font-size: 11.5px; }
-    .mr-profit { font-size: 15px; }
-    .mr-cost-sub { font-size: 11px; }
-    .mr-date { font-size: 11px; }
-    .stk-badge { font-size: 10.5px; padding: 2px 6px; }
-    .vin-copy-btn { width: 24px; height: 24px; }
-    .vehicle-card { padding: 14px 15px; }
-    .vc-name { font-size: 16.5px; }
-    .vc-profit { font-size: 17px; }
-    .vc-footer { font-size: 13px; }
-    .vc-metric-label { font-size: 9.5px; }
-
     /* Graded Year / Make / Model template */
     .ymm-grid {
       display: grid;
@@ -1140,15 +1117,175 @@
     }
     .ymm-grid .input {
       background: var(--card);
-      font-size: 14px;
-      padding: 8px 9px;
-      border-radius: 9px;
+      font-size: 13px;
+      padding: 7px 8px;
+      border-radius: 8px;
     }
     .ymm-grid .field-label {
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       margin: 0 0 3px 2px;
+    }
+
+    .modal-wrap.top-sheet {
+      align-items: flex-start;
+    }
+    .modal-wrap.top-sheet .sheet {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      border-top: none;
+      border-bottom: 1px solid var(--border);
+      padding-top: max(6px, env(safe-area-inset-top));
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.28);
+    }
+    .modal-wrap.top-sheet .grabber { display: none; }
+    .modal-wrap.top-sheet .top-grabber {
+      display: block;
+      width: 36px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--text-tertiary);
+      opacity: 0.35;
+      margin: 2px auto 8px;
+    }
+    @media (min-width: 640px) {
+      .modal-wrap.top-sheet { align-items: flex-start; padding-top: 16px; }
+      .modal-wrap.top-sheet .sheet { border-radius: 20px; border: 1px solid var(--border); }
+      .modal-wrap.top-sheet .top-grabber { display: none; }
+    }
+
+    /* Organized Expenses Ledger */
+    .costs-count-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .cost-ledger {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+    }
+    .cost-entry {
+      border-bottom: 1px solid var(--border);
+    }
+    .cost-entry:last-child { border-bottom: none; }
+    .cost-summary-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .cost-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .cost-idx {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      width: 18px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .cost-sum-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cost-sum-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+    .cost-pay-pill {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--text-secondary);
+    }
+    .cost-sum-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .cost-sum-amt {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .cost-edit-drawer {
+      background: var(--fill);
+      border-top: 1px solid var(--border);
+      padding: 9px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .cost-edit-drawer .input,
+    .cost-edit-drawer .select {
+      background: var(--card);
+      font-size: 12.5px;
+      padding: 7px 9px;
+      border-radius: 8px;
+    }
+    .cost-edit-drawer .select { padding-right: 22px; }
+    .cost-micro-label {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin: 0 0 2px 2px;
+    }
+    .cost-drawer-grid {
+      display: grid;
+      grid-template-columns: 1fr 94px;
+      gap: 6px;
+    }
+    .cost-drawer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2px;
+    }
+    .cost-btn-del {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--red);
+      padding: 3px 6px;
+      border-radius: 6px;
+      background: var(--red-bg);
+    }
+    .cost-btn-done {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--accent-bg);
     }
 
     /* Toast */
@@ -1392,11 +1529,10 @@
     </nav>
   </div>
 
-  <!-- Organize & Filter Bottom Sheet -->
-  <div id="org-modal" class="modal-wrap hidden">
+  <!-- Organize & Filter Top Sheet -->
+  <div id="org-modal" class="modal-wrap top-sheet hidden">
     <div id="org-backdrop" class="backdrop"></div>
     <div class="sheet">
-      <div class="grabber"></div>
       <div class="sheet-head">
         <button id="org-reset" type="button" class="sheet-action tap">Reset</button>
         <h3>Organize &amp; Filter</h3>
@@ -1444,6 +1580,7 @@
         </div>
         <button id="btn-collapse-all" type="button" class="input tap" style="text-align:center;font-size:13px;font-weight:600;color:var(--accent);">Collapse / Expand All Groups</button>
       </div>
+      <div class="top-grabber"></div>
     </div>
   </div>
 
@@ -1518,8 +1655,11 @@
         <div id="modal-costs-box" class="costs-box">
           <div class="costs-head">
             <div>
-              <p style="margin:0;font-size:12.5px;font-weight:600;">Expenses / Added Costs</p>
-              <p style="margin:1px 0 0;font-size:10.5px;color:var(--text-secondary);" class="tabular">Total: <strong id="modal-costs-total">$0.00</strong></p>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <p style="margin:0;font-size:12.5px;font-weight:600;">Expenses</p>
+                <span id="modal-costs-count" class="costs-count-pill tabular">0</span>
+              </div>
+              <p style="margin:1px 0 0;font-size:11px;color:var(--text-secondary);" class="tabular">Total: <strong id="modal-costs-total">$0.00</strong></p>
             </div>
             <button id="btn-add-cost-item" type="button" class="btn-small-add tap">+ Cost</button>
           </div>
@@ -1589,7 +1729,7 @@
     const STORAGE_KEY = 'cross_country_vehicles_v1';
     const THEME_KEY = 'cross_country_theme_v1';
     const GROUP_KEY = 'cross_country_group_v1';
-    const VIEW_KEY = 'cross_country_density_v2';
+    const VIEW_KEY = 'cross_country_density_v3';
 
     const PAYMENT_METHODS = ['', 'Cash', 'Check', 'Card', 'Zelle', 'Transfer', 'Other'];
     const DENSITIES = ['mini', 'list', 'cards'];
@@ -1646,8 +1786,8 @@
     function loadDensity() {
       try {
         const v = localStorage.getItem(VIEW_KEY);
-        return DENSITIES.includes(v) ? v : 'list';
-      } catch (e) { return 'list'; }
+        return DENSITIES.includes(v) ? v : 'mini';
+      } catch (e) { return 'mini'; }
     }
     function saveDensity(v) { try { localStorage.setItem(VIEW_KEY, v); } catch (e) {} }
 
@@ -1873,19 +2013,7 @@
         `<button type="button" class="chip-pill ${state.filter === 'sold' ? 'sold-active' : ''}" data-qfilter="sold">Sold <span class="chip-count">${soldCount}</span></button>`
       ];
 
-      if (makes.length > 1) {
-        parts.push('<span class="pill-divider"></span>');
-        makes.forEach(mk => {
-          parts.push(`<button type="button" class="chip-pill ${state.makeFilter === mk ? 'active' : ''}" data-qmake="${escapeHtml(mk)}">${escapeHtml(mk)}</button>`);
-        });
-      }
 
-      if (months.length > 1) {
-        parts.push('<span class="pill-divider"></span>');
-        months.forEach(mo => {
-          parts.push(`<button type="button" class="chip-pill ${state.monthFilter === mo ? 'active' : ''}" data-qmonth="${escapeHtml(mo)}">${escapeHtml(formatMonthLabel(mo))}</button>`);
-        });
-      }
 
       const el = document.getElementById('quick-pills');
       el.innerHTML = parts.join('');
@@ -1984,7 +2112,7 @@
             <div style="min-width:0;flex:1;">
               <p class="li-name">${escapeHtml(v.vehicle)}</p>
               <div class="li-vin-row">
-                ${getStockNumber(v.vin) ? `<span class="stk-badge mono">STK #${escapeHtml(getStockNumber(v.vin))}</span>` : ''}
+                ${getStockNumber(v.vin) ? `<span class="stk-badge mono">Stock# ${escapeHtml(getStockNumber(v.vin))}</span>` : ''}
                 <span class="mr-date tabular">${escapeHtml(formatFullDate(v.date))}</span>
                 <span class="li-vin mono">${v.vin ? escapeHtml(v.vin) : 'No VIN'}</span>
                 ${copyBtn}
@@ -2012,7 +2140,7 @@
             <div style="min-width:0;flex:1;">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <span class="badge ${isSold ? 'badge-sold' : 'badge-stock'}">${isSold ? '✓ Sold' : 'In Stock'}</span>
-                ${getStockNumber(v.vin) ? `<span class="stk-badge mono">STK #${escapeHtml(getStockNumber(v.vin))}</span>` : ''}
+                ${getStockNumber(v.vin) ? `<span class="stk-badge mono">Stock# ${escapeHtml(getStockNumber(v.vin))}</span>` : ''}
                 <span class="mr-date tabular">${escapeHtml(formatFullDate(v.date))}</span>
               </div>
               <h3 class="vc-name">${escapeHtml(v.vehicle)}</h3>
@@ -2245,7 +2373,7 @@
       const stkEl = document.getElementById('modal-stock-badge');
       if (stkEl) {
         if (stk) {
-          stkEl.textContent = 'STK #' + stk;
+          stkEl.textContent = 'Stock# ' + stk;
           stkEl.classList.remove('hidden');
         } else {
           stkEl.textContent = '';
@@ -2254,33 +2382,91 @@
       }
     }
 
+    let expandedCostIdx = -1;
+
     function renderModalCosts() {
       const listEl = document.getElementById('cost-items-list');
       const emptyEl = document.getElementById('cost-items-empty');
+      const countEl = document.getElementById('modal-costs-count');
+      if (countEl) countEl.textContent = String(modalCosts.length);
+
       if (!modalCosts.length) {
         listEl.innerHTML = '';
+        listEl.classList.remove('cost-ledger');
         emptyEl.classList.remove('hidden');
       } else {
         emptyEl.classList.add('hidden');
+        listEl.classList.add('cost-ledger');
         listEl.innerHTML = modalCosts.map((item, idx) => {
+          const isOpen = expandedCostIdx === idx;
           const opts = PAYMENT_METHODS.map(m =>
-            `<option value="${escapeHtml(m)}" ${item.paymentMethod === m ? 'selected' : ''}>${m || 'Method'}</option>`
+            `<option value="${escapeHtml(m)}" ${item.paymentMethod === m ? 'selected' : ''}>${m || 'None'}</option>`
           ).join('');
+          const title = item.label ? escapeHtml(item.label) : 'Untitled expense';
+          const metaPills = [];
+          if (item.paymentMethod) metaPills.push(`<span class="cost-pay-pill">${escapeHtml(item.paymentMethod)}</span>`);
+          if (item.checkNumber) metaPills.push(`<span class="cost-pay-pill mono">#${escapeHtml(item.checkNumber)}</span>`);
+          const chevron = `<svg class="chevron" style="transform:${isOpen ? 'rotate(0deg)' : 'rotate(-90deg)'};" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+
           return `
-            <div class="cost-item-card">
-              <div class="cost-item-row">
-                <input type="text" data-cost-field="label" data-cost-idx="${idx}" value="${escapeHtml(item.label)}" placeholder="Tires, Detail, Fee" class="input" />
-                <input type="number" step="0.01" min="0" inputmode="decimal" data-cost-field="amount" data-cost-idx="${idx}" value="${item.amount ? item.amount : ''}" placeholder="0.00" class="input cost-amt-input tabular" />
-                <button type="button" data-remove-cost="${idx}" aria-label="Remove" class="btn-remove-cost tap">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
-                </button>
+            <div class="cost-entry">
+              <div role="button" tabindex="0" data-toggle-cost="${idx}" class="cost-summary-row tap">
+                <div class="cost-summary-left">
+                  <span class="cost-idx tabular">${idx + 1}</span>
+                  <div style="min-width:0;flex:1;">
+                    <p class="cost-sum-title" data-sum-title="${idx}">${title}</p>
+                    ${metaPills.length ? `<div class="cost-sum-meta" data-sum-meta="${idx}">${metaPills.join('')}</div>` : `<div class="cost-sum-meta hidden" data-sum-meta="${idx}"></div>`}
+                  </div>
+                </div>
+                <div class="cost-sum-right">
+                  <span class="cost-sum-amt tabular" data-sum-amt="${idx}">${formatUSD(item.amount)}</span>
+                  ${chevron}
+                </div>
               </div>
-              <div class="grid-2">
-                <select data-cost-field="paymentMethod" data-cost-idx="${idx}" class="select">${opts}</select>
-                <input type="text" data-cost-field="checkNumber" data-cost-idx="${idx}" value="${escapeHtml(item.checkNumber || '')}" placeholder="${item.paymentMethod === 'Check' ? 'Check #' : 'Check # / Ref'}" class="input" />
-              </div>
+              ${isOpen ? `
+              <div class="cost-edit-drawer">
+                <div class="cost-drawer-grid">
+                  <div>
+                    <label class="cost-micro-label">Description</label>
+                    <input type="text" data-cost-field="label" data-cost-idx="${idx}" value="${escapeHtml(item.label)}" placeholder="Tires, Engine, Transport" class="input" />
+                  </div>
+                  <div>
+                    <label class="cost-micro-label">Amount ($)</label>
+                    <input type="number" step="0.01" min="0" inputmode="decimal" data-cost-field="amount" data-cost-idx="${idx}" value="${item.amount ? item.amount : ''}" placeholder="0.00" class="input tabular" style="text-align:right;" />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label class="cost-micro-label">Payment Method</label>
+                    <select data-cost-field="paymentMethod" data-cost-idx="${idx}" class="select">${opts}</select>
+                  </div>
+                  <div>
+                    <label class="cost-micro-label">${item.paymentMethod === 'Check' ? 'Check #' : 'Check # / Ref'}</label>
+                    <input type="text" data-cost-field="checkNumber" data-cost-idx="${idx}" value="${escapeHtml(item.checkNumber || '')}" placeholder="${item.paymentMethod === 'Check' ? 'e.g. 1042' : 'Optional'}" class="input" />
+                  </div>
+                </div>
+                <div class="cost-drawer-actions">
+                  <button type="button" data-remove-cost="${idx}" class="cost-btn-del tap">Delete</button>
+                  <button type="button" data-done-cost="${idx}" class="cost-btn-done tap">Done</button>
+                </div>
+              </div>` : ''}
             </div>`;
         }).join('');
+
+        listEl.querySelectorAll('[data-toggle-cost]').forEach(row => {
+          row.addEventListener('click', () => {
+            const idx = parseInt(row.dataset.toggleCost, 10);
+            expandedCostIdx = expandedCostIdx === idx ? -1 : idx;
+            renderModalCosts();
+          });
+        });
+
+        listEl.querySelectorAll('[data-done-cost]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            expandedCostIdx = -1;
+            renderModalCosts();
+          });
+        });
 
         listEl.querySelectorAll('input[data-cost-field]').forEach(inp => {
           inp.addEventListener('input', e => {
@@ -2288,21 +2474,32 @@
             if (!modalCosts[idx]) return;
             const f = e.target.dataset.costField;
             modalCosts[idx][f] = f === 'amount' ? parseMoney(e.target.value) : e.target.value;
+            if (f === 'label') {
+              const tEl = listEl.querySelector(`[data-sum-title="${idx}"]`);
+              if (tEl) tEl.textContent = modalCosts[idx].label || 'Untitled expense';
+            }
+            if (f === 'amount') {
+              const aEl = listEl.querySelector(`[data-sum-amt="${idx}"]`);
+              if (aEl) aEl.textContent = formatUSD(modalCosts[idx].amount);
+            }
             updateModalProfitPreview();
           });
         });
+
         listEl.querySelectorAll('select[data-cost-field="paymentMethod"]').forEach(sel => {
           sel.addEventListener('change', e => {
             const idx = parseInt(e.target.dataset.costIdx, 10);
             if (!modalCosts[idx]) return;
             modalCosts[idx].paymentMethod = e.target.value;
-            const ref = listEl.querySelector(`input[data-cost-field="checkNumber"][data-cost-idx="${idx}"]`);
-            if (ref) ref.placeholder = e.target.value === 'Check' ? 'Check #' : 'Check # / Ref';
+            renderModalCosts();
           });
         });
+
         listEl.querySelectorAll('[data-remove-cost]').forEach(b => {
           b.addEventListener('click', e => {
-            modalCosts.splice(parseInt(e.currentTarget.dataset.removeCost, 10), 1);
+            const idx = parseInt(e.currentTarget.dataset.removeCost, 10);
+            modalCosts.splice(idx, 1);
+            expandedCostIdx = -1;
             renderModalCosts();
           });
         });
@@ -2333,6 +2530,7 @@
       modalCosts = [];
       document.getElementById('modal-delete').classList.add('hidden');
       document.getElementById('btn-scan-vin').classList.remove('hidden');
+      document.getElementById('btn-decode-vin').classList.remove('hidden');
       document.getElementById('btn-copy-modal-vin').classList.add('hidden');
       document.getElementById('modal-sell-wrap').classList.add('hidden');
       document.getElementById('modal-price-grid').style.gridTemplateColumns = '1fr';
@@ -2357,8 +2555,10 @@
       document.getElementById('field-price').value = v.price.toFixed(2);
       document.getElementById('field-sell').value = v.sell.toFixed(2);
       modalCosts = (Array.isArray(v.costs) ? v.costs : []).map(c => ({ ...c }));
+      expandedCostIdx = -1;
       document.getElementById('modal-delete').classList.remove('hidden');
       document.getElementById('btn-scan-vin').classList.add('hidden');
+      document.getElementById('btn-decode-vin').classList.add('hidden');
       document.getElementById('btn-copy-modal-vin').classList.remove('hidden');
       document.getElementById('modal-sell-wrap').classList.remove('hidden');
       document.getElementById('modal-price-grid').style.gridTemplateColumns = '';
@@ -2837,6 +3037,7 @@
     ['field-price', 'field-sell'].forEach(id => document.getElementById(id).addEventListener('input', updateModalProfitPreview));
     document.getElementById('btn-add-cost-item').addEventListener('click', () => {
       modalCosts.push({ id: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5), label: '', amount: 0, paymentMethod: '', checkNumber: '' });
+      expandedCostIdx = modalCosts.length - 1;
       renderModalCosts();
       const inputs = document.querySelectorAll('#cost-items-list input[data-cost-field="label"]');
       if (inputs.length) inputs[inputs.length - 1].focus();
