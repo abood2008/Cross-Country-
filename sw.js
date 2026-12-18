@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cross-country-v18';
+const CACHE_NAME = 'cross-country-v19';
 const ZXING_URL = 'https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';
 const ASSETS = [
   './',
