@@ -19,9 +19,10 @@
       --text: #000000;
       --text-secondary: #6E6E73;
       --text-tertiary: #8E8E93;
-      --border: rgba(60, 60, 67, 0.14);
+      --border: rgba(60, 60, 67, 0.13);
       --fill: rgba(118, 118, 128, 0.12);
       --accent: #007AFF;
+      --accent-bg: rgba(0, 122, 255, 0.12);
       --green: #28A745;
       --green-bg: rgba(52, 199, 89, 0.14);
       --red: #FF3B30;
@@ -41,9 +42,10 @@
       --text: #FFFFFF;
       --text-secondary: #AEAEB2;
       --text-tertiary: #8E8E93;
-      --border: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.13);
       --fill: rgba(118, 118, 128, 0.28);
       --accent: #0A84FF;
+      --accent-bg: rgba(10, 132, 255, 0.2);
       --green: #30D158;
       --green-bg: rgba(48, 209, 88, 0.18);
       --red: #FF453A;
@@ -85,18 +87,6 @@
     }
 
     .hidden { display: none !important; }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
     .tabular { font-variant-numeric: tabular-nums; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .tap:active { transform: scale(0.985); }
@@ -118,23 +108,23 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
-      padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+      padding: max(10px, env(safe-area-inset-top)) 14px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .header-sub {
       margin: 0;
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10px;
+      font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--text-secondary);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .offline-dot {
@@ -146,8 +136,8 @@
     }
 
     .header-title {
-      margin: 2px 0 0;
-      font-size: 24px;
+      margin: 1px 0 0;
+      font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.15;
@@ -156,12 +146,12 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
       background: var(--fill);
       display: inline-flex;
@@ -170,84 +160,108 @@
     }
 
     .btn-add {
-      height: 36px;
-      padding: 0 14px;
+      height: 34px;
+      padding: 0 13px;
       border-radius: 999px;
       background: var(--accent);
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     /* Main Content */
     .main {
       flex: 1;
-      padding: 16px 16px 110px;
+      padding: 12px 14px 104px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
     .section {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
     }
 
-    .card-pad { padding: 14px 16px; }
+    .card-pad { padding: 12px 14px; }
 
-    .sold-card {
-      background: var(--sold-bg);
-      border-color: var(--sold-border);
-      border-left: 5px solid var(--green);
-    }
-
-    /* KPIs */
-    .grid-2 {
+    /* Compact 3-Column KPI Strip */
+    .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 10px 12px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .kpi-cell {
+      min-width: 0;
+    }
+
+    .kpi-cell + .kpi-cell {
+      border-left: 1px solid var(--border);
+      padding-left: 10px;
     }
 
     .kpi-label {
       margin: 0;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--text-secondary);
-    }
-
-    .kpi-val {
-      margin: 4px 0 0;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .kpi-sub {
-      margin: 2px 0 0;
-      font-size: 11px;
       color: var(--text-tertiary);
     }
 
-    /* Inputs & Filters */
+    .kpi-val {
+      margin: 2px 0 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Toolbar Row: Search + Controls Toggle + View Toggle */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+      pointer-events: none;
+      display: flex;
+    }
+
     .input, .select {
       width: 100%;
       background: var(--fill);
       border: 1px solid transparent;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 15px;
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 14px;
       outline: none;
     }
 
@@ -258,56 +272,58 @@
 
     .input::placeholder { color: var(--text-tertiary); }
 
-    .search-wrap { position: relative; }
-
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-tertiary);
-      pointer-events: none;
-      display: flex;
+    .search-input {
+      padding: 8px 10px 8px 33px;
+      font-size: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
     }
 
-    .search-input { padding-left: 38px; }
-
-    .select {
-      font-size: 13px;
-      font-weight: 500;
-      padding: 8px 28px 8px 11px;
+    .tool-btn {
+      height: 36px;
+      width: 36px;
       border-radius: 10px;
-      appearance: none;
-      -webkit-appearance: none;
-      background-image: linear-gradient(45deg, transparent 50%, var(--text-tertiary) 50%), linear-gradient(135deg, var(--text-tertiary) 50%, transparent 50%);
-      background-position: calc(100% - 14px) center, calc(100% - 9px) center;
-      background-size: 5px 5px, 5px 5px;
-      background-repeat: no-repeat;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
     }
 
-    .control-field-label {
-      display: block;
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-tertiary);
-      margin: 0 0 4px 2px;
+    .tool-btn.active {
+      background: var(--accent-bg);
+      border-color: rgba(0, 122, 255, 0.35);
+      color: var(--accent);
     }
 
+    .filter-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 1.5px solid var(--card);
+    }
+
+    /* Segmented Filter */
     .seg {
       background: var(--fill);
-      padding: 4px;
-      border-radius: 12px;
+      padding: 3px;
+      border-radius: 10px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
+      gap: 3px;
     }
 
     .seg-btn {
-      padding: 7px 6px;
-      border-radius: 9px;
-      font-size: 13px;
+      padding: 6px 4px;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--text-secondary);
       text-align: center;
@@ -317,20 +333,66 @@
       background: var(--card-elevated);
       color: var(--text);
       font-weight: 600;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Collapsible Organizer Panel */
+    .controls-panel {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .select {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 24px 7px 10px;
+      border-radius: 9px;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--text-tertiary) 50%), linear-gradient(135deg, var(--text-tertiary) 50%, transparent 50%);
+      background-position: calc(100% - 13px) center, calc(100% - 8px) center;
+      background-size: 4.5px 4.5px, 4.5px 4.5px;
+      background-repeat: no-repeat;
+    }
+
+    .control-field-label {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+      margin: 0 0 3px 2px;
+    }
+
+    .panel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2px;
+      font-size: 11px;
+      color: var(--text-secondary);
     }
 
     .active-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 11px;
       padding: 0 4px;
       color: var(--text-secondary);
     }
 
     .link-btn {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--accent);
     }
@@ -339,36 +401,58 @@
     .vehicle-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
     .group-block {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .group-header {
+    .group-header-btn {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2px 4px;
+      padding: 4px 4px;
+      text-align: left;
+      gap: 8px;
     }
 
     .group-title-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       min-width: 0;
+    }
+
+    .chevron {
+      width: 14px;
+      height: 14px;
+      color: var(--text-tertiary);
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .group-block.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .group-block.collapsed .group-body {
+      display: none;
     }
 
     .group-title {
       margin: 0;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .group-title.sold-title { color: var(--green); }
@@ -376,7 +460,7 @@
     .group-count {
       font-size: 11px;
       font-weight: 700;
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
       background: var(--fill);
       color: var(--text-secondary);
@@ -384,66 +468,194 @@
 
     .group-subtotal {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
-    .group-cards {
+    /* Compact Grouped List View */
+    .compact-group-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .compact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .compact-row:last-child { border-bottom: none; }
+
+    .compact-row.sold-row {
+      background: var(--sold-bg);
+      border-left: 4px solid var(--green);
+      padding-left: 9px;
+    }
+
+    .cr-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--amber);
+    }
+
+    .status-dot.sold { background: var(--green); }
+
+    .cr-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cr-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cr-name {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cr-meta-row {
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .cr-date {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+
+    .cr-vin {
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 145px;
+    }
+
+    .vin-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--fill);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .vin-copy-btn:active { transform: scale(0.9); }
+    .vin-copy-btn.copied {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .cr-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .cr-profit {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .cr-sub {
+      margin: 1px 0 0;
+      font-size: 10px;
+      color: var(--text-tertiary);
+      line-height: 1.2;
+    }
+
+    /* Roomier Card View */
+    .cards-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
-    /* Vehicle Card */
     .vehicle-card {
       width: 100%;
       text-align: left;
-      padding: 14px 16px;
+      padding: 12px 14px;
       display: block;
       cursor: pointer;
+    }
+
+    .sold-card {
+      background: var(--sold-bg);
+      border-color: var(--sold-border);
+      border-left: 4px solid var(--green);
     }
 
     .vc-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .vc-badges {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .badge {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
 
     .badge-sold { background: var(--green); color: #fff; }
     .badge-stock { background: var(--amber-bg); color: var(--amber); }
 
-    .vc-date {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
+    .vc-date { font-size: 11px; color: var(--text-secondary); }
 
     .vc-name {
-      margin: 6px 0 0;
-      font-size: 17px;
+      margin: 4px 0 0;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
 
     .vc-vin-row {
-      margin-top: 4px;
+      margin-top: 3px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -452,63 +664,35 @@
 
     .vc-vin {
       margin: 0;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-secondary);
       letter-spacing: 0.02em;
       word-break: break-all;
     }
 
-    .vin-copy-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: var(--fill);
-      color: var(--text-secondary);
-      flex-shrink: 0;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .vin-copy-btn:active { transform: scale(0.92); }
-    .vin-copy-btn.copied {
-      background: var(--green-bg);
-      color: var(--green);
-    }
-
-    .vc-profit-wrap {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
+    .vc-profit-wrap { text-align: right; flex-shrink: 0; }
     .vc-profit-label {
       margin: 0;
-      font-size: 11px;
+      font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--text-tertiary);
     }
-
-    .vc-profit {
-      margin: 2px 0 0;
-      font-size: 17px;
-      font-weight: 700;
-    }
+    .vc-profit { margin: 1px 0 0; font-size: 16px; font-weight: 700; }
 
     .vc-footer {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 10px;
+      padding-top: 8px;
       border-top: 1px solid var(--border);
       font-size: 12px;
     }
 
     .vc-metric-label {
       display: block;
-      font-size: 10px;
+      font-size: 9px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-tertiary);
@@ -519,16 +703,16 @@
 
     /* Empty State */
     .empty {
-      padding: 32px 20px;
+      padding: 28px 18px;
       text-align: center;
     }
 
     .empty-icon {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
       background: var(--fill);
-      margin: 0 auto 10px;
+      margin: 0 auto 8px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -537,42 +721,38 @@
 
     /* List rows (Totals & Data) */
     .list-head {
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .list-head h2 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 600;
-    }
+    .list-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
 
     .pill {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 2px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
       background: var(--fill);
     }
 
     .list-row {
       width: 100%;
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       text-align: left;
-      gap: 12px;
-      font-size: 15px;
+      gap: 10px;
+      font-size: 14px;
     }
 
     .list-row:last-child { border-bottom: none; }
 
-    .sold-row {
+    .list-row.sold-row {
       background: var(--sold-bg);
       border-left: 4px solid var(--green);
     }
@@ -580,36 +760,27 @@
     .row-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
 
     .row-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .row-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 500;
-    }
-
-    .row-sub {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
+    .row-title { margin: 0; font-size: 14px; font-weight: 500; }
+    .row-sub { margin: 1px 0 0; font-size: 11px; color: var(--text-secondary); }
 
     /* Switch */
     .switch {
-      width: 48px;
-      height: 28px;
+      width: 46px;
+      height: 26px;
       border-radius: 999px;
       background: var(--fill);
       padding: 2px;
@@ -621,8 +792,8 @@
 
     .switch-knob {
       display: block;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: #fff;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
@@ -642,7 +813,7 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid var(--border);
-      padding: 8px 8px max(10px, env(safe-area-inset-bottom));
+      padding: 7px 8px max(9px, env(safe-area-inset-bottom));
     }
 
     .bottom-nav-inner {
@@ -656,17 +827,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      padding: 4px 0;
-      font-size: 11px;
+      gap: 2px;
+      padding: 3px 0;
+      font-size: 10px;
       font-weight: 500;
       color: var(--text-tertiary);
     }
 
-    .tab-btn.active {
-      color: var(--accent);
-      font-weight: 600;
-    }
+    .tab-btn.active { color: var(--accent); font-weight: 600; }
 
     /* Modal */
     .modal-wrap {
@@ -702,10 +870,7 @@
     }
 
     @media (min-width: 640px) {
-      .sheet {
-        border-radius: 22px;
-        border: 1px solid var(--border);
-      }
+      .sheet { border-radius: 22px; border: 1px solid var(--border); }
     }
 
     .grabber {
@@ -727,11 +892,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .sheet-head h3 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 600;
-    }
+    .sheet-head h3 { margin: 0; font-size: 16px; font-weight: 600; }
 
     .sheet-action {
       font-size: 15px;
@@ -743,10 +904,10 @@
     .sheet-action.bold { font-weight: 700; }
 
     .form {
-      padding: 16px 16px max(18px, env(safe-area-inset-bottom));
+      padding: 14px 16px max(18px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .field-label-row {
@@ -787,9 +948,9 @@
     }
 
     .btn-copy-modal {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       background: var(--fill);
       color: var(--text-secondary);
       display: inline-flex;
@@ -807,10 +968,10 @@
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--fill);
-      padding: 12px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .costs-head {
@@ -822,39 +983,37 @@
     .costs-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .cost-item-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px;
+      border-radius: 11px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .cost-item-row {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .cost-item-card .input,
     .cost-item-card .select {
       background: var(--fill);
       font-size: 13px;
-      padding: 8px 10px;
-      border-radius: 9px;
+      padding: 7px 9px;
+      border-radius: 8px;
     }
 
-    .cost-item-card .select {
-      padding-right: 26px;
-    }
+    .cost-item-card .select { padding-right: 24px; }
 
     .cost-amt-input {
-      width: 96px;
+      width: 92px;
       flex-shrink: 0;
       text-align: right;
     }
@@ -862,13 +1021,13 @@
     .cost-meta-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7px;
+      gap: 6px;
     }
 
     .btn-remove-cost {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       background: var(--red-bg);
       color: var(--red);
       display: inline-flex;
@@ -878,8 +1037,8 @@
     }
 
     .btn-small-add {
-      height: 30px;
-      padding: 0 12px;
+      height: 28px;
+      padding: 0 11px;
       border-radius: 999px;
       background: var(--accent);
       color: #fff;
@@ -893,7 +1052,7 @@
     .profit-box {
       border-radius: 12px;
       background: var(--fill);
-      padding: 12px 14px;
+      padding: 11px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -901,11 +1060,11 @@
 
     .btn-danger {
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       border-radius: 12px;
       background: var(--red-bg);
       color: var(--red);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
     }
 
@@ -933,10 +1092,7 @@
       border-top: 1px solid var(--border);
     }
 
-    .confirm-actions button {
-      padding: 13px;
-      font-size: 15px;
-    }
+    .confirm-actions button { padding: 13px; font-size: 15px; }
 
     .confirm-cancel {
       color: var(--accent);
@@ -944,23 +1100,20 @@
       border-right: 1px solid var(--border);
     }
 
-    .confirm-ok {
-      color: var(--red);
-      font-weight: 700;
-    }
+    .confirm-ok { color: var(--red); font-weight: 700; }
 
     /* Toast */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 92px;
+      bottom: 84px;
       transform: translateX(-50%);
       z-index: 60;
-      padding: 8px 16px;
+      padding: 7px 15px;
       border-radius: 999px;
       background: rgba(28, 28, 30, 0.94);
       color: #fff;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
@@ -1018,7 +1171,7 @@
       <div class="header-actions">
         <button id="theme-toggle-top" type="button" aria-label="Toggle theme" class="icon-btn tap"></button>
         <button id="btn-add-top" type="button" class="btn-add tap">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           <span>Add</span>
         </button>
       </div>
@@ -1027,24 +1180,77 @@
     <main class="main">
       <!-- TAB 1: INVENTORY -->
       <section id="tab-inventory" class="section">
-        <div class="grid-2">
-          <div class="card card-pad">
-            <p class="kpi-label">Total Price</p>
-            <p id="kpi-price" class="kpi-val tabular">$0.00</p>
-            <p id="kpi-cost-sub" class="kpi-sub tabular">+ $0.00 cost</p>
+        <!-- Compact 3-Column KPI Strip -->
+        <div class="card kpi-strip">
+          <div class="kpi-cell">
+            <p class="kpi-label">Invested</p>
+            <p id="kpi-invested" class="kpi-val tabular">$0.00</p>
           </div>
-          <div class="card card-pad">
-            <p class="kpi-label">Net Profit</p>
+          <div class="kpi-cell">
+            <p class="kpi-label">Sell</p>
+            <p id="kpi-sell" class="kpi-val tabular">$0.00</p>
+          </div>
+          <div class="kpi-cell">
+            <p class="kpi-label">Profit</p>
             <p id="kpi-profit" class="kpi-val tabular">$0.00</p>
-            <p id="kpi-sell-sub" class="kpi-sub tabular">Sell: $0.00</p>
           </div>
         </div>
 
-        <div class="search-wrap">
-          <span class="search-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          </span>
-          <input id="search-input" type="search" placeholder="Search vehicle, VIN, check #..." class="input search-input" />
+        <!-- Compact Search + Filter/Organize Drawer + View Density Toggle -->
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <span class="search-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input id="search-input" type="search" placeholder="Search car, VIN, check #..." class="input search-input" />
+          </div>
+          <button id="btn-toggle-controls" type="button" class="tool-btn tap" aria-label="Filters and organize" title="Filters & Organize">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+            <span id="filter-active-dot" class="filter-dot hidden"></span>
+          </button>
+          <button id="btn-toggle-view" type="button" class="tool-btn tap" aria-label="Switch list view" title="Compact / Cards View"></button>
+        </div>
+
+        <!-- Collapsible Organize & Filter Panel -->
+        <div id="controls-panel" class="card controls-panel hidden">
+          <div class="grid-2">
+            <div>
+              <label for="group-by" class="control-field-label">Organize By</label>
+              <select id="group-by" class="select">
+                <option value="status">Status (Stock / Sold)</option>
+                <option value="month">Month</option>
+                <option value="make">Make</option>
+                <option value="none">Flat List</option>
+              </select>
+            </div>
+            <div>
+              <label for="sort-by" class="control-field-label">Sort By</label>
+              <select id="sort-by" class="select">
+                <option value="date-desc">Date (Newest)</option>
+                <option value="date-asc">Date (Oldest)</option>
+                <option value="make-asc">Make (A–Z)</option>
+                <option value="make-desc">Make (Z–A)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="filter-month" class="control-field-label">Month</label>
+              <select id="filter-month" class="select">
+                <option value="all">All Months</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-make" class="control-field-label">Make</label>
+              <select id="filter-make" class="select">
+                <option value="all">All Makes</option>
+              </select>
+            </div>
+          </div>
+          <div class="panel-footer">
+            <button id="btn-collapse-all" type="button" class="link-btn tap">Collapse / Expand groups</button>
+            <button id="btn-clear-filters-panel" type="button" class="link-btn tap">Reset filters</button>
+          </div>
         </div>
 
         <div class="seg" role="tablist" aria-label="Filter status">
@@ -1053,55 +1259,19 @@
           <button type="button" data-filter="sold" class="seg-btn">Sold</button>
         </div>
 
-        <div class="grid-2">
-          <div>
-            <label for="filter-month" class="control-field-label">Month</label>
-            <select id="filter-month" class="select">
-              <option value="all">All Months</option>
-            </select>
-          </div>
-          <div>
-            <label for="filter-make" class="control-field-label">Make</label>
-            <select id="filter-make" class="select">
-              <option value="all">All Makes</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label for="sort-by" class="control-field-label">Sort By</label>
-            <select id="sort-by" class="select">
-              <option value="date-desc">Date (Newest)</option>
-              <option value="date-asc">Date (Oldest)</option>
-              <option value="make-asc">Make (A–Z)</option>
-              <option value="make-desc">Make (Z–A)</option>
-            </select>
-          </div>
-          <div>
-            <label for="group-by" class="control-field-label">Organize By</label>
-            <select id="group-by" class="select">
-              <option value="status">Status (Stock / Sold)</option>
-              <option value="month">Month</option>
-              <option value="make">Make</option>
-              <option value="none">Flat List</option>
-            </select>
-          </div>
-        </div>
-
         <div id="active-filters-bar" class="active-bar hidden">
           <span id="active-filters-label"></span>
-          <button id="btn-clear-filters" type="button" class="link-btn tap">Clear filters</button>
+          <button id="btn-clear-filters" type="button" class="link-btn tap">Clear</button>
         </div>
 
         <div id="vehicle-list" class="vehicle-list"></div>
 
         <div id="empty-state" class="card empty hidden">
           <div class="empty-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
           </div>
-          <p style="margin:0;font-weight:600;font-size:15px;">No matching vehicles</p>
-          <p style="margin:4px 0 0;font-size:13px;color:var(--text-secondary);">Clear filters or tap Add to log a vehicle.</p>
+          <p style="margin:0;font-weight:600;font-size:14px;">No matching vehicles</p>
+          <p style="margin:3px 0 0;font-size:12px;color:var(--text-secondary);">Clear filters or tap Add to log a vehicle.</p>
         </div>
       </section>
 
@@ -1116,13 +1286,13 @@
           <div class="list-row"><span style="color:var(--text-secondary);">Total Added Cost</span><strong id="tot-cost" class="tabular">$0.00</strong></div>
           <div class="list-row"><span style="color:var(--text-secondary);">Total Invested (Price + Cost)</span><strong id="tot-invested" class="tabular">$0.00</strong></div>
           <div class="list-row"><span style="color:var(--text-secondary);">Total Sell</span><strong id="tot-sell" class="tabular">$0.00</strong></div>
-          <div class="list-row" style="font-size:16px;"><strong>Total Profit</strong><strong id="tot-profit" class="tabular">$0.00</strong></div>
-          <div class="list-row" style="font-size:14px;"><span style="color:var(--text-secondary);">ROI on Invested</span><strong id="tot-roi" class="tabular">0.0%</strong></div>
+          <div class="list-row" style="font-size:15px;"><strong>Total Profit</strong><strong id="tot-profit" class="tabular">$0.00</strong></div>
+          <div class="list-row"><span style="color:var(--text-secondary);">ROI on Invested</span><strong id="tot-roi" class="tabular">0.0%</strong></div>
         </div>
 
         <div class="card card-pad">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-            <h2 style="margin:0;font-size:15px;font-weight:600;">Profit Breakdown</h2>
+            <h2 style="margin:0;font-size:14px;font-weight:600;">Profit Breakdown</h2>
             <span style="font-size:11px;color:var(--text-tertiary);">Price + Cost vs. Sell</span>
           </div>
           <div id="chart-container" style="width:100%;"></div>
@@ -1141,20 +1311,20 @@
 
       <!-- TAB 3: DATA & SETUP -->
       <section id="tab-data" class="section hidden">
-        <div class="card card-pad" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="card card-pad" style="display:flex;flex-direction:column;gap:8px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
             <div style="display:flex;align-items:center;gap:10px;">
               <div class="row-icon" style="background:var(--accent);color:#fff;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
               </div>
               <div>
-                <h2 style="margin:0;font-size:15px;font-weight:600;">Offline Cache</h2>
+                <h2 style="margin:0;font-size:14px;font-weight:600;">Offline Cache</h2>
                 <p class="row-sub">Works without internet after first load</p>
               </div>
             </div>
             <span id="offline-status-chip" class="status-chip pending">Checking</span>
           </div>
-          <ol style="margin:0;padding-left:18px;font-size:13px;color:var(--text-secondary);line-height:1.5;">
+          <ol style="margin:0;padding-left:18px;font-size:12px;color:var(--text-secondary);line-height:1.5;">
             <li>Open your GitHub Pages link in <strong>Safari</strong> once while online.</li>
             <li>Tap <strong>Share → Add to Home Screen → Add</strong>.</li>
             <li>Open the icon once with internet—after that, it works in Airplane Mode with zero login.</li>
@@ -1165,7 +1335,7 @@
           <button id="btn-export-csv" type="button" class="list-row tap">
             <div class="row-left">
               <span class="row-icon" style="background:var(--green-bg);color:var(--green);">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               </span>
               <div>
                 <p class="row-title">Export CSV</p>
@@ -1177,8 +1347,8 @@
 
           <label for="csv-import-input" class="list-row tap" style="cursor:pointer;">
             <div class="row-left">
-              <span class="row-icon" style="background:rgba(0,122,255,0.14);color:var(--accent);">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span class="row-icon" style="background:var(--accent-bg);color:var(--accent);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               </span>
               <div>
                 <p class="row-title">Import CSV</p>
@@ -1192,7 +1362,7 @@
           <button id="btn-copy-tsv" type="button" class="list-row tap">
             <div class="row-left">
               <span class="row-icon" style="background:var(--amber-bg);color:var(--amber);">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               </span>
               <div>
                 <p class="row-title">Copy for Google Sheets</p>
@@ -1205,7 +1375,7 @@
           <button id="btn-reset-data" type="button" class="list-row tap">
             <div class="row-left">
               <span class="row-icon" style="background:var(--red-bg);color:var(--red);">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
               </span>
               <div>
                 <p class="row-title" style="color:var(--red);">Reset to Original Sheet</p>
@@ -1232,15 +1402,15 @@
     <nav class="bottom-nav">
       <div class="bottom-nav-inner">
         <button type="button" data-tab="inventory" class="tab-btn active tap">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
           <span>Inventory</span>
         </button>
         <button type="button" data-tab="totals" class="tab-btn tap">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           <span>Totals</span>
         </button>
         <button type="button" data-tab="data" class="tab-btn tap">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>Data</span>
         </button>
       </div>
@@ -1275,7 +1445,7 @@
           <div class="vin-input-group">
             <input id="field-vin" type="text" maxlength="17" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 5XXGT4L30JG183971" class="input mono" style="text-transform:uppercase;" />
             <button id="btn-copy-modal-vin" type="button" aria-label="Copy VIN" title="Copy VIN" class="btn-copy-modal tap">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
           </div>
         </div>
@@ -1307,7 +1477,7 @@
             <p style="margin:0;font-size:12px;font-weight:500;color:var(--text-secondary);">Calculated Profit</p>
             <p style="margin:1px 0 0;font-size:11px;color:var(--text-tertiary);">Sell − Price − Cost</p>
           </div>
-          <p id="modal-profit-preview" style="margin:0;font-size:19px;font-weight:700;" class="tabular">$0.00</p>
+          <p id="modal-profit-preview" style="margin:0;font-size:18px;font-weight:700;" class="tabular">$0.00</p>
         </div>
 
         <button id="modal-delete" type="button" class="btn-danger tap hidden">Delete Vehicle</button>
@@ -1336,6 +1506,7 @@
     const STORAGE_KEY = 'cross_country_vehicles_v1';
     const THEME_KEY = 'cross_country_theme_v1';
     const GROUP_KEY = 'cross_country_group_v1';
+    const VIEW_KEY = 'cross_country_view_v1';
 
     const PAYMENT_METHODS = ['', 'Cash', 'Check', 'Card', 'Zelle', 'Transfer', 'Other'];
 
@@ -1344,8 +1515,11 @@
       { id: 'cc-2', date: '2026-12-14', vehicle: '2019 Honda Civic EX-L', vin: 'KE011819', price: 3500.00, cost: 0.00, costs: [], sell: 0.00 }
     ];
 
-    const COPY_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-    const CHECK_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    const COPY_ICON_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    const CHECK_ICON_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    const CHEVRON_SVG = '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+    const VIEW_LIST_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>';
+    const VIEW_CARDS_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg>';
 
     let state = {
       vehicles: loadVehicles(),
@@ -1355,6 +1529,9 @@
       makeFilter: 'all',
       sortBy: 'date-desc',
       groupBy: loadGroupBy(),
+      viewMode: loadViewMode(),
+      controlsOpen: false,
+      collapsedGroups: {},
       search: '',
       dark: loadTheme()
     };
@@ -1396,6 +1573,17 @@
 
     function saveGroupBy(val) {
       try { localStorage.setItem(GROUP_KEY, val); } catch (e) {}
+    }
+
+    function loadViewMode() {
+      try {
+        const val = localStorage.getItem(VIEW_KEY);
+        return ['compact', 'cards'].includes(val) ? val : 'compact';
+      } catch (e) { return 'compact'; }
+    }
+
+    function saveViewMode(val) {
+      try { localStorage.setItem(VIEW_KEY, val); } catch (e) {}
     }
 
     function parseMoney(val) {
@@ -1450,7 +1638,21 @@
       return n < 0 ? '-$' + abs : '$' + abs;
     }
 
+    function formatCompactUSD(amount) {
+      const n = Number.isFinite(amount) ? amount : 0;
+      const abs = Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
+      return n < 0 ? '-$' + abs : '$' + abs;
+    }
+
     function formatDisplayDate(iso) {
+      if (!iso) return 'No date';
+      const p = iso.split('-');
+      if (p.length !== 3) return iso;
+      const y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+      return (!y || !m || !d) ? iso : m + '/' + d + '/' + String(y).slice(-2);
+    }
+
+    function formatFullDate(iso) {
       if (!iso) return 'No date';
       const p = iso.split('-');
       if (p.length !== 3) return iso;
@@ -1487,7 +1689,7 @@
       el.textContent = msg;
       el.style.opacity = '1';
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 2200);
+      toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 2000);
     }
 
     function copyText(text, successMsg, onSuccess) {
@@ -1540,9 +1742,16 @@
       sw.setAttribute('aria-checked', String(state.dark));
       sw.classList.toggle('on', state.dark);
       document.getElementById('theme-toggle-top').innerHTML = state.dark
-        ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
-        : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
       if (state.tab === 'totals') renderChart();
+    }
+
+    function updateViewToggleButton() {
+      const btn = document.getElementById('btn-toggle-view');
+      // Show icon of the mode clicking will switch TO (or current active mode)
+      btn.innerHTML = state.viewMode === 'compact' ? VIEW_CARDS_SVG : VIEW_LIST_SVG;
+      btn.title = state.viewMode === 'compact' ? 'Switch to Cards View' : 'Switch to Compact List';
     }
 
     function computeTotals(list) {
@@ -1572,6 +1781,7 @@
       makeSel.value = state.makeFilter;
 
       document.getElementById('group-by').value = state.groupBy;
+      document.getElementById('sort-by').value = state.sortBy;
     }
 
     function getFilteredVehicles() {
@@ -1588,7 +1798,7 @@
           ).join(' ');
           return v.vehicle.toLowerCase().includes(q) ||
             v.vin.toLowerCase().includes(q) ||
-            formatDisplayDate(v.date).includes(q) ||
+            formatFullDate(v.date).includes(q) ||
             costSearch.includes(q);
         })
         .sort((a, b) => {
@@ -1603,6 +1813,38 @@
           }
           return (b.date || '').localeCompare(a.date || '');
         });
+    }
+
+    function buildCompactRowHtml(v) {
+      const profit = getProfit(v);
+      const isSold = v.sell > 0;
+      const profitColor = profit > 0 ? 'var(--green)' : profit < 0 ? 'var(--red)' : 'var(--text)';
+      const invested = v.price + v.cost;
+      const vinShort = v.vin ? escapeHtml(v.vin) : 'No VIN';
+      const copyBtn = v.vin
+        ? `<button type="button" class="vin-copy-btn" data-copy-vin="${escapeHtml(v.vin)}" aria-label="Copy VIN" title="Copy full VIN">${COPY_ICON_SVG}</button>`
+        : '';
+
+      return `
+        <div role="button" tabindex="0" data-edit-id="${escapeHtml(v.id)}" class="compact-row ${isSold ? 'sold-row' : ''}">
+          <div class="cr-left">
+            <span class="status-dot ${isSold ? 'sold' : ''}"></span>
+            <div class="cr-info">
+              <div class="cr-title-row">
+                <p class="cr-name">${escapeHtml(v.vehicle)}</p>
+              </div>
+              <div class="cr-meta-row">
+                <span class="cr-date tabular">${escapeHtml(formatDisplayDate(v.date))}</span>
+                <span class="cr-vin mono">${vinShort}</span>
+                ${copyBtn}
+              </div>
+            </div>
+          </div>
+          <div class="cr-right">
+            <p class="cr-profit tabular" style="color:${profitColor};">${formatCompactUSD(profit)}</p>
+            <p class="cr-sub tabular">${formatCompactUSD(invested)}${isSold ? ' → ' + formatCompactUSD(v.sell) : ''}</p>
+          </div>
+        </div>`;
     }
 
     function buildVehicleCardHtml(v) {
@@ -1620,7 +1862,7 @@
             <div style="min-width:0;flex:1;">
               <div class="vc-badges">
                 <span class="badge ${isSold ? 'badge-sold' : 'badge-stock'}">${isSold ? '✓ Sold' : 'In Stock'}</span>
-                <span class="vc-date tabular">${escapeHtml(formatDisplayDate(v.date))}</span>
+                <span class="vc-date tabular">${escapeHtml(formatFullDate(v.date))}</span>
               </div>
               <h3 class="vc-name">${escapeHtml(v.vehicle)}</h3>
               <div class="vc-vin-row">
@@ -1671,32 +1913,45 @@
       }
 
       return keys.map(k => ({
-        key: k,
+        key: state.groupBy + ':' + k,
         title: state.groupBy === 'month' ? (k === 'Other' ? 'No Date' : formatMonthLabel(k)) : k,
         items: map.get(k),
         isSoldGroup: false
       }));
     }
 
+    function renderGroupBody(items) {
+      if (state.viewMode === 'compact') {
+        return `<div class="compact-group-card">${items.map(buildCompactRowHtml).join('')}</div>`;
+      }
+      return `<div class="cards-stack">${items.map(buildVehicleCardHtml).join('')}</div>`;
+    }
+
     function renderInventory() {
       populateFilterSelects();
+      updateViewToggleButton();
       const items = getFilteredVehicles();
       const hasSubFilter = state.monthFilter !== 'all' || state.makeFilter !== 'all' || state.search.trim().length > 0;
       const totals = computeTotals(hasSubFilter ? items : state.vehicles);
       const stockCount = state.vehicles.filter(v => v.sell <= 0).length;
       const soldCount = state.vehicles.filter(v => v.sell > 0).length;
 
-      document.getElementById('kpi-price').textContent = formatUSD(totals.price);
-      document.getElementById('kpi-cost-sub').textContent = '+ ' + formatUSD(totals.cost) + ' cost';
+      document.getElementById('kpi-invested').textContent = formatCompactUSD(totals.price + totals.cost);
+      document.getElementById('kpi-sell').textContent = formatCompactUSD(totals.sell);
       const kpiProfit = document.getElementById('kpi-profit');
-      kpiProfit.textContent = formatUSD(totals.profit);
+      kpiProfit.textContent = formatCompactUSD(totals.profit);
       kpiProfit.style.color = totals.profit > 0 ? 'var(--green)' : totals.profit < 0 ? 'var(--red)' : 'var(--text)';
-      document.getElementById('kpi-sell-sub').textContent = 'Sell: ' + formatUSD(totals.sell);
+
+      // Filter button indicator
+      const hasPanelFilter = state.monthFilter !== 'all' || state.makeFilter !== 'all';
+      document.getElementById('filter-active-dot').classList.toggle('hidden', !hasPanelFilter);
+      document.getElementById('btn-toggle-controls').classList.toggle('active', state.controlsOpen || hasPanelFilter);
+      document.getElementById('controls-panel').classList.toggle('hidden', !state.controlsOpen);
 
       const bar = document.getElementById('active-filters-bar');
       if (hasSubFilter || state.filter !== 'all') {
         bar.classList.remove('hidden');
-        document.getElementById('active-filters-label').textContent = 'Showing ' + items.length + ' of ' + state.vehicles.length + ' vehicles';
+        document.getElementById('active-filters-label').textContent = items.length + ' of ' + state.vehicles.length + ' vehicles';
       } else {
         bar.classList.add('hidden');
       }
@@ -1721,26 +1976,36 @@
       const groups = groupVehicles(items);
 
       if (state.groupBy === 'none') {
-        listEl.innerHTML = '<div class="group-cards">' + items.map(buildVehicleCardHtml).join('') + '</div>';
+        listEl.innerHTML = renderGroupBody(items);
       } else {
         listEl.innerHTML = groups.map(g => {
           const gTotals = computeTotals(g.items);
           const pColor = gTotals.profit > 0 ? 'var(--green)' : gTotals.profit < 0 ? 'var(--red)' : 'var(--text-secondary)';
+          const collapsed = Boolean(state.collapsedGroups[g.key]);
           return `
-            <div class="group-block">
-              <div class="group-header">
+            <div class="group-block ${collapsed ? 'collapsed' : ''}" data-group-key="${escapeHtml(g.key)}">
+              <button type="button" class="group-header-btn tap" data-toggle-group="${escapeHtml(g.key)}">
                 <div class="group-title-wrap">
+                  ${CHEVRON_SVG}
                   <h2 class="group-title ${g.isSoldGroup ? 'sold-title' : ''}">${escapeHtml(g.title)}</h2>
                   <span class="group-count tabular">${g.items.length}</span>
                 </div>
-                <span class="group-subtotal tabular" style="color:${pColor};">${formatUSD(gTotals.profit)}</span>
-              </div>
-              <div class="group-cards">
-                ${g.items.map(buildVehicleCardHtml).join('')}
+                <span class="group-subtotal tabular" style="color:${pColor};">${formatCompactUSD(gTotals.profit)}</span>
+              </button>
+              <div class="group-body">
+                ${renderGroupBody(g.items)}
               </div>
             </div>`;
         }).join('');
       }
+
+      listEl.querySelectorAll('[data-toggle-group]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.toggleGroup;
+          state.collapsedGroups[key] = !state.collapsedGroups[key];
+          renderInventory();
+        });
+      });
 
       listEl.querySelectorAll('.vin-copy-btn').forEach(btn => {
         btn.addEventListener('click', e => {
@@ -1758,16 +2023,16 @@
         });
       });
 
-      listEl.querySelectorAll('.vehicle-card').forEach(card => {
-        card.addEventListener('click', e => {
+      listEl.querySelectorAll('[data-edit-id]').forEach(row => {
+        row.addEventListener('click', e => {
           if (e.target.closest('.vin-copy-btn')) return;
-          openEditModal(card.dataset.editId);
+          openEditModal(row.dataset.editId);
         });
-        card.addEventListener('keydown', e => {
+        row.addEventListener('keydown', e => {
           if (e.key === 'Enter' || e.key === ' ') {
             if (e.target.closest('.vin-copy-btn')) return;
             e.preventDefault();
-            openEditModal(card.dataset.editId);
+            openEditModal(row.dataset.editId);
           }
         });
       });
@@ -1792,29 +2057,29 @@
         const profPct = Math.min(100, Math.round((Math.abs(profit) / maxVal) * 100));
         const profColor = profit >= 0 ? 'var(--green)' : 'var(--red)';
         return `
-          <div style="margin-bottom:14px;">
+          <div style="margin-bottom:12px;">
             <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
               <strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px;">${escapeHtml(v.vehicle)}</strong>
               <span class="tabular" style="font-weight:700;color:${profColor};flex-shrink:0;">${formatUSD(profit)}</span>
             </div>
             <div style="display:flex;flex-direction:column;gap:4px;">
               <div style="display:flex;align-items:center;gap:6px;">
-                <span style="width:36px;font-size:10px;color:var(--text-tertiary);">In</span>
-                <div style="flex:1;height:10px;border-radius:999px;background:var(--fill);overflow:hidden;">
+                <span style="width:34px;font-size:10px;color:var(--text-tertiary);">In</span>
+                <div style="flex:1;height:9px;border-radius:999px;background:var(--fill);overflow:hidden;">
                   <div style="width:${invPct}%;height:100%;background:var(--accent);border-radius:999px;"></div>
                 </div>
                 <span class="tabular" style="width:66px;text-align:right;font-size:10px;color:var(--text-secondary);">${formatUSD(inv)}</span>
               </div>
               <div style="display:flex;align-items:center;gap:6px;">
-                <span style="width:36px;font-size:10px;color:var(--text-tertiary);">Sell</span>
-                <div style="flex:1;height:10px;border-radius:999px;background:var(--fill);overflow:hidden;">
+                <span style="width:34px;font-size:10px;color:var(--text-tertiary);">Sell</span>
+                <div style="flex:1;height:9px;border-radius:999px;background:var(--fill);overflow:hidden;">
                   <div style="width:${sellPct}%;height:100%;background:var(--green);border-radius:999px;"></div>
                 </div>
                 <span class="tabular" style="width:66px;text-align:right;font-size:10px;color:var(--text-secondary);">${formatUSD(sell)}</span>
               </div>
               <div style="display:flex;align-items:center;gap:6px;">
-                <span style="width:36px;font-size:10px;color:var(--text-tertiary);">${profit >= 0 ? 'Gain' : 'Loss'}</span>
-                <div style="flex:1;height:10px;border-radius:999px;background:var(--fill);overflow:hidden;">
+                <span style="width:34px;font-size:10px;color:var(--text-tertiary);">${profit >= 0 ? 'Gain' : 'Loss'}</span>
+                <div style="flex:1;height:9px;border-radius:999px;background:var(--fill);overflow:hidden;">
                   <div style="width:${profPct}%;height:100%;background:${profColor};border-radius:999px;"></div>
                 </div>
                 <span class="tabular" style="width:66px;text-align:right;font-size:10px;color:${profColor};">${formatUSD(profit)}</span>
@@ -1859,7 +2124,7 @@
                 <div style="min-width:0;">
                   <p class="row-title" style="display:flex;align-items:center;gap:6px;">
                     <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(v.vehicle)}</span>
-                    ${isSold ? '<span class="badge badge-sold" style="font-size:10px;">Sold</span>' : ''}
+                    ${isSold ? '<span class="badge badge-sold">Sold</span>' : ''}
                   </p>
                   <p class="row-sub tabular">In: ${formatUSD(v.price + v.cost)} · Sell: ${formatUSD(v.sell)}</p>
                 </div>
@@ -1883,7 +2148,7 @@
       document.getElementById('tab-inventory').classList.toggle('hidden', tab !== 'inventory');
       document.getElementById('tab-totals').classList.toggle('hidden', tab !== 'totals');
       document.getElementById('tab-data').classList.toggle('hidden', tab !== 'data');
-      document.getElementById('header-title').textContent = ({ inventory: 'Inventory', totals: 'Totals & Charts', data: 'Data & Setup' })[tab] || 'Inventory';
+      document.getElementById('header-title').textContent = ({ inventory: 'Inventory', totals: 'Totals', data: 'Data & Setup' })[tab] || 'Inventory';
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
       if (tab === 'totals') renderTotals();
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1920,7 +2185,7 @@
                 <input type="text" data-cost-field="label" data-cost-idx="${idx}" value="${escapeHtml(item.label)}" placeholder="e.g. Tires, Detail, Oil" class="input" />
                 <input type="number" step="0.01" min="0" inputmode="decimal" data-cost-field="amount" data-cost-idx="${idx}" value="${item.amount ? item.amount : ''}" placeholder="0.00" class="input cost-amt-input tabular" />
                 <button type="button" data-remove-cost="${idx}" aria-label="Remove cost" class="btn-remove-cost tap">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
                 </button>
               </div>
               <div class="cost-meta-row">
@@ -2058,7 +2323,7 @@
     function exportCSV() {
       const headers = ['Date', 'Vehicle', 'VIN', 'Price', 'Cost', 'Sell', 'Profit', 'Cost Breakdown'];
       const rows = state.vehicles.map(v => [
-        formatDisplayDate(v.date), v.vehicle, v.vin,
+        formatFullDate(v.date), v.vehicle, v.vin,
         v.price.toFixed(2), v.cost.toFixed(2), v.sell.toFixed(2), getProfit(v).toFixed(2),
         (v.costs || []).map(formatCostForCsv).join(' | ')
       ]);
@@ -2079,7 +2344,7 @@
 
     function copyTSV() {
       const headers = ['Date', 'Vehicle', 'VIN', 'Price', 'Cost', 'Sell', 'Profit'];
-      const rows = state.vehicles.map(v => [formatDisplayDate(v.date), v.vehicle, v.vin, v.price.toFixed(2), v.cost.toFixed(2), v.sell.toFixed(2), getProfit(v).toFixed(2)]);
+      const rows = state.vehicles.map(v => [formatFullDate(v.date), v.vehicle, v.vin, v.price.toFixed(2), v.cost.toFixed(2), v.sell.toFixed(2), getProfit(v).toFixed(2)]);
       const tsv = [headers, ...rows].map(r => r.join('\t')).join('\n');
       copyText(tsv, 'Copied for Google Sheets');
     }
@@ -2233,6 +2498,17 @@
     document.getElementById('confirm-ok').addEventListener('click', () => { if (typeof confirmCallback === 'function') confirmCallback(); });
 
     document.getElementById('search-input').addEventListener('input', e => { state.search = e.target.value; renderInventory(); });
+    document.getElementById('btn-toggle-controls').addEventListener('click', () => {
+      state.controlsOpen = !state.controlsOpen;
+      renderInventory();
+    });
+    document.getElementById('btn-toggle-view').addEventListener('click', () => {
+      state.viewMode = state.viewMode === 'compact' ? 'cards' : 'compact';
+      saveViewMode(state.viewMode);
+      renderInventory();
+      showToast(state.viewMode === 'compact' ? 'Compact list view' : 'Card view');
+    });
+
     document.querySelectorAll('.seg-btn').forEach(btn => {
       btn.addEventListener('click', () => { state.filter = btn.dataset.filter; renderInventory(); });
     });
@@ -2241,14 +2517,26 @@
     document.getElementById('sort-by').addEventListener('change', e => { state.sortBy = e.target.value; renderInventory(); });
     document.getElementById('group-by').addEventListener('change', e => {
       state.groupBy = e.target.value;
+      state.collapsedGroups = {};
       saveGroupBy(state.groupBy);
       renderInventory();
     });
-    document.getElementById('btn-clear-filters').addEventListener('click', () => {
+
+    document.getElementById('btn-collapse-all').addEventListener('click', () => {
+      const groups = groupVehicles(getFilteredVehicles());
+      const anyOpen = groups.some(g => !state.collapsedGroups[g.key]);
+      groups.forEach(g => { state.collapsedGroups[g.key] = anyOpen; });
+      renderInventory();
+    });
+
+    function clearFilters() {
       state.filter = 'all'; state.monthFilter = 'all'; state.makeFilter = 'all'; state.search = '';
       document.getElementById('search-input').value = '';
       renderInventory();
-    });
+    }
+
+    document.getElementById('btn-clear-filters').addEventListener('click', clearFilters);
+    document.getElementById('btn-clear-filters-panel').addEventListener('click', clearFilters);
 
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     document.getElementById('theme-toggle-top').addEventListener('click', () => { state.dark = !state.dark; saveTheme(state.dark); applyTheme(); });

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cross-country-v2';
+const CACHE_NAME = 'cross-country-v3';
 const ASSETS = [
   './',
   './index.html',
