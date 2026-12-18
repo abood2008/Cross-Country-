@@ -672,17 +672,6 @@
       color: var(--text-tertiary);
     }
 
-    .stk-badge {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: var(--accent-bg);
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
     /* Empty State */
     .empty {
       padding: 24px 16px;
@@ -1105,29 +1094,6 @@
       padding: 9px 11px;
     }
 
-    /* Graded Year / Make / Model template */
-    .ymm-grid {
-      display: grid;
-      grid-template-columns: 78px 1fr 1.25fr;
-      gap: 7px;
-      background: var(--fill);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-    }
-    .ymm-grid .input {
-      background: var(--card);
-      font-size: 13px;
-      padding: 7px 8px;
-      border-radius: 8px;
-    }
-    .ymm-grid .field-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin: 0 0 3px 2px;
-    }
-
     /* Toast */
     .toast {
       position: fixed;
@@ -1209,7 +1175,7 @@
             <span class="search-icon">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             </span>
-            <input id="search-input" type="search" placeholder="Search car, stock #, VIN..." class="input search-input" />
+            <input id="search-input" type="search" placeholder="Search car, VIN, check #..." class="input search-input" />
           </div>
           <button id="btn-open-org" type="button" class="tool-btn tap" aria-label="Organize and filter">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
@@ -1436,18 +1402,21 @@
       </div>
       <form id="vehicle-form" class="form">
         <input type="hidden" id="field-id" />
-        <div>
-          <label for="field-date" class="field-label">Date</label>
-          <input id="field-date" type="date" required class="input" style="min-height:40px;" />
+        <div class="grid-2">
+          <div>
+            <label for="field-date" class="field-label">Date</label>
+            <input id="field-date" type="date" required class="input" />
+          </div>
+          <div>
+            <label for="field-vehicle" class="field-label">Vehicle</label>
+            <input id="field-vehicle" type="text" required placeholder="2018 Kia Optima" class="input" />
+          </div>
         </div>
         <div>
           <div class="field-label-row">
-            <div style="display:flex;align-items:center;gap:6px;">
-              <label for="field-vin" class="field-label">Full VIN</label>
-              <span id="modal-stock-badge" class="stk-badge mono hidden"></span>
-            </div>
+            <label for="field-vin" class="field-label">Full VIN (17 characters)</label>
             <div style="display:flex;align-items:center;gap:8px;">
-              <button id="btn-decode-vin" type="button" class="link-btn tap" style="font-size:11.5px;font-weight:700;color:var(--accent);">Decode VIN</button>
+              <button id="btn-decode-vin" type="button" class="link-btn tap" style="font-size:11px;font-weight:700;color:var(--accent);">Decode VIN</button>
               <span id="vin-char-count" class="vin-count tabular">0/17</span>
             </div>
           </div>
@@ -1461,38 +1430,20 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
           </div>
-          <p id="vin-decode-status" class="hidden" style="margin:4px 0 0;font-size:11.5px;color:var(--text-secondary);"></p>
+          <p id="vin-decode-status" class="hidden" style="margin:4px 0 0;font-size:11px;color:var(--text-secondary);"></p>
         </div>
-        <div>
-          <span class="field-label">Vehicle Details</span>
-          <div class="ymm-grid">
-            <div>
-              <label for="field-year" class="field-label">Year</label>
-              <input id="field-year" type="text" inputmode="numeric" maxlength="4" placeholder="2018" class="input tabular" />
-            </div>
-            <div>
-              <label for="field-make" class="field-label">Make</label>
-              <input id="field-make" type="text" placeholder="Kia" class="input" />
-            </div>
-            <div>
-              <label for="field-model" class="field-label">Model</label>
-              <input id="field-model" type="text" placeholder="Optima EX" class="input" />
-            </div>
-          </div>
-          <input id="field-vehicle" type="hidden" />
-        </div>
-        <div id="modal-price-grid" class="grid-2">
+        <div class="grid-2">
           <div>
             <label for="field-price" class="field-label">Price ($)</label>
             <input id="field-price" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" class="input tabular" />
           </div>
-          <div id="modal-sell-wrap">
+          <div>
             <label for="field-sell" class="field-label">Sell ($)</label>
             <input id="field-sell" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" class="input tabular" />
           </div>
         </div>
 
-        <div id="modal-costs-box" class="costs-box">
+        <div class="costs-box">
           <div class="costs-head">
             <div>
               <p style="margin:0;font-size:12.5px;font-weight:600;">Expenses / Added Costs</p>
@@ -1504,7 +1455,7 @@
           <p id="cost-items-empty" style="margin:0;font-size:11.5px;text-align:center;color:var(--text-tertiary);padding:3px 0;">Tap + Cost to log repairs, payment method, or check #.</p>
         </div>
 
-        <div id="modal-profit-box" class="profit-box">
+        <div class="profit-box">
           <div>
             <p style="margin:0;font-size:11.5px;font-weight:500;color:var(--text-secondary);">Profit</p>
             <p style="margin:0;font-size:10px;color:var(--text-tertiary);">Sell − Price − Cost</p>
@@ -1566,7 +1517,7 @@
     const STORAGE_KEY = 'cross_country_vehicles_v1';
     const THEME_KEY = 'cross_country_theme_v1';
     const GROUP_KEY = 'cross_country_group_v1';
-    const VIEW_KEY = 'cross_country_density_v3';
+    const VIEW_KEY = 'cross_country_density_v1';
 
     const PAYMENT_METHODS = ['', 'Cash', 'Check', 'Card', 'Zelle', 'Transfer', 'Other'];
     const DENSITIES = ['mini', 'list', 'cards'];
@@ -1674,11 +1625,6 @@
 
     function getProfit(v) { return v.sell - v.price - v.cost; }
 
-    function getStockNumber(vin) {
-      const clean = String(vin || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-      return clean ? clean.slice(-8) : '';
-    }
-
     function formatUSD(amount) {
       const n = Number.isFinite(amount) ? amount : 0;
       const abs = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1703,29 +1649,6 @@
       const p = iso.split('-');
       if (p.length !== 3) return iso;
       return parseInt(p[1], 10) + '/' + parseInt(p[2], 10) + '/' + parseInt(p[0], 10);
-    }
-
-    function splitVehicleName(name) {
-      const tokens = String(name || '').trim().split(/\s+/).filter(Boolean);
-      if (!tokens.length) return { year: '', make: '', model: '' };
-      if (/^(19|20)\d{2}$/.test(tokens[0])) {
-        return { year: tokens[0], make: tokens[1] || '', model: tokens.slice(2).join(' ') };
-      }
-      return { year: '', make: tokens[0], model: tokens.slice(1).join(' ') };
-    }
-
-    function getComposedVehicleName() {
-      const y = document.getElementById('field-year').value.trim();
-      const mk = document.getElementById('field-make').value.trim();
-      const md = document.getElementById('field-model').value.trim();
-      return [y, mk, md].filter(Boolean).join(' ');
-    }
-
-    function setYmmFields(year, make, model) {
-      document.getElementById('field-year').value = year || '';
-      document.getElementById('field-make').value = make || '';
-      document.getElementById('field-model').value = model || '';
-      document.getElementById('field-vehicle').value = [year, make, model].filter(Boolean).join(' ');
     }
 
     function getVehicleMake(name) {
@@ -1921,9 +1844,8 @@
       const isSold = v.sell > 0;
       const profitColor = profit > 0 ? 'var(--green)' : profit < 0 ? 'var(--red)' : 'var(--text)';
       const invested = v.price + v.cost;
-      const stk = getStockNumber(v.vin);
-      const vinChip = stk
-        ? `<button type="button" class="mr-vin-chip mono vin-copy-btn-inline" data-copy-vin="${escapeHtml(v.vin)}" title="Copy full VIN"><span class="mr-vin-text">#${escapeHtml(stk)}</span>${COPY_ICON_SVG}</button>`
+      const vinChip = v.vin
+        ? `<button type="button" class="mr-vin-chip mono vin-copy-btn-inline" data-copy-vin="${escapeHtml(v.vin)}" title="Copy VIN"><span class="mr-vin-text">${escapeHtml(v.vin)}</span>${COPY_ICON_SVG}</button>`
         : '';
 
       return `
@@ -1961,7 +1883,6 @@
             <div style="min-width:0;flex:1;">
               <p class="li-name">${escapeHtml(v.vehicle)}</p>
               <div class="li-vin-row">
-                ${getStockNumber(v.vin) ? `<span class="stk-badge mono">STK #${escapeHtml(getStockNumber(v.vin))}</span>` : ''}
                 <span class="mr-date tabular">${escapeHtml(formatFullDate(v.date))}</span>
                 <span class="li-vin mono">${v.vin ? escapeHtml(v.vin) : 'No VIN'}</span>
                 ${copyBtn}
@@ -1987,9 +1908,8 @@
         <div role="button" tabindex="0" data-edit-id="${escapeHtml(v.id)}" class="card vehicle-card ${isSold ? 'sold-card' : ''}">
           <div class="vc-top">
             <div style="min-width:0;flex:1;">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:6px;">
                 <span class="badge ${isSold ? 'badge-sold' : 'badge-stock'}">${isSold ? '✓ Sold' : 'In Stock'}</span>
-                ${getStockNumber(v.vin) ? `<span class="stk-badge mono">STK #${escapeHtml(getStockNumber(v.vin))}</span>` : ''}
                 <span class="mr-date tabular">${escapeHtml(formatFullDate(v.date))}</span>
               </div>
               <h3 class="vc-name">${escapeHtml(v.vehicle)}</h3>
@@ -2213,22 +2133,10 @@
     }
 
     function updateVinCounter() {
-      const val = document.getElementById('field-vin').value.trim();
-      const len = val.length;
+      const len = document.getElementById('field-vin').value.trim().length;
       const el = document.getElementById('vin-char-count');
       el.textContent = len === 17 ? '17/17 ✓' : len + '/17';
       el.classList.toggle('complete', len === 17);
-      const stk = getStockNumber(val);
-      const stkEl = document.getElementById('modal-stock-badge');
-      if (stkEl) {
-        if (stk) {
-          stkEl.textContent = 'STK #' + stk;
-          stkEl.classList.remove('hidden');
-        } else {
-          stkEl.textContent = '';
-          stkEl.classList.add('hidden');
-        }
-      }
     }
 
     function renderModalCosts() {
@@ -2304,22 +2212,16 @@
       const today = new Date();
       document.getElementById('field-date').value = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
       document.getElementById('field-vin').value = '';
-      setYmmFields('', '', '');
+      document.getElementById('field-vehicle').value = '';
       document.getElementById('field-price').value = '';
       document.getElementById('field-sell').value = '0';
       modalCosts = [];
       document.getElementById('modal-delete').classList.add('hidden');
-      document.getElementById('btn-scan-vin').classList.remove('hidden');
-      document.getElementById('btn-copy-modal-vin').classList.add('hidden');
-      document.getElementById('modal-sell-wrap').classList.add('hidden');
-      document.getElementById('modal-price-grid').style.gridTemplateColumns = '1fr';
-      document.getElementById('modal-costs-box').classList.add('hidden');
-      document.getElementById('modal-profit-box').classList.add('hidden');
       updateVinCounter();
       setDecodeStatus('');
       renderModalCosts();
       document.getElementById('vehicle-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('field-vin').focus(), 80);
+      setTimeout(() => document.getElementById('field-vehicle').focus(), 80);
     }
 
     function openEditModal(id) {
@@ -2329,18 +2231,11 @@
       document.getElementById('field-id').value = v.id;
       document.getElementById('field-date').value = v.date;
       document.getElementById('field-vin').value = v.vin;
-      const parts = splitVehicleName(v.vehicle);
-      setYmmFields(parts.year, parts.make, parts.model);
+      document.getElementById('field-vehicle').value = v.vehicle;
       document.getElementById('field-price').value = v.price.toFixed(2);
       document.getElementById('field-sell').value = v.sell.toFixed(2);
       modalCosts = (Array.isArray(v.costs) ? v.costs : []).map(c => ({ ...c }));
       document.getElementById('modal-delete').classList.remove('hidden');
-      document.getElementById('btn-scan-vin').classList.add('hidden');
-      document.getElementById('btn-copy-modal-vin').classList.remove('hidden');
-      document.getElementById('modal-sell-wrap').classList.remove('hidden');
-      document.getElementById('modal-price-grid').style.gridTemplateColumns = '';
-      document.getElementById('modal-costs-box').classList.remove('hidden');
-      document.getElementById('modal-profit-box').classList.remove('hidden');
       updateVinCounter();
       setDecodeStatus('');
       renderModalCosts();
@@ -2351,8 +2246,8 @@
 
     function handleSaveVehicle() {
       const id = document.getElementById('field-id').value.trim();
-      const name = getComposedVehicleName();
-      if (!name) { showToast('Enter year, make, or model'); document.getElementById('field-make').focus(); return; }
+      const name = document.getElementById('field-vehicle').value.trim();
+      if (!name) { showToast('Enter a vehicle name'); document.getElementById('field-vehicle').focus(); return; }
       const cleanedCosts = modalCosts.map((c, i) => sanitizeCostItem(c, i)).filter(c => c.label || c.amount > 0 || c.paymentMethod || c.checkNumber);
       const entry = sanitizeVehicle({
         id: id || 'cc-' + Date.now(),
@@ -2391,14 +2286,14 @@
     }
 
     function exportCSV() {
-      const headers = ['Date', 'Vehicle', 'Stock #', 'VIN', 'Price', 'Cost', 'Sell', 'Profit', 'Cost Breakdown'];
+      const headers = ['Date', 'Vehicle', 'VIN', 'Price', 'Cost', 'Sell', 'Profit', 'Cost Breakdown'];
       const rows = state.vehicles.map(v => [
-        formatFullDate(v.date), v.vehicle, getStockNumber(v.vin), v.vin,
+        formatFullDate(v.date), v.vehicle, v.vin,
         v.price.toFixed(2), v.cost.toFixed(2), v.sell.toFixed(2), getProfit(v).toFixed(2),
         (v.costs || []).map(formatCostForCsv).join(' | ')
       ]);
       const t = computeTotals(state.vehicles);
-      rows.push(['', '', '', 'Total', t.price.toFixed(2), t.cost.toFixed(2), t.sell.toFixed(2), t.profit.toFixed(2), '']);
+      rows.push(['', '', 'Total', t.price.toFixed(2), t.cost.toFixed(2), t.sell.toFixed(2), t.profit.toFixed(2), '']);
       const csv = [headers, ...rows].map(r => r.map(csvEscape).join(',')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -2410,8 +2305,8 @@
     }
 
     function copyTSV() {
-      const headers = ['Date', 'Vehicle', 'Stock #', 'VIN', 'Price', 'Cost', 'Sell', 'Profit'];
-      const rows = state.vehicles.map(v => [formatFullDate(v.date), v.vehicle, getStockNumber(v.vin), v.vin, v.price.toFixed(2), v.cost.toFixed(2), v.sell.toFixed(2), getProfit(v).toFixed(2)]);
+      const headers = ['Date', 'Vehicle', 'VIN', 'Price', 'Cost', 'Sell', 'Profit'];
+      const rows = state.vehicles.map(v => [formatFullDate(v.date), v.vehicle, v.vin, v.price.toFixed(2), v.cost.toFixed(2), v.sell.toFixed(2), getProfit(v).toFixed(2)]);
       copyText([headers, ...rows].map(r => r.join('\t')).join('\n'), 'Copied for Google Sheets');
     }
 
@@ -2455,21 +2350,14 @@
         const lines = String(e.target.result || '').split(/\r?\n/).filter(l => l.trim().length > 0);
         if (lines.length < 2) { showToast('CSV appears empty'); return; }
         const imported = [];
-        const headerCols = parseCSVLine(lines[0]).map(c => c.trim().toLowerCase());
-        const hasStockCol = headerCols.includes('stock #') || headerCols.includes('stock');
-        const vinIdx = hasStockCol ? 3 : 2;
-        const priceIdx = hasStockCol ? 4 : 3;
-        const costIdx = hasStockCol ? 5 : 4;
-        const sellIdx = hasStockCol ? 6 : 5;
-        const breakdownIdx = hasStockCol ? 8 : 7;
         for (let i = 1; i < lines.length; i++) {
           const cols = parseCSVLine(lines[i]);
-          const name = (cols[1] || '').trim(), vin = (cols[vinIdx] || '').trim();
+          const name = (cols[1] || '').trim(), vin = (cols[2] || '').trim();
           if (!name || vin.toLowerCase() === 'total' || name.toLowerCase() === 'total') continue;
           imported.push(sanitizeVehicle({
             id: 'cc-imp-' + Date.now() + '-' + i,
             date: normalizeDate(cols[0]), vehicle: name, vin,
-            price: cols[priceIdx], cost: cols[costIdx], costs: parseCostBreakdown(cols[breakdownIdx] || ''), sell: cols[sellIdx]
+            price: cols[3], cost: cols[4], costs: parseCostBreakdown(cols[7] || ''), sell: cols[5]
           }));
         }
         if (!imported.length) { showToast('No rows found'); return; }
@@ -2551,13 +2439,12 @@
         return;
       }
       if (decodeInFlight) return;
-      if (!forceOverwrite && getComposedVehicleName()) return;
+      if (!forceOverwrite && vehicleInput.value.trim()) return;
 
       const offlineYear = decodeVinYearOffline(vin);
       if (!navigator.onLine) {
-        if (offlineYear && !document.getElementById('field-year').value.trim()) {
-          document.getElementById('field-year').value = offlineYear;
-          vehicleInput.value = getComposedVehicleName();
+        if (offlineYear && !vehicleInput.value.trim()) {
+          vehicleInput.value = offlineYear + ' ';
         }
         setDecodeStatus(offlineYear ? 'Offline · Decoded year: ' + offlineYear : 'Offline · Connect once to decode full model.', '--amber');
         if (forceOverwrite) showToast(offlineYear ? 'Offline · Year ' + offlineYear : 'Offline');
@@ -2579,10 +2466,9 @@
         const model = smartTitleCase(r.Model || '');
         const trimRaw = String(r.Trim || '').trim();
         const trim = trimRaw && !model.toLowerCase().includes(trimRaw.toLowerCase()) ? smartTitleCase(trimRaw) : '';
-        const modelWithTrim = [model, trim].filter(Boolean).join(' ');
-        const built = [year, make, modelWithTrim].filter(Boolean).join(' ');
+        const built = [year, make, model, trim].filter(Boolean).join(' ');
         if (built) {
-          setYmmFields(year, make, modelWithTrim);
+          vehicleInput.value = built;
           const extra = [r.BodyClass, r.EngineCylinders ? r.EngineCylinders + '-cyl' : '', r.FuelTypePrimary].filter(Boolean).join(' · ');
           setDecodeStatus('Decoded: ' + built + (extra ? ' (' + extra + ')' : ''), '--green');
           showToast('Decoded: ' + built);
@@ -2590,9 +2476,8 @@
           setDecodeStatus('No vehicle details returned for this VIN.', '--amber');
         }
       } catch (e) {
-        if (offlineYear && (!document.getElementById('field-year').value.trim() || forceOverwrite)) {
-          if (!document.getElementById('field-year').value.trim()) document.getElementById('field-year').value = offlineYear;
-          vehicleInput.value = getComposedVehicleName();
+        if (offlineYear && (!vehicleInput.value.trim() || forceOverwrite)) {
+          if (!vehicleInput.value.trim()) vehicleInput.value = offlineYear + ' ';
           setDecodeStatus('Offline/unavailable · Year: ' + offlineYear, '--amber');
         } else {
           setDecodeStatus('Could not decode online right now.', '--amber');
@@ -2772,7 +2657,7 @@
     document.getElementById('field-vin').addEventListener('input', () => {
       updateVinCounter();
       const len = document.getElementById('field-vin').value.trim().length;
-      if (len === 17 && !getComposedVehicleName()) {
+      if (len === 17 && !document.getElementById('field-vehicle').value.trim()) {
         decodeVin(false);
       }
     });
