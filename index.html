@@ -1415,10 +1415,7 @@
         <div>
           <div class="field-label-row">
             <label for="field-vin" class="field-label">Full VIN (17 characters)</label>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <button id="btn-decode-vin" type="button" class="link-btn tap" style="font-size:11px;font-weight:700;color:var(--accent);">Decode VIN</button>
-              <span id="vin-char-count" class="vin-count tabular">0/17</span>
-            </div>
+            <span id="vin-char-count" class="vin-count tabular">0/17</span>
           </div>
           <div class="vin-input-group">
             <input id="field-vin" type="text" maxlength="17" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 5XXGT4L30JG183971" class="input mono" style="text-transform:uppercase;" />
@@ -1430,7 +1427,6 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
           </div>
-          <p id="vin-decode-status" class="hidden" style="margin:4px 0 0;font-size:11px;color:var(--text-secondary);"></p>
         </div>
         <div class="grid-2">
           <div>
@@ -2218,7 +2214,6 @@
       modalCosts = [];
       document.getElementById('modal-delete').classList.add('hidden');
       updateVinCounter();
-      setDecodeStatus('');
       renderModalCosts();
       document.getElementById('vehicle-modal').classList.remove('hidden');
       setTimeout(() => document.getElementById('field-vehicle').focus(), 80);
@@ -2237,7 +2232,6 @@
       modalCosts = (Array.isArray(v.costs) ? v.costs : []).map(c => ({ ...c }));
       document.getElementById('modal-delete').classList.remove('hidden');
       updateVinCounter();
-      setDecodeStatus('');
       renderModalCosts();
       document.getElementById('vehicle-modal').classList.remove('hidden');
     }
@@ -2384,109 +2378,6 @@
       updateOfflineChip('Local File', false);
     }
 
-    // VIN Decoder: NHTSA vPIC API (online, free) + local Model Year fallback (offline)
-    const VIN_YEAR_MAP = {
-      A: 1980, B: 1981, C: 1982, D: 1983, E: 1984, F: 1985, G: 1986, H: 1987,
-      J: 1988, K: 1989, L: 1990, M: 1991, N: 1992, P: 1993, R: 1994, S: 1995,
-      T: 1996, V: 1997, W: 1998, X: 1999, Y: 2000,
-      '1': 2001, '2': 2002, '3': 2003, '4': 2004, '5': 2005, '6': 2006, '7': 2007, '8': 2008, '9': 2009
-    };
-
-    function decodeVinYearOffline(vin) {
-      if (!vin || vin.length < 10) return '';
-      const ch7 = vin[6];
-      const ch10 = vin[9];
-      const base = VIN_YEAR_MAP[ch10];
-      if (!base) return '';
-      // If 7th character is a letter (standard NHTSA rule), shift +30 years (2010–2039)
-      if (/[A-Z]/.test(ch7) && base <= 2009) return String(base + 30);
-      // If 10th is A–Y (1980–2000) and 7th is numeric, keep 1980–2000; otherwise modern A=2010
-      return String(base);
-    }
-
-    function smartTitleCase(str) {
-      const keepUpper = new Set(['BMW', 'GMC', 'RAM', 'VW', 'MINI', 'SUV', 'GT', 'EX', 'LX', 'EX-L', 'SE', 'LE', 'XLE', 'XSE', 'SR', 'SR5', 'LT', 'LS', 'LTZ', 'SS', 'RS', 'ST', 'SV', 'SL', 'SXT', 'RT', 'R/T', 'AWD', 'FWD', 'RWD', '4WD', 'EV', 'HEV', 'PHEV', 'SI', 'TRD']);
-      return String(str || '').trim().split(/\s+/).filter(Boolean).map(word => {
-        const up = word.toUpperCase();
-        if (keepUpper.has(up)) return up;
-        if (word.includes('-')) return word.split('-').map(p => keepUpper.has(p.toUpperCase()) ? p.toUpperCase() : p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join('-');
-        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-      }).join(' ');
-    }
-
-    function setDecodeStatus(msg, colorVar) {
-      const el = document.getElementById('vin-decode-status');
-      if (!el) return;
-      if (!msg) { el.classList.add('hidden'); el.textContent = ''; return; }
-      el.textContent = msg;
-      el.style.color = colorVar ? `var(${colorVar})` : 'var(--text-secondary)';
-      el.classList.remove('hidden');
-    }
-
-    let decodeInFlight = false;
-    async function decodeVin(forceOverwrite) {
-      const vinInput = document.getElementById('field-vin');
-      const vehicleInput = document.getElementById('field-vehicle');
-      const vin = cleanScannedVin(vinInput.value);
-      vinInput.value = vin;
-      updateVinCounter();
-
-      if (vin.length !== 17) {
-        if (forceOverwrite) {
-          setDecodeStatus('Enter a full 17-character VIN to decode.', '--amber');
-          showToast('Need 17-character VIN');
-        }
-        return;
-      }
-      if (decodeInFlight) return;
-      if (!forceOverwrite && vehicleInput.value.trim()) return;
-
-      const offlineYear = decodeVinYearOffline(vin);
-      if (!navigator.onLine) {
-        if (offlineYear && !vehicleInput.value.trim()) {
-          vehicleInput.value = offlineYear + ' ';
-        }
-        setDecodeStatus(offlineYear ? 'Offline · Decoded year: ' + offlineYear : 'Offline · Connect once to decode full model.', '--amber');
-        if (forceOverwrite) showToast(offlineYear ? 'Offline · Year ' + offlineYear : 'Offline');
-        return;
-      }
-
-      decodeInFlight = true;
-      setDecodeStatus('Decoding VIN…', '--accent');
-      try {
-        const res = await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/' + encodeURIComponent(vin) + '?format=json');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        const r = data && data.Results && data.Results[0];
-        if (!r || (!r.Make && !r.Model && !r.ModelYear)) {
-          throw new Error('No match');
-        }
-        const year = String(r.ModelYear || offlineYear || '').trim();
-        const make = smartTitleCase(r.Make || '');
-        const model = smartTitleCase(r.Model || '');
-        const trimRaw = String(r.Trim || '').trim();
-        const trim = trimRaw && !model.toLowerCase().includes(trimRaw.toLowerCase()) ? smartTitleCase(trimRaw) : '';
-        const built = [year, make, model, trim].filter(Boolean).join(' ');
-        if (built) {
-          vehicleInput.value = built;
-          const extra = [r.BodyClass, r.EngineCylinders ? r.EngineCylinders + '-cyl' : '', r.FuelTypePrimary].filter(Boolean).join(' · ');
-          setDecodeStatus('Decoded: ' + built + (extra ? ' (' + extra + ')' : ''), '--green');
-          showToast('Decoded: ' + built);
-        } else {
-          setDecodeStatus('No vehicle details returned for this VIN.', '--amber');
-        }
-      } catch (e) {
-        if (offlineYear && (!vehicleInput.value.trim() || forceOverwrite)) {
-          if (!vehicleInput.value.trim()) vehicleInput.value = offlineYear + ' ';
-          setDecodeStatus('Offline/unavailable · Year: ' + offlineYear, '--amber');
-        } else {
-          setDecodeStatus('Could not decode online right now.', '--amber');
-        }
-      } finally {
-        decodeInFlight = false;
-      }
-    }
-
     // VIN Scanner (100% offline: BarcodeDetector + Photo + iOS Live Text helper)
     let scannerStream = null;
     let scannerRaf = null;
@@ -2513,9 +2404,6 @@
       updateVinCounter();
       closeVinScanner();
       showToast(cleaned.length === 17 ? 'VIN scanned (17/17)' : 'VIN captured (' + cleaned.length + ' chars)');
-      if (cleaned.length === 17) {
-        decodeVin(false);
-      }
       return true;
     }
 
@@ -2654,14 +2542,7 @@
       });
     });
 
-    document.getElementById('field-vin').addEventListener('input', () => {
-      updateVinCounter();
-      const len = document.getElementById('field-vin').value.trim().length;
-      if (len === 17 && !document.getElementById('field-vehicle').value.trim()) {
-        decodeVin(false);
-      }
-    });
-    document.getElementById('btn-decode-vin').addEventListener('click', () => decodeVin(true));
+    document.getElementById('field-vin').addEventListener('input', updateVinCounter);
     document.getElementById('btn-scan-vin').addEventListener('click', openVinScanner);
     document.getElementById('scanner-close').addEventListener('click', closeVinScanner);
     document.getElementById('scanner-backdrop').addEventListener('click', closeVinScanner);
