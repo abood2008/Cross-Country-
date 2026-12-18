@@ -128,7 +128,7 @@
 
     .header-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 18.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
       white-space: nowrap;
@@ -180,7 +180,7 @@
     .kt-cell { min-width: 0; }
     .kt-label {
       display: block;
-      font-size: 8.5px;
+      font-size: 9.5px;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -188,7 +188,7 @@
     }
     .kt-val {
       display: block;
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 700;
       letter-spacing: -0.01em;
       white-space: nowrap;
@@ -258,7 +258,7 @@
     .search-input {
       height: 32px;
       padding: 0 10px 0 29px;
-      font-size: 13px;
+      font-size: 14.5px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 9px;
@@ -272,7 +272,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text-secondary);
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -472,7 +472,7 @@
     .mr-info { min-width: 0; flex: 1; }
     .mr-name {
       margin: 0;
-      font-size: 13px;
+      font-size: 14.5px;
       font-weight: 600;
       letter-spacing: -0.01em;
       white-space: nowrap;
@@ -490,7 +490,7 @@
     }
 
     .mr-date {
-      font-size: 10px;
+      font-size: 11.5px;
       color: var(--text-tertiary);
       flex-shrink: 0;
     }
@@ -499,7 +499,7 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      font-size: 9.5px;
+      font-size: 11px;
       color: var(--text-secondary);
       background: var(--fill);
       border-radius: 4px;
@@ -527,13 +527,13 @@
 
     .mr-profit {
       margin: 0;
-      font-size: 13px;
+      font-size: 14.5px;
       font-weight: 700;
     }
 
     .mr-cost-sub {
       margin: 1px 0 0;
-      font-size: 9.5px;
+      font-size: 11px;
       color: var(--text-tertiary);
     }
 
@@ -738,8 +738,8 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .row-title { margin: 0; font-size: 13.5px; font-weight: 500; }
-    .row-sub { margin: 1px 0 0; font-size: 10.5px; color: var(--text-secondary); }
+    .row-title { margin: 0; font-size: 15px; font-weight: 500; }
+    .row-sub { margin: 1px 0 0; font-size: 12px; color: var(--text-secondary); }
 
     /* Switch */
     .switch {
@@ -790,7 +790,7 @@
       align-items: center;
       gap: 2px;
       padding: 2px 0;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 500;
       color: var(--text-tertiary);
     }
@@ -891,7 +891,7 @@
 
     .field-label {
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-secondary);
       margin-bottom: 3px;
@@ -1232,7 +1232,7 @@
     .status-seg-btn {
       padding: 7px 6px;
       border-radius: 9px;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--text-secondary);
       text-align: center;
@@ -1279,6 +1279,137 @@
       color: var(--green);
     }
     .status-chip.pending { background: var(--amber-bg); color: var(--amber); }
+
+    /* Organized Expenses Ledger (v12 restored + slightly larger text) */
+    .costs-count-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .cost-ledger {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .cost-entry {
+      border-bottom: 1px solid var(--border);
+    }
+    .cost-entry:last-child { border-bottom: none; }
+    .cost-summary-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .cost-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+    .cost-idx {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .cost-sum-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cost-sum-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+    .cost-pay-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--text-secondary);
+    }
+    .cost-sum-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .cost-sum-amt {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .cost-edit-drawer {
+      background: var(--fill);
+      border-top: 1px solid var(--border);
+      padding: 10px 11px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cost-edit-drawer .input,
+    .cost-edit-drawer .select {
+      background: var(--card);
+      font-size: 13.5px;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    .cost-edit-drawer .select { padding-right: 24px; }
+    .cost-micro-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin: 0 0 2px 2px;
+    }
+    .cost-drawer-grid {
+      display: grid;
+      grid-template-columns: 1fr 98px;
+      gap: 7px;
+    }
+    .cost-drawer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2px;
+    }
+    .cost-btn-del {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--red);
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--red-bg);
+    }
+    .cost-btn-done {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 7px;
+      background: var(--accent-bg);
+    }
   </style>
 </head>
 <body>
@@ -1617,10 +1748,10 @@
           <div class="costs-head">
             <div>
               <div style="display:flex;align-items:center;gap:6px;">
-                <p style="margin:0;font-size:12.5px;font-weight:600;">Expenses</p>
+                <p style="margin:0;font-size:14px;font-weight:600;">Expenses</p>
                 <span id="modal-costs-count" class="costs-count-pill tabular">0</span>
               </div>
-              <p style="margin:1px 0 0;font-size:11px;color:var(--text-secondary);" class="tabular">Total: <strong id="modal-costs-total">$0.00</strong></p>
+              <p style="margin:1px 0 0;font-size:12.5px;color:var(--text-secondary);" class="tabular">Total: <strong id="modal-costs-total">$0.00</strong></p>
             </div>
             <button id="btn-add-cost-item" type="button" class="btn-small-add tap">+ Cost</button>
           </div>
