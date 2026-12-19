@@ -2290,6 +2290,38 @@
       box-shadow: var(--shadow-soft, 0 2px 12px rgba(15,23,42,0.045));
     }
 
+  
+    /* === Sleek Expenses Ledger: Category Badges, Colored Payment Pills & Swipe-to-Delete === */
+    .exp-cat-badge {
+      width: 26px; height: 26px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 12px; font-weight: 700;
+    }
+    .cost-pay-pill.pay-zelle { background: rgba(139, 92, 246, 0.14) !important; color: #7C3AED !important; }
+    html.dark .cost-pay-pill.pay-zelle { background: rgba(167, 139, 250, 0.2) !important; color: #C4B5FD !important; }
+    .cost-pay-pill.pay-card { background: rgba(59, 130, 246, 0.14) !important; color: #1D4ED8 !important; }
+    html.dark .cost-pay-pill.pay-card { background: rgba(96, 165, 250, 0.2) !important; color: #93C5FD !important; }
+    .cost-pay-pill.pay-cash { background: rgba(16, 185, 129, 0.14) !important; color: #047857 !important; }
+    html.dark .cost-pay-pill.pay-cash { background: rgba(52, 211, 153, 0.2) !important; color: #6EE7B7 !important; }
+    .cost-pay-pill.pay-check { background: rgba(245, 158, 11, 0.16) !important; color: #B45309 !important; }
+    html.dark .cost-pay-pill.pay-check { background: rgba(251, 191, 36, 0.22) !important; color: #FCD34D !important; }
+    .cost-note-inline { font-size: 12px; color: var(--text-secondary); font-weight: 400; margin-right: 4px; }
+    .cost-swipe-wrap { position: relative; overflow: hidden; touch-action: pan-y; }
+    .cost-swipe-del-bg {
+      position: absolute; top: 0; right: 0; bottom: 0; width: 78px;
+      background: #DC2626; color: #fff; border: 0;
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      cursor: pointer; z-index: 1;
+    }
+    .cost-swipe-fg {
+      position: relative; z-index: 2; background: var(--card, #fff);
+      transform: translateX(0px);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cost-swipe-wrap.swiping .cost-swipe-fg { transition: none; }
+    .cost-swipe-wrap.open .cost-swipe-fg { transform: translateX(-78px); }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2764,6 +2796,7 @@
               <optgroup label="Transport &amp; Prep">
                 <option value="Tow">Tow</option>
                 <option value="Transportation">Transportation</option>
+                <option value="Gas">Gas</option>
                 <option value="Detail">Detail</option>
                 <option value="Inspection">Inspection</option>
               </optgroup>
@@ -3742,7 +3775,7 @@
         listEl.classList.add('cost-ledger');
         listEl.innerHTML = modalCosts.map((item, idx) => {
           const isOpen = expandedCostIdx === idx;
-          const EXP_CATS = ['', 'Tow', 'Transportation', 'Detail', 'Oil Change', 'Tires', 'Inspection', 'Engine / Repair', 'Body / Paint', 'Auction Fee', 'Parts', 'Title / Tag', 'Other'];
+          const EXP_CATS = ['', 'Tow', 'Transportation', 'Gas', 'Detail', 'Oil Change', 'Tires', 'Inspection', 'Engine / Repair', 'Body / Paint', 'Auction Fee', 'Parts', 'Title / Tag', 'Other'];
           const rawLbl = String(item.label || '');
           let curCat = item.category || '';
           let curDesc = rawLbl;
@@ -3765,17 +3798,48 @@
           const opts = PAYMENT_METHODS.map(m =>
             `<option value="${escapeHtml(m)}" ${item.paymentMethod === m ? 'selected' : ''}>${m || 'None'}</option>`
           ).join('');
-          const title = item.label ? escapeHtml(item.label) : 'Untitled expense';
+          const catStyles = {
+            'Tow': ['rgba(59,130,246,0.14)', '#2563EB', 'T'],
+            'Transportation': ['rgba(14,165,233,0.14)', '#0284C7', '🚚'],
+            'Gas': ['rgba(245,158,11,0.16)', '#D97706', '⛽'],
+            'Detail': ['rgba(236,72,153,0.14)', '#DB2777', '✦'],
+            'Oil Change': ['rgba(20,184,166,0.14)', '#0D9488', 'O'],
+            'Tires': ['rgba(100,116,139,0.16)', '#475569', '◎'],
+            'Inspection': ['rgba(16,185,129,0.14)', '#059669', '✓'],
+            'Engine / Repair': ['rgba(249,115,22,0.15)', '#EA580C', '⚙'],
+            'Body / Paint': ['rgba(168,85,247,0.14)', '#9333EA', 'B'],
+            'Auction Fee': ['rgba(99,102,241,0.14)', '#4F46E5', '$'],
+            'Parts': ['rgba(234,88,12,0.14)', '#C2410C', 'P'],
+            'Title / Tag': ['rgba(14,165,233,0.14)', '#0369A1', '▤'],
+            'Other': ['rgba(148,163,184,0.16)', '#64748B', '•']
+          };
+          const cs = catStyles[curCat] || ['rgba(148,163,184,0.16)', '#64748B', String(idx + 1)];
+          const payCls = (m) => {
+            const lm = String(m || '').toLowerCase();
+            if (lm.includes('zelle')) return 'pay-zelle';
+            if (lm.includes('card') || lm.includes('credit') || lm.includes('debit')) return 'pay-card';
+            if (lm.includes('cash')) return 'pay-cash';
+            if (lm.includes('check')) return 'pay-check';
+            return '';
+          };
+          const title = curCat ? escapeHtml(curCat) : (item.label ? escapeHtml(item.label) : 'Untitled expense');
           const metaPills = [];
-          if (item.paymentMethod) metaPills.push(`<span class="cost-pay-pill">${escapeHtml(item.paymentMethod)}</span>`);
+          if (curCat && curDesc) metaPills.push(`<span class="cost-note-inline">${escapeHtml(curDesc)}</span>`);
+          if (item.paymentMethod) metaPills.push(`<span class="cost-pay-pill ${payCls(item.paymentMethod)}">${escapeHtml(item.paymentMethod)}</span>`);
           if (item.checkNumber) metaPills.push(`<span class="cost-pay-pill mono">#${escapeHtml(item.checkNumber)}</span>`);
           const chevron = `<svg class="chevron" style="transform:${isOpen ? 'rotate(0deg)' : 'rotate(-90deg)'};" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>`;
 
           return `
             <div class="cost-entry">
+              <div class="cost-swipe-wrap" data-cost-swipe="${idx}">
+                <button type="button" class="cost-swipe-del-bg" data-swipe-del-cost="${idx}" aria-label="Delete expense">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                  <span>Delete</span>
+                </button>
+                <div class="cost-swipe-fg">
               <div role="button" tabindex="0" data-toggle-cost="${idx}" class="cost-summary-row tap">
                 <div class="cost-summary-left">
-                  <span class="cost-idx tabular">${idx + 1}</span>
+                  <span class="exp-cat-badge" style="background:${cs[0]};color:${cs[1]};">${cs[2]}</span>
                   <div style="min-width:0;flex:1;">
                     <p class="cost-sum-title" data-sum-title="${idx}">${title}</p>
                     ${metaPills.length ? `<div class="cost-sum-meta" data-sum-meta="${idx}">${metaPills.join('')}</div>` : `<div class="cost-sum-meta hidden" data-sum-meta="${idx}"></div>`}
@@ -3784,6 +3848,8 @@
                 <div class="cost-sum-right">
                   <span class="cost-sum-amt tabular" data-sum-amt="${idx}">${formatUSD(item.amount)}</span>
                   ${chevron}
+                </div>
+              </div>
                 </div>
               </div>
               ${isOpen ? `
@@ -6274,6 +6340,75 @@
           e.stopPropagation();
           e.preventDefault();
           openRow.classList.remove('open');
+        }
+      }, true);
+    })();
+
+  
+    // === Swipe-to-Delete on Expense Rows (inside Edit Vehicle modal) ===
+    (function(){
+      let sx = 0, sy = 0, row = null, drag = false, horiz = false, cur = 0;
+      const MAX = 78;
+      function closeAllCostSwipes(except) {
+        document.querySelectorAll('.cost-swipe-wrap.open').forEach(r => {
+          if (r !== except) {
+            r.classList.remove('open');
+            const fg = r.querySelector('.cost-swipe-fg');
+            if (fg) fg.style.transform = '';
+          }
+        });
+      }
+      document.addEventListener('touchstart', e => {
+        const w = e.target.closest('.cost-swipe-wrap');
+        if (!w) { closeAllCostSwipes(null); return; }
+        if (e.target.closest('.cost-swipe-del-bg')) return;
+        closeAllCostSwipes(w);
+        const t = e.touches[0];
+        sx = t.clientX; sy = t.clientY; row = w; drag = true; horiz = false;
+        cur = w.classList.contains('open') ? -MAX : 0;
+      }, { passive: true });
+      document.addEventListener('touchmove', e => {
+        if (!drag || !row) return;
+        const t = e.touches[0];
+        const dx = t.clientX - sx, dy = t.clientY - sy;
+        if (!horiz) {
+          if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { drag = false; row = null; return; }
+          if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { horiz = true; row.classList.add('swiping'); }
+        }
+        if (!horiz) return;
+        const fg = row.querySelector('.cost-swipe-fg');
+        if (fg) fg.style.transform = `translateX(${Math.max(-MAX, Math.min(0, cur + dx))}px)`;
+      }, { passive: true });
+      document.addEventListener('touchend', () => {
+        if (!row) return;
+        const r = row; row = null; drag = false; r.classList.remove('swiping');
+        const fg = r.querySelector('.cost-swipe-fg');
+        if (horiz && fg) {
+          const m = /translateX\((-?[\d.]+)px\)/.exec(fg.style.transform || '');
+          const tx = m ? parseFloat(m[1]) : 0;
+          fg.style.transform = '';
+          r.classList.toggle('open', tx < -32);
+        }
+      }, { passive: true });
+      document.addEventListener('click', e => {
+        const del = e.target.closest('[data-swipe-del-cost]');
+        if (!del) return;
+        e.stopPropagation();
+        const idx = parseInt(del.dataset.swipeDelCost, 10);
+        if (isNaN(idx) || !modalCosts[idx]) return;
+        const backup = { ...modalCosts[idx] };
+        modalCosts.splice(idx, 1);
+        expandedCostIdx = -1;
+        renderModalCosts();
+        if (typeof updateModalProfitPreview === 'function') updateModalProfitPreview();
+        if (typeof showUndoToast === 'function') {
+          showUndoToast('Expense removed', () => {
+            modalCosts.splice(Math.min(idx, modalCosts.length), 0, backup);
+            renderModalCosts();
+            if (typeof updateModalProfitPreview === 'function') updateModalProfitPreview();
+          });
+        } else {
+          showToast('Expense removed');
         }
       }, true);
     })();
