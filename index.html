@@ -2196,6 +2196,45 @@
     .recall-dd[open] .recall-dd-hint { color: var(--accent); }
     .recall-dd-body { padding-top: 4px; }
 
+  
+    /* === Sleek Cross Country Automotive Emblem Logo === */
+    .cc-logo {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 9px !important;
+      cursor: pointer;
+      user-select: none;
+    }
+    .cc-crest-svg {
+      width: 30px !important;
+      height: 30px !important;
+      flex-shrink: 0 !important;
+      filter: drop-shadow(0 2px 6px rgba(37, 99, 235, 0.25));
+    }
+    html.dark .cc-crest-svg {
+      filter: drop-shadow(0 2px 10px rgba(96, 165, 250, 0.38));
+    }
+    .cc-word-wrap {
+      display: inline-flex !important;
+      flex-direction: column !important;
+      line-height: 1.02 !important;
+      gap: 1px !important;
+    }
+    .cc-logo-word {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+      font-size: 16.5px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.14em !important;
+      color: var(--text) !important;
+    }
+    .cc-logo-sub {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+      font-size: 9.5px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.24em !important;
+      color: var(--accent) !important;
+    }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2208,7 +2247,7 @@
       <div class="header-top">
         <div class="brand">
           <span class="brand-dot"></span>
-          <h1 id="header-title" class="header-title"><span class="cc-logo" id="cc-brand-tap" role="button" tabindex="0" aria-label="Cross Country"><svg class="cc-crest-svg" viewBox="0 0 36 32" fill="none" aria-hidden="true"><defs><linearGradient id="ccGrad" x1="2" y1="2" x2="34" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1E40AF"/></linearGradient></defs><rect x="1.5" y="1.5" width="33" height="29" rx="9" fill="url(#ccGrad)" opacity="0.14"/><path d="M8 21 L16 11 L20 15.5 L28 11" stroke="url(#ccGrad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 10.5 L28.5 11 L26.5 16" stroke="url(#ccGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 24.5 H28" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/></svg><span class="cc-word-wrap"><span class="cc-logo-word">CROSS</span><span class="cc-logo-sub">COUNTRY</span></span></span></h1>
+          <h1 id="header-title" class="header-title"><span class="cc-logo" id="cc-brand-tap" role="button" tabindex="0" aria-label="Cross Country"><svg class="cc-crest-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="ccRing" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1E3A8A"/></linearGradient><linearGradient id="ccWing" x1="8" y1="24" x2="28" y2="12" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient></defs><circle cx="18" cy="18" r="15.5" stroke="url(#ccRing)" stroke-width="2.2" fill="url(#ccRing)" fill-opacity="0.09"/><path d="M18 4.5 L20 11 H16 L18 4.5Z" fill="url(#ccRing)" opacity="0.85"/><path d="M8.5 23.5 C12.5 14, 19.5 12, 27.5 14.5 C21.5 15.8, 16.5 18.8, 13 24.5 Z" fill="url(#ccWing)"/><path d="M11 26.2 C16 21, 22 19.2, 28 20.5" stroke="url(#ccRing)" stroke-width="2" stroke-linecap="round" opacity="0.8"/></svg><span class="cc-word-wrap"><span class="cc-logo-word">CROSS</span><span class="cc-logo-sub">COUNTRY</span></span></span></h1>
         </div>
         <div class="header-actions">
           <button id="btn-toggle-ticker" type="button" aria-label="Hide or show summary bar" title="Hide / Show Totals" class="icon-btn tap"><svg id="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg id="icon-eye-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
@@ -3573,6 +3612,7 @@
       if (state.tab === 'totals') renderTotals();
     }
 
+    const CC_BRAND_LOGO_HTML = `<span class="cc-logo" id="cc-brand-tap" role="button" tabindex="0" aria-label="Cross Country"><svg class="cc-crest-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="ccRing" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1E3A8A"/></linearGradient><linearGradient id="ccWing" x1="8" y1="24" x2="28" y2="12" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient></defs><circle cx="18" cy="18" r="15.5" stroke="url(#ccRing)" stroke-width="2.2" fill="url(#ccRing)" fill-opacity="0.09"/><path d="M18 4.5 L20 11 H16 L18 4.5Z" fill="url(#ccRing)" opacity="0.85"/><path d="M8.5 23.5 C12.5 14, 19.5 12, 27.5 14.5 C21.5 15.8, 16.5 18.8, 13 24.5 Z" fill="url(#ccWing)"/><path d="M11 26.2 C16 21, 22 19.2, 28 20.5" stroke="url(#ccRing)" stroke-width="2" stroke-linecap="round" opacity="0.8"/></svg><span class="cc-word-wrap"><span class="cc-logo-word">CROSS</span><span class="cc-logo-sub">COUNTRY</span></span></span>`;
     function switchTab(tab) {
       state.tab = tab;
       document.getElementById('tab-inventory').classList.toggle('hidden', tab !== 'inventory');
@@ -3582,7 +3622,9 @@
       if (_eyeBtn) _eyeBtn.classList.toggle('hidden', tab !== 'totals');
       if (tab === 'totals' && typeof applyTickerVisibility === 'function') applyTickerVisibility();
       document.getElementById('btn-add-top').classList.toggle('hidden', tab !== 'inventory');
-      document.getElementById('header-title').textContent = ({ inventory: 'Cross Country', totals: 'Totals', data: 'Data' })[tab] || 'Cross Country';
+      const _ht = document.getElementById('header-title');
+      if (tab === 'inventory') { _ht.innerHTML = CC_BRAND_LOGO_HTML; }
+      else { _ht.textContent = ({ totals: 'Totals', data: 'Data' })[tab] || 'Cross Country'; }
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
       if (tab === 'totals') renderTotals();
       window.scrollTo({ top: 0, behavior: 'instant' });
