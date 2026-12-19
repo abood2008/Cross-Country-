@@ -3430,6 +3430,238 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.045), 0 6px 18px rgba(0,0,0,0.38) !important;
     }
 
+  
+    /* === Star Privacy Mode (disables old CSS blur) === */
+    body.privacy-blur .kt-val,
+    body.privacy-blur .li-price,
+    body.privacy-blur .li-profit,
+    body.privacy-blur .mr-price,
+    body.privacy-blur .mr-profit,
+    body.privacy-blur .vc-price,
+    body.privacy-blur .vc-profit,
+    body.privacy-blur .vc-num,
+    body.privacy-blur .cost-sum-amt,
+    body.privacy-blur .cost-amt,
+    body.privacy-blur #modal-costs-total,
+    body.privacy-blur #modal-profit,
+    body.privacy-blur .profit-val,
+    body.privacy-blur .total-val,
+    body.privacy-blur .sheet-val,
+    body.privacy-blur .t-val,
+    body.privacy-blur .breakdown-val,
+    body.privacy-blur #kpi-invested,
+    body.privacy-blur #kpi-sell,
+    body.privacy-blur #kpi-profit,
+    body.privacy-blur #kpi-roi,
+    body.privacy-blur .pv-profit,
+    body.privacy-blur .pv-sub,
+    body.privacy-blur .exp-cat-amt {
+      filter: none !important;
+    }
+
+  
+    /* === 4-Tab Bottom Nav & Labor Guide === */
+    .bottom-nav-inner {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+    .labor-card {
+      background: var(--card, #FFFFFF);
+      border: 1px solid var(--border, rgba(15,23,42,0.08));
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-soft, 0 2px 10px rgba(0,0,0,0.04));
+    }
+    .labor-head-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .labor-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 16px; font-weight: 700; margin: 0; color: var(--text);
+    }
+    .labor-rate-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--accent-soft, rgba(37,99,235,0.12));
+      color: var(--accent, #2563EB);
+      padding: 4px 8px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 700;
+    }
+    .labor-rate-pill input {
+      width: 48px; border: 0; background: transparent;
+      color: var(--accent, #2563EB);
+      font-family: inherit; font-size: 13px; font-weight: 800;
+      text-align: center; padding: 0; outline: none;
+    }
+    .labor-eng-seg {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+      margin-bottom: 10px;
+    }
+    .labor-eng-btn {
+      border: 1px solid var(--border, rgba(60,60,67,0.13));
+      background: var(--bg, #F2F2F7);
+      color: var(--text-secondary, #636366);
+      border-radius: 9px; padding: 7px 4px;
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; text-align: center;
+      transition: all 0.14s ease;
+    }
+    .labor-eng-btn.active {
+      background: var(--accent-grad, var(--accent, #2563EB));
+      color: var(--accent-on, #FFFFFF);
+      border-color: transparent;
+      box-shadow: var(--accent-glow, 0 2px 8px rgba(37,99,235,0.22));
+    }
+    .labor-calc-total {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 10px 12px; border-radius: 12px; margin: 10px 0 8px;
+      background: var(--accent-soft, rgba(37,99,235,0.10));
+      border: 1px solid var(--accent-ring, rgba(37,99,235,0.22));
+    }
+    .labor-total-big {
+      font-size: 21px; font-weight: 800; color: var(--accent, #2563EB);
+      font-variant-numeric: tabular-nums;
+    }
+    .labor-range-sub {
+      font-size: 11.5px; font-weight: 600; color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .labor-act-row {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
+    }
+    .labor-act-btn {
+      border: 1px solid var(--border, rgba(60,60,67,0.14));
+      background: var(--bg, #F2F2F7);
+      color: var(--text, #0A0A0C);
+      border-radius: 10px; padding: 8px 6px;
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      cursor: pointer; text-align: center;
+    }
+    .labor-act-btn.primary {
+      background: var(--accent-grad, var(--accent, #2563EB));
+      color: var(--accent-on, #FFFFFF);
+      border-color: transparent;
+    }
+    .labor-cat-row {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px;
+      margin-bottom: 8px; scrollbar-width: none;
+    }
+    .labor-cat-row::-webkit-scrollbar { display: none; }
+    .labor-cat-chip {
+      border: 1px solid var(--border, rgba(60,60,67,0.13));
+      background: var(--card, #FFFFFF);
+      color: var(--text-secondary, #636366);
+      border-radius: 999px; padding: 6px 12px;
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      white-space: nowrap; cursor: pointer; flex-shrink: 0;
+    }
+    .labor-cat-chip.active {
+      background: var(--accent-grad, var(--accent, #2563EB));
+      color: var(--accent-on, #FFFFFF);
+      border-color: transparent;
+    }
+    .labor-list {
+      background: var(--card, #FFFFFF);
+      border: 1px solid var(--border, rgba(15,23,42,0.08));
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .labor-item {
+      width: 100%; border: 0; border-bottom: 1px solid var(--border, rgba(15,23,42,0.07));
+      background: transparent; padding: 11px 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: inherit; text-align: left; cursor: pointer; color: var(--text);
+    }
+    .labor-item:last-child { border-bottom: 0; }
+    .labor-item:active { background: var(--fill, rgba(118,118,128,0.10)); }
+    .labor-item.selected { background: var(--accent-soft, rgba(37,99,235,0.09)); }
+    .labor-item-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .labor-item-cat { font-size: 11px; font-weight: 600; color: var(--text-tertiary); margin-top: 1px; }
+    .labor-item-right { text-align: right; flex-shrink: 0; }
+    .labor-item-hrs { font-size: 13px; font-weight: 800; color: var(--accent, #2563EB); font-variant-numeric: tabular-nums; }
+    .labor-item-cost { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .labor-note {
+      font-size: 11px; color: var(--text-tertiary); text-align: center;
+      margin: 10px 4px 18px; line-height: 1.4;
+    }
+
+  
+    /* === Engine & Drive Specs === */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .spec-grid > div { min-width: 0; }
+    .spec-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--accent-soft, rgba(37,99,235,0.11));
+      color: var(--accent, #2563EB);
+      flex-shrink: 0;
+    }
+    .labor-vin-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .labor-vin-row .input {
+      flex: 1;
+      min-width: 0;
+      height: 38px;
+      font-size: 13px;
+      text-transform: uppercase;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.04em;
+    }
+    .labor-vin-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 0 12px;
+      height: 38px;
+      background: var(--accent-grad, var(--accent, #2563EB));
+      color: var(--accent-on, #FFFFFF);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .labor-vin-btn:disabled { opacity: 0.6; cursor: default; }
+    .labor-decoded-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: rgba(22, 163, 74, 0.12);
+      color: #15803D;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    html.dark .labor-decoded-pill {
+      background: rgba(34, 197, 94, 0.20);
+      color: #4ADE80;
+    }
+    .labor-decoded-pill.err {
+      background: rgba(220, 38, 38, 0.12);
+      color: #DC2626;
+    }
+    html.dark .labor-decoded-pill.err {
+      background: rgba(248, 113, 113, 0.20);
+      color: #FCA5A5;
+    }
+    .labor-decoded-pill.hidden { display: none !important; }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3781,6 +4013,64 @@
           </button>
         </div>
       </section>
+    
+      <!-- TAB 4: LABOR GUIDE -->
+      <section id="tab-labor" class="section hidden">
+        <div class="labor-card">
+          <div class="labor-head-row">
+            <h2 class="labor-title">Labor Estimator</h2>
+            <label class="labor-rate-pill" title="Your hourly mechanic rate">
+              <span>$</span><input id="labor-rate-input" type="number" min="1" step="5" inputmode="numeric" value="100" /><span>/hr</span>
+            </label>
+          </div>
+                    <div class="labor-vin-row">
+            <input id="labor-vin-input" type="text" maxlength="17" placeholder="Enter 17-char VIN to auto-match…" class="input" autocomplete="off" autocapitalize="characters" />
+            <button id="btn-labor-decode-vin" type="button" class="labor-vin-btn tap">Decode</button>
+          </div>
+          <div id="labor-decoded-pill" class="labor-decoded-pill hidden">
+            <span id="labor-decoded-text"></span>
+          </div>
+          <div style="margin-bottom:8px;">
+            <select id="labor-veh-select" class="input" aria-label="Select vehicle for labor estimate" style="font-size:13.5px;height:38px;">
+              <option value="">Select vehicle (optional)…</option>
+            </select>
+          </div>
+          <div class="labor-eng-seg" id="labor-eng-seg" role="group" aria-label="Engine type">
+            <button type="button" data-eng="4cyl" class="labor-eng-btn active tap">4-Cyl</button>
+            <button type="button" data-eng="v6" class="labor-eng-btn tap">V6</button>
+            <button type="button" data-eng="v8" class="labor-eng-btn tap">V8</button>
+            <button type="button" data-eng="diesel" class="labor-eng-btn tap">Diesel/Hyb</button>
+          </div>
+          <div class="grid-2" style="gap:8px;align-items:end;">
+            <div>
+              <label for="labor-hours-input" class="field-label">Est. Hours</label>
+              <input id="labor-hours-input" type="number" step="0.1" min="0" inputmode="decimal" value="2.0" class="input tabular" />
+            </div>
+            <div>
+              <label for="labor-parts-input" class="field-label">Parts ($)</label>
+              <input id="labor-parts-input" type="number" step="1" min="0" inputmode="decimal" placeholder="0" class="input tabular" />
+            </div>
+          </div>
+          <div class="labor-calc-total">
+            <div>
+              <div id="labor-selected-name" style="font-size:12.5px;font-weight:700;color:var(--text);">Tap a repair below</div>
+              <div id="labor-selected-range" class="labor-range-sub">Closest range updates automatically</div>
+            </div>
+            <div id="labor-total-est" class="labor-total-big">$200</div>
+          </div>
+          <div class="labor-act-row">
+            <button id="btn-labor-copy" type="button" class="labor-act-btn tap">Copy</button>
+            <button id="btn-labor-lookup" type="button" class="labor-act-btn tap">Search Exact</button>
+            <button id="btn-labor-add-car" type="button" class="labor-act-btn primary tap">+ Add to Car</button>
+          </div>
+        </div>
+
+        <input id="labor-search-input" type="search" placeholder="Search repair (alternator, brakes, head gasket)…" class="input" style="margin-bottom:8px;height:40px;font-size:14px;" />
+        <div id="labor-cat-row" class="labor-cat-row"></div>
+        <div id="labor-list" class="labor-list"></div>
+        <p class="labor-note">Typical industry ballpark ranges scaled by engine type (4-Cyl 1.0x · V6 1.2x · V8 1.35x · Diesel/Hybrid 1.5x). Confirm exact book time for your VIN before bidding or quoting.</p>
+      </section>
+
     </main>
 
     <!-- Slim Bottom Nav -->
@@ -3793,6 +4083,10 @@
         <button type="button" data-tab="totals" class="tab-btn tap">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           <span>Totals</span>
+        </button>
+        <button type="button" data-tab="labor" class="tab-btn tap">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>Labor</span>
         </button>
         <button type="button" data-tab="data" class="tab-btn tap" style="position:relative;"><span id="data-tab-dot" class="tab-badge-dot hidden"></span>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -3863,6 +4157,22 @@
             <div>
               <label for="field-model" class="field-label">Model</label>
               <input id="field-model" type="text" placeholder="Optima EX" class="input" />
+            </div>
+          </div>
+                    <div class="spec-grid">
+            <div>
+              <label for="field-engine" class="field-label">Engine</label>
+              <input id="field-engine" type="text" placeholder="e.g. 3.5L V6" class="input" />
+            </div>
+            <div>
+              <label for="field-drive" class="field-label">Drivetrain</label>
+              <select id="field-drive" class="input" aria-label="Drivetrain">
+                <option value="">Select…</option>
+                <option value="FWD">FWD</option>
+                <option value="RWD">RWD</option>
+                <option value="AWD">AWD</option>
+                <option value="4WD">4WD</option>
+              </select>
             </div>
           </div>
           <input id="field-vehicle" type="hidden" />
@@ -4371,6 +4681,39 @@
       const last8 = s.slice(-8);
       return `<span class="vin-prefix">${escapeHtml(pfx)}</span><span class="vin-last8">${escapeHtml(last8)}</span>`;
     }
+    function formatEngineFromNhtsa(r) {
+      if (!r) return '';
+      const dispNum = parseFloat(r.DisplacementL);
+      const disp = (!isNaN(dispNum) && dispNum > 0) ? (Math.round(dispNum * 10) / 10).toFixed(1) + 'L' : '';
+      const cylNum = parseInt(r.EngineCylinders, 10);
+      let cyl = '';
+      if (!isNaN(cylNum) && cylNum > 0) {
+        if (cylNum <= 5) cyl = 'I' + cylNum;
+        else cyl = 'V' + cylNum;
+      }
+      return [disp, cyl].filter(Boolean).join(' ');
+    }
+    function normalizeDriveType(raw) {
+      const s = String(raw || '').toLowerCase();
+      if (!s) return '';
+      if (s.includes('awd') || s.includes('all-wheel') || s.includes('all wheel')) return 'AWD';
+      if (s.includes('4wd') || s.includes('4x4') || s.includes('4-wheel') || s.includes('four-wheel')) return '4WD';
+      if (s.includes('fwd') || s.includes('front-wheel') || s.includes('front wheel')) return 'FWD';
+      if (s.includes('rwd') || s.includes('rear-wheel') || s.includes('rear wheel')) return 'RWD';
+      return '';
+    }
+    function formatSpecBadge(v) {
+      const parts = [String(v.engine || '').trim(), String(v.drive || '').trim()].filter(Boolean);
+      return parts.length ? `<span class="spec-badge">${escapeHtml(parts.join(' · '))}</span>` : '';
+    }
+    function detectLaborEngKey(engineStr, fuelStr) {
+      const f = String(fuelStr || '').toLowerCase();
+      if (f.includes('diesel') || f.includes('hybrid') || f.includes('electric')) return 'diesel';
+      const e = String(engineStr || '').toUpperCase();
+      if (/V8|V10|V12|8|8-?CYL/.test(e)) return 'v8';
+      if (/V6|I6|6|6-?CYL/.test(e)) return 'v6';
+      return '4cyl';
+    }
     function parseMileage(v) {
       const s = String(v == null ? '' : v).replace(/[^\d]/g, '');
       return s && Number(s) > 0 ? String(parseInt(s, 10)) : '';
@@ -4426,6 +4769,8 @@
         sell: parseMoney(v.sell),
         boughtFrom: String(v.boughtFrom || '').trim(),
         mileage: parseMileage(v.mileage),
+        engine: String(v.engine || '').trim(),
+        drive: ['FWD','RWD','AWD','4WD'].includes(String(v.drive || '').toUpperCase()) ? String(v.drive).toUpperCase() : '',
         reconChecks: normalizeReconChecks(v.reconChecks),
         arbDays: ['7','14','21','30','psi'].includes(String(v.arbDays || '')) ? String(v.arbDays) : '',
         pinned: !!v.pinned,
@@ -4715,7 +5060,7 @@
               <p class="li-name">${escapeHtml(v.vehicle)}</p>
               <div class="li-vin-row">
                 
-                ${formatMileageBadge(v.mileage)}
+                ${formatSpecBadge(v)}${formatMileageBadge(v.mileage)}
                 <span class="mr-date tabular">${escapeHtml(formatFullDate(v.date))}</span>
                 ${buildPinBadge(v)}${buildDaysBadge(v)}${buildArbBadge(v)}
                 ${buildTitlePill(v)}
@@ -4748,7 +5093,7 @@
                 ${buildPinBadge(v)}${buildDaysBadge(v)}${buildArbBadge(v)}
                 ${buildTitlePill(v)}
                 
-                ${formatMileageBadge(v.mileage)}
+                ${formatSpecBadge(v)}${formatMileageBadge(v.mileage)}
                 <span class="mr-date tabular">${escapeHtml(formatFullDate(v.date))}</span>
               </div>
               <h3 class="vc-name">${escapeHtml(v.vehicle)}</h3>
@@ -5347,6 +5692,8 @@
       document.getElementById('field-sell').value = '0';
       if (typeof setBoughtFromField === 'function') setBoughtFromField('');
       const _miAdd = document.getElementById('field-mileage'); if (_miAdd) _miAdd.value = '';
+      const _enAdd = document.getElementById('field-engine'); if (_enAdd) _enAdd.value = '';
+      const _drAdd = document.getElementById('field-drive'); if (_drAdd) _drAdd.value = '';
       modalCosts = [];
       document.getElementById('modal-delete').classList.add('hidden');
       document.getElementById('btn-scan-vin').classList.remove('hidden');
@@ -5390,6 +5737,8 @@
       document.getElementById('field-sell').value = v.sell.toFixed(2);
       if (typeof setBoughtFromField === 'function') setBoughtFromField(v.boughtFrom || '');
       const _miEdit = document.getElementById('field-mileage'); if (_miEdit) _miEdit.value = formatMileageInput(v.mileage);
+      const _enEdit = document.getElementById('field-engine'); if (_enEdit) _enEdit.value = v.engine || '';
+      const _drEdit = document.getElementById('field-drive'); if (_drEdit) _drEdit.value = v.drive || '';
       modalCosts = (Array.isArray(v.costs) ? v.costs : []).map(c => ({ ...c }));
       expandedCostIdx = -1;
       document.getElementById('modal-delete').classList.remove('hidden');
@@ -5457,6 +5806,8 @@
         sell: document.getElementById('field-sell').value,
         boughtFrom: (typeof getBoughtFromValue === 'function') ? getBoughtFromValue() : '',
         mileage: parseMileage((document.getElementById('field-mileage') || {}).value),
+        engine: ((document.getElementById('field-engine') || {}).value || '').trim(),
+        drive: ((document.getElementById('field-drive') || {}).value || '').trim().toUpperCase(),
         reconChecks: getReconChecksFromUI(),
         arbDays: (document.getElementById('field-arb') || {}).value || '',
         pinned: !!editModalPinned,
@@ -5697,7 +6048,7 @@
         if (built) {
           setYmmFields(year, make, modelWithTrim);
           const extra = [r.BodyClass, r.EngineCylinders ? r.EngineCylinders + '-cyl' : '', r.FuelTypePrimary].filter(Boolean).join(' · ');
-          setDecodeStatus('Decoded: ' + built + (extra ? ' (' + extra + ')' : ''), '--green');
+          const _engAuto = formatEngineFromNhtsa(r); const _drvAuto = normalizeDriveType(r.DriveType); const _engEl = document.getElementById('field-engine'); if (_engEl && _engAuto) _engEl.value = _engAuto; const _drvEl = document.getElementById('field-drive'); if (_drvEl && _drvAuto) _drvEl.value = _drvAuto; setDecodeStatus('Decoded: ' + built + (extra ? ' (' + extra + ')' : ''), '--green');
           showToast('Decoded: ' + built);
         } else {
           setDecodeStatus('No vehicle details returned for this VIN.', '--amber');
@@ -6670,7 +7021,7 @@
 
     function buildExportRows() {
       const header = [
-        'Date', 'Sold Date', 'Days in Stock', 'Status', 'Vehicle', 'Stock#', 'Full VIN', 'Bought From', 'Mileage',
+        'Date', 'Sold Date', 'Days in Stock', 'Status', 'Vehicle', 'Stock#', 'Full VIN', 'Bought From', 'Mileage', 'Engine', 'Drive',
         'Price', 'Cost', 'Sell', 'Profit', 'Partner Split %', 'Your Share',
         'Title', 'Expenses'
       ];
@@ -6692,6 +7043,8 @@
           v.vin || '',
           v.boughtFrom || '',
           parseMileage(v.mileage) ? Number(parseMileage(v.mileage)) : '',
+          v.engine || '',
+          v.drive || '',
           Number(v.price || 0),
           Number(v.cost || 0),
           Number(v.sell || 0),
@@ -8240,6 +8593,562 @@
       });
       renderSparkline();
       updateSettingsSummary();
+    })();
+  </script>
+
+
+  <script>
+    (function() {
+      const TABS_PRIV_KEY = 'cross_country_hide_tabs_v1';
+      const MONEY_RE = /[-+]?\$[\d,]+(?:\.\d{1,2})?/g;
+      const origTextMap = new WeakMap();
+      const origRoiMap = { val: '' };
+      let isMasking = false;
+
+      function loadHideTabs() {
+        try {
+          const obj = JSON.parse(localStorage.getItem(TABS_PRIV_KEY) || '{}');
+          return { inventory: !!obj.inventory, totals: !!obj.totals, data: !!obj.data };
+        } catch (e) {
+          return { inventory: false, totals: false, data: false };
+        }
+      }
+      function saveHideTabs(obj) {
+        try { localStorage.setItem(TABS_PRIV_KEY, JSON.stringify(obj)); } catch (e) {}
+      }
+      function getActiveTabName() {
+        const act = document.querySelector('.tab-btn.active[data-tab]');
+        if (act) return act.getAttribute('data-tab') || 'inventory';
+        const inv = document.getElementById('tab-inventory');
+        if (inv && !inv.classList.contains('hidden')) return 'inventory';
+        const tot = document.getElementById('tab-totals');
+        if (tot && !tot.classList.contains('hidden')) return 'totals';
+        return 'data';
+      }
+
+      function restoreSection(section) {
+        if (!section) return;
+        const walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (origTextMap.has(node)) {
+            const saved = origTextMap.get(node);
+            if (node.nodeValue.includes('****')) node.nodeValue = saved;
+            origTextMap.delete(node);
+          }
+        }
+        if (section.id === 'tab-totals') {
+          const roiEl = document.getElementById('kpi-roi');
+          if (roiEl && roiEl.textContent === '****' && origRoiMap.val) {
+            roiEl.textContent = origRoiMap.val;
+            origRoiMap.val = '';
+          }
+        }
+      }
+
+      function maskSection(section) {
+        if (!section) return;
+        const walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+          const p = node.parentNode;
+          if (!p) continue;
+          const tag = p.nodeName;
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'OPTION') continue;
+          const txt = node.nodeValue;
+          if (!txt || !MONEY_RE.test(txt)) continue;
+          MONEY_RE.lastIndex = 0;
+          if (!origTextMap.has(node) || !txt.includes('****')) {
+            origTextMap.set(node, txt);
+          }
+          node.nodeValue = txt.replace(MONEY_RE, '****');
+        }
+        if (section.id === 'tab-totals') {
+          const roiEl = document.getElementById('kpi-roi');
+          if (roiEl && roiEl.textContent && roiEl.textContent !== '****') {
+            origRoiMap.val = roiEl.textContent;
+            roiEl.textContent = '****';
+          }
+        }
+      }
+
+      function syncUI() {
+        if (isMasking) return;
+        isMasking = true;
+        try {
+          // Remove old blur class completely (stars replace blur)
+          document.body.classList.remove('privacy-blur');
+
+          const hideMap = loadHideTabs();
+          const curTab = getActiveTabName();
+
+          ['inventory', 'totals', 'data'].forEach(t => {
+            const sec = document.getElementById('tab-' + t);
+            if (!sec) return;
+            if (hideMap[t]) maskSection(sec);
+            else restoreSection(sec);
+          });
+
+          const on = !!hideMap[curTab];
+          const topBtn = document.getElementById('btn-privacy-top');
+          const io = document.getElementById('icon-priv-open');
+          const ifOff = document.getElementById('icon-priv-off');
+          if (topBtn) {
+            topBtn.classList.toggle('active', on);
+            topBtn.setAttribute('title', (on ? 'Show' : 'Hide') + ' $ on ' + curTab.charAt(0).toUpperCase() + curTab.slice(1));
+          }
+          if (io) io.classList.toggle('hidden', on);
+          if (ifOff) ifOff.classList.toggle('hidden', !on);
+
+          const sw = document.getElementById('settings-privacy-switch');
+          if (sw) {
+            sw.classList.toggle('on', on);
+            sw.setAttribute('aria-checked', String(on));
+          }
+        } finally {
+          isMasking = false;
+        }
+      }
+
+      function toggleCurrentTabPrivacy() {
+        const curTab = getActiveTabName();
+        const hideMap = loadHideTabs();
+        hideMap[curTab] = !hideMap[curTab];
+        saveHideTabs(hideMap);
+        syncUI();
+      }
+
+      // Replace old blur click handlers cleanly using cloning
+      function rebind(id, fn) {
+        const oldEl = document.getElementById(id);
+        if (!oldEl) return;
+        const clone = oldEl.cloneNode(true);
+        oldEl.parentNode.replaceChild(clone, oldEl);
+        clone.addEventListener('click', fn);
+      }
+      rebind('btn-privacy-top', toggleCurrentTabPrivacy);
+      rebind('settings-privacy-switch', toggleCurrentTabPrivacy);
+
+      // Update Settings label to clarify per-tab
+      const swRow = document.getElementById('settings-privacy-switch');
+      if (swRow && swRow.previousElementSibling) {
+        swRow.previousElementSibling.textContent = 'Hide $ Amounts (**** this tab)';
+      }
+
+      // Re-sync whenever user switches tabs
+      document.querySelectorAll('.tab-btn[data-tab]').forEach(tb => {
+        tb.addEventListener('click', () => setTimeout(syncUI, 35));
+      });
+
+      // Observe DOM updates inside each tab so newly rendered cards/totals get masked instantly
+      const obs = new MutationObserver(() => {
+        if (isMasking) return;
+        const hideMap = loadHideTabs();
+        if (hideMap.inventory || hideMap.totals || hideMap.data) syncUI();
+      });
+      ['tab-inventory', 'tab-totals', 'tab-data'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) obs.observe(el, { childList: true, subtree: true, characterData: true });
+      });
+
+      // Clear legacy global blur flag so it doesn't interfere
+      try { localStorage.removeItem('cross_country_privacy_v1'); } catch (e) {}
+      syncUI();
+    })();
+  </script>
+
+
+  <script>
+    (function() {
+      const RATE_KEY = 'cross_country_shop_rate_v1';
+      const ENG_MULT = { '4cyl': 1.0, 'v6': 1.2, 'v8': 1.35, 'diesel': 1.5 };
+      const ENG_LABELS = { '4cyl': '4-Cyl', 'v6': 'V6', 'v8': 'V8', 'diesel': 'Diesel/Hybrid' };
+      const CATS = ['All', 'Engine', 'Transmission', 'Brakes', 'Suspension', 'A/C', 'Electrical', 'Exhaust'];
+      const JOBS = [
+        // Engine
+        { name: 'Engine Replacement (R&R)', cat: 'Engine', lo: 10.0, hi: 16.0 },
+        { name: 'Head Gasket', cat: 'Engine', lo: 8.0, hi: 14.0 },
+        { name: 'Timing Belt / Chain', cat: 'Engine', lo: 4.5, hi: 8.5 },
+        { name: 'Water Pump', cat: 'Engine', lo: 2.2, hi: 4.5 },
+        { name: 'Oil Pan Gasket', cat: 'Engine', lo: 2.0, hi: 4.5 },
+        { name: 'Valve Cover Gasket', cat: 'Engine', lo: 1.0, hi: 2.8 },
+        { name: 'Spark Plugs & Coils', cat: 'Engine', lo: 0.8, hi: 2.4 },
+        { name: 'Thermostat', cat: 'Engine', lo: 1.0, hi: 2.2 },
+        { name: 'Radiator', cat: 'Engine', lo: 1.8, hi: 3.5 },
+        { name: 'Fuel Pump', cat: 'Engine', lo: 1.8, hi: 3.8 },
+        { name: 'Intake Manifold Gasket', cat: 'Engine', lo: 2.5, hi: 5.0 },
+        { name: 'Motor Mount (Each)', cat: 'Engine', lo: 1.0, hi: 2.5 },
+        // Transmission
+        { name: 'Transmission Swap (R&R)', cat: 'Transmission', lo: 6.0, hi: 11.5 },
+        { name: 'Torque Converter', cat: 'Transmission', lo: 6.0, hi: 10.5 },
+        { name: 'Clutch Kit', cat: 'Transmission', lo: 5.0, hi: 9.0 },
+        { name: 'Transmission Solenoid / Valve Body', cat: 'Transmission', lo: 2.0, hi: 4.0 },
+        { name: 'CV Axle (Each)', cat: 'Transmission', lo: 1.2, hi: 2.2 },
+        { name: 'Differential Seal / Service', cat: 'Transmission', lo: 1.0, hi: 2.2 },
+        // Brakes
+        { name: 'Front Brake Pads & Rotors', cat: 'Brakes', lo: 1.2, hi: 1.8 },
+        { name: 'Rear Brake Pads & Rotors', cat: 'Brakes', lo: 1.2, hi: 2.0 },
+        { name: 'Brake Caliper (Each)', cat: 'Brakes', lo: 0.8, hi: 1.4 },
+        { name: 'Brake Master Cylinder', cat: 'Brakes', lo: 1.2, hi: 2.2 },
+        { name: 'ABS Module / Pump', cat: 'Brakes', lo: 1.5, hi: 3.0 },
+        // Suspension
+        { name: 'Control Arm (Each)', cat: 'Suspension', lo: 1.2, hi: 2.4 },
+        { name: 'Front Struts (Pair)', cat: 'Suspension', lo: 2.2, hi: 3.8 },
+        { name: 'Rear Shocks (Pair)', cat: 'Suspension', lo: 1.0, hi: 2.0 },
+        { name: 'Wheel Bearing / Hub (Each)', cat: 'Suspension', lo: 1.3, hi: 2.5 },
+        { name: 'Tie Rod End (Each)', cat: 'Suspension', lo: 0.8, hi: 1.4 },
+        { name: 'Ball Joint (Each)', cat: 'Suspension', lo: 1.2, hi: 2.4 },
+        { name: 'Steering Rack & Pinion', cat: 'Suspension', lo: 3.0, hi: 5.5 },
+        // A/C
+        { name: 'A/C Compressor', cat: 'A/C', lo: 2.0, hi: 3.8 },
+        { name: 'A/C Condenser', cat: 'A/C', lo: 1.8, hi: 3.2 },
+        { name: 'A/C Evac & Recharge', cat: 'A/C', lo: 0.8, hi: 1.2 },
+        { name: 'Blower Motor', cat: 'A/C', lo: 0.8, hi: 1.8 },
+        // Electrical
+        { name: 'Alternator', cat: 'Electrical', lo: 1.2, hi: 2.8 },
+        { name: 'Starter Motor', cat: 'Electrical', lo: 1.2, hi: 2.6 },
+        { name: 'Window Regulator', cat: 'Electrical', lo: 1.0, hi: 1.8 },
+        { name: 'Door Lock Actuator', cat: 'Electrical', lo: 1.0, hi: 1.8 },
+        { name: 'Battery & Cable Check', cat: 'Electrical', lo: 0.4, hi: 0.8 },
+        // Exhaust
+        { name: 'Catalytic Converter', cat: 'Exhaust', lo: 1.5, hi: 3.5 },
+        { name: 'O2 Sensor (Each)', cat: 'Exhaust', lo: 0.6, hi: 1.4 },
+        { name: 'Exhaust Manifold', cat: 'Exhaust', lo: 2.2, hi: 4.5 },
+        { name: 'Muffler Replacement', cat: 'Exhaust', lo: 0.8, hi: 1.6 },
+      ];
+
+      let activeCat = 'All';
+      let activeEng = '4cyl';
+      let selectedJob = null;
+
+      function getRate() {
+        try {
+          const v = parseFloat(localStorage.getItem(RATE_KEY));
+          return (!isNaN(v) && v > 0) ? v : 100;
+        } catch (e) { return 100; }
+      }
+      function saveRate(v) {
+        try { localStorage.setItem(RATE_KEY, String(v)); } catch (e) {}
+      }
+      function fmtHr(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+      function scaledRange(job) {
+        const m = ENG_MULT[activeEng] || 1.0;
+        const lo = job.lo * m;
+        const hi = job.hi * m;
+        const mid = (lo + hi) / 2;
+        return { lo: lo, hi: hi, mid: Math.round(mid * 10) / 10 };
+      }
+
+      function populateVehicles() {
+        const sel = document.getElementById('labor-veh-select');
+        if (!sel || typeof state === 'undefined') return;
+        const prev = sel.value;
+        const opts = ['<option value="">Select vehicle (optional)…</option>'];
+        state.vehicles.forEach(v => {
+          const label = (v.vehicle || 'Vehicle') + (v.vin ? ' (#' + v.vin.slice(-6) + ')' : '');
+          opts.push('<option value="' + v.id + '">' + label.replace(/</g,'&lt;') + '</option>');
+        });
+        sel.innerHTML = opts.join('');
+        if (prev && state.vehicles.some(v => v.id === prev)) sel.value = prev;
+      }
+
+      function updateCalcDisplay() {
+        const rateEl = document.getElementById('labor-rate-input');
+        const hrsEl = document.getElementById('labor-hours-input');
+        const partsEl = document.getElementById('labor-parts-input');
+        const totalEl = document.getElementById('labor-total-est');
+        const nameEl = document.getElementById('labor-selected-name');
+        const rangeEl = document.getElementById('labor-selected-range');
+        if (!rateEl || !hrsEl || !totalEl) return;
+        const rate = Math.max(1, parseFloat(rateEl.value) || 100);
+        const hrs = Math.max(0, parseFloat(hrsEl.value) || 0);
+        const parts = Math.max(0, parseFloat(partsEl ? partsEl.value : 0) || 0);
+        const total = Math.round(hrs * rate + parts);
+        totalEl.textContent = '$' + total.toLocaleString('en-US');
+        if (selectedJob) {
+          const r = scaledRange(selectedJob);
+          if (nameEl) nameEl.textContent = selectedJob.name + ' (' + ENG_LABELS[activeEng] + ')';
+          if (rangeEl) rangeEl.textContent = fmtHr(r.lo) + '–' + fmtHr(r.hi) + ' hrs · est. ' + fmtHr(r.mid) + ' hrs @ $' + rate + '/hr';
+        }
+      }
+
+      function renderCats() {
+        const wrap = document.getElementById('labor-cat-row');
+        if (!wrap) return;
+        wrap.innerHTML = CATS.map(c =>
+          '<button type="button" class="labor-cat-chip tap' + (c === activeCat ? ' active' : '') + '" data-lcat="' + c + '">' + c + '</button>'
+        ).join('');
+      }
+
+      function renderList() {
+        const wrap = document.getElementById('labor-list');
+        const q = (document.getElementById('labor-search-input') || {}).value || '';
+        const ql = q.trim().toLowerCase();
+        const rate = Math.max(1, parseFloat((document.getElementById('labor-rate-input') || {}).value) || 100);
+        if (!wrap) return;
+        const filtered = JOBS.filter(j => {
+          if (activeCat !== 'All' && j.cat !== activeCat) return false;
+          if (ql && !j.name.toLowerCase().includes(ql) && !j.cat.toLowerCase().includes(ql)) return false;
+          return true;
+        });
+        if (!filtered.length) {
+          wrap.innerHTML = '<div style="padding:18px;text-align:center;color:var(--text-tertiary);font-size:13px;">No matching repairs. Enter custom hours above.</div>';
+          return;
+        }
+        wrap.innerHTML = filtered.map((j, idx) => {
+          const r = scaledRange(j);
+          const estLo = Math.round(r.lo * rate);
+          const estHi = Math.round(r.hi * rate);
+          const sel = selectedJob && selectedJob.name === j.name ? ' selected' : '';
+          return '<button type="button" class="labor-item tap' + sel + '" data-ljob="' + JOBS.indexOf(j) + '">' +
+            '<div><div class="labor-item-name">' + j.name + '</div><div class="labor-item-cat">' + j.cat + ' · ' + ENG_LABELS[activeEng] + '</div></div>' +
+            '<div class="labor-item-right"><div class="labor-item-hrs">' + fmtHr(r.lo) + '–' + fmtHr(r.hi) + ' hrs</div><div class="labor-item-cost">$' + estLo.toLocaleString('en-US') + '–$' + estHi.toLocaleString('en-US') + '</div></div>' +
+            '</button>';
+        }).join('');
+      }
+
+      // Wire controls
+      const rateEl = document.getElementById('labor-rate-input');
+      if (rateEl) {
+        rateEl.value = getRate();
+        rateEl.addEventListener('input', () => {
+          const v = parseFloat(rateEl.value);
+          if (!isNaN(v) && v > 0) saveRate(v);
+          updateCalcDisplay();
+          renderList();
+        });
+      }
+      ['labor-hours-input', 'labor-parts-input'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateCalcDisplay);
+      });
+      const searchEl = document.getElementById('labor-search-input');
+      if (searchEl) searchEl.addEventListener('input', renderList);
+
+      const engWrap = document.getElementById('labor-eng-seg');
+      if (engWrap) {
+        engWrap.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-eng]');
+          if (!btn) return;
+          activeEng = btn.getAttribute('data-eng');
+          engWrap.querySelectorAll('.labor-eng-btn').forEach(b => b.classList.toggle('active', b === btn));
+          if (selectedJob) {
+            const r = scaledRange(selectedJob);
+            const hrsEl = document.getElementById('labor-hours-input');
+            if (hrsEl) hrsEl.value = fmtHr(r.mid);
+          }
+          updateCalcDisplay();
+          renderList();
+        });
+      }
+
+      const catWrap = document.getElementById('labor-cat-row');
+      if (catWrap) {
+        catWrap.addEventListener('click', (e) => {
+          const chip = e.target.closest('[data-lcat]');
+          if (!chip) return;
+          activeCat = chip.getAttribute('data-lcat');
+          renderCats();
+          renderList();
+        });
+      }
+
+      const listWrap = document.getElementById('labor-list');
+      if (listWrap) {
+        listWrap.addEventListener('click', (e) => {
+          const item = e.target.closest('[data-ljob]');
+          if (!item) return;
+          selectedJob = JOBS[parseInt(item.getAttribute('data-ljob'), 10)];
+          const r = scaledRange(selectedJob);
+          const hrsEl = document.getElementById('labor-hours-input');
+          if (hrsEl) hrsEl.value = fmtHr(r.mid);
+          updateCalcDisplay();
+          renderList();
+        });
+      }
+
+      const copyBtn = document.getElementById('btn-labor-copy');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const rate = Math.max(1, parseFloat((document.getElementById('labor-rate-input') || {}).value) || 100);
+          const hrs = Math.max(0, parseFloat((document.getElementById('labor-hours-input') || {}).value) || 0);
+          const parts = Math.max(0, parseFloat((document.getElementById('labor-parts-input') || {}).value) || 0);
+          const total = Math.round(hrs * rate + parts);
+          const sel = document.getElementById('labor-veh-select');
+          const v = (sel && sel.value && typeof state !== 'undefined') ? state.vehicles.find(x => x.id === sel.value) : null;
+          const jobName = selectedJob ? selectedJob.name : 'Repair';
+          const txt = (v ? (v.vehicle + ' — ') : '') + jobName + ' (' + ENG_LABELS[activeEng] + '): ' + fmtHr(hrs) + ' hrs @ $' + rate + '/hr' + (parts > 0 ? (' + $' + parts + ' parts') : '') + ' = $' + total.toLocaleString('en-US');
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+          if (typeof showToast === 'function') showToast('Estimate copied');
+          else { copyBtn.textContent = 'Copied!'; setTimeout(() => copyBtn.textContent = 'Copy', 1200); }
+        });
+      }
+
+      const lookupBtn = document.getElementById('btn-labor-lookup');
+      if (lookupBtn) {
+        lookupBtn.addEventListener('click', () => {
+          const sel = document.getElementById('labor-veh-select');
+          const v = (sel && sel.value && typeof state !== 'undefined') ? state.vehicles.find(x => x.id === sel.value) : null;
+          const jobName = selectedJob ? selectedJob.name : ((document.getElementById('labor-search-input') || {}).value || 'repair');
+          const q = ((v ? (v.vehicle + ' ') : '') + jobName + ' labor hours book time').trim();
+          window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener');
+        });
+      }
+
+      const addCarBtn = document.getElementById('btn-labor-add-car');
+      if (addCarBtn) {
+        addCarBtn.addEventListener('click', () => {
+          const sel = document.getElementById('labor-veh-select');
+          if (!sel || !sel.value) {
+            if (typeof showToast === 'function') showToast('Pick a vehicle first');
+            else alert('Select a vehicle at the top first.');
+            return;
+          }
+          if (typeof state === 'undefined') return;
+          const v = state.vehicles.find(x => x.id === sel.value);
+          if (!v) return;
+          const rate = Math.max(1, parseFloat((document.getElementById('labor-rate-input') || {}).value) || 100);
+          const hrs = Math.max(0, parseFloat((document.getElementById('labor-hours-input') || {}).value) || 0);
+          const parts = Math.max(0, parseFloat((document.getElementById('labor-parts-input') || {}).value) || 0);
+          const total = Math.round(hrs * rate + parts);
+          if (!Array.isArray(v.costs)) v.costs = [];
+          const label = selectedJob ? selectedJob.name : 'Repair / Labor';
+          v.costs.push({
+            label: label,
+            note: fmtHr(hrs) + ' hrs @ $' + rate + '/hr' + (parts > 0 ? (' + $' + parts + ' parts') : ''),
+            amount: total,
+            paymentMethod: '',
+            date: new Date().toISOString().slice(0, 10)
+          });
+          v.cost = v.costs.reduce((s, c) => s + (Number(c.amount) || 0), 0);
+          v.updatedAt = new Date().toISOString();
+          if (typeof saveVehicles === 'function') saveVehicles();
+          if (typeof render === 'function') render();
+          if (typeof showToast === 'function') showToast('Added $' + total.toLocaleString('en-US') + ' to ' + v.vehicle);
+          else { addCarBtn.textContent = 'Added!'; setTimeout(() => addCarBtn.textContent = '+ Add to Car', 1400); }
+        });
+      }
+
+      // Wire into tab switching (ensure Labor tab shows/hides cleanly)
+      if (typeof switchTab === 'function') {
+        const _origSwitch = switchTab;
+        switchTab = function(tab) {
+          _origSwitch.apply(this, arguments);
+          const sec = document.getElementById('tab-labor');
+          if (sec) sec.classList.toggle('hidden', tab !== 'labor');
+          if (tab === 'labor') {
+            populateVehicles();
+            renderCats();
+            renderList();
+            updateCalcDisplay();
+          }
+        };
+      }
+      document.querySelectorAll('.tab-btn[data-tab="labor"]').forEach(tb => {
+        tb.addEventListener('click', () => {
+          if (typeof switchTab === 'function') switchTab('labor');
+        });
+      });
+
+      renderCats();
+      renderList();
+      populateVehicles();
+      updateCalcDisplay();
+    })();
+  </script>
+
+
+  <script>
+    (function() {
+      const vinInp = document.getElementById('labor-vin-input');
+      const decBtn = document.getElementById('btn-labor-decode-vin');
+      const pill = document.getElementById('labor-decoded-pill');
+      const pillTxt = document.getElementById('labor-decoded-text');
+      const vehSel = document.getElementById('labor-veh-select');
+      if (!vinInp || !decBtn || !pill || !pillTxt) return;
+
+      let laborVinMeta = null;
+
+      function setStatus(text, isErr) {
+        pillTxt.textContent = text;
+        pill.classList.remove('hidden');
+        pill.classList.toggle('err', !!isErr);
+      }
+
+      function applyEngineBtn(key) {
+        const btn = document.querySelector('#labor-eng-seg .labor-eng-btn[data-eng="' + key + '"]');
+        if (btn) btn.click();
+      }
+
+      // Auto-populate VIN & engine when choosing a vehicle from Inventory dropdown
+      if (vehSel) {
+        vehSel.addEventListener('change', () => {
+          if (!vehSel.value || typeof state === 'undefined') return;
+          const v = state.vehicles.find(x => x.id === vehSel.value);
+          if (!v) return;
+          if (v.vin) vinInp.value = v.vin;
+          if (v.engine || v.drive) {
+            const key = (typeof detectLaborEngKey === 'function') ? detectLaborEngKey(v.engine, '') : '4cyl';
+            applyEngineBtn(key);
+            const parts = [v.vehicle, v.engine, v.drive].filter(Boolean);
+            setStatus('Matched: ' + parts.join(' · '), false);
+          } else if (v.vin && v.vin.length === 17) {
+            decBtn.click();
+          }
+        });
+      }
+
+      async function decodeLaborVin() {
+        const vin = vinInp.value.trim().toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, '');
+        vinInp.value = vin;
+        if (vin.length < 11) {
+          setStatus('Enter a full 17-character VIN first.', true);
+          return;
+        }
+        decBtn.disabled = true;
+        decBtn.textContent = '…';
+        try {
+          const res = await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/' + encodeURIComponent(vin) + '?format=json');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const r = data && data.Results && data.Results[0];
+          if (!r || (!r.Make && !r.Model && !r.ModelYear)) throw new Error('VIN not found');
+          const engStr = (typeof formatEngineFromNhtsa === 'function') ? formatEngineFromNhtsa(r) : (r.EngineCylinders ? r.EngineCylinders + '-cyl' : '');
+          const drvStr = (typeof normalizeDriveType === 'function') ? normalizeDriveType(r.DriveType) : '';
+          const fuelStr = String(r.FuelTypePrimary || '');
+          const name = [r.ModelYear, r.Make, r.Model].filter(Boolean).join(' ').trim();
+          const key = (typeof detectLaborEngKey === 'function') ? detectLaborEngKey(engStr + ' ' + (r.EngineCylinders || ''), fuelStr) : '4cyl';
+          laborVinMeta = { vin, name, engStr, drvStr, fuelStr, key };
+          window.__laborVinQuery = [name, engStr, drvStr].filter(Boolean).join(' ');
+          applyEngineBtn(key);
+          const extras = [engStr, drvStr, (fuelStr && fuelStr.toLowerCase() !== 'gasoline') ? fuelStr : ''].filter(Boolean).join(' · ');
+          setStatus('Decoded: ' + name + (extras ? ' · ' + extras : ''), false);
+        } catch (err) {
+          setStatus('Could not decode VIN — check connection or pick engine manually.', true);
+        } finally {
+          decBtn.disabled = false;
+          decBtn.textContent = 'Decode';
+        }
+      }
+
+      decBtn.addEventListener('click', decodeLaborVin);
+      vinInp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); decodeLaborVin(); }
+      });
+
+      // Enhance Search Exact button to include decoded VIN specs when available
+      const lookupBtn = document.getElementById('btn-labor-lookup');
+      if (lookupBtn) {
+        lookupBtn.addEventListener('click', (e) => {
+          if (window.__laborVinQuery) {
+            e.stopImmediatePropagation();
+            const jobName = (document.getElementById('labor-selected-name') || {}).textContent || '';
+            const cleanJob = jobName.replace(/\([^)]*\)/g, '').replace('Tap a repair below', '').trim() || ((document.getElementById('labor-search-input') || {}).value || 'repair');
+            const q = (window.__laborVinQuery + ' ' + cleanJob + ' labor hours book time').trim();
+            window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener');
+          }
+        }, true);
+      }
     })();
   </script>
 
