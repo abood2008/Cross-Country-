@@ -2171,6 +2171,31 @@
       #deal-sheet-modal .ds-no-print { display: none !important; }
     }
 
+  
+    /* === Collapsible Recalls Dropdown === */
+    .recall-dd { width: 100%; }
+    .recall-dd-sum {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--amber, #B45309);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 4px 2px;
+      user-select: none;
+    }
+    .recall-dd-sum::-webkit-details-marker { display: none; }
+    .recall-dd-hint {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .recall-dd[open] .recall-dd-hint { color: var(--accent); }
+    .recall-dd-body { padding-top: 4px; }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2746,7 +2771,6 @@
           </div>
         </div>
 
-        <button id="btn-open-deal-sheet" type="button" class="btn-small-add tap hidden" style="width:100%;height:42px;border-radius:12px;font-size:14.5px;font-weight:600;margin-top:2px;">Deal Sheet / Profit Share Card</button>
 
         <button id="modal-delete" type="button" class="btn-danger tap hidden">Delete Vehicle</button>
       </form>
@@ -5484,8 +5508,9 @@
         return;
       }
       const items = Array.isArray(summaryObj.items) ? summaryObj.items.slice(0, 4) : [];
-      resEl.innerHTML = `<span style="color:var(--amber);font-weight:700;">⚠ ${cnt} open recall${cnt === 1 ? '' : 's'} found</span>` +
-        items.map(it => `<div class="recall-item"><p class="recall-comp">${escapeHtml(it.component || 'Recall')}</p><p style="margin:0;color:var(--text-secondary);">${escapeHtml((it.summary || '').slice(0, 180))}${(it.summary || '').length > 180 ? '…' : ''}</p></div>`).join('');
+      resEl.innerHTML = `<details class="recall-dd"><summary class="recall-dd-sum">⚠ ${cnt} open recall${cnt === 1 ? '' : 's'} found <span class="recall-dd-hint">Tap to view ▾</span></summary><div class="recall-dd-body">` +
+        items.map(it => `<div class="recall-item"><p class="recall-comp">${escapeHtml(it.component || 'Recall')}</p><p style="margin:0;color:var(--text-secondary);">${escapeHtml((it.summary || '').slice(0, 180))}${(it.summary || '').length > 180 ? '…' : ''}</p></div>`).join('') +
+        `</div></details>`;
     }
 
     document.getElementById('btn-check-recalls').addEventListener('click', async () => {
@@ -6031,23 +6056,6 @@
   </div>
 
 
-  <div id="deal-sheet-modal" class="ds-modal-bg hidden" role="dialog" aria-modal="true" aria-label="Deal Sheet">
-    <div class="ds-card">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
-        <div>
-          <p id="ds-brand" style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);"></p>
-          <h3 id="ds-vehicle" style="margin:2px 0 0;font-size:18px;font-weight:700;"></h3>
-          <p id="ds-meta" style="margin:2px 0 0;font-size:12px;color:var(--text-secondary);"></p>
-        </div>
-        <button id="ds-close-x" type="button" class="icon-btn tap ds-no-print" aria-label="Close">✕</button>
-      </div>
-      <div id="ds-body"></div>
-      <div class="ds-btn-row ds-no-print">
-        <button id="ds-btn-copy" type="button" class="btn-small-add tap" style="height:40px;border-radius:11px;">Copy Summary</button>
-        <button id="ds-btn-print" type="button" class="btn-small-add tap" style="height:40px;border-radius:11px;background:var(--fill)!important;color:var(--text)!important;box-shadow:none!important;">Print / PDF</button>
-      </div>
-    </div>
-  </div>
   <div id="photo-lightbox" class="ds-modal-bg hidden" role="dialog" aria-modal="true" aria-label="Photo preview">
     <div style="position:relative;max-width:94vw;max-height:86vh;display:flex;flex-direction:column;align-items:center;gap:10px;">
       <img id="photo-lightbox-img" style="max-width:94vw;max-height:76vh;border-radius:14px;object-fit:contain;box-shadow:0 16px 40px rgba(0,0,0,0.45);" alt="Full preview" />
