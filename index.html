@@ -2964,6 +2964,150 @@
     .costs-collapse-btn.collapsed .costs-chev { transform: rotate(-90deg); }
     #cost-items-list.costs-collapsed { display: none !important; }
 
+  
+    /* === Mileage Field & Pill === */
+    .mileage-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .mileage-input-wrap .input {
+      width: 100%;
+      padding-right: 42px !important;
+    }
+    .mileage-suffix {
+      position: absolute;
+      right: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-tertiary, #8E8E93);
+      pointer-events: none;
+    }
+    .mi-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--fill, rgba(118,118,128,0.12));
+      color: var(--text-secondary, #636366);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+  
+    /* === VIN Last-8 Highlight (matches active theme) === */
+    .vin-prefix {
+      opacity: 0.60;
+      font-weight: 500;
+    }
+    .vin-last8 {
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    /* === Collapsible Inspection & Recon Checklist === */
+    .recon-dd {
+      background: var(--bg, #F2F2F7);
+      border: 1px solid var(--border, rgba(60,60,67,0.12));
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .recon-dd summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 13px;
+      cursor: pointer;
+      user-select: none;
+      font-family: inherit;
+    }
+    .recon-dd summary::-webkit-details-marker { display: none; }
+    .recon-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text, #0A0A0C);
+    }
+    .recon-count-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft, rgba(37,99,235,0.12));
+      color: var(--accent, #2563EB);
+      font-variant-numeric: tabular-nums;
+    }
+    .recon-count-pill.done {
+      background: rgba(22, 163, 74, 0.14) !important;
+      color: #15803D !important;
+    }
+    html.dark .recon-count-pill.done {
+      background: rgba(34, 197, 94, 0.22) !important;
+      color: #4ADE80 !important;
+    }
+    .recon-chev {
+      color: var(--accent, #2563EB);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      flex-shrink: 0;
+    }
+    .recon-dd[open] .recon-chev { transform: rotate(180deg); }
+    .recon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      padding: 2px 12px 12px;
+    }
+    .recon-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border, rgba(60,60,67,0.13));
+      background: var(--card, #FFFFFF);
+      color: var(--text-secondary, #636366);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      user-select: none;
+    }
+    .recon-pill input { display: none; }
+    .recon-box {
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border, rgba(60,60,67,0.28));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: transparent;
+      color: transparent;
+      transition: all 0.15s ease;
+    }
+    .recon-pill.checked {
+      background: rgba(22, 163, 74, 0.12);
+      border-color: rgba(22, 163, 74, 0.45);
+      color: #15803D;
+    }
+    html.dark .recon-pill.checked {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(74, 222, 128, 0.42);
+      color: #4ADE80;
+    }
+    .recon-pill.checked .recon-box {
+      background: #16A34A;
+      border-color: #16A34A;
+      color: #FFFFFF;
+    }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3386,6 +3530,13 @@
           </div>
         </div>
 
+        <div id="modal-mileage-wrap">
+          <label for="field-mileage" class="field-label">Mileage</label>
+          <div class="mileage-input-wrap">
+            <input id="field-mileage" type="text" inputmode="numeric" placeholder="e.g. 84,200" class="input tabular" autocomplete="off" />
+            <span class="mileage-suffix">mi</span>
+          </div>
+        </div>
         <div id="modal-bought-from-wrap">
           <label for="field-bought-from" class="field-label">Bought From</label>
           <div class="fancy-preset-wrap">
@@ -3463,6 +3614,28 @@
           </button>
           <div id="cost-items-list" class="costs-list"></div>
           <p id="cost-items-empty" style="margin:0;font-size:13.5px;text-align:center;color:var(--text-tertiary);padding:3px 0;">Tap + Cost to log repairs, payment method, or check #.</p>
+        </div>
+
+        <div id="modal-recon-wrap" class="hidden">
+          <details id="recon-dd" class="recon-dd">
+            <summary>
+              <span class="recon-head-left">
+                <span>Recon Checklist</span>
+                <span id="recon-count-pill" class="recon-count-pill">0/8</span>
+              </span>
+              <svg class="recon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="recon-grid" id="recon-grid">
+            <label class="recon-pill tap" data-recon="oil"><input type="checkbox" value="oil" /><span class="recon-box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Oil Change</span></label>
+            <label class="recon-pill tap" data-recon="brakes"><input type="checkbox" value="brakes" /><span class="recon-box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Brakes</span></label>
+            <label class="recon-pill tap" data-recon="tires"><input type="checkbox" value="tires" /><span class="recon-box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Tires</span></label>
+            <label class="recon-pill tap" data-recon="battery"><input type="checkbox" value="battery" /><span class="recon-box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Battery</span></label>
+            <label class="recon-pill tap" data-recon="detail"><input type="checkbox" value="detail" /><span class="recon-box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Detail</span></label>
+            <label class="recon-pill tap" data-recon="state_insp"><input type="checkbox" value="state_insp" /><span class="recon-box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>State Inspection</span></label>
+            <label class="recon-pill tap" data-recon="emission"><input type="checkbox" value="emission" /><span class="recon-box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Emission</span></label>
+            <label class="recon-pill tap" data-recon="key_fob"><input type="checkbox" value="key_fob" /><span class="recon-box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Key Fob #2</span></label>
+            </div>
+          </details>
         </div>
 
         <div id="modal-edit-extras" class="edit-extra-box hidden">
@@ -3728,6 +3901,55 @@
     }
     function saveDensity(v) { try { localStorage.setItem(VIEW_KEY, v); } catch (e) {} }
 
+    const RECON_KEYS = ['oil','brakes','tires','battery','detail','state_insp','emission','key_fob'];
+    function normalizeReconChecks(arr) {
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(k => RECON_KEYS.includes(k));
+    }
+    function syncReconUI(checks) {
+      const set = new Set(normalizeReconChecks(checks));
+      let count = 0;
+      document.querySelectorAll('#recon-grid .recon-pill').forEach(lbl => {
+        const inp = lbl.querySelector('input');
+        const key = lbl.getAttribute('data-recon');
+        const on = set.has(key);
+        if (inp) inp.checked = on;
+        lbl.classList.toggle('checked', on);
+        if (on) count++;
+      });
+      const pill = document.getElementById('recon-count-pill');
+      if (pill) {
+        pill.textContent = count === RECON_KEYS.length ? (count + '/' + RECON_KEYS.length + ' ✓') : (count + '/' + RECON_KEYS.length);
+        pill.classList.toggle('done', count === RECON_KEYS.length);
+      }
+    }
+    function getReconChecksFromUI() {
+      const out = [];
+      document.querySelectorAll('#recon-grid .recon-pill input').forEach(inp => {
+        if (inp.checked && RECON_KEYS.includes(inp.value)) out.push(inp.value);
+      });
+      return out;
+    }
+    function formatVinHighlighted(vin) {
+      const s = String(vin || '').trim();
+      if (!s) return 'No VIN';
+      if (s.length <= 8) return `<span class="vin-last8">${escapeHtml(s)}</span>`;
+      const pfx = s.slice(0, -8);
+      const last8 = s.slice(-8);
+      return `<span class="vin-prefix">${escapeHtml(pfx)}</span><span class="vin-last8">${escapeHtml(last8)}</span>`;
+    }
+    function parseMileage(v) {
+      const s = String(v == null ? '' : v).replace(/[^\d]/g, '');
+      return s && Number(s) > 0 ? String(parseInt(s, 10)) : '';
+    }
+    function formatMileageInput(v) {
+      const raw = parseMileage(v);
+      return raw ? Number(raw).toLocaleString('en-US') : '';
+    }
+    function formatMileageBadge(v) {
+      const raw = parseMileage(v);
+      return raw ? `<span class="mi-badge">${Number(raw).toLocaleString('en-US')} mi</span>` : '';
+    }
     function parseMoney(val) {
       if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
       const num = parseFloat(String(val || '').replace(/[^0-9.-]/g, ''));
@@ -3770,6 +3992,8 @@
         costs: rawCosts,
         sell: parseMoney(v.sell),
         boughtFrom: String(v.boughtFrom || '').trim(),
+        mileage: parseMileage(v.mileage),
+        reconChecks: normalizeReconChecks(v.reconChecks),
         photoDataUrl: (typeof v.photoDataUrl === 'string' && v.photoDataUrl.startsWith('data:image/')) ? v.photoDataUrl : '',
         updatedAt: v.updatedAt ? String(v.updatedAt) : '',
         soldDate: String(v.soldDate || ''),
@@ -4054,11 +4278,12 @@
             <div style="min-width:0;flex:1;">
               <p class="li-name">${escapeHtml(v.vehicle)}</p>
               <div class="li-vin-row">
-                ${getStockNumber(v.vin) ? `<span class="stk-badge mono">Stock# ${escapeHtml(getStockNumber(v.vin))}</span>` : ''}
+                
+                ${formatMileageBadge(v.mileage)}
                 <span class="mr-date tabular">${escapeHtml(formatFullDate(v.date))}</span>
                 ${buildDaysBadge(v)}
                 ${buildTitlePill(v)}
-                <span class="li-vin mono">${v.vin ? escapeHtml(v.vin) : 'No VIN'}</span>
+                <span class="li-vin mono">${formatVinHighlighted(v.vin)}</span>
                 ${copyBtn}
               </div>
             </div>
@@ -4086,12 +4311,13 @@
                 ${state.filter === 'all' ? `<span class="badge ${isSold ? 'badge-sold' : 'badge-stock'}">${isSold ? '✓ Sold' : 'In Stock'}</span>` : ''}
                 ${buildDaysBadge(v)}
                 ${buildTitlePill(v)}
-                ${getStockNumber(v.vin) ? `<span class="stk-badge mono">Stock# ${escapeHtml(getStockNumber(v.vin))}</span>` : ''}
+                
+                ${formatMileageBadge(v.mileage)}
                 <span class="mr-date tabular">${escapeHtml(formatFullDate(v.date))}</span>
               </div>
               <h3 class="vc-name">${escapeHtml(v.vehicle)}</h3>
               <div class="li-vin-row">
-                <span class="li-vin mono">${v.vin ? escapeHtml(v.vin) : 'No VIN'}</span>
+                <span class="li-vin mono">${formatVinHighlighted(v.vin)}</span>
                 ${copyBtn}
               </div>
             </div>
@@ -4683,6 +4909,7 @@
       document.getElementById('field-price').value = '';
       document.getElementById('field-sell').value = '0';
       if (typeof setBoughtFromField === 'function') setBoughtFromField('');
+      const _miAdd = document.getElementById('field-mileage'); if (_miAdd) _miAdd.value = '';
       modalCosts = [];
       document.getElementById('modal-delete').classList.add('hidden');
       document.getElementById('btn-scan-vin').classList.remove('hidden');
@@ -4692,6 +4919,8 @@
       document.getElementById('modal-price-grid').style.gridTemplateColumns = '1fr';
       document.getElementById('modal-costs-box').classList.add('hidden');
       document.getElementById('modal-edit-extras').classList.add('hidden');
+      const _rwH = document.getElementById('modal-recon-wrap'); if (_rwH) _rwH.classList.add('hidden');
+      syncReconUI([]);
       document.getElementById('field-sold-date').value = '';
       document.getElementById('field-split-pct').value = '';
       document.getElementById('chk-title').checked = false;
@@ -4721,6 +4950,7 @@
       document.getElementById('field-price').value = v.price.toFixed(2);
       document.getElementById('field-sell').value = v.sell.toFixed(2);
       if (typeof setBoughtFromField === 'function') setBoughtFromField(v.boughtFrom || '');
+      const _miEdit = document.getElementById('field-mileage'); if (_miEdit) _miEdit.value = formatMileageInput(v.mileage);
       modalCosts = (Array.isArray(v.costs) ? v.costs : []).map(c => ({ ...c }));
       expandedCostIdx = -1;
       document.getElementById('modal-delete').classList.remove('hidden');
@@ -4731,6 +4961,8 @@
       document.getElementById('modal-price-grid').style.gridTemplateColumns = '';
       document.getElementById('modal-costs-box').classList.remove('hidden');
       document.getElementById('modal-edit-extras').classList.remove('hidden');
+      const _rwS = document.getElementById('modal-recon-wrap'); if (_rwS) _rwS.classList.remove('hidden');
+      syncReconUI(v.reconChecks);
       document.getElementById('field-sold-date').value = v.soldDate || '';
       document.getElementById('field-split-pct').value = v.partnerSplit > 0 ? String(v.partnerSplit) : '';
       document.getElementById('chk-title').checked = !!v.chkTitle;
@@ -4783,6 +5015,8 @@
         costs: cleanedCosts,
         sell: document.getElementById('field-sell').value,
         boughtFrom: (typeof getBoughtFromValue === 'function') ? getBoughtFromValue() : '',
+        mileage: parseMileage((document.getElementById('field-mileage') || {}).value),
+        reconChecks: getReconChecksFromUI(),
         photoDataUrl: modalPhotoDataUrl || '',
         soldDate: document.getElementById('field-sold-date').value.trim(),
         partnerSplit: document.getElementById('field-split-pct').value,
@@ -5993,7 +6227,7 @@
 
     function buildExportRows() {
       const header = [
-        'Date', 'Sold Date', 'Days in Stock', 'Status', 'Vehicle', 'Stock#', 'Full VIN', 'Bought From',
+        'Date', 'Sold Date', 'Days in Stock', 'Status', 'Vehicle', 'Stock#', 'Full VIN', 'Bought From', 'Mileage',
         'Price', 'Cost', 'Sell', 'Profit', 'Partner Split %', 'Your Share',
         'Title', 'Expenses'
       ];
@@ -6014,6 +6248,7 @@
           getStockNumber(v.vin),
           v.vin || '',
           v.boughtFrom || '',
+          parseMileage(v.mileage) ? Number(parseMileage(v.mileage)) : '',
           Number(v.price || 0),
           Number(v.cost || 0),
           Number(v.sell || 0),
@@ -7363,6 +7598,38 @@
       if (countEl) obs.observe(countEl, { childList: true, characterData: true, subtree: true });
 
       updateLabel();
+    })();
+  </script>
+
+
+  <script>
+    (function() {
+      const mi = document.getElementById('field-mileage');
+      if (mi) {
+        mi.addEventListener('blur', () => {
+          if (typeof formatMileageInput === 'function') mi.value = formatMileageInput(mi.value);
+        });
+      }
+    })();
+  </script>
+
+
+  <script>
+    (function() {
+      document.querySelectorAll('#recon-grid .recon-pill').forEach(lbl => {
+        lbl.addEventListener('change', () => {
+          const inp = lbl.querySelector('input');
+          if (inp) lbl.classList.toggle('checked', inp.checked);
+          let count = 0;
+          document.querySelectorAll('#recon-grid .recon-pill input').forEach(i => { if (i.checked) count++; });
+          const total = document.querySelectorAll('#recon-grid .recon-pill input').length || 8;
+          const pill = document.getElementById('recon-count-pill');
+          if (pill) {
+            pill.textContent = count === total ? (count + '/' + total + ' ✓') : (count + '/' + total);
+            pill.classList.toggle('done', count === total);
+          }
+        });
+      });
     })();
   </script>
 
