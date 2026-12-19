@@ -2589,6 +2589,225 @@
     html[data-palette]:not([data-palette="brand"]) .exp-cat-bar-fill,
     html[data-palette]:not([data-palette="brand"]) .cat-bar-fill { background: var(--accent) !important; }
 
+  
+    /* === iOS Date Input & Modal Overflow Fix === */
+    .modal-wrap, .modal, .modal-sheet, .modal-body, .modal-form,
+    #vehicle-form, #edit-extras, .edit-extra-box {
+      max-width: 100% !important;
+      overflow-x: hidden !important;
+      box-sizing: border-box !important;
+    }
+    #vehicle-form > div, #edit-extras > div, .edit-extra-box > div,
+    .modal-body > div, .grid-2 > div {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    input[type="date"], #field-date, #field-sold-date {
+      -webkit-appearance: none !important;
+      appearance: none !important;
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      height: 42px !important;
+      min-height: 42px !important;
+      line-height: 42px !important;
+      padding: 0 12px !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+      text-align: left !important;
+      overflow: hidden !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 500 !important;
+    }
+    input[type="date"]::-webkit-date-and-time-value {
+      text-align: left !important;
+      display: flex !important;
+      align-items: center !important;
+      height: 100% !important;
+      min-height: 1.2em !important;
+      margin: 0 !important;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      opacity: 0.7;
+      margin-left: auto;
+    }
+    html.dark input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85);
+    }
+
+    /* === Full-Surface Theme Pill, Badge, Control & Glow System === */
+    html[data-palette]:not([data-palette="brand"]) {
+      --pill-bg: var(--accent-soft);
+      --pill-text: var(--accent);
+    }
+    html[data-palette="emerald"] {
+      --accent: #059669 !important;
+      --accent-soft: rgba(5, 150, 105, 0.13) !important;
+      --accent-bg: rgba(5, 150, 105, 0.13) !important;
+      --accent-grad: linear-gradient(135deg, #10B981 0%, #047857 100%);
+      --accent-glow: 0 3px 12px rgba(5, 150, 105, 0.28);
+      --accent-ring: rgba(5, 150, 105, 0.26);
+      --accent-on: #FFFFFF;
+    }
+    html.dark[data-palette="emerald"] {
+      --accent: #34D399 !important;
+      --accent-soft: rgba(52, 211, 153, 0.20) !important;
+      --accent-bg: rgba(52, 211, 153, 0.20) !important;
+      --accent-grad: linear-gradient(135deg, #34D399 0%, #059669 100%);
+      --accent-glow: 0 3px 12px rgba(52, 211, 153, 0.30);
+      --accent-ring: rgba(52, 211, 153, 0.32);
+      --accent-on: #042F2E;
+    }
+    html[data-palette="indigo"] {
+      --accent: #4F46E5 !important;
+      --accent-soft: rgba(79, 70, 229, 0.13) !important;
+      --accent-bg: rgba(79, 70, 229, 0.13) !important;
+      --accent-grad: linear-gradient(135deg, #6366F1 0%, #4338CA 100%);
+      --accent-glow: 0 3px 12px rgba(79, 70, 229, 0.28);
+      --accent-ring: rgba(79, 70, 229, 0.26);
+      --accent-on: #FFFFFF;
+    }
+    html.dark[data-palette="indigo"] {
+      --accent: #818CF8 !important;
+      --accent-soft: rgba(129, 140, 248, 0.20) !important;
+      --accent-bg: rgba(129, 140, 248, 0.20) !important;
+      --accent-grad: linear-gradient(135deg, #818CF8 0%, #4F46E5 100%);
+      --accent-glow: 0 3px 12px rgba(129, 140, 248, 0.30);
+      --accent-ring: rgba(129, 140, 248, 0.32);
+      --accent-on: #0F172A;
+    }
+    html[data-palette="crimson"] {
+      --accent: #DC2626 !important;
+      --accent-soft: rgba(220, 38, 38, 0.13) !important;
+      --accent-bg: rgba(220, 38, 38, 0.13) !important;
+      --accent-grad: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%);
+      --accent-glow: 0 3px 12px rgba(220, 38, 38, 0.28);
+      --accent-ring: rgba(220, 38, 38, 0.26);
+      --accent-on: #FFFFFF;
+    }
+    html.dark[data-palette="crimson"] {
+      --accent: #F87171 !important;
+      --accent-soft: rgba(248, 113, 113, 0.20) !important;
+      --accent-bg: rgba(248, 113, 113, 0.20) !important;
+      --accent-grad: linear-gradient(135deg, #F87171 0%, #DC2626 100%);
+      --accent-glow: 0 3px 12px rgba(248, 113, 113, 0.30);
+      --accent-ring: rgba(248, 113, 113, 0.32);
+      --accent-on: #1F0909;
+    }
+    html[data-palette="copper"] {
+      --accent: #EA580C !important;
+      --accent-soft: rgba(234, 88, 12, 0.13) !important;
+      --accent-bg: rgba(234, 88, 12, 0.13) !important;
+      --accent-grad: linear-gradient(135deg, #F97316 0%, #C2410C 100%);
+      --accent-glow: 0 3px 12px rgba(234, 88, 12, 0.28);
+      --accent-ring: rgba(234, 88, 12, 0.26);
+      --accent-on: #FFFFFF;
+    }
+    html.dark[data-palette="copper"] {
+      --accent: #FB923C !important;
+      --accent-soft: rgba(251, 146, 60, 0.20) !important;
+      --accent-bg: rgba(251, 146, 60, 0.20) !important;
+      --accent-grad: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
+      --accent-glow: 0 3px 12px rgba(251, 146, 60, 0.30);
+      --accent-ring: rgba(251, 146, 60, 0.32);
+      --accent-on: #1C0D04;
+    }
+    html[data-palette="graphite"] {
+      --accent: #18181B !important;
+      --accent-soft: rgba(24, 24, 27, 0.11) !important;
+      --accent-bg: rgba(24, 24, 27, 0.11) !important;
+      --accent-grad: linear-gradient(135deg, #3F3F46 0%, #09090B 100%);
+      --accent-glow: 0 3px 12px rgba(0, 0, 0, 0.24);
+      --accent-ring: rgba(24, 24, 27, 0.22);
+      --accent-on: #FFFFFF;
+    }
+    html.dark[data-palette="graphite"] {
+      --accent: #E4E4E7 !important;
+      --accent-soft: rgba(228, 228, 231, 0.18) !important;
+      --accent-bg: rgba(228, 228, 231, 0.18) !important;
+      --accent-grad: linear-gradient(135deg, #F4F4F5 0%, #A1A1AA 100%);
+      --accent-glow: 0 3px 12px rgba(255, 255, 255, 0.14);
+      --accent-ring: rgba(228, 228, 231, 0.28);
+      --accent-on: #09090B;
+    }
+
+    /* Apply theme across ALL pills, badges, buttons, focus rings & dropdowns */
+    html[data-palette]:not([data-palette="brand"]) .btn-add,
+    html[data-palette]:not([data-palette="brand"]) .btn-small-add {
+      background: var(--accent-grad) !important;
+      color: var(--accent-on, #FFFFFF) !important;
+      box-shadow: var(--accent-glow) !important;
+    }
+    html[data-palette]:not([data-palette="brand"]) .stk-badge,
+    html[data-palette]:not([data-palette="brand"]) .costs-count-pill,
+    html[data-palette]:not([data-palette="brand"]) .chk-pill,
+    html[data-palette]:not([data-palette="brand"]) #btn-oem-warranty,
+    html[data-palette]:not([data-palette="brand"]) .exp-cat-badge,
+    html[data-palette]:not([data-palette="brand"]) .settings-row-icon,
+    html[data-palette]:not([data-palette="brand"]) .title-pill {
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+      border-color: var(--accent-ring) !important;
+    }
+    html[data-palette]:not([data-palette="brand"]) .aging-pill.active,
+    html[data-palette]:not([data-palette="brand"]) .status-seg-btn.active {
+      background: var(--accent-grad) !important;
+      color: var(--accent-on, #FFFFFF) !important;
+      border-color: transparent !important;
+      box-shadow: var(--accent-glow) !important;
+    }
+    html[data-palette]:not([data-palette="brand"]) .badge-stock {
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+      border: 1px solid var(--accent-ring) !important;
+    }
+    html[data-palette]:not([data-palette="brand"]) .modal-header button,
+    html[data-palette]:not([data-palette="brand"]) #btn-cancel,
+    html[data-palette]:not([data-palette="brand"]) #btn-save,
+    html[data-palette]:not([data-palette="brand"]) .text-btn,
+    html[data-palette]:not([data-palette="brand"]) .tab-btn.active {
+      color: var(--accent) !important;
+    }
+    html[data-palette]:not([data-palette="brand"]) .brand-dot,
+    html[data-palette]:not([data-palette="brand"]) .tab-badge-dot,
+    html[data-palette]:not([data-palette="brand"]) .settings-pill-switch.on,
+    html[data-palette]:not([data-palette="brand"]) .switch.on {
+      background: var(--accent) !important;
+    }
+    html[data-palette]:not([data-palette="brand"]) .exp-cat-bar-fill,
+    html[data-palette]:not([data-palette="brand"]) .cat-bar-fill {
+      background: var(--accent-grad) !important;
+    }
+    html[data-palette]:not([data-palette="brand"]) .v-row,
+    html[data-palette]:not([data-palette="brand"]) .v-card {
+      border-left-color: var(--accent) !important;
+    }
+    html[data-palette]:not([data-palette="brand"]) .input:focus,
+    html[data-palette]:not([data-palette="brand"]) select:focus,
+    html[data-palette]:not([data-palette="brand"]) textarea:focus {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px var(--accent-ring) !important;
+      outline: none !important;
+    }
+    html[data-palette]:not([data-palette="brand"]) .fancy-select-icon,
+    html[data-palette]:not([data-palette="brand"]) .qa-icon,
+    html[data-palette]:not([data-palette="brand"]) .bf-icon {
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+    }
+    html[data-palette]:not([data-palette="brand"]) .theme-swatch-btn.active {
+      border-color: var(--accent) !important;
+      background: var(--accent-soft) !important;
+      box-shadow: 0 0 0 2px var(--accent-ring) !important;
+    }
+    html[data-palette]:not([data-palette="brand"]) .settings-sheet .settings-label {
+      color: var(--accent) !important;
+      opacity: 0.85;
+    }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2956,8 +3175,8 @@
       <form id="vehicle-form" class="form">
         <input type="hidden" id="field-id" />
         <div>
-          <label for="field-date" class="field-label">Date</label>
-          <input id="field-date" type="date" required class="input" style="min-height:40px;" />
+          <label for="field-date" class="field-label">Purchase Date</label>
+          <input id="field-date" type="date" required class="input" style="width:100%;max-width:100%;min-width:0;box-sizing:border-box;" />
         </div>
         <div>
           <div class="field-label-row">
