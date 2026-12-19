@@ -3108,6 +3108,158 @@
       color: #FFFFFF;
     }
 
+  
+    /* === Arbitration Window Badges === */
+    .arb-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .arb-badge.ok { background: rgba(13, 148, 136, 0.13); color: #0F766E; }
+    html.dark .arb-badge.ok { background: rgba(45, 212, 191, 0.18); color: #5EEAD4; }
+    .arb-badge.warn { background: rgba(245, 158, 11, 0.16); color: #B45309; }
+    html.dark .arb-badge.warn { background: rgba(251, 191, 36, 0.22); color: #FCD34D; }
+    .arb-badge.urgent {
+      background: rgba(220, 38, 38, 0.15);
+      color: #DC2626;
+      animation: arbPulse 1.8s ease-in-out infinite;
+    }
+    html.dark .arb-badge.urgent { background: rgba(248, 113, 113, 0.22); color: #FCA5A5; }
+    .arb-badge.exp { background: var(--fill, rgba(118,118,128,0.12)); color: var(--text-tertiary, #8E8E93); font-weight: 600; }
+    .arb-badge.psi { background: rgba(99, 102, 241, 0.14); color: #4338CA; }
+    html.dark .arb-badge.psi { background: rgba(129, 140, 248, 0.22); color: #A5B4FC; }
+    @keyframes arbPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+    /* === Pin Star Badge === */
+    .pin-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      line-height: 1;
+      color: #D97706;
+      flex-shrink: 0;
+    }
+    html.dark .pin-badge { color: #FBBF24; }
+
+    /* === Morning Pulse Banner === */
+    .pulse-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      margin: 0 0 10px;
+      border-radius: 12px;
+      background: var(--accent-soft, rgba(37,99,235,0.10));
+      border: 1px solid var(--accent-ring, rgba(37,99,235,0.22));
+      color: var(--text, #0A0A0C);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .pulse-banner.hidden { display: none !important; }
+    .pulse-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 99px;
+      background: var(--accent, #2563EB);
+      flex-shrink: 0;
+    }
+    .pulse-chip {
+      border: 0; border-radius: 999px;
+      padding: 3px 8px;
+      font-family: inherit;
+      font-size: 11.5px; font-weight: 700;
+      background: var(--card, #FFFFFF);
+      color: var(--text, #0A0A0C);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      cursor: pointer;
+    }
+    .pulse-chip.warn { color: #B45309; background: rgba(245, 158, 11, 0.16); }
+    html.dark .pulse-chip.warn { color: #FCD34D; background: rgba(251, 191, 36, 0.20); }
+    .pulse-chip.urgent { color: #DC2626; background: rgba(220, 38, 38, 0.14); }
+    html.dark .pulse-chip.urgent { color: #FCA5A5; background: rgba(248, 113, 113, 0.22); }
+    .pulse-dismiss {
+      width: 24px; height: 24px; border-radius: 99px;
+      border: 0; background: transparent;
+      color: var(--text-tertiary, #8E8E93);
+      font-size: 16px; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* === Edit Toolbar: Prev / Next Switcher + Pin Star === */
+    .edit-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 14px;
+      border-bottom: 1px solid var(--border, rgba(60,60,67,0.10));
+      background: var(--bg, #F2F2F7);
+    }
+    .edit-nav-bar.hidden { display: none !important; }
+    .edit-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border, rgba(60,60,67,0.12));
+      background: var(--card, #FFFFFF);
+      color: var(--text, #0A0A0C);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .edit-nav-btn:disabled { opacity: 0.35; cursor: default; }
+    .edit-nav-mid {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary, #636366);
+      font-variant-numeric: tabular-nums;
+    }
+    .pin-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border, rgba(60,60,67,0.14));
+      background: var(--card, #FFFFFF);
+      color: var(--text-secondary, #636366);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pin-toggle-btn.pinned {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #B45309;
+    }
+    html.dark .pin-toggle-btn.pinned {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #FCD34D;
+    }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3206,6 +3358,12 @@
 
         <!-- Full-Width iOS Segmented Status Bar -->
         <div id="quick-pills" class="status-seg" role="tablist" aria-label="Filter status"></div>
+
+        <!-- Morning Pulse Banner -->
+        <div id="morning-pulse-banner" class="pulse-banner hidden" role="status">
+          <div class="pulse-pills" id="morning-pulse-pills"></div>
+          <button type="button" id="pulse-dismiss-btn" class="pulse-dismiss tap" aria-label="Dismiss alerts">&times;</button>
+        </div>
 
         <!-- Organized Vehicle List -->
         <div id="vehicle-list" class="vehicle-list"></div>
@@ -3472,6 +3630,14 @@
         <h3 id="modal-title">Add Vehicle</h3>
         <button id="modal-save" type="button" class="sheet-action bold tap">Save</button>
       </div>
+      <div id="edit-nav-bar" class="edit-nav-bar hidden">
+        <button id="btn-edit-prev" type="button" class="edit-nav-btn tap">&lsaquo; Prev</button>
+        <div class="edit-nav-mid">
+          <span id="edit-nav-pos">1 / 1</span>
+          <button id="btn-pin-toggle" type="button" class="pin-toggle-btn tap" aria-pressed="false">&#9734; Pin</button>
+        </div>
+        <button id="btn-edit-next" type="button" class="edit-nav-btn tap">Next &rsaquo;</button>
+      </div>
       <form id="vehicle-form" class="form">
         <input type="hidden" id="field-id" />
         <div>
@@ -3614,6 +3780,18 @@
           </button>
           <div id="cost-items-list" class="costs-list"></div>
           <p id="cost-items-empty" style="margin:0;font-size:13.5px;text-align:center;color:var(--text-tertiary);padding:3px 0;">Tap + Cost to log repairs, payment method, or check #.</p>
+        </div>
+
+        <div id="modal-arb-wrap">
+          <label for="field-arb" class="field-label">Arbitration Window</label>
+          <select id="field-arb" class="input" aria-label="Arbitration window">
+            <option value="">None / As-Is</option>
+            <option value="7">7-Day Arb</option>
+            <option value="14">14-Day Arb</option>
+            <option value="21">21-Day Arb</option>
+            <option value="30">30-Day Arb</option>
+            <option value="psi">PSI Protected</option>
+          </select>
         </div>
 
         <div id="modal-recon-wrap" class="hidden">
@@ -3902,6 +4080,79 @@
     function saveDensity(v) { try { localStorage.setItem(VIEW_KEY, v); } catch (e) {} }
 
     const RECON_KEYS = ['oil','brakes','tires','battery','detail','state_insp','emission','key_fob'];
+    let pulseDismissed = false;
+    let editModalPinned = false;
+    function getArbRemaining(v) {
+      if (!v || v.sell > 0 || !v.arbDays) return null;
+      if (String(v.arbDays) === 'psi') return { type: 'psi' };
+      const win = parseInt(v.arbDays, 10);
+      if (!win || isNaN(win)) return null;
+      const d = getDaysInStock(v);
+      if (d === null) return null;
+      const left = win - d;
+      return { type: 'days', left: left, win: win };
+    }
+    function buildArbBadge(v) {
+      const info = getArbRemaining(v);
+      if (!info) return '';
+      if (info.type === 'psi') return '<span class="arb-badge psi">PSI</span>';
+      if (info.left < 0) return '<span class="arb-badge exp">Arb Exp</span>';
+      if (info.left === 0) return '<span class="arb-badge urgent">Arb Today!</span>';
+      if (info.left <= 3) return `<span class="arb-badge warn">Arb ${info.left}d</span>`;
+      return `<span class="arb-badge ok">Arb ${info.left}d</span>`;
+    }
+    function buildPinBadge(v) {
+      return v && v.pinned ? '<span class="pin-badge" title="Pinned">&#9733;</span>' : '';
+    }
+    function syncPinButtonUI() {
+      const btn = document.getElementById('btn-pin-toggle');
+      if (!btn) return;
+      btn.classList.toggle('pinned', !!editModalPinned);
+      btn.setAttribute('aria-pressed', String(!!editModalPinned));
+      btn.innerHTML = editModalPinned ? '&#9733; Pinned' : '&#9734; Pin';
+    }
+    function updateEditNavBar(currentId) {
+      const bar = document.getElementById('edit-nav-bar');
+      if (!bar) return;
+      const list = (typeof getFilteredVehicles === 'function') ? getFilteredVehicles() : state.vehicles;
+      const idx = list.findIndex(x => x.id === currentId);
+      if (!currentId || idx === -1) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      const posEl = document.getElementById('edit-nav-pos');
+      if (posEl) posEl.textContent = (idx + 1) + ' / ' + list.length;
+      const prevBtn = document.getElementById('btn-edit-prev');
+      const nextBtn = document.getElementById('btn-edit-next');
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= list.length - 1;
+    }
+    function renderMorningPulse() {
+      const banner = document.getElementById('morning-pulse-banner');
+      const wrap = document.getElementById('morning-pulse-pills');
+      if (!banner || !wrap) return;
+      if (pulseDismissed) { banner.classList.add('hidden'); return; }
+      const unsold = state.vehicles.filter(v => !(v.sell > 0));
+      let arbEnding = 0, noTitle = 0, aging30 = 0;
+      unsold.forEach(v => {
+        const ai = getArbRemaining(v);
+        if (ai && ai.type === 'days' && ai.left >= 0 && ai.left <= 3) arbEnding++;
+        if (!v.chkTitle) noTitle++;
+        const d = getDaysInStock(v);
+        if (d !== null && d >= 30) aging30++;
+      });
+      const chips = [];
+      if (arbEnding > 0) chips.push(`<button type="button" class="pulse-chip urgent tap" data-pulse-act="stock">${arbEnding} Arb ending</button>`);
+      if (noTitle > 0) chips.push(`<button type="button" class="pulse-chip warn tap" data-pulse-act="stock">${noTitle} No title</button>`);
+      if (aging30 > 0) chips.push(`<button type="button" class="pulse-chip tap" data-pulse-act="aging30">${aging30} Aging 30d+</button>`);
+      if (!chips.length) {
+        banner.classList.add('hidden');
+        return;
+      }
+      wrap.innerHTML = '<span class="pulse-dot"></span>' + chips.join('');
+      banner.classList.remove('hidden');
+    }
     function normalizeReconChecks(arr) {
       if (!Array.isArray(arr)) return [];
       return arr.filter(k => RECON_KEYS.includes(k));
@@ -3994,6 +4245,8 @@
         boughtFrom: String(v.boughtFrom || '').trim(),
         mileage: parseMileage(v.mileage),
         reconChecks: normalizeReconChecks(v.reconChecks),
+        arbDays: ['7','14','21','30','psi'].includes(String(v.arbDays || '')) ? String(v.arbDays) : '',
+        pinned: !!v.pinned,
         photoDataUrl: (typeof v.photoDataUrl === 'string' && v.photoDataUrl.startsWith('data:image/')) ? v.photoDataUrl : '',
         updatedAt: v.updatedAt ? String(v.updatedAt) : '',
         soldDate: String(v.soldDate || ''),
@@ -4217,6 +4470,7 @@
             costSearch.includes(q);
         })
         .sort((a, b) => {
+          if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
           if (state.sortBy === 'date-asc') return (a.date || '').localeCompare(b.date || '');
           if (state.sortBy === 'profit-desc') return getProfit(b) - getProfit(a);
           if (state.sortBy === 'make-asc') {
@@ -4249,7 +4503,7 @@
               <p class="mr-name">${escapeHtml(v.vehicle)}</p>
               <div class="mr-sub-row">
                 <span class="mr-date tabular">${escapeHtml(formatShortDate(v.date))}</span>
-                ${buildDaysBadge(v)}
+                ${buildPinBadge(v)}${buildDaysBadge(v)}${buildArbBadge(v)}
                 ${buildTitlePill(v)}
                 ${vinChip}
               </div>
@@ -4281,7 +4535,7 @@
                 
                 ${formatMileageBadge(v.mileage)}
                 <span class="mr-date tabular">${escapeHtml(formatFullDate(v.date))}</span>
-                ${buildDaysBadge(v)}
+                ${buildPinBadge(v)}${buildDaysBadge(v)}${buildArbBadge(v)}
                 ${buildTitlePill(v)}
                 <span class="li-vin mono">${formatVinHighlighted(v.vin)}</span>
                 ${copyBtn}
@@ -4309,7 +4563,7 @@
             <div style="min-width:0;flex:1;">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 ${state.filter === 'all' ? `<span class="badge ${isSold ? 'badge-sold' : 'badge-stock'}">${isSold ? '✓ Sold' : 'In Stock'}</span>` : ''}
-                ${buildDaysBadge(v)}
+                ${buildPinBadge(v)}${buildDaysBadge(v)}${buildArbBadge(v)}
                 ${buildTitlePill(v)}
                 
                 ${formatMileageBadge(v.mileage)}
@@ -4386,6 +4640,7 @@
     }
 
     function renderInventory() {
+      if (typeof renderMorningPulse === 'function') renderMorningPulse();
       const { months, makes } = populateFilterSelects();
       renderQuickPills(months, makes);
 
@@ -4921,6 +5176,8 @@
       document.getElementById('modal-edit-extras').classList.add('hidden');
       const _rwH = document.getElementById('modal-recon-wrap'); if (_rwH) _rwH.classList.add('hidden');
       syncReconUI([]);
+      const _arbAdd = document.getElementById('field-arb'); if (_arbAdd) _arbAdd.value = '';
+      editModalPinned = false; syncPinButtonUI(); updateEditNavBar('');
       document.getElementById('field-sold-date').value = '';
       document.getElementById('field-split-pct').value = '';
       document.getElementById('chk-title').checked = false;
@@ -4963,6 +5220,8 @@
       document.getElementById('modal-edit-extras').classList.remove('hidden');
       const _rwS = document.getElementById('modal-recon-wrap'); if (_rwS) _rwS.classList.remove('hidden');
       syncReconUI(v.reconChecks);
+      const _arbEdit = document.getElementById('field-arb'); if (_arbEdit) _arbEdit.value = v.arbDays || '';
+      editModalPinned = !!v.pinned; syncPinButtonUI(); updateEditNavBar(v.id);
       document.getElementById('field-sold-date').value = v.soldDate || '';
       document.getElementById('field-split-pct').value = v.partnerSplit > 0 ? String(v.partnerSplit) : '';
       document.getElementById('chk-title').checked = !!v.chkTitle;
@@ -5017,6 +5276,8 @@
         boughtFrom: (typeof getBoughtFromValue === 'function') ? getBoughtFromValue() : '',
         mileage: parseMileage((document.getElementById('field-mileage') || {}).value),
         reconChecks: getReconChecksFromUI(),
+        arbDays: (document.getElementById('field-arb') || {}).value || '',
+        pinned: !!editModalPinned,
         photoDataUrl: modalPhotoDataUrl || '',
         soldDate: document.getElementById('field-sold-date').value.trim(),
         partnerSplit: document.getElementById('field-split-pct').value,
@@ -7630,6 +7891,64 @@
           }
         });
       });
+    })();
+  </script>
+
+
+  <script>
+    (function() {
+      const pinBtn = document.getElementById('btn-pin-toggle');
+      if (pinBtn) {
+        pinBtn.addEventListener('click', () => {
+          editModalPinned = !editModalPinned;
+          syncPinButtonUI();
+          const curId = document.getElementById('field-id').value;
+          if (curId && typeof state !== 'undefined') {
+            const v = state.vehicles.find(x => x.id === curId);
+            if (v) {
+              v.pinned = editModalPinned;
+              v.updatedAt = new Date().toISOString();
+              if (typeof saveVehicles === 'function') saveVehicles();
+              if (typeof render === 'function') render();
+            }
+          }
+        });
+      }
+      const prevBtn = document.getElementById('btn-edit-prev');
+      const nextBtn = document.getElementById('btn-edit-next');
+      function jumpEdit(delta) {
+        const curId = document.getElementById('field-id').value;
+        const list = (typeof getFilteredVehicles === 'function') ? getFilteredVehicles() : state.vehicles;
+        const idx = list.findIndex(x => x.id === curId);
+        const nextIdx = idx + delta;
+        if (idx !== -1 && nextIdx >= 0 && nextIdx < list.length && typeof openEditModal === 'function') {
+          openEditModal(list[nextIdx].id);
+        }
+      }
+      if (prevBtn) prevBtn.addEventListener('click', () => jumpEdit(-1));
+      if (nextBtn) nextBtn.addEventListener('click', () => jumpEdit(1));
+
+      const disBtn = document.getElementById('pulse-dismiss-btn');
+      if (disBtn) {
+        disBtn.addEventListener('click', () => {
+          pulseDismissed = true;
+          const b = document.getElementById('morning-pulse-banner');
+          if (b) b.classList.add('hidden');
+        });
+      }
+      const pulseWrap = document.getElementById('morning-pulse-pills');
+      if (pulseWrap) {
+        pulseWrap.addEventListener('click', (e) => {
+          const chip = e.target.closest('[data-pulse-act]');
+          if (!chip) return;
+          const act = chip.getAttribute('data-pulse-act');
+          if (typeof state !== 'undefined') {
+            state.filter = 'stock';
+            state.agingMin = (act === 'aging30') ? 30 : 0;
+            if (typeof render === 'function') render();
+          }
+        });
+      }
     })();
   </script>
 
