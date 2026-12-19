@@ -3260,6 +3260,176 @@
       color: #FCD34D;
     }
 
+  
+    /* === Quick Currency Privacy Blur (all tabs) === */
+    #btn-privacy-top svg { width: 16px; height: 16px; display: block; }
+    #btn-privacy-top.active {
+      background: var(--accent-soft, rgba(37,99,235,0.14)) !important;
+      color: var(--accent, #2563EB) !important;
+    }
+    body.privacy-blur .kt-val,
+    body.privacy-blur .li-price,
+    body.privacy-blur .li-profit,
+    body.privacy-blur .mr-price,
+    body.privacy-blur .mr-profit,
+    body.privacy-blur .vc-price,
+    body.privacy-blur .vc-profit,
+    body.privacy-blur .vc-num,
+    body.privacy-blur .cost-sum-amt,
+    body.privacy-blur .cost-amt,
+    body.privacy-blur #modal-costs-total,
+    body.privacy-blur #modal-profit,
+    body.privacy-blur .profit-val,
+    body.privacy-blur .total-val,
+    body.privacy-blur .sheet-val,
+    body.privacy-blur .t-val,
+    body.privacy-blur .breakdown-val,
+    body.privacy-blur #kpi-invested,
+    body.privacy-blur #kpi-sell,
+    body.privacy-blur #kpi-profit,
+    body.privacy-blur #kpi-roi,
+    body.privacy-blur .pv-profit,
+    body.privacy-blur .pv-sub,
+    body.privacy-blur .exp-cat-amt {
+      filter: blur(6px) !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      transition: filter 0.18s ease;
+    }
+    body:not(.privacy-blur) .kt-val,
+    body:not(.privacy-blur) .li-price,
+    body:not(.privacy-blur) .li-profit {
+      transition: filter 0.18s ease;
+    }
+
+    /* === Sticky Floating Search & Quick Filter Bar === */
+    .inv-sticky-bar {
+      position: sticky;
+      top: 56px;
+      z-index: 32;
+      margin: -4px -14px 10px;
+      padding: 8px 14px 8px;
+      background: rgba(243, 246, 250, 0.86);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    html.dark .inv-sticky-bar {
+      background: rgba(11, 15, 23, 0.86);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .inv-sticky-bar .toolbar-row { margin-bottom: 8px !important; }
+    .inv-sticky-bar .status-seg { margin-bottom: 0 !important; }
+
+    /* === Last 6 Months Profit Sparkline (Totals) === */
+    .spark-card {
+      background: var(--card, #FFFFFF);
+      border: 1px solid var(--border, rgba(15,23,42,0.08));
+      border-radius: 16px;
+      padding: 12px 14px 10px;
+      margin: 0 0 12px;
+      box-shadow: var(--shadow-soft, 0 2px 10px rgba(0,0,0,0.04));
+    }
+    html.dark .spark-card {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 6px 18px rgba(0,0,0,0.36);
+    }
+    .spark-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .spark-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text-tertiary, #8E8E93);
+    }
+    .spark-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent, #2563EB);
+      font-variant-numeric: tabular-nums;
+    }
+    .spark-bars {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 58px;
+    }
+    .spark-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .spark-track {
+      width: 100%;
+      max-width: 28px;
+      height: 40px;
+      border-radius: 6px;
+      background: var(--fill, rgba(118,118,128,0.10));
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .spark-fill {
+      width: 100%;
+      border-radius: 6px 6px 3px 3px;
+      background: var(--accent-grad, var(--accent, #2563EB));
+      min-height: 3px;
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .spark-fill.neg { background: linear-gradient(180deg, #F87171, #DC2626) !important; }
+    .spark-fill.zero { background: var(--border, rgba(118,118,128,0.25)) !important; }
+    .spark-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-tertiary, #8E8E93);
+      line-height: 1;
+    }
+    .spark-col.selected .spark-lbl { color: var(--accent, #2563EB); font-weight: 800; }
+
+    /* === Settings Summary Pill === */
+    .settings-summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      margin: -4px 0 14px;
+      border-radius: 999px;
+      background: var(--accent-soft, rgba(37,99,235,0.11));
+      color: var(--accent, #2563EB);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .settings-summary-dot {
+      width: 8px; height: 8px; border-radius: 99px;
+      background: var(--accent, #2563EB);
+    }
+
+    /* === Pro-App Smooth Card Reveal & Dark Elevation === */
+    @keyframes cardFadeUp {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .vehicle-list .v-card,
+    .vehicle-list .v-row,
+    .vehicle-list .li-wrap,
+    .vehicle-list .mr-wrap {
+      animation: cardFadeUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    html.dark .card,
+    html.dark .v-card {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.045), 0 6px 18px rgba(0,0,0,0.38) !important;
+    }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3276,6 +3446,7 @@
         </div>
         <div class="header-actions">
           <button id="btn-toggle-ticker" type="button" aria-label="Hide or show summary bar" title="Hide / Show Totals" class="icon-btn tap"><svg id="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg id="icon-eye-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
+          <button id="btn-privacy-top" type="button" aria-label="Privacy mode: hide dollar amounts" title="Hide / Show $ Amounts" class="icon-btn tap"><svg id="icon-priv-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><svg id="icon-priv-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></button>
           <button id="btn-settings-top" type="button" aria-label="Settings" title="Settings" class="icon-btn tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
           <button id="btn-add-top" type="button" class="btn-add tap">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -3290,6 +3461,7 @@
     <main class="main">
       <!-- TAB 1: INVENTORY -->
       <section id="tab-inventory" class="section">
+        <div class="inv-sticky-bar">
         <div class="toolbar-row">
           <div class="search-wrap">
             <span class="search-icon">
@@ -3358,6 +3530,7 @@
 
         <!-- Full-Width iOS Segmented Status Bar -->
         <div id="quick-pills" class="status-seg" role="tablist" aria-label="Filter status"></div>
+        </div>
 
         <!-- Morning Pulse Banner -->
         <div id="morning-pulse-banner" class="pulse-banner hidden" role="status">
@@ -3394,6 +3567,15 @@
           <span id="kpi-roi" class="kt-val tabular">0%</span>
         </div>
       </div>
+        
+      <div id="profit-sparkline-card" class="spark-card">
+        <div class="spark-head">
+          <span class="spark-title">6-Month Profit Trend</span>
+          <span id="spark-selected-val" class="spark-val kt-val">$0</span>
+        </div>
+        <div id="spark-bars" class="spark-bars"></div>
+      </div>
+
         <div class="status-seg" id="totals-period-seg" role="tablist" aria-label="Totals period">
           <button type="button" data-tperiod="all" class="status-seg-btn active">All Time</button>
           <button type="button" data-tperiod="monthly" class="status-seg-btn">Monthly</button>
@@ -7593,6 +7775,8 @@
         <h2 class="settings-title">Settings</h2>
         <button id="settings-close-btn" type="button" class="settings-close tap" aria-label="Close settings">&times;</button>
       </div>
+      <div id="settings-summary-pill" class="settings-summary-pill"><span class="settings-summary-dot"></span><span id="settings-summary-text">0 In Stock · 0 Sold</span></div>
+
 
       <div class="settings-sec">
         <div class="settings-label">Appearance</div>
@@ -7650,6 +7834,11 @@
           <span>Show Totals Bar</span>
           <button type="button" id="settings-ticker-switch" class="settings-pill-switch tap" role="switch" aria-checked="true" aria-label="Show Totals Bar"></button>
         </div>
+        <div class="settings-toggle-row">
+          <span>Privacy Blur ($ Amounts)</span>
+          <button type="button" id="settings-privacy-switch" class="settings-pill-switch tap" role="switch" aria-checked="false" aria-label="Privacy Blur"></button>
+        </div>
+
       </div>
 
       <div class="settings-sec">
@@ -7949,6 +8138,108 @@
           }
         });
       }
+    })();
+  </script>
+
+
+  <script>
+    (function() {
+      const PRIV_KEY = 'cross_country_privacy_v1';
+      let selectedSparkIdx = 5;
+
+      function isPrivacyOn() {
+        try { return localStorage.getItem(PRIV_KEY) === '1'; } catch (e) { return false; }
+      }
+      function applyPrivacy(on) {
+        document.body.classList.toggle('privacy-blur', !!on);
+        const topBtn = document.getElementById('btn-privacy-top');
+        const io = document.getElementById('icon-priv-open');
+        const ifOff = document.getElementById('icon-priv-off');
+        if (topBtn) topBtn.classList.toggle('active', !!on);
+        if (io) io.classList.toggle('hidden', !!on);
+        if (ifOff) ifOff.classList.toggle('hidden', !on);
+        const sw = document.getElementById('settings-privacy-switch');
+        if (sw) {
+          sw.classList.toggle('on', !!on);
+          sw.setAttribute('aria-checked', String(!!on));
+        }
+        try { localStorage.setItem(PRIV_KEY, on ? '1' : '0'); } catch (e) {}
+      }
+
+      const privBtn = document.getElementById('btn-privacy-top');
+      if (privBtn) privBtn.addEventListener('click', () => applyPrivacy(!document.body.classList.contains('privacy-blur')));
+      const privSw = document.getElementById('settings-privacy-switch');
+      if (privSw) privSw.addEventListener('click', () => applyPrivacy(!document.body.classList.contains('privacy-blur')));
+      applyPrivacy(isPrivacyOn());
+
+      function renderSparkline() {
+        const wrap = document.getElementById('spark-bars');
+        const valEl = document.getElementById('spark-selected-val');
+        if (!wrap || typeof state === 'undefined') return;
+        const now = new Date();
+        const buckets = [];
+        const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        for (let i = 5; i >= 0; i--) {
+          const dt = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          const key = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+          buckets.push({ key: key, label: names[dt.getMonth()], total: 0 });
+        }
+        state.vehicles.forEach(v => {
+          if (!(v.sell > 0)) return;
+          const dStr = (v.soldDate || v.date || '').slice(0, 7);
+          const b = buckets.find(x => x.key === dStr);
+          if (b) {
+            const profit = (typeof getProfit === 'function') ? getProfit(v) : (Number(v.sell||0) - Number(v.price||0) - Number(v.cost||0));
+            b.total += profit;
+          }
+        });
+        const maxAbs = Math.max(100, ...buckets.map(b => Math.abs(b.total)));
+        wrap.innerHTML = buckets.map((b, i) => {
+          const pct = b.total === 0 ? 7 : Math.max(10, Math.round((Math.abs(b.total) / maxAbs) * 100));
+          const cls = b.total < 0 ? 'neg' : (b.total === 0 ? 'zero' : '');
+          const sel = i === selectedSparkIdx ? 'selected' : '';
+          return `<div class="spark-col ${sel}" data-spark-i="${i}" title="${b.label}: $${Math.round(b.total).toLocaleString('en-US')}"><div class="spark-track"><div class="spark-fill ${cls}" style="height:${pct}%;"></div></div><span class="spark-lbl">${b.label}</span></div>`;
+        }).join('');
+        const chosen = buckets[selectedSparkIdx] || buckets[5];
+        if (valEl && chosen) {
+          const sign = chosen.total < 0 ? '-' : (chosen.total > 0 ? '+' : '');
+          valEl.textContent = chosen.label + ': ' + sign + '$' + Math.abs(Math.round(chosen.total)).toLocaleString('en-US');
+        }
+      }
+      const sparkWrap = document.getElementById('spark-bars');
+      if (sparkWrap) {
+        sparkWrap.addEventListener('click', (e) => {
+          const col = e.target.closest('[data-spark-i]');
+          if (!col) return;
+          selectedSparkIdx = parseInt(col.getAttribute('data-spark-i'), 10) || 5;
+          renderSparkline();
+        });
+      }
+
+      function updateSettingsSummary() {
+        const el = document.getElementById('settings-summary-text');
+        if (!el || typeof state === 'undefined') return;
+        const inStock = state.vehicles.filter(v => !(v.sell > 0)).length;
+        const sold = state.vehicles.length - inStock;
+        el.textContent = inStock + ' In Stock · ' + sold + ' Sold';
+      }
+
+      const sOpen = document.getElementById('btn-settings-top');
+      if (sOpen) sOpen.addEventListener('click', updateSettingsSummary);
+
+      // Keep sparkline fresh whenever Totals renders or vehicles update
+      if (typeof renderTotals === 'function') {
+        const _origTotals = renderTotals;
+        renderTotals = function() {
+          _origTotals.apply(this, arguments);
+          renderSparkline();
+        };
+      }
+      document.querySelectorAll('.tab-btn[data-tab="totals"]').forEach(tb => {
+        tb.addEventListener('click', () => setTimeout(renderSparkline, 40));
+      });
+      renderSparkline();
+      updateSettingsSummary();
     })();
   </script>
 
