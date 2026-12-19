@@ -2081,6 +2081,96 @@
       box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.16) !important;
     }
 
+  
+    /* === Fancy Cross Country Logo === */
+    .cc-logo {
+      display: inline-flex; align-items: center; gap: 7px;
+      cursor: pointer; user-select: none;
+    }
+    .cc-crest-svg { width: 28px; height: 25px; flex-shrink: 0; }
+    .cc-word-wrap { display: inline-flex; align-items: baseline; gap: 5px; }
+    .cc-logo-word {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16.5px; font-weight: 700; letter-spacing: 0.12em;
+      color: var(--text);
+    }
+    .cc-logo-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.11em;
+      color: var(--accent);
+    }
+
+    /* === Lot Aging Pills === */
+    .aging-bar {
+      display: flex; align-items: center; gap: 6px;
+      padding: 0 2px;
+    }
+    .aging-bar.hidden { display: none !important; }
+    .aging-pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .aging-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .aging-pill.warn { color: #B45309; border-color: rgba(217,119,6,0.28); background: rgba(217,119,6,0.09); }
+    .aging-pill.warn.active { background: #D97706; border-color: #D97706; color: #fff; }
+    .aging-pill.crit { color: #DC2626; border-color: rgba(220,38,38,0.28); background: rgba(220,38,38,0.09); }
+    .aging-pill.crit.active { background: #DC2626; border-color: #DC2626; color: #fff; }
+
+    /* === Photo Upload Thumbnail === */
+    .vphoto-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .vphoto-thumb-wrap {
+      display: flex; align-items: center; gap: 10px; margin-top: 8px;
+    }
+    .vphoto-thumb-wrap.hidden { display: none !important; }
+    .vphoto-thumb {
+      width: 68px; height: 52px; border-radius: 10px; object-fit: cover;
+      border: 1px solid var(--border); cursor: pointer;
+    }
+
+    /* === Expenses by Category Bars === */
+    .cat-exp-row { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .cat-exp-row:last-child { border-bottom: 0; }
+    .cat-exp-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; margin-bottom: 5px; }
+    .cat-exp-track { height: 7px; border-radius: 999px; background: rgba(15,23,42,0.07); overflow: hidden; }
+    html.dark .cat-exp-track { background: rgba(255,255,255,0.1); }
+    .cat-exp-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+
+    /* === Deal Sheet Modal & Print === */
+    .ds-modal-bg {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(0,0,0,0.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .ds-modal-bg.hidden { display: none !important; }
+    .ds-card {
+      width: 100%; max-width: 410px; max-height: 88vh; overflow-y: auto;
+      background: var(--card, #fff); border-radius: 20px; padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    }
+    .ds-line { display: flex; justify-content: space-between; padding: 7px 0; font-size: 13.5px; border-bottom: 1px solid var(--border); }
+    .ds-line:last-child { border-bottom: 0; }
+    .ds-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    @media print {
+      body > *:not(#deal-sheet-modal) { display: none !important; }
+      #deal-sheet-modal { position: static !important; background: #fff !important; padding: 0 !important; }
+      #deal-sheet-modal .ds-card { box-shadow: none !important; border: 1px solid #ddd !important; max-width: none !important; }
+      #deal-sheet-modal .ds-no-print { display: none !important; }
+    }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2093,7 +2183,7 @@
       <div class="header-top">
         <div class="brand">
           <span class="brand-dot"></span>
-          <h1 id="header-title" class="header-title">Cross Country</h1>
+          <h1 id="header-title" class="header-title"><span class="cc-logo" id="cc-brand-tap" role="button" tabindex="0" aria-label="Cross Country"><svg class="cc-crest-svg" viewBox="0 0 36 32" fill="none" aria-hidden="true"><defs><linearGradient id="ccGrad" x1="2" y1="2" x2="34" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1E40AF"/></linearGradient></defs><rect x="1.5" y="1.5" width="33" height="29" rx="9" fill="url(#ccGrad)" opacity="0.14"/><path d="M8 21 L16 11 L20 15.5 L28 11" stroke="url(#ccGrad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 10.5 L28.5 11 L26.5 16" stroke="url(#ccGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 24.5 H28" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/></svg><span class="cc-word-wrap"><span class="cc-logo-word">CROSS</span><span class="cc-logo-sub">COUNTRY</span></span></span></h1>
         </div>
         <div class="header-actions">
           <button id="btn-toggle-ticker" type="button" aria-label="Hide or show summary bar" title="Hide / Show Totals" class="icon-btn tap"><svg id="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg id="icon-eye-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
@@ -2183,6 +2273,7 @@
         <!-- Organized Vehicle List -->
         <div id="vehicle-list" class="vehicle-list"></div>
 
+        <div id="lot-aging-bar" class="aging-bar hidden"></div>
         <div id="empty-state" class="card empty hidden">
           No matching vehicles. <button id="btn-empty-clear" type="button" style="color:var(--accent);font-weight:600;">Clear filters</button>
         </div>
@@ -2246,6 +2337,11 @@
         <div class="card" style="overflow:hidden;">
           <div class="list-head"><h2>Per-Vehicle</h2></div>
           <div id="totals-breakdown"></div>
+        </div>
+
+        <div class="card" style="overflow:hidden;">
+          <div class="list-head"><h2>Expenses by Category</h2></div>
+          <div id="totals-exp-cats"></div>
         </div>
       </section>
 
@@ -2631,6 +2727,27 @@
           <input id="field-warranty-provider" type="text" placeholder="Provider / plan (e.g. CarShield, OEM CPO)" class="input" style="font-size:13.5px;padding:8px 10px;" />
         </div>
 
+
+        <div id="modal-photo-box" class="recall-box hidden">
+          <div class="vphoto-row">
+            <div>
+              <p style="margin:0;font-size:14.5px;font-weight:700;">Photo / Title</p>
+              <p style="margin:1px 0 0;font-size:12px;color:var(--text-secondary);">Auto-compressed thumbnail</p>
+            </div>
+            <label for="field-photo-input" class="btn-small-add tap" style="cursor:pointer;display:inline-flex;align-items:center;height:34px;padding:0 12px;white-space:nowrap;">+ Photo</label>
+            <input id="field-photo-input" type="file" accept="image/*" class="hidden" />
+          </div>
+          <div id="modal-photo-preview-wrap" class="vphoto-thumb-wrap hidden">
+            <img id="modal-photo-img" class="vphoto-thumb" alt="Vehicle or title photo" />
+            <div style="display:flex;gap:10px;align-items:center;">
+              <button id="btn-view-photo" type="button" class="link-btn tap" style="color:var(--accent);font-size:13px;font-weight:600;">View Full</button>
+              <button id="btn-remove-photo" type="button" class="link-btn tap" style="color:var(--red);font-size:13px;font-weight:600;">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-open-deal-sheet" type="button" class="btn-small-add tap hidden" style="width:100%;height:42px;border-radius:12px;font-size:14.5px;font-weight:600;margin-top:2px;">Deal Sheet / Profit Share Card</button>
+
         <button id="modal-delete" type="button" class="btn-danger tap hidden">Delete Vehicle</button>
       </form>
     </div>
@@ -2750,6 +2867,7 @@
       vehicles: loadVehicles(),
       tab: 'inventory',
       filter: 'all',
+      agingMin: 0,
       monthFilter: 'all',
       makeFilter: 'all',
       sortBy: 'date-desc',
@@ -2855,6 +2973,7 @@
         costs: rawCosts,
         sell: parseMoney(v.sell),
         boughtFrom: String(v.boughtFrom || '').trim(),
+        photoDataUrl: (typeof v.photoDataUrl === 'string' && v.photoDataUrl.startsWith('data:image/')) ? v.photoDataUrl : '',
         updatedAt: v.updatedAt ? String(v.updatedAt) : '',
         soldDate: String(v.soldDate || ''),
         buyerName: String(v.buyerName || ''),
@@ -3064,6 +3183,7 @@
         .filter(v => {
           if (state.filter === 'stock' && v.sell > 0) return false;
           if (state.filter === 'sold' && v.sell <= 0) return false;
+          if (state.agingMin > 0) { const _d = getDaysInStock(v); if (v.sell > 0 || _d === null || _d < state.agingMin) return false; }
           if (state.monthFilter !== 'all' && getMonthKey(v.date) !== state.monthFilter) return false;
           if (state.makeFilter !== 'all' && getVehicleMake(v.vehicle) !== state.makeFilter) return false;
           if (!q) return true;
@@ -3225,6 +3345,7 @@
       const { months, makes } = populateFilterSelects();
       renderQuickPills(months, makes);
 
+      if (typeof renderAgingBar === 'function') renderAgingBar();
       const items = getFilteredVehicles();
       const hasSubFilter = state.monthFilter !== 'all' || state.makeFilter !== 'all' || state.search.trim().length > 0;
       const totals = computeTotals(hasSubFilter ? items : state.vehicles);
@@ -3368,6 +3489,7 @@
 
     function renderTotals() {
       const { items, options, title } = getTotalsFilteredVehicles();
+      if (typeof renderExpenseCategories === 'function') renderExpenseCategories(items);
 
       document.querySelectorAll('#totals-period-seg button').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tperiod === state.totalsPeriod);
@@ -3722,6 +3844,9 @@
       syncChecklistPillUI();
       document.getElementById('modal-recall-box').classList.add('hidden');
       const wbA = document.getElementById('modal-warranty-box'); if (wbA) wbA.classList.add('hidden');
+      modalPhotoDataUrl = '';
+      const pbA = document.getElementById('modal-photo-box'); if (pbA) pbA.classList.add('hidden');
+      const dsbA = document.getElementById('btn-open-deal-sheet'); if (dsbA) dsbA.classList.add('hidden');
       document.getElementById('modal-profit-box').classList.add('hidden');
       updateVinCounter();
       setDecodeStatus('');
@@ -3757,6 +3882,7 @@
       document.getElementById('chk-title').checked = !!v.chkTitle;
       syncChecklistPillUI();
       document.getElementById('modal-recall-box').classList.remove('hidden');
+      if (typeof showEditPhotoAndDeal === 'function') showEditPhotoAndDeal(v);
       const wbE = document.getElementById('modal-warranty-box');
       if (wbE) {
         wbE.classList.remove('hidden');
@@ -3803,6 +3929,7 @@
         costs: cleanedCosts,
         sell: document.getElementById('field-sell').value,
         boughtFrom: (typeof getBoughtFromValue === 'function') ? getBoughtFromValue() : '',
+        photoDataUrl: modalPhotoDataUrl || '',
         soldDate: document.getElementById('field-sold-date').value.trim(),
         partnerSplit: document.getElementById('field-split-pct').value,
         chkTitle: document.getElementById('chk-title').checked,
@@ -5697,6 +5824,190 @@
       });
     })();
 
+  
+    // === v42/v30/v25: Photo Upload, Lot Aging Alerts, Deal Sheet & Expenses by Category ===
+    let modalPhotoDataUrl = '';
+    function updateModalPhotoUI() {
+      const wrap = document.getElementById('modal-photo-preview-wrap');
+      const img = document.getElementById('modal-photo-img');
+      if (!wrap || !img) return;
+      if (modalPhotoDataUrl) {
+        img.src = modalPhotoDataUrl;
+        wrap.classList.remove('hidden');
+      } else {
+        img.removeAttribute('src');
+        wrap.classList.add('hidden');
+      }
+    }
+    function showEditPhotoAndDeal(v) {
+      modalPhotoDataUrl = (v && v.photoDataUrl) ? v.photoDataUrl : '';
+      const pb = document.getElementById('modal-photo-box');
+      if (pb) pb.classList.remove('hidden');
+      const dsb = document.getElementById('btn-open-deal-sheet');
+      if (dsb) dsb.classList.remove('hidden');
+      updateModalPhotoUI();
+    }
+    function compressImageToDataUrl(file, maxDim, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const im = new Image();
+          im.onerror = reject;
+          im.onload = () => {
+            let w = im.width, h = im.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const cv = document.createElement('canvas');
+            cv.width = w; cv.height = h;
+            const ctx = cv.getContext('2d');
+            ctx.drawImage(im, 0, 0, w, h);
+            resolve(cv.toDataURL('image/jpeg', quality));
+          };
+          im.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    (function(){
+      const inp = document.getElementById('field-photo-input');
+      const rm = document.getElementById('btn-remove-photo');
+      const vw = document.getElementById('btn-view-photo');
+      const thumb = document.getElementById('modal-photo-img');
+      const lb = document.getElementById('photo-lightbox');
+      const lbImg = document.getElementById('photo-lightbox-img');
+      const lbClose = document.getElementById('photo-lightbox-close');
+      if (inp) inp.addEventListener('change', async e => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+          let url = await compressImageToDataUrl(file, 640, 0.68);
+          if (url.length > 38000) url = await compressImageToDataUrl(file, 440, 0.56);
+          if (url.length > 44000) url = await compressImageToDataUrl(file, 320, 0.48);
+          modalPhotoDataUrl = url;
+          updateModalPhotoUI();
+          showToast('Photo attached (compressed)');
+        } catch (err) {
+          showToast('Could not read photo');
+        }
+      });
+      if (rm) rm.addEventListener('click', () => { modalPhotoDataUrl = ''; updateModalPhotoUI(); showToast('Photo removed'); });
+      const openLb = () => { if (modalPhotoDataUrl && lb && lbImg) { lbImg.src = modalPhotoDataUrl; lb.classList.remove('hidden'); } };
+      if (vw) vw.addEventListener('click', openLb);
+      if (thumb) thumb.addEventListener('click', openLb);
+      if (lbClose) lbClose.addEventListener('click', () => lb.classList.add('hidden'));
+      if (lb) lb.addEventListener('click', e => { if (e.target === lb) lb.classList.add('hidden'); });
+    })();
+
+    function renderAgingBar() {
+      const bar = document.getElementById('lot-aging-bar');
+      if (!bar) return;
+      const c30 = state.vehicles.filter(v => v.sell <= 0 && (getDaysInStock(v) || 0) >= 30).length;
+      const c60 = state.vehicles.filter(v => v.sell <= 0 && (getDaysInStock(v) || 0) >= 60).length;
+      if (c30 === 0 && c60 === 0 && !state.agingMin) { bar.classList.add('hidden'); return; }
+      bar.classList.remove('hidden');
+      bar.innerHTML =
+        `<button type="button" class="aging-pill tap ${!state.agingMin ? 'active' : ''}" data-aging="0">All Age</button>` +
+        `<button type="button" class="aging-pill warn tap ${state.agingMin === 30 ? 'active' : ''}" data-aging="30">30d+ (${c30})</button>` +
+        `<button type="button" class="aging-pill crit tap ${state.agingMin === 60 ? 'active' : ''}" data-aging="60">60d+ (${c60})</button>`;
+      bar.querySelectorAll('[data-aging]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.agingMin = parseInt(b.dataset.aging, 10) || 0;
+          if (state.agingMin > 0 && state.filter === 'sold') state.filter = 'stock';
+          renderInventory();
+        });
+      });
+    }
+
+    function renderExpenseCategories(items) {
+      const el = document.getElementById('totals-exp-cats');
+      if (!el) return;
+      const map = {};
+      let grand = 0;
+      (Array.isArray(items) ? items : []).forEach(v => {
+        (Array.isArray(v.costs) ? v.costs : []).forEach(c => {
+          const amt = parseMoney(c.amount);
+          if (amt <= 0) return;
+          const cat = String(c.category || (c.label || 'Other').split(' · ')[0] || 'Other').trim();
+          map[cat] = (map[cat] || 0) + amt;
+          grand += amt;
+        });
+      });
+      const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+      if (!entries.length) {
+        el.innerHTML = '<p style="margin:0;padding:12px 14px;font-size:13px;color:var(--text-tertiary);text-align:center;">No expenses logged in this period.</p>';
+        return;
+      }
+      const maxVal = entries[0][1] || 1;
+      el.innerHTML = entries.map(([cat, total]) => {
+        const pct = Math.max(4, Math.round((total / maxVal) * 100));
+        const share = grand > 0 ? Math.round((total / grand) * 100) : 0;
+        return `<div class="cat-exp-row">
+          <div class="cat-exp-top">
+            <span style="font-weight:600;">${escapeHtml(cat)}</span>
+            <span class="tabular" style="font-weight:600;">${formatUSD(total)} <span style="font-size:11.5px;color:var(--text-tertiary);font-weight:500;">(${share}%)</span></span>
+          </div>
+          <div class="cat-exp-track"><div class="cat-exp-fill" style="width:${pct}%;"></div></div>
+        </div>`;
+      }).join('');
+    }
+
+    // Buyer Deal Sheet / Profit Share Card
+    (function(){
+      const openBtn = document.getElementById('btn-open-deal-sheet');
+      const modal = document.getElementById('deal-sheet-modal');
+      const closeX = document.getElementById('ds-close-x');
+      const copyBtn = document.getElementById('ds-btn-copy');
+      const printBtn = document.getElementById('ds-btn-print');
+      let lastSummaryText = '';
+      if (openBtn) openBtn.addEventListener('click', () => {
+        const id = document.getElementById('field-id').value;
+        const v = state.vehicles.find(x => x.id === id);
+        if (!v) return;
+        const price = parseMoney(v.price), cost = parseMoney(v.cost), sell = parseMoney(v.sell);
+        const profit = sell - price - cost;
+        const splitPct = Number(v.partnerSplit || 0);
+        const yourShare = splitPct > 0 ? profit * (splitPct / 100) : profit;
+        const stock = getStockNumber(v.vin);
+        document.getElementById('ds-brand').textContent = 'Cross Country';
+        document.getElementById('ds-vehicle').textContent = v.vehicle || 'Vehicle';
+        document.getElementById('ds-meta').textContent = [v.date, stock ? 'Stock# ' + stock : '', v.boughtFrom ? 'From ' + v.boughtFrom : ''].filter(Boolean).join(' · ');
+        const costLines = (Array.isArray(v.costs) ? v.costs : []).filter(c => parseMoney(c.amount) > 0)
+          .map(c => `<div class="ds-line" style="font-size:12.5px;color:var(--text-secondary);"><span>  • ${escapeHtml(c.label || 'Expense')}</span><span class="tabular">${formatUSD(c.amount)}</span></div>`).join('');
+        const pc = profit >= 0 ? 'var(--green)' : 'var(--red)';
+        document.getElementById('ds-body').innerHTML = `
+          <div class="ds-line"><span>VIN</span><span class="tabular" style="font-size:12px;">${escapeHtml(v.vin || '—')}</span></div>
+          <div class="ds-line"><span>Purchase Price</span><span class="tabular" style="font-weight:600;">${formatUSD(price)}</span></div>
+          <div class="ds-line"><span>Total Expenses</span><span class="tabular" style="font-weight:600;">${formatUSD(cost)}</span></div>
+          ${costLines}
+          <div class="ds-line"><span>Total Invested</span><span class="tabular" style="font-weight:700;">${formatUSD(price + cost)}</span></div>
+          <div class="ds-line"><span>Sell Price</span><span class="tabular" style="font-weight:600;">${formatUSD(sell)}</span></div>
+          <div class="ds-line" style="font-size:15.5px;font-weight:700;"><span>Net Profit</span><span class="tabular" style="color:${pc};">${formatUSD(profit)}</span></div>
+          ${splitPct > 0 ? `<div class="ds-line"><span>Your Share (${splitPct}%)</span><span class="tabular" style="font-weight:700;color:${pc};">${formatUSD(yourShare)}</span></div>` : ''}
+        `;
+        lastSummaryText = [
+          'Cross Country — Deal Sheet',
+          v.vehicle + (stock ? ' (Stock# ' + stock + ')' : ''),
+          v.vin ? 'VIN: ' + v.vin : '',
+          v.boughtFrom ? 'Bought From: ' + v.boughtFrom : '',
+          'Purchase: ' + formatUSD(price),
+          'Expenses: ' + formatUSD(cost),
+          'Total Invested: ' + formatUSD(price + cost),
+          'Sell Price: ' + formatUSD(sell),
+          'Net Profit: ' + formatUSD(profit),
+          splitPct > 0 ? ('Your Share (' + splitPct + '%): ' + formatUSD(yourShare)) : ''
+        ].filter(Boolean).join('\n');
+        modal.classList.remove('hidden');
+      });
+      if (closeX) closeX.addEventListener('click', () => modal.classList.add('hidden'));
+      if (modal) modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
+      if (copyBtn) copyBtn.addEventListener('click', () => { if (lastSummaryText) copyText(lastSummaryText, 'Deal sheet copied!'); });
+      if (printBtn) printBtn.addEventListener('click', () => window.print());
+    })();
+
   </script>
 
   <div id="export-action-sheet" class="exp-sheet-bg hidden" role="dialog" aria-modal="true" aria-label="Export Excel options">
@@ -5716,6 +6027,31 @@
         </button>
       </div>
       <button id="btn-export-cancel" type="button" class="exp-sheet-cancel tap">Cancel</button>
+    </div>
+  </div>
+
+
+  <div id="deal-sheet-modal" class="ds-modal-bg hidden" role="dialog" aria-modal="true" aria-label="Deal Sheet">
+    <div class="ds-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+        <div>
+          <p id="ds-brand" style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);"></p>
+          <h3 id="ds-vehicle" style="margin:2px 0 0;font-size:18px;font-weight:700;"></h3>
+          <p id="ds-meta" style="margin:2px 0 0;font-size:12px;color:var(--text-secondary);"></p>
+        </div>
+        <button id="ds-close-x" type="button" class="icon-btn tap ds-no-print" aria-label="Close">✕</button>
+      </div>
+      <div id="ds-body"></div>
+      <div class="ds-btn-row ds-no-print">
+        <button id="ds-btn-copy" type="button" class="btn-small-add tap" style="height:40px;border-radius:11px;">Copy Summary</button>
+        <button id="ds-btn-print" type="button" class="btn-small-add tap" style="height:40px;border-radius:11px;background:var(--fill)!important;color:var(--text)!important;box-shadow:none!important;">Print / PDF</button>
+      </div>
+    </div>
+  </div>
+  <div id="photo-lightbox" class="ds-modal-bg hidden" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div style="position:relative;max-width:94vw;max-height:86vh;display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <img id="photo-lightbox-img" style="max-width:94vw;max-height:76vh;border-radius:14px;object-fit:contain;box-shadow:0 16px 40px rgba(0,0,0,0.45);" alt="Full preview" />
+      <button id="photo-lightbox-close" type="button" class="btn-small-add tap" style="height:38px;padding:0 22px;border-radius:999px;">Close</button>
     </div>
   </div>
 
