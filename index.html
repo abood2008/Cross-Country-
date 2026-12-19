@@ -2322,6 +2322,273 @@
     .cost-swipe-wrap.swiping .cost-swipe-fg { transition: none; }
     .cost-swipe-wrap.open .cost-swipe-fg { transform: translateX(-78px); }
 
+  
+    /* === Single-row Year / Make / Model inside vehicle modal === */
+    .ymm-grid {
+      display: grid !important;
+      grid-template-columns: 74px minmax(0, 1fr) minmax(0, 1.25fr) !important;
+      gap: 8px !important;
+      align-items: end !important;
+    }
+    .ymm-grid > div { min-width: 0 !important; }
+    .ymm-grid .field-label {
+      display: block !important;
+      margin-bottom: 4px !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    .ymm-grid .input {
+      width: 100% !important;
+      min-width: 0 !important;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      box-sizing: border-box !important;
+    }
+
+    /* === Settings Gear Sheet === */
+    #btn-settings-top svg { width: 17px; height: 17px; display: block; }
+    .settings-overlay {
+      position: fixed; inset: 0; z-index: 950;
+      background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .settings-overlay.open { opacity: 1; pointer-events: auto; }
+    .settings-sheet {
+      width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
+      background: var(--card, #FFFFFF);
+      color: var(--text, #0A0A0C);
+      border-radius: 22px 22px 0 0;
+      padding: 10px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.24);
+      transform: translateY(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .settings-overlay.open .settings-sheet { transform: translateY(0); }
+    .settings-handle {
+      width: 38px; height: 4px; border-radius: 99px;
+      background: var(--border, rgba(60,60,67,0.22));
+      margin: 2px auto 12px;
+    }
+    .settings-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .settings-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin: 0;
+    }
+    .settings-close {
+      width: 32px; height: 32px; border-radius: 99px; border: 0;
+      background: var(--fill, rgba(118,118,128,0.12));
+      color: var(--text-secondary, #636366);
+      font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .settings-sec { margin-bottom: 18px; }
+    .settings-sec:last-child { margin-bottom: 2px; }
+    .settings-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--text-tertiary, #8E8E93);
+      margin: 0 0 8px 2px;
+    }
+    .settings-seg {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      padding: 4px; border-radius: 12px;
+      background: var(--fill, rgba(118,118,128,0.12));
+    }
+    .settings-seg button {
+      border: 0; border-radius: 9px; padding: 8px 6px;
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      background: transparent; color: var(--text-secondary, #636366);
+      cursor: pointer; transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .settings-seg button.active {
+      background: var(--card, #FFFFFF); color: var(--text, #0A0A0C);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+    html.dark .settings-seg button.active {
+      background: var(--card-elevated, #2C2C2E); color: #F5F5F7;
+    }
+    .theme-swatch-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    .theme-swatch-btn {
+      position: relative;
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 13px;
+      border: 1.5px solid var(--border, rgba(60,60,67,0.12));
+      background: var(--bg, #F2F2F7);
+      color: var(--text, #0A0A0C);
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      text-align: left; cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.12s ease, background 0.16s ease;
+    }
+    .theme-swatch-btn:active { transform: scale(0.98); }
+    .theme-swatch-btn.active {
+      border-color: var(--accent, #2563EB);
+      background: var(--accent-soft, rgba(37,99,235,0.10));
+    }
+    .theme-dot {
+      width: 22px; height: 22px; border-radius: 99px; flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.14);
+    }
+    .theme-swatch-name {
+      flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .theme-check {
+      width: 16px; height: 16px; color: var(--accent, #2563EB); flex-shrink: 0;
+      opacity: 0; transition: opacity 0.15s ease;
+    }
+    .theme-swatch-btn.active .theme-check { opacity: 1; }
+    .settings-row-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 13px; border: 0; border-bottom: 1px solid var(--border, rgba(60,60,67,0.09));
+      background: transparent; color: var(--text, #0A0A0C);
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      cursor: pointer; text-align: left;
+    }
+    .settings-row-btn:last-child { border-bottom: 0; }
+    .settings-card-group {
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border, rgba(60,60,67,0.10));
+      background: var(--bg, #F2F2F7);
+    }
+    .settings-row-left { display: flex; align-items: center; gap: 10px; }
+    .settings-row-icon {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--accent-soft, rgba(37,99,235,0.12));
+      color: var(--accent, #2563EB);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .settings-row-sub {
+      display: block; font-size: 11px; font-weight: 500;
+      color: var(--text-tertiary, #8E8E93); margin-top: 1px;
+    }
+    .settings-toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 13px; margin-top: 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border, rgba(60,60,67,0.10));
+      background: var(--bg, #F2F2F7);
+      font-size: 14px; font-weight: 600;
+    }
+    .settings-pill-switch {
+      position: relative; width: 44px; height: 26px; border-radius: 99px;
+      border: 0; background: var(--fill, rgba(118,118,128,0.28));
+      cursor: pointer; transition: background 0.18s ease; flex-shrink: 0; padding: 0;
+    }
+    .settings-pill-switch.on { background: var(--accent, #2563EB); }
+    .settings-pill-switch::after {
+      content: ''; position: absolute; top: 3px; left: 3px;
+      width: 20px; height: 20px; border-radius: 99px;
+      background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+      transition: transform 0.18s ease;
+    }
+    .settings-pill-switch.on::after { transform: translateX(18px); }
+
+    /* === Alternate Color Themes (override Brand Default when selected) === */
+    html[data-palette="emerald"] {
+      --accent: #059669 !important;
+      --accent-soft: rgba(5, 150, 105, 0.12) !important;
+      --accent-bg: rgba(5, 150, 105, 0.12) !important;
+    }
+    html.dark[data-palette="emerald"] {
+      --accent: #34D399 !important;
+      --accent-soft: rgba(52, 211, 153, 0.18) !important;
+      --accent-bg: rgba(52, 211, 153, 0.18) !important;
+    }
+    html[data-palette="emerald"] .btn-add, html[data-palette="emerald"] .btn-small-add {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.22) !important;
+      color: #FFFFFF !important;
+    }
+    html[data-palette="emerald"] .brand-dot { background: #059669 !important; box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15) !important; }
+
+    html[data-palette="indigo"] {
+      --accent: #4F46E5 !important;
+      --accent-soft: rgba(79, 70, 229, 0.12) !important;
+      --accent-bg: rgba(79, 70, 229, 0.12) !important;
+    }
+    html.dark[data-palette="indigo"] {
+      --accent: #818CF8 !important;
+      --accent-soft: rgba(129, 140, 248, 0.18) !important;
+      --accent-bg: rgba(129, 140, 248, 0.18) !important;
+    }
+    html[data-palette="indigo"] .btn-add, html[data-palette="indigo"] .btn-small-add {
+      background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%) !important;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.22) !important;
+      color: #FFFFFF !important;
+    }
+    html[data-palette="indigo"] .brand-dot { background: #4F46E5 !important; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important; }
+
+    html[data-palette="crimson"] {
+      --accent: #DC2626 !important;
+      --accent-soft: rgba(220, 38, 38, 0.12) !important;
+      --accent-bg: rgba(220, 38, 38, 0.12) !important;
+    }
+    html.dark[data-palette="crimson"] {
+      --accent: #F87171 !important;
+      --accent-soft: rgba(248, 113, 113, 0.18) !important;
+      --accent-bg: rgba(248, 113, 113, 0.18) !important;
+    }
+    html[data-palette="crimson"] .btn-add, html[data-palette="crimson"] .btn-small-add {
+      background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%) !important;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.22) !important;
+      color: #FFFFFF !important;
+    }
+    html[data-palette="crimson"] .brand-dot { background: #DC2626 !important; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important; }
+
+    html[data-palette="copper"] {
+      --accent: #EA580C !important;
+      --accent-soft: rgba(234, 88, 12, 0.12) !important;
+      --accent-bg: rgba(234, 88, 12, 0.12) !important;
+    }
+    html.dark[data-palette="copper"] {
+      --accent: #FB923C !important;
+      --accent-soft: rgba(251, 146, 60, 0.18) !important;
+      --accent-bg: rgba(251, 146, 60, 0.18) !important;
+    }
+    html[data-palette="copper"] .btn-add, html[data-palette="copper"] .btn-small-add {
+      background: linear-gradient(135deg, #EA580C 0%, #C2410C 100%) !important;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.22) !important;
+      color: #FFFFFF !important;
+    }
+    html[data-palette="copper"] .brand-dot { background: #EA580C !important; box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15) !important; }
+
+    html[data-palette="graphite"] {
+      --accent: #18181B !important;
+      --accent-soft: rgba(24, 24, 27, 0.10) !important;
+      --accent-bg: rgba(24, 24, 27, 0.10) !important;
+    }
+    html.dark[data-palette="graphite"] {
+      --accent: #E4E4E7 !important;
+      --accent-soft: rgba(228, 228, 231, 0.16) !important;
+      --accent-bg: rgba(228, 228, 231, 0.16) !important;
+    }
+    html[data-palette="graphite"] .btn-add, html[data-palette="graphite"] .btn-small-add {
+      background: linear-gradient(135deg, #27272A 0%, #09090B 100%) !important;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22) !important;
+      color: #FFFFFF !important;
+    }
+    html.dark[data-palette="graphite"] .btn-add, html.dark[data-palette="graphite"] .btn-small-add {
+      background: linear-gradient(135deg, #F4F4F5 0%, #D4D4D8 100%) !important;
+      color: #0A0A0C !important;
+      box-shadow: 0 3px 10px rgba(255, 255, 255, 0.12) !important;
+    }
+    html[data-palette="graphite"] .brand-dot { background: #27272A !important; box-shadow: 0 0 0 3px rgba(39, 39, 42, 0.15) !important; }
+    html.dark[data-palette="graphite"] .brand-dot { background: #E4E4E7 !important; box-shadow: 0 0 0 3px rgba(228, 228, 231, 0.18) !important; }
+
+    /* Sync left accent stripe, active tab & progress bars with active palette */
+    html[data-palette]:not([data-palette="brand"]) .tab-btn.active { color: var(--accent) !important; }
+    html[data-palette]:not([data-palette="brand"]) .v-row,
+    html[data-palette]:not([data-palette="brand"]) .v-card { border-left-color: var(--accent) !important; }
+    html[data-palette]:not([data-palette="brand"]) .exp-cat-bar-fill,
+    html[data-palette]:not([data-palette="brand"]) .cat-bar-fill { background: var(--accent) !important; }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2338,7 +2605,7 @@
         </div>
         <div class="header-actions">
           <button id="btn-toggle-ticker" type="button" aria-label="Hide or show summary bar" title="Hide / Show Totals" class="icon-btn tap"><svg id="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg id="icon-eye-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
-          <button id="theme-toggle-top" type="button" aria-label="Toggle theme" class="icon-btn tap"></button>
+          <button id="btn-settings-top" type="button" aria-label="Settings" title="Settings" class="icon-btn tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
           <button id="btn-add-top" type="button" class="btn-add tap">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             <span>Add</span>
@@ -3271,7 +3538,7 @@
       const sw = document.getElementById('theme-switch');
       sw.setAttribute('aria-checked', String(state.dark));
       sw.classList.toggle('on', state.dark);
-      document.getElementById('theme-toggle-top').innerHTML = state.dark
+      const _tt = document.getElementById('theme-toggle-top'); if (_tt) _tt.innerHTML = state.dark
         ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
         : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
       if (state.tab === 'totals') renderChart();
@@ -4870,7 +5137,7 @@
       renderTotals();
     });
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
-    document.getElementById('theme-toggle-top').addEventListener('click', () => { state.dark = !state.dark; saveTheme(state.dark); applyTheme(); });
+    const _ttBtn = document.getElementById('theme-toggle-top'); if (_ttBtn) _ttBtn.addEventListener('click', () => { state.dark = !state.dark; saveTheme(state.dark); applyTheme(); });
     document.getElementById('theme-switch').addEventListener('click', () => { state.dark = !state.dark; saveTheme(state.dark); applyTheme(); });
     document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
     document.getElementById('btn-copy-tsv').addEventListener('click', copyTSV);
@@ -6442,6 +6709,244 @@
       <button id="photo-lightbox-close" type="button" class="btn-small-add tap" style="height:38px;padding:0 22px;border-radius:999px;">Close</button>
     </div>
   </div>
+
+
+  <div id="settings-overlay" class="settings-overlay" aria-hidden="true">
+    <div class="settings-sheet" role="dialog" aria-modal="true" aria-label="Settings">
+      <div class="settings-handle"></div>
+      <div class="settings-head">
+        <h2 class="settings-title">Settings</h2>
+        <button id="settings-close-btn" type="button" class="settings-close tap" aria-label="Close settings">&times;</button>
+      </div>
+
+      <div class="settings-sec">
+        <div class="settings-label">Appearance</div>
+        <div class="settings-seg" id="settings-appearance-seg">
+          <button type="button" data-appearance="light" class="tap">Light</button>
+          <button type="button" data-appearance="dark" class="tap">Dark</button>
+          <button type="button" data-appearance="auto" class="tap">Auto</button>
+        </div>
+      </div>
+
+      <div class="settings-sec">
+        <div class="settings-label">Color Theme</div>
+        <div class="theme-swatch-grid" id="settings-palette-grid">
+          <button type="button" class="theme-swatch-btn tap" data-palette="brand">
+            <span class="theme-dot" style="background: #2563EB;"></span>
+            <span class="theme-swatch-name">Brand (Royal Cobalt)</span>
+            <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <button type="button" class="theme-swatch-btn tap" data-palette="emerald">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #10B981, #047857);"></span>
+            <span class="theme-swatch-name">Emerald Drive</span>
+            <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <button type="button" class="theme-swatch-btn tap" data-palette="indigo">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #6366F1, #4338CA);"></span>
+            <span class="theme-swatch-name">Indigo Night</span>
+            <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <button type="button" class="theme-swatch-btn tap" data-palette="crimson">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #EF4444, #B91C1C);"></span>
+            <span class="theme-swatch-name">Crimson Sport</span>
+            <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <button type="button" class="theme-swatch-btn tap" data-palette="copper">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #F97316, #C2410C);"></span>
+            <span class="theme-swatch-name">Sunset Copper</span>
+            <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <button type="button" class="theme-swatch-btn tap" data-palette="graphite">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #52525B, #18181B);"></span>
+            <span class="theme-swatch-name">Graphite Mono</span>
+            <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-sec">
+        <div class="settings-label">Display</div>
+        <div class="settings-seg" id="settings-density-seg">
+          <button type="button" data-density="mini" class="tap">Mini</button>
+          <button type="button" data-density="list" class="tap">List</button>
+          <button type="button" data-density="cards" class="tap">Cards</button>
+        </div>
+        <div class="settings-toggle-row">
+          <span>Show Totals Bar</span>
+          <button type="button" id="settings-ticker-switch" class="settings-pill-switch tap" role="switch" aria-checked="true" aria-label="Show Totals Bar"></button>
+        </div>
+      </div>
+
+      <div class="settings-sec">
+        <div class="settings-label">Quick Access</div>
+        <div class="settings-card-group">
+          <button type="button" class="settings-row-btn tap" data-settings-jump="users">
+            <span class="settings-row-left">
+              <span class="settings-row-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              <span>Team &amp; PIN<span class="settings-row-sub">Manage users &amp; activity log</span></span>
+            </span>
+            <span style="color:var(--text-tertiary);font-size:18px;">&#8250;</span>
+          </button>
+          <button type="button" class="settings-row-btn tap" data-settings-jump="sync">
+            <span class="settings-row-left">
+              <span class="settings-row-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
+              <span>Cloud Sync<span class="settings-row-sub">Sheet connection &amp; manual sync</span></span>
+            </span>
+            <span style="color:var(--text-tertiary);font-size:18px;">&#8250;</span>
+          </button>
+          <button type="button" class="settings-row-btn tap" data-settings-jump="export">
+            <span class="settings-row-left">
+              <span class="settings-row-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+              <span>Export &amp; Backup<span class="settings-row-sub">Excel (.xlsx), CSV &amp; restore</span></span>
+            </span>
+            <span style="color:var(--text-tertiary);font-size:18px;">&#8250;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const PALETTE_KEY = 'cross_country_palette_v1';
+      const APPEARANCE_KEY = 'cross_country_appearance_v1';
+      const HIDE_TICKER_KEY = 'cross_country_hide_ticker_v1';
+      const THEME_KEY_REF = 'cross_country_theme_v1';
+      const VALID_PALETTES = ['brand', 'emerald', 'indigo', 'crimson', 'copper', 'graphite'];
+      const VALID_MODES = ['light', 'dark', 'auto'];
+      const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function getPalette() {
+        try {
+          const v = localStorage.getItem(PALETTE_KEY);
+          return VALID_PALETTES.includes(v) ? v : 'brand';
+        } catch (e) { return 'brand'; }
+      }
+      function getAppearance() {
+        try {
+          const v = localStorage.getItem(APPEARANCE_KEY);
+          if (VALID_MODES.includes(v)) return v;
+          return localStorage.getItem(THEME_KEY_REF) === 'dark' ? 'dark' : 'light';
+        } catch (e) { return 'light'; }
+      }
+      function applyPalette(p) {
+        const safe = VALID_PALETTES.includes(p) ? p : 'brand';
+        document.documentElement.setAttribute('data-palette', safe);
+        try { localStorage.setItem(PALETTE_KEY, safe); } catch (e) {}
+        document.querySelectorAll('#settings-palette-grid .theme-swatch-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-palette') === safe);
+        });
+      }
+      function applyAppearance(mode) {
+        const safe = VALID_MODES.includes(mode) ? mode : 'light';
+        const isDark = safe === 'auto' ? !!(mq && mq.matches) : (safe === 'dark');
+        try { localStorage.setItem(APPEARANCE_KEY, safe); } catch (e) {}
+        if (typeof state !== 'undefined') state.dark = isDark;
+        if (typeof saveTheme === 'function') saveTheme(isDark);
+        if (typeof applyTheme === 'function') applyTheme();
+        else document.documentElement.classList.toggle('dark', isDark);
+        document.querySelectorAll('#settings-appearance-seg button').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-appearance') === safe);
+        });
+      }
+      function syncDisplayControls() {
+        const curDensity = (typeof state !== 'undefined' && state.density) ? state.density : 'cards';
+        document.querySelectorAll('#settings-density-seg button').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-density') === curDensity);
+        });
+        const tickerSw = document.getElementById('settings-ticker-switch');
+        if (tickerSw) {
+          let hidden = false;
+          try { hidden = localStorage.getItem(HIDE_TICKER_KEY) === '1'; } catch (e) {}
+          tickerSw.classList.toggle('on', !hidden);
+          tickerSw.setAttribute('aria-checked', String(!hidden));
+        }
+      }
+
+      const overlay = document.getElementById('settings-overlay');
+      const openBtn = document.getElementById('btn-settings-top');
+      const closeBtn = document.getElementById('settings-close-btn');
+
+      function openSettings() {
+        if (!overlay) return;
+        applyPalette(getPalette());
+        const m = getAppearance();
+        document.querySelectorAll('#settings-appearance-seg button').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-appearance') === m);
+        });
+        syncDisplayControls();
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+      }
+      function closeSettings() {
+        if (!overlay) return;
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openSettings);
+      if (closeBtn) closeBtn.addEventListener('click', closeSettings);
+      if (overlay) {
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) closeSettings();
+        });
+      }
+      document.querySelectorAll('#settings-appearance-seg button').forEach(btn => {
+        btn.addEventListener('click', () => applyAppearance(btn.getAttribute('data-appearance')));
+      });
+      document.querySelectorAll('#settings-palette-grid .theme-swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyPalette(btn.getAttribute('data-palette')));
+      });
+      document.querySelectorAll('#settings-density-seg button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const d = btn.getAttribute('data-density');
+          const orig = document.querySelector('#view-toggle button[data-density="' + d + '"], [data-density="' + d + '"]');
+          if (typeof state !== 'undefined') state.density = d;
+          if (typeof saveDensity === 'function') saveDensity(d);
+          if (typeof applyDensity === 'function') applyDensity();
+          else if (typeof render === 'function') render();
+          else if (orig && orig !== btn) orig.click();
+          syncDisplayControls();
+        });
+      });
+      const tickerSw = document.getElementById('settings-ticker-switch');
+      if (tickerSw) {
+        tickerSw.addEventListener('click', () => {
+          const realBtn = document.getElementById('btn-toggle-ticker');
+          if (realBtn) realBtn.click();
+          setTimeout(syncDisplayControls, 30);
+        });
+      }
+      document.querySelectorAll('[data-settings-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-settings-jump');
+          closeSettings();
+          if (typeof switchTab === 'function') switchTab('data');
+          else {
+            const dt = document.querySelector('.tab-btn[data-tab="data"]');
+            if (dt) dt.click();
+          }
+          setTimeout(() => {
+            let el = null;
+            if (target === 'users') el = document.getElementById('team-users-card') || document.getElementById('users-card') || document.getElementById('btn-team-add');
+            if (target === 'sync') el = document.getElementById('sync-card') || document.getElementById('btn-sync-toggle-cfg') || document.getElementById('btn-sync-now');
+            if (target === 'export') el = document.getElementById('btn-export-xlsx');
+            if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 140);
+        });
+      });
+
+      if (mq && mq.addEventListener) {
+        mq.addEventListener('change', () => {
+          if (getAppearance() === 'auto') applyAppearance('auto');
+        });
+      }
+
+      // Apply saved palette & auto appearance immediately on startup
+      applyPalette(getPalette());
+      if (getAppearance() === 'auto') applyAppearance('auto');
+    })();
+  </script>
 
 </body>
 </html>
