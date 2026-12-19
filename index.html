@@ -2743,11 +2743,10 @@
     }
     html[data-palette]:not([data-palette="brand"]) .stk-badge,
     html[data-palette]:not([data-palette="brand"]) .costs-count-pill,
-    html[data-palette]:not([data-palette="brand"]) .chk-pill,
     html[data-palette]:not([data-palette="brand"]) #btn-oem-warranty,
     html[data-palette]:not([data-palette="brand"]) .exp-cat-badge,
     html[data-palette]:not([data-palette="brand"]) .settings-row-icon,
-    html[data-palette]:not([data-palette="brand"]) .title-pill {
+    html[data-palette]:not([data-palette="brand"]) .unused-pill-placeholder {
       background: var(--accent-soft) !important;
       color: var(--accent) !important;
       border-color: var(--accent-ring) !important;
@@ -2807,6 +2806,163 @@
       color: var(--accent) !important;
       opacity: 0.85;
     }
+
+  
+    /* === Brand Default Palette Variables (same full-surface behavior as other themes) === */
+    html[data-palette="brand"], :root {
+      --accent: #2563EB !important;
+      --accent-soft: rgba(37, 99, 235, 0.13) !important;
+      --accent-bg: rgba(37, 99, 235, 0.13) !important;
+      --accent-grad: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      --accent-glow: 0 3px 12px rgba(37, 99, 235, 0.28);
+      --accent-ring: rgba(37, 99, 235, 0.26);
+      --accent-on: #FFFFFF;
+    }
+    html.dark[data-palette="brand"], html.dark {
+      --accent: #60A5FA !important;
+      --accent-soft: rgba(96, 165, 250, 0.20) !important;
+      --accent-bg: rgba(96, 165, 250, 0.20) !important;
+      --accent-grad: linear-gradient(135deg, #60A5FA 0%, #2563EB 100%);
+      --accent-glow: 0 3px 12px rgba(96, 165, 250, 0.30);
+      --accent-ring: rgba(96, 165, 250, 0.32);
+      --accent-on: #0B1120;
+    }
+
+    /* === Unified Full-Surface Pills / Badges / Controls (including Brand Default!) === */
+    html[data-palette] .btn-add,
+    html[data-palette] .btn-small-add {
+      background: var(--accent-grad) !important;
+      color: var(--accent-on, #FFFFFF) !important;
+      box-shadow: var(--accent-glow) !important;
+    }
+    html[data-palette] .stk-badge,
+    html[data-palette] .costs-count-pill,
+    html[data-palette] #btn-oem-warranty,
+    html[data-palette] .exp-cat-badge,
+    html[data-palette] .settings-row-icon {
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+      border-color: var(--accent-ring) !important;
+    }
+    html[data-palette] .aging-pill.active,
+    html[data-palette] .status-seg-btn.active {
+      background: var(--accent-grad) !important;
+      color: var(--accent-on, #FFFFFF) !important;
+      border-color: transparent !important;
+      box-shadow: var(--accent-glow) !important;
+    }
+    html[data-palette] .badge-stock {
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+      border: 1px solid var(--accent-ring) !important;
+    }
+    html[data-palette] .modal-header button,
+    html[data-palette] #btn-cancel,
+    html[data-palette] #btn-save,
+    html[data-palette] .text-btn,
+    html[data-palette] .tab-btn.active {
+      color: var(--accent) !important;
+    }
+    html[data-palette] .brand-dot,
+    html[data-palette] .tab-badge-dot,
+    html[data-palette] .settings-pill-switch.on,
+    html[data-palette] .switch.on {
+      background: var(--accent) !important;
+    }
+    html[data-palette] .exp-cat-bar-fill,
+    html[data-palette] .cat-bar-fill {
+      background: var(--accent-grad) !important;
+    }
+    html[data-palette] .v-row,
+    html[data-palette] .v-card {
+      border-left-color: var(--accent) !important;
+    }
+    html[data-palette] .input:focus,
+    html[data-palette] select:focus,
+    html[data-palette] textarea:focus {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px var(--accent-ring) !important;
+      outline: none !important;
+    }
+    html[data-palette] .fancy-preset-icon,
+    html[data-palette] .fancy-preset-chevron,
+    html[data-palette] .fancy-select-icon,
+    html[data-palette] .qa-icon,
+    html[data-palette] .bf-icon {
+      color: var(--accent) !important;
+    }
+    html[data-palette] .fancy-preset-icon,
+    html[data-palette] .fancy-select-icon,
+    html[data-palette] .qa-icon,
+    html[data-palette] .bf-icon {
+      background: var(--accent-soft) !important;
+    }
+    html[data-palette] .theme-swatch-btn.active {
+      border-color: var(--accent) !important;
+      background: var(--accent-soft) !important;
+      box-shadow: 0 0 0 2px var(--accent-ring) !important;
+    }
+    html[data-palette] .settings-sheet .settings-label {
+      color: var(--accent) !important;
+      opacity: 0.85;
+    }
+
+    /* === Keep Title Pill Independent of Theme (neutral -> green when checked) === */
+    #chk-wrap-title {
+      background: var(--card, #FFFFFF) !important;
+      color: var(--text-secondary, #636366) !important;
+      border: 1.5px solid var(--border, rgba(60,60,67,0.16)) !important;
+      box-shadow: none !important;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+    }
+    #chk-wrap-title.checked,
+    #chk-wrap-title:has(input:checked) {
+      background: rgba(22, 163, 74, 0.14) !important;
+      color: #15803D !important;
+      border-color: rgba(22, 163, 74, 0.48) !important;
+    }
+    html.dark #chk-wrap-title.checked,
+    html.dark #chk-wrap-title:has(input:checked) {
+      background: rgba(34, 197, 94, 0.22) !important;
+      color: #4ADE80 !important;
+      border-color: rgba(74, 222, 128, 0.45) !important;
+    }
+    .title-pill {
+      background: rgba(22, 163, 74, 0.14) !important;
+      color: #15803D !important;
+      border-color: rgba(22, 163, 74, 0.35) !important;
+    }
+    html.dark .title-pill {
+      background: rgba(34, 197, 94, 0.22) !important;
+      color: #4ADE80 !important;
+      border-color: rgba(74, 222, 128, 0.35) !important;
+    }
+
+    /* === Collapsible Expenses List Dropdown === */
+    .costs-collapse-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      margin: 6px 0 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border, rgba(60,60,67,0.12));
+      background: var(--card, #FFFFFF);
+      color: var(--text-secondary, #636366);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .costs-collapse-btn:active { opacity: 0.78; }
+    .costs-collapse-btn .costs-chev {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      color: var(--accent);
+    }
+    .costs-collapse-btn.collapsed .costs-chev { transform: rotate(-90deg); }
+    #cost-items-list.costs-collapsed { display: none !important; }
 
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -3301,6 +3457,10 @@
             </select>
             <svg class="fancy-preset-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </div>
+          <button id="btn-toggle-costs-list" type="button" class="costs-collapse-btn tap" aria-expanded="true">
+            <span id="costs-collapse-label">Expenses list</span>
+            <svg class="costs-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
           <div id="cost-items-list" class="costs-list"></div>
           <p id="cost-items-empty" style="margin:0;font-size:13.5px;text-align:center;color:var(--text-tertiary);padding:3px 0;">Tap + Cost to log repairs, payment method, or check #.</p>
         </div>
@@ -7164,6 +7324,45 @@
       // Apply saved palette & auto appearance immediately on startup
       applyPalette(getPalette());
       if (getAppearance() === 'auto') applyAppearance('auto');
+    })();
+  </script>
+
+
+  <script>
+    (function() {
+      const btn = document.getElementById('btn-toggle-costs-list');
+      const list = document.getElementById('cost-items-list');
+      const lbl = document.getElementById('costs-collapse-label');
+      if (!btn || !list || !lbl) return;
+
+      let isCollapsed = false;
+      function updateLabel() {
+        const countEl = document.getElementById('modal-costs-count');
+        const cnt = countEl ? (parseInt(countEl.textContent, 10) || 0) : list.children.length;
+        lbl.textContent = (isCollapsed ? 'Show expenses' : 'Hide expenses') + (cnt ? ' (' + cnt + ')' : '');
+        btn.classList.toggle('collapsed', isCollapsed);
+        btn.setAttribute('aria-expanded', String(!isCollapsed));
+        list.classList.toggle('costs-collapsed', isCollapsed);
+      }
+      function setCollapsed(c) {
+        isCollapsed = !!c;
+        updateLabel();
+      }
+      btn.addEventListener('click', () => setCollapsed(!isCollapsed));
+
+      // Auto-expand whenever user adds a cost or picks from Quick Add
+      const addCostBtn = document.getElementById('btn-add-cost-item');
+      if (addCostBtn) addCostBtn.addEventListener('click', () => setCollapsed(false));
+      const presetSel = document.getElementById('expense-preset-select');
+      if (presetSel) presetSel.addEventListener('change', () => { if (presetSel.value) setCollapsed(false); });
+
+      // Keep count synced whenever expenses list updates
+      const obs = new MutationObserver(() => updateLabel());
+      obs.observe(list, { childList: true });
+      const countEl = document.getElementById('modal-costs-count');
+      if (countEl) obs.observe(countEl, { childList: true, characterData: true, subtree: true });
+
+      updateLabel();
     })();
   </script>
 
