@@ -4527,10 +4527,15 @@
       <section id="tab-parts" class="section hidden">
         <div class="labor-card">
           <div class="labor-head-row">
-            <h2 class="labor-title">PartsTech Hub</h2>
+            <h2 class="labor-title">Parts Hub</h2>
             <span style="font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--accent-bg);color:var(--accent);">Quick Access</span>
           </div>
-          <p style="margin:2px 0 12px;font-size:12.5px;color:var(--text-secondary);">Pick a car from your inventory, copy the VIN in one tap, and jump straight into PartsTech.</p>
+          <div id="parts-src-tabs" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--bg);padding:4px;border-radius:12px;border:1px solid var(--border);margin:8px 0 12px;">
+            <button type="button" class="tap parts-src-btn active" data-psrc="partstech" style="height:32px;border:0;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;background:var(--accent);color:#fff;">PartsTech</button>
+            <button type="button" class="tap parts-src-btn" data-psrc="carpart" style="height:32px;border:0;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;background:transparent;color:var(--text-secondary);">Car-Part</button>
+            <button type="button" class="tap parts-src-btn" data-psrc="rockauto" style="height:32px;border:0;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;background:transparent;color:var(--text-secondary);">RockAuto</button>
+          </div>
+          <p id="parts-src-desc" style="margin:0 0 10px;font-size:12.5px;color:var(--text-secondary);">New wholesale parts — live API search &amp; one-tap jump to PartsTech.</p>
 
           <label style="display:block;font-size:11.5px;font-weight:700;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:5px;">Vehicle</label>
           <select id="parts-veh-select" class="input" style="width:100%;font-size:14px;padding:10px 12px;margin-bottom:8px;">
@@ -4541,7 +4546,7 @@
           <label style="display:block;font-size:11.5px;font-weight:700;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:5px;">Part Name (optional)</label>
           <input id="parts-query-input" type="search" placeholder="e.g. front brake pads, alternator, battery…" class="input" style="width:100%;font-size:14px;padding:10px 12px;margin-bottom:8px;" />
 
-          <div id="parts-quick-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+          <div id="parts-quick-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
             <button type="button" class="btn-sec tap parts-chip" data-part="Front Brake Pads" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">Brake Pads</button>
             <button type="button" class="btn-sec tap parts-chip" data-part="Alternator" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">Alternator</button>
             <button type="button" class="btn-sec tap parts-chip" data-part="Battery" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">Battery</button>
@@ -4552,8 +4557,22 @@
             <button type="button" class="btn-sec tap parts-chip" data-part="TPMS Sensor" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">TPMS</button>
           </div>
 
-          <button id="btn-parts-live-search" type="button" class="btn-add tap" style="width:100%;justify-content:center;height:44px;border-radius:12px;font-size:14.5px;font-weight:700;margin-bottom:8px;">Search Live PartsTech</button>
-          <button id="btn-parts-open" type="button" class="btn-sec tap" style="width:100%;justify-content:center;height:38px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:8px;">Open PartsTech Website ↗</button>
+          <div id="parts-carpart-panel" class="hidden" style="margin-bottom:10px;">
+            <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
+              <input id="parts-zip-input" type="text" inputmode="numeric" maxlength="10" placeholder="ZIP code (optional)" class="input" style="flex:1;min-width:0;font-size:13.5px;padding:8px 10px;" />
+              <span style="font-size:11.5px;color:var(--text-tertiary);flex-shrink:0;">Saved on phone</span>
+            </div>
+            <button id="btn-carpart-open" type="button" class="btn-add tap" style="width:100%;justify-content:center;height:44px;border-radius:12px;font-size:14.5px;font-weight:700;">Open Car-Part.com ↗</button>
+          </div>
+
+          <div id="parts-rockauto-panel" class="hidden" style="margin-bottom:10px;">
+            <button id="btn-rockauto-open" type="button" class="btn-add tap" style="width:100%;justify-content:center;height:44px;border-radius:12px;font-size:14.5px;font-weight:700;">Open RockAuto ↗</button>
+          </div>
+
+          <div id="parts-pt-actions">
+            <button id="btn-parts-live-search" type="button" class="btn-add tap" style="width:100%;justify-content:center;height:44px;border-radius:12px;font-size:14.5px;font-weight:700;margin-bottom:8px;">Search Live PartsTech</button>
+            <button id="btn-parts-open" type="button" class="btn-sec tap" style="width:100%;justify-content:center;height:38px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:8px;">Open PartsTech Website ↗</button>
+          </div>
 
           <details id="parts-api-details" style="margin:6px 0 10px;padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--border);">
             <summary id="parts-api-summary" style="font-size:12px;font-weight:700;color:var(--text-secondary);cursor:pointer;list-style:none;">API Connection (enter Secret Key once)</summary>
@@ -7085,6 +7104,10 @@
             try {
               const tList = loadTombstones().filter(t => t && t.id !== backupV.id);
               saveTombstones(tList);
+              if (typeof loadTrash === 'function' && typeof saveTrash === 'function') {
+                saveTrash(loadTrash().filter(it => it && it.vehicle && it.vehicle.id !== backupV.id));
+                if (typeof renderTrashUI === 'function') renderTrashUI();
+              }
             } catch (e) {}
             backupV.updatedAt = (typeof nextTs === 'function' ? nextTs(backupV.updatedAt) : new Date().toISOString());
             backupV.lastEditedBy = who;
@@ -7213,14 +7236,17 @@
       // Clear tombstone so sync brings the restored vehicle back to Google Sheets SyncData
       const tombs = loadTombstones().filter(t => t && t.id !== id);
       saveTombstones(tombs);
+      const who = (typeof getActiveUserName === 'function' && getActiveUserName()) ? getActiveUserName() : 'You';
+      v.lastEditedBy = who;
+      v.lastAction = 'Restored ' + (v.vehicle || 'vehicle');
       state.vehicles = state.vehicles.filter(x => x && x.id !== id);
       state.vehicles.unshift(v);
-      saveState();
-      if (typeof render === 'function') render();
+      if (typeof saveVehicles === 'function') saveVehicles();
+      if (typeof renderAll === 'function') renderAll();
       renderTrashUI();
       markSyncPending(true);
       if (typeof scheduleSync === 'function') scheduleSync(150);
-      if (typeof pushActivity === 'function') pushActivity('You', 'Restored ' + (v.vehicle || 'vehicle'));
+      if (typeof pushActivity === 'function') pushActivity(who, 'Restored ' + (v.vehicle || 'vehicle'), false);
       showToast('Restored ' + (v.vehicle || 'vehicle') + '!');
     }
     function renderTrashUI() {
@@ -9115,37 +9141,54 @@
         if (delBtn) {
           e.stopPropagation();
           const vid = delBtn.dataset.swipeDel;
-          const idx = state.vehicles.findIndex(x => x.id === vid);
-          if (idx === -1) return;
-          const backupV = JSON.parse(JSON.stringify(state.vehicles[idx]));
-          const who = (typeof getActiveUserName === 'function' && getActiveUserName()) ? getActiveUserName() : ((typeof loadPinUsers === 'function' && loadPinUsers()[0]) ? loadPinUsers()[0].name : 'Main Device');
-          state.vehicles.splice(idx, 1);
-          if (typeof loadTombstones === 'function' && typeof saveTombstones === 'function') {
-            const tombs = loadTombstones();
-            const dt = (typeof nextTs === 'function') ? nextTs() : new Date().toISOString();
-            const ex = tombs.find(t => t && t.id === vid);
-            if (ex) ex.deletedAt = dt; else tombs.push({ id: vid, deletedAt: dt });
-            saveTombstones(tombs);
-          }
-          if (typeof pushActivity === 'function') pushActivity(who, 'Deleted ' + backupV.vehicle, false);
-          saveVehicles();
-          renderAll();
-          if (typeof showUndoToast === 'function') {
-            showUndoToast('Deleted ' + backupV.vehicle, () => {
-              if (typeof loadTombstones === 'function' && typeof saveTombstones === 'function') {
-                saveTombstones(loadTombstones().filter(t => t && t.id !== vid));
-              }
-              backupV.updatedAt = (typeof nextTs === 'function') ? nextTs() : new Date().toISOString();
-              backupV.lastEditedBy = who;
-              backupV.lastAction = 'Restored ' + backupV.vehicle;
-              state.vehicles.unshift(backupV);
-              saveVehicles();
-              renderAll();
-              if (typeof pushActivity === 'function') pushActivity(who, 'Restored ' + backupV.vehicle, false);
-              showToast('Restored');
-            });
-          } else {
-            showToast('Deleted ' + backupV.vehicle);
+          const v = state.vehicles.find(x => x.id === vid);
+          if (!v) return;
+          closeAllSwipes(null);
+          const doDelete = () => {
+            const idx = state.vehicles.findIndex(x => x.id === vid);
+            if (idx === -1) return;
+            const backupV = JSON.parse(JSON.stringify(state.vehicles[idx]));
+            const who = (typeof getActiveUserName === 'function' && getActiveUserName()) ? getActiveUserName() : ((typeof loadPinUsers === 'function' && loadPinUsers()[0]) ? loadPinUsers()[0].name : 'Main Device');
+            if (typeof recordTombstone === 'function') {
+              recordTombstone(vid);
+            } else if (typeof loadTombstones === 'function' && typeof saveTombstones === 'function') {
+              const tombs = loadTombstones();
+              const dt = (typeof nextTs === 'function') ? nextTs() : new Date().toISOString();
+              const ex = tombs.find(t => t && t.id === vid);
+              if (ex) ex.deletedAt = dt; else tombs.push({ id: vid, deletedAt: dt });
+              saveTombstones(tombs);
+            }
+            state.vehicles.splice(idx, 1);
+            if (typeof pushActivity === 'function') pushActivity(who, 'Deleted ' + backupV.vehicle, false);
+            saveVehicles();
+            if (typeof closeConfirm === 'function') closeConfirm();
+            renderAll();
+            if (typeof showUndoToast === 'function') {
+              showUndoToast('Deleted ' + backupV.vehicle, () => {
+                if (typeof loadTombstones === 'function' && typeof saveTombstones === 'function') {
+                  saveTombstones(loadTombstones().filter(t => t && t.id !== vid));
+                }
+                if (typeof loadTrash === 'function' && typeof saveTrash === 'function') {
+                  saveTrash(loadTrash().filter(it => it && it.vehicle && it.vehicle.id !== vid));
+                  if (typeof renderTrashUI === 'function') renderTrashUI();
+                }
+                backupV.updatedAt = (typeof nextTs === 'function') ? nextTs(backupV.updatedAt) : new Date().toISOString();
+                backupV.lastEditedBy = who;
+                backupV.lastAction = 'Restored ' + backupV.vehicle;
+                state.vehicles.unshift(backupV);
+                saveVehicles();
+                renderAll();
+                if (typeof pushActivity === 'function') pushActivity(who, 'Restored ' + backupV.vehicle, false);
+                showToast('Restored');
+              });
+            } else {
+              showToast('Deleted ' + backupV.vehicle);
+            }
+          };
+          if (typeof openConfirm === 'function') {
+            openConfirm('Delete Vehicle', 'Remove "' + v.vehicle + '"?', doDelete, 'Delete');
+          } else if (confirm('Remove "' + v.vehicle + '"?')) {
+            doDelete();
           }
           return;
         }
@@ -11065,6 +11108,95 @@
           searchBtn.textContent = 'Search Live PartsTech';
         }
       });
+    })();
+
+    (function initPartsSourceSwitcher() {
+      const ZIP_KEY = STORAGE_KEY.replace(/_vehicles_v1$/, '') + '_parts_zip_v1';
+      const CHIPS_BY_SRC = {
+        partstech: ['Front Brake Pads', 'Alternator', 'Battery', 'Starter', 'Radiator', 'Oil Filter', 'Control Arm', 'TPMS Sensor'],
+        carpart: ['Engine', 'Transmission', 'Headlight', 'Front Bumper', 'Door', 'Fender', 'Wheel', 'Side Mirror'],
+        rockauto: ['Brake Pads', 'Brake Rotors', 'Alternator', 'Starter', 'Spark Plugs', 'Control Arm', 'Radiator', 'Wheel Bearing']
+      };
+      const DESC_BY_SRC = {
+        partstech: 'New wholesale parts — live API search & one-tap jump to PartsTech.',
+        carpart: 'Used OEM salvage yard parts — copies your vehicle & opens Car-Part.com.',
+        rockauto: 'Aftermarket price check — copies your vehicle & part for RockAuto.'
+      };
+      const btns = document.querySelectorAll('.parts-src-btn');
+      const desc = document.getElementById('parts-src-desc');
+      const ptAct = document.getElementById('parts-pt-actions');
+      const ptDet = document.getElementById('parts-api-details');
+      const ptRes = document.getElementById('parts-live-results');
+      const cpPanel = document.getElementById('parts-carpart-panel');
+      const raPanel = document.getElementById('parts-rockauto-panel');
+      const chipsWrap = document.getElementById('parts-quick-chips');
+      const zipEl = document.getElementById('parts-zip-input');
+      const cpBtn = document.getElementById('btn-carpart-open');
+      const raBtn = document.getElementById('btn-rockauto-open');
+      if (!btns.length) return;
+
+      if (zipEl) {
+        try { zipEl.value = localStorage.getItem(ZIP_KEY) || ''; } catch (e) {}
+        zipEl.addEventListener('input', () => {
+          try { localStorage.setItem(ZIP_KEY, zipEl.value.trim()); } catch (e) {}
+        });
+      }
+
+      function renderChips(src) {
+        if (!chipsWrap) return;
+        const list = CHIPS_BY_SRC[src] || CHIPS_BY_SRC.partstech;
+        chipsWrap.innerHTML = list.map(label =>
+          '<button type="button" class="btn-sec tap parts-chip" data-part="' + escapeHtml(label) + '" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">' + escapeHtml(label.replace('Front Brake Pads', 'Brake Pads').replace('TPMS Sensor', 'TPMS').replace('Front Bumper', 'Bumper').replace('Side Mirror', 'Mirror')) + '</button>'
+        ).join('');
+        chipsWrap.querySelectorAll('.parts-chip').forEach(c => {
+          c.addEventListener('click', () => {
+            const inp = document.getElementById('parts-query-input');
+            if (inp) inp.value = c.dataset.part || '';
+          });
+        });
+      }
+
+      function selectSource(src) {
+        btns.forEach(b => {
+          const active = b.dataset.psrc === src;
+          b.classList.toggle('active', active);
+          b.style.background = active ? 'var(--accent)' : 'transparent';
+          b.style.color = active ? '#fff' : 'var(--text-secondary)';
+        });
+        if (desc) desc.textContent = DESC_BY_SRC[src] || DESC_BY_SRC.partstech;
+        if (ptAct) ptAct.classList.toggle('hidden', src !== 'partstech');
+        if (ptDet) ptDet.classList.toggle('hidden', src !== 'partstech');
+        if (ptRes) ptRes.classList.toggle('hidden', src !== 'partstech');
+        if (cpPanel) cpPanel.classList.toggle('hidden', src !== 'carpart');
+        if (raPanel) raPanel.classList.toggle('hidden', src !== 'rockauto');
+        renderChips(src);
+      }
+
+      btns.forEach(b => b.addEventListener('click', () => selectSource(b.dataset.psrc)));
+
+      function copyCarPartAndSave(sourceName, url) {
+        const v = (typeof getSelectedPartsVehicle === 'function') ? getSelectedPartsVehicle() : null;
+        const inp = document.getElementById('parts-query-input');
+        const part = inp ? inp.value.trim() : '';
+        const car = v && v.vehicle ? String(v.vehicle).trim() : '';
+        const vin = v && v.vin ? String(v.vin).trim().toUpperCase() : '';
+        const zip = zipEl ? zipEl.value.trim() : '';
+        const summary = [car, part, (sourceName === 'Car-Part' && zip) ? ('ZIP ' + zip) : ''].filter(Boolean).join(' ');
+        if (summary && typeof copyText === 'function') {
+          try { copyText(summary, 'Copied "' + summary + '" — opening ' + sourceName); } catch (e) {}
+        }
+        if (typeof loadPartsHist === 'function' && typeof savePartsHist === 'function') {
+          const label = '[' + sourceName + '] ' + ([car, part].filter(Boolean).join(' — ') || vin || 'Lookup');
+          const hist = loadPartsHist().filter(h => h.label !== label);
+          hist.unshift({ vehId: v ? v.id : '', part, vin, label });
+          savePartsHist(hist);
+          if (typeof renderPartsHist === 'function') renderPartsHist();
+        }
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      if (cpBtn) cpBtn.addEventListener('click', () => copyCarPartAndSave('Car-Part', 'https://www.car-part.com/'));
+      if (raBtn) raBtn.addEventListener('click', () => copyCarPartAndSave('RockAuto', 'https://www.rockauto.com/'));
     })();
 </script>
 
