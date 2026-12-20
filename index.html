@@ -4560,9 +4560,11 @@
           <div id="parts-carpart-panel" class="hidden" style="margin-bottom:10px;">
             <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
               <input id="parts-zip-input" type="text" inputmode="numeric" maxlength="10" placeholder="ZIP code (optional)" class="input" style="flex:1;min-width:0;font-size:13.5px;padding:8px 10px;" />
-              <span style="font-size:11.5px;color:var(--text-tertiary);flex-shrink:0;">Saved on phone</span>
+              <button id="btn-carpart-reload" type="button" class="btn-sec tap" style="height:36px;padding:0 12px;border-radius:10px;font-size:12.5px;font-weight:700;flex-shrink:0;">Reload</button>
+              <button id="btn-carpart-open" type="button" class="btn-add tap" style="height:36px;padding:0 12px;border-radius:10px;font-size:12.5px;font-weight:700;flex-shrink:0;">Full ↗</button>
             </div>
-            <button id="btn-carpart-open" type="button" class="btn-add tap" style="width:100%;justify-content:center;height:44px;border-radius:12px;font-size:14.5px;font-weight:700;">Open Car-Part.com ↗</button>
+            <iframe id="carpart-iframe" title="Car-Part.com" data-src="https://www.car-part.com/" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:70vh;min-height:520px;border:1px solid var(--border);border-radius:12px;background:#fff;display:block;"></iframe>
+            <p style="margin:6px 2px 0;font-size:11px;color:var(--text-tertiary);text-align:center;">If the frame stays blank on your phone, tap <b>Full ↗</b> to open Car-Part.com directly.</p>
           </div>
 
           <div id="parts-rockauto-panel" class="hidden" style="margin-bottom:10px;">
@@ -11169,6 +11171,12 @@
         if (ptRes) ptRes.classList.toggle('hidden', src !== 'partstech');
         if (cpPanel) cpPanel.classList.toggle('hidden', src !== 'carpart');
         if (raPanel) raPanel.classList.toggle('hidden', src !== 'rockauto');
+        if (src === 'carpart') {
+          const cpFrame = document.getElementById('carpart-iframe');
+          if (cpFrame && !cpFrame.getAttribute('src') && cpFrame.dataset.src) {
+            cpFrame.setAttribute('src', cpFrame.dataset.src);
+          }
+        }
         renderChips(src);
       }
 
@@ -11195,6 +11203,14 @@
         window.open(url, '_blank', 'noopener,noreferrer');
       }
 
+      const cpReloadBtn = document.getElementById('btn-carpart-reload');
+      if (cpReloadBtn) cpReloadBtn.addEventListener('click', () => {
+        const cpFrame = document.getElementById('carpart-iframe');
+        if (cpFrame && cpFrame.dataset.src) {
+          cpFrame.setAttribute('src', 'about:blank');
+          setTimeout(() => cpFrame.setAttribute('src', cpFrame.dataset.src), 80);
+        }
+      });
       if (cpBtn) cpBtn.addEventListener('click', () => copyCarPartAndSave('Car-Part', 'https://www.car-part.com/'));
       if (raBtn) raBtn.addEventListener('click', () => copyCarPartAndSave('RockAuto', 'https://www.rockauto.com/'));
     })();
