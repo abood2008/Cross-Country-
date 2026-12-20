@@ -4330,9 +4330,12 @@
               <button id="btn-sync-toggle-cfg" type="button" class="link-btn tap" style="font-size:13px;font-weight:600;flex-shrink:0;">Settings</button>
             </div>
             <div id="sync-cfg-drawer" class="hidden" style="flex-direction:column;gap:6px;padding-top:6px;border-top:1px solid var(--border);">
-              <input id="sync-url-input" type="url" inputmode="url" placeholder="Google Apps Script Web App URL..." class="input" style="font-size:13.5px;padding:9px 11px;" />
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input id="sync-url-input" type="url" inputmode="url" placeholder="Paste Apps Script /exec URL..." class="input" style="flex:1;min-width:0;font-size:13.5px;padding:9px 11px;-webkit-user-select:text;user-select:text;" />
+                <button id="btn-sync-paste" type="button" class="btn-sec tap" style="flex-shrink:0;height:38px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:700;">Paste</button>
+              </div>
               <div style="display:flex;gap:6px;">
-                <input id="sync-pin-input" type="password" inputmode="numeric" placeholder="Optional PIN" class="input" style="width:128px;flex-shrink:0;font-size:13.5px;padding:9px 11px;" />
+                <input id="sync-pin-input" type="password" placeholder="Secret Key" class="input" style="width:128px;flex-shrink:0;font-size:13.5px;padding:9px 11px;-webkit-user-select:text;user-select:text;" />
                 <button id="btn-sync-save" type="button" class="btn-add tap" style="flex:1;justify-content:center;height:38px;border-radius:10px;font-size:14px;">Save</button>
               </div>
               <div style="display:flex;gap:6px;">
@@ -4461,6 +4464,34 @@
             <button id="btn-snap-now" type="button" class="snap-restore-btn tap">+ Save</button>
           </div>
           <div id="snap-list" class="snap-list"></div>
+        </div>
+
+        <div id="recently-deleted-card" class="snap-card">
+          <div class="snap-head">
+            <div>
+              <h3 class="snap-title">Recently Deleted</h3>
+              <p class="snap-sub">Restore accidentally deleted vehicles (keeps last 25)</p>
+            </div>
+            <button id="btn-trash-clear" type="button" class="link-btn tap" style="color:var(--red);font-size:12.5px;font-weight:700;">Clear</button>
+          </div>
+          <div id="trash-list" class="snap-list"></div>
+        </div>
+
+        <div id="share-qr-card" class="snap-card">
+          <div class="snap-head">
+            <div>
+              <h3 class="snap-title">Quick Setup QR</h3>
+              <p class="snap-sub">Scan to open on another phone (no Secret Key included)</p>
+            </div>
+            <button id="btn-toggle-qr" type="button" class="snap-restore-btn tap">Show QR</button>
+          </div>
+          <div id="share-qr-panel" class="hidden" style="margin-top:10px;text-align:center;padding:12px;background:var(--bg);border-radius:14px;border:1px solid var(--border);">
+            <img id="share-qr-img" alt="App QR Code" style="width:190px;height:190px;border-radius:12px;background:#fff;padding:6px;display:inline-block;border:1px solid rgba(15,23,42,0.08);" />
+            <p id="share-qr-fallback" class="hidden" style="margin:6px 0 0;font-size:12px;color:var(--text-tertiary);">Connect to internet to display QR — link copied below.</p>
+            <div style="margin-top:10px;display:flex;justify-content:center;gap:8px;">
+              <button id="btn-copy-app-url" type="button" class="btn-sec tap" style="height:34px;padding:0 14px;border-radius:10px;font-size:12.5px;font-weight:700;">Copy App Link</button>
+            </div>
+          </div>
         </div>
       </section>
     
@@ -7051,9 +7082,81 @@
     function saveTombstones(arr) {
       try { localStorage.setItem(SYNC_TOMB_KEY, JSON.stringify(arr.slice(-500))); } catch (e) {}
     }
+    const TRASH_KEY = STORAGE_KEY.replace(/_vehicles_v1$/, '') + '_trash_v1';
+    function loadTrash() {
+      try { const a = JSON.parse(localStorage.getItem(TRASH_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    }
+    function saveTrash(arr) {
+      try { localStorage.setItem(TRASH_KEY, JSON.stringify((Array.isArray(arr) ? arr : []).slice(0, 25))); } catch (e) {}
+    }
+    function addVehicleToTrash(v, deletedAt) {
+      if (!v || !v.id || v._meta || String(v.id).startsWith('__')) return;
+      try {
+        const clone = JSON.parse(JSON.stringify(v));
+        const list = loadTrash().filter(it => it && it.vehicle && it.vehicle.id !== v.id);
+        list.unshift({ deletedAt: deletedAt || new Date().toISOString(), vehicle: clone });
+        saveTrash(list);
+        if (typeof renderTrashUI === 'function') renderTrashUI();
+      } catch (e) {}
+    }
+    function restoreFromTrash(id) {
+      const list = loadTrash();
+      const idx = list.findIndex(it => it && it.vehicle && it.vehicle.id === id);
+      if (idx === -1) return;
+      const item = list.splice(idx, 1)[0];
+      saveTrash(list);
+      const v = item.vehicle;
+      const tsNow = (typeof nextTs === 'function') ? nextTs(v.updatedAt || '') : new Date().toISOString();
+      v.updatedAt = tsNow;
+      delete v.deletedAt;
+      // Clear tombstone so sync brings the restored vehicle back to Google Sheets SyncData
+      const tombs = loadTombstones().filter(t => t && t.id !== id);
+      saveTombstones(tombs);
+      state.vehicles = state.vehicles.filter(x => x && x.id !== id);
+      state.vehicles.unshift(v);
+      saveState();
+      if (typeof render === 'function') render();
+      renderTrashUI();
+      markSyncPending(true);
+      if (typeof scheduleSync === 'function') scheduleSync(150);
+      if (typeof pushActivity === 'function') pushActivity('You', 'Restored ' + (v.vehicle || 'vehicle'));
+      showToast('Restored ' + (v.vehicle || 'vehicle') + '!');
+    }
+    function renderTrashUI() {
+      const el = document.getElementById('trash-list');
+      const clr = document.getElementById('btn-trash-clear');
+      if (!el) return;
+      const list = loadTrash();
+      if (clr) clr.classList.toggle('hidden', !list.length);
+      if (!list.length) {
+        el.innerHTML = '<p style="margin:0;padding:8px 2px;font-size:12.5px;color:var(--text-tertiary);">No recently deleted vehicles.</p>';
+        return;
+      }
+      el.innerHTML = list.map(it => {
+        const v = it.vehicle || {};
+        const name = escapeHtml(v.vehicle || 'Untitled Vehicle');
+        const vin8 = String(v.vin || '').replace(/\s+/g, '').toUpperCase().slice(-8);
+        let when = '';
+        try {
+          const d = new Date(it.deletedAt);
+          when = d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' · ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        } catch (e) {}
+        return '<div class="snap-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--border);">' +
+          '<div style="min-width:0;flex:1;">' +
+            '<div style="font-size:13.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + name + '</div>' +
+            '<div style="font-size:11.5px;color:var(--text-tertiary);">' + (vin8 ? '#' + escapeHtml(vin8) + ' · ' : '') + 'Deleted ' + escapeHtml(when) + '</div>' +
+          '</div>' +
+          '<button type="button" class="snap-restore-btn tap" data-restore-trash="' + escapeHtml(v.id || '') + '" style="flex-shrink:0;">Restore</button>' +
+        '</div>';
+      }).join('');
+      el.querySelectorAll('[data-restore-trash]').forEach(b => {
+        b.addEventListener('click', () => restoreFromTrash(b.dataset.restoreTrash));
+      });
+    }
     function recordTombstone(id) {
       const existingV = state.vehicles.find(v => v && v.id === id);
       const ts = nextTs(existingV ? existingV.updatedAt : '');
+      if (existingV) addVehicleToTrash(existingV, ts);
       const list = loadTombstones().filter(t => t && t.id !== id);
       list.push({ id, deletedAt: ts });
       saveTombstones(list);
@@ -7323,14 +7426,28 @@
           vehicles: snapshotVehicles,
           tombstones: snapshotTombs
         };
+        const cleanUrl = String(cfg.url || '').trim().split('?')[0];
+        if (!cleanUrl.endsWith('/exec') || cleanUrl.includes('/library/')) {
+          throw new Error('Not a /exec Web App link');
+        }
         const resp = await fetch(cfg.url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        const data = await resp.json();
+        let data = null;
+        const rawText = await resp.text();
+        try {
+          data = JSON.parse(rawText);
+        } catch (parseErr) {
+          throw new Error('Check Web App "Who has access: Anyone"');
+        }
         if (!data || !data.ok) {
-          throw new Error((data && data.error) || 'Sync failed');
+          const errStr = String((data && data.error) || 'Sync failed');
+          if (/wrong|unauth|pin|secret/i.test(errStr)) {
+            throw new Error('Wrong Secret Key — check Data → Cloud Sync');
+          }
+          throw new Error(errStr);
         }
         const changed = mergeVehiclesAndTombstones(data.vehicles, data.tombstones);
         // Only clear pending flag if no NEW local change was queued during the upload
@@ -7341,8 +7458,12 @@
           showToast(changed ? 'Synced latest updates' : 'Up to date');
         }
       } catch (e) {
-        updateSyncUI('error', String(e && e.message ? e.message : 'Will retry when online'));
-        if (!silent) showToast('Sync error — saved locally, will retry');
+        const rawMsg = String(e && e.message ? e.message : 'Will retry when online');
+        const friendlyMsg = /load failed|failed to fetch|networkerror/i.test(rawMsg)
+          ? 'Load failed — check /exec URL & "Anyone" access'
+          : rawMsg;
+        updateSyncUI('error', friendlyMsg);
+        if (!silent) showToast(friendlyMsg);
       } finally {
         syncInFlight = false;
         if (syncQueued) {
@@ -7351,6 +7472,29 @@
         }
       }
     }
+
+
+    (function wireSyncPasteBtn() {
+      const btn = document.getElementById('btn-sync-paste');
+      const inp = document.getElementById('sync-url-input');
+      if (!btn || !inp) return;
+      btn.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const txt = (await navigator.clipboard.readText() || '').trim();
+            if (txt) {
+              inp.value = txt;
+              inp.dispatchEvent(new Event('input', { bubbles: true }));
+              showToast('Sync URL pasted!');
+              return;
+            }
+          }
+        } catch (e) {}
+        inp.focus();
+        try { inp.select(); } catch (e) {}
+        showToast('Tap input and choose Paste');
+      });
+    })();
 
     function initSyncUI() {
       const cfg = loadSyncCfg();
@@ -10461,7 +10605,47 @@
         });
       }
     })();
-  </script>
+  
+    (function initTrashUI() {
+      const clr = document.getElementById('btn-trash-clear');
+      if (clr) clr.addEventListener('click', () => {
+        if (!loadTrash().length) return;
+        if (confirm('Permanently clear all recently deleted vehicles?')) {
+          saveTrash([]);
+          renderTrashUI();
+          showToast('Recently Deleted cleared');
+        }
+      });
+      renderTrashUI();
+    })();
+
+    (function initQuickShareQR() {
+      const btn = document.getElementById('btn-toggle-qr');
+      const panel = document.getElementById('share-qr-panel');
+      const img = document.getElementById('share-qr-img');
+      const fb = document.getElementById('share-qr-fallback');
+      const copyBtn = document.getElementById('btn-copy-app-url');
+      if (!btn || !panel || !img) return;
+      const appUrl = location.origin + location.pathname;
+      img.addEventListener('error', () => {
+        img.classList.add('hidden');
+        if (fb) fb.classList.remove('hidden');
+      });
+      img.addEventListener('load', () => {
+        img.classList.remove('hidden');
+        if (fb) fb.classList.add('hidden');
+      });
+      btn.addEventListener('click', () => {
+        const opening = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !opening);
+        btn.textContent = opening ? 'Hide QR' : 'Show QR';
+        if (opening && !img.src) {
+          img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=' + encodeURIComponent(appUrl);
+        }
+      });
+      if (copyBtn) copyBtn.addEventListener('click', () => copyText(appUrl, 'App link copied!'));
+    })();
+</script>
 
 </body>
 </html>
