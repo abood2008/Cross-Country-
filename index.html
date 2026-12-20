@@ -4495,6 +4495,74 @@
         </div>
       </section>
     
+      
+      <!-- TAB 5: PARTSTECH HUB -->
+      <section id="tab-parts" class="section hidden">
+        <div class="labor-card">
+          <div class="labor-head-row">
+            <h2 class="labor-title">PartsTech Hub</h2>
+            <span style="font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--accent-bg);color:var(--accent);">Quick Access</span>
+          </div>
+          <p style="margin:2px 0 12px;font-size:12.5px;color:var(--text-secondary);">Pick a car from your inventory, copy the VIN in one tap, and jump straight into PartsTech.</p>
+
+          <label style="display:block;font-size:11.5px;font-weight:700;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:5px;">Vehicle</label>
+          <select id="parts-veh-select" class="input" style="width:100%;font-size:14px;padding:10px 12px;margin-bottom:8px;">
+            <option value="">Select a vehicle…</option>
+          </select>
+          <div id="parts-veh-meta" class="hidden" style="font-size:12px;color:var(--text-secondary);padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--border);margin-bottom:10px;"></div>
+
+          <label style="display:block;font-size:11.5px;font-weight:700;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:5px;">Part Name (optional)</label>
+          <input id="parts-query-input" type="search" placeholder="e.g. front brake pads, alternator, battery…" class="input" style="width:100%;font-size:14px;padding:10px 12px;margin-bottom:8px;" />
+
+          <div id="parts-quick-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+            <button type="button" class="btn-sec tap parts-chip" data-part="Front Brake Pads" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">Brake Pads</button>
+            <button type="button" class="btn-sec tap parts-chip" data-part="Alternator" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">Alternator</button>
+            <button type="button" class="btn-sec tap parts-chip" data-part="Battery" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">Battery</button>
+            <button type="button" class="btn-sec tap parts-chip" data-part="Starter" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">Starter</button>
+            <button type="button" class="btn-sec tap parts-chip" data-part="Radiator" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">Radiator</button>
+            <button type="button" class="btn-sec tap parts-chip" data-part="Oil Filter" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">Oil Filter</button>
+            <button type="button" class="btn-sec tap parts-chip" data-part="Control Arm" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">Control Arm</button>
+            <button type="button" class="btn-sec tap parts-chip" data-part="TPMS Sensor" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">TPMS</button>
+          </div>
+
+          <button id="btn-parts-live-search" type="button" class="btn-add tap" style="width:100%;justify-content:center;height:44px;border-radius:12px;font-size:14.5px;font-weight:700;margin-bottom:8px;">Search Live PartsTech</button>
+          <button id="btn-parts-open" type="button" class="btn-sec tap" style="width:100%;justify-content:center;height:38px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:8px;">Open PartsTech Website ↗</button>
+
+          <details id="parts-api-details" style="margin:6px 0 10px;padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--border);">
+            <summary id="parts-api-summary" style="font-size:12px;font-weight:700;color:var(--text-secondary);cursor:pointer;list-style:none;">API Connection (enter Secret Key once)</summary>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+              <input id="parts-worker-url" type="url" inputmode="url" placeholder="Cloudflare Worker URL..." class="input" style="font-size:12.5px;padding:8px 10px;" />
+              <div style="display:flex;gap:6px;">
+                <input id="parts-app-secret" type="password" placeholder="APP_SECRET" class="input" style="flex:1;min-width:0;font-size:12.5px;padding:8px 10px;" />
+                <button id="btn-parts-save-cfg" type="button" class="btn-add tap" style="height:36px;padding:0 14px;border-radius:10px;font-size:12.5px;flex-shrink:0;">Save</button>
+              </div>
+              <p id="parts-api-status" style="margin:0;font-size:11.5px;color:var(--text-tertiary);">Enter your APP_SECRET once — never stored in GitHub.</p>
+            </div>
+          </details>
+
+          <div id="parts-live-results" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;"></div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+            <button id="btn-parts-copy-vin" type="button" class="btn-sec tap" style="height:38px;border-radius:10px;font-size:13px;font-weight:700;">Copy VIN</button>
+            <button id="btn-parts-copy-query" type="button" class="btn-sec tap" style="height:38px;border-radius:10px;font-size:13px;font-weight:700;">Copy Car + Part</button>
+          </div>
+
+          <button id="btn-parts-log-cost" type="button" class="btn-sec tap" style="width:100%;height:38px;border-radius:10px;font-size:13px;font-weight:700;color:var(--accent);border-color:var(--accent);">+ Log Part Cost to Selected Car</button>
+        </div>
+
+        <div class="snap-card">
+          <div class="snap-head">
+            <div>
+              <h3 class="snap-title">Recent Lookups</h3>
+              <p class="snap-sub">Tap any lookup to load it again</p>
+            </div>
+            <button id="btn-parts-clear-hist" type="button" class="link-btn tap" style="color:var(--red);font-size:12px;font-weight:700;">Clear</button>
+          </div>
+          <div id="parts-hist-list" class="snap-list"></div>
+        </div>
+        <p style="margin:10px 6px 0;font-size:11.5px;color:var(--text-tertiary);text-align:center;">PartsTech credentials stay encrypted in your private Cloudflare Worker — never inside this app.</p>
+      </section>
+
       <!-- TAB 4: LABOR GUIDE -->
       <section id="tab-labor" class="section hidden">
         <div class="labor-card">
@@ -4536,6 +4604,7 @@
           </div>
           <div class="labor-act-row">
             <button id="btn-labor-lookup" type="button" class="labor-act-btn tap">Search Exact</button>
+            <button id="btn-labor-partstech" type="button" class="labor-act-btn tap">PartsTech</button>
             <button id="btn-labor-add-car" type="button" class="labor-act-btn primary tap">+ Add to Car</button>
           </div>
         </div>
@@ -4558,6 +4627,10 @@
         <button type="button" data-tab="labor" class="tab-btn tap">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
           <span>Labor</span>
+        </button>
+        <button type="button" data-tab="parts" class="tab-btn tap">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>Parts</span>
         </button>
         <button type="button" data-tab="totals" class="tab-btn tap">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
@@ -5870,6 +5943,7 @@
       document.getElementById('tab-inventory').classList.toggle('hidden', tab !== 'inventory');
       document.getElementById('tab-totals').classList.toggle('hidden', tab !== 'totals');
       document.getElementById('tab-data').classList.toggle('hidden', tab !== 'data');
+      const _pTab = document.getElementById('tab-parts'); if (_pTab) _pTab.classList.toggle('hidden', tab !== 'parts');
       const _eyeBtn = document.getElementById('btn-toggle-ticker');
       if (_eyeBtn) _eyeBtn.classList.toggle('hidden', tab !== 'totals');
       if (tab === 'totals' && typeof applyTickerVisibility === 'function') applyTickerVisibility();
@@ -10128,6 +10202,9 @@
           _origSwitch.apply(this, arguments);
           const sec = document.getElementById('tab-labor');
           if (sec) sec.classList.toggle('hidden', tab !== 'labor');
+          const pSec = document.getElementById('tab-parts');
+          if (pSec) pSec.classList.toggle('hidden', tab !== 'parts');
+          if (tab === 'parts' && typeof refreshPartsTabUI === 'function') refreshPartsTabUI();
           if (tab === 'labor') {
             populateVehicles();
             renderCats();
@@ -10644,6 +10721,323 @@
         }
       });
       if (copyBtn) copyBtn.addEventListener('click', () => copyText(appUrl, 'App link copied!'));
+    })();
+
+    (function wirePartsTechBtn() {
+      const btn = document.getElementById('btn-labor-partstech');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const vinEl = document.getElementById('labor-vin-input');
+        const sel = document.getElementById('labor-veh-select');
+        const v = (sel && sel.value && typeof state !== 'undefined' && Array.isArray(state.vehicles))
+          ? state.vehicles.find(x => x && x.id === sel.value)
+          : null;
+        const vin = (vinEl && vinEl.value.trim()) || (v && v.vin ? String(v.vin).trim() : '');
+        const vehName = v && v.vehicle ? String(v.vehicle).trim() : '';
+        const clipVal = vin.length >= 11 ? vin : vehName;
+        if (clipVal && typeof copyText === 'function') {
+          try { copyText(clipVal, 'Opening PartsTech — copied ' + clipVal); } catch (e) {}
+        } else if (typeof showToast === 'function') {
+          showToast('Opening PartsTech…');
+        }
+        window.open('https://app.partstech.com/', '_blank', 'noopener,noreferrer');
+      });
+    })();
+
+    const PARTS_HIST_KEY = STORAGE_KEY.replace(/_vehicles_v1$/, '') + '_parts_hist_v1';
+    function loadPartsHist() {
+      try { const a = JSON.parse(localStorage.getItem(PARTS_HIST_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    }
+    function savePartsHist(arr) {
+      try { localStorage.setItem(PARTS_HIST_KEY, JSON.stringify((Array.isArray(arr) ? arr : []).slice(0, 8))); } catch (e) {}
+    }
+    function getSelectedPartsVehicle() {
+      const sel = document.getElementById('parts-veh-select');
+      if (!sel || !sel.value || typeof state === 'undefined' || !Array.isArray(state.vehicles)) return null;
+      return state.vehicles.find(v => v && v.id === sel.value) || null;
+    }
+    function renderPartsVehMeta() {
+      const meta = document.getElementById('parts-veh-meta');
+      if (!meta) return;
+      const v = getSelectedPartsVehicle();
+      if (!v) { meta.classList.add('hidden'); return; }
+      const vin = String(v.vin || '').trim().toUpperCase();
+      const bits = [vin ? ('VIN: ' + vin) : '', v.engine || '', v.drive || ''].filter(Boolean);
+      meta.textContent = bits.length ? bits.join(' · ') : 'No VIN saved yet on this vehicle.';
+      meta.classList.remove('hidden');
+    }
+    function renderPartsHist() {
+      const el = document.getElementById('parts-hist-list');
+      const clr = document.getElementById('btn-parts-clear-hist');
+      if (!el) return;
+      const hist = loadPartsHist();
+      if (clr) clr.classList.toggle('hidden', !hist.length);
+      if (!hist.length) {
+        el.innerHTML = '<p style="margin:0;padding:8px 2px;font-size:12.5px;color:var(--text-tertiary);">No recent lookups yet.</p>';
+        return;
+      }
+      el.innerHTML = hist.map((h, i) =>
+        '<button type="button" class="snap-row tap" data-phist="' + i + '" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 2px;border:0;border-top:1px solid var(--border);background:none;text-align:left;cursor:pointer;">' +
+          '<div style="min-width:0;flex:1;">' +
+            '<div style="font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(h.label || h.query || 'Lookup') + '</div>' +
+            (h.vin ? '<div style="font-size:11.5px;color:var(--text-tertiary);">' + escapeHtml(h.vin) + '</div>' : '') +
+          '</div>' +
+          '<span style="font-size:12px;color:var(--accent);font-weight:700;flex-shrink:0;">Use</span>' +
+        '</button>'
+      ).join('');
+      el.querySelectorAll('[data-phist]').forEach(b => {
+        b.addEventListener('click', () => {
+          const item = loadPartsHist()[parseInt(b.dataset.phist, 10)];
+          if (!item) return;
+          const sel = document.getElementById('parts-veh-select');
+          const inp = document.getElementById('parts-query-input');
+          if (sel && item.vehId) sel.value = item.vehId;
+          if (inp) inp.value = item.part || '';
+          renderPartsVehMeta();
+          showToast('Loaded lookup');
+        });
+      });
+    }
+    function refreshPartsTabUI() {
+      const sel = document.getElementById('parts-veh-select');
+      if (!sel || typeof state === 'undefined') return;
+      const cur = sel.value;
+      const list = (state.vehicles || []).filter(v => v && v.id && !v._meta && !String(v.id).startsWith('__'));
+      sel.innerHTML = '<option value="">Select a vehicle…</option>' + list.map(v => {
+        const vin8 = String(v.vin || '').replace(/\s+/g, '').toUpperCase().slice(-8);
+        return '<option value="' + escapeHtml(v.id) + '">' + escapeHtml(v.vehicle || 'Vehicle') + (vin8 ? ' (#' + escapeHtml(vin8) + ')' : '') + '</option>';
+      }).join('');
+      if (cur && list.some(v => v.id === cur)) sel.value = cur;
+      else if (list.length) sel.value = list[0].id;
+      renderPartsVehMeta();
+      renderPartsHist();
+    }
+    (function initPartsHub() {
+      const sel = document.getElementById('parts-veh-select');
+      const inp = document.getElementById('parts-query-input');
+      const openBtn = document.getElementById('btn-parts-open');
+      const copyVinBtn = document.getElementById('btn-parts-copy-vin');
+      const copyQBtn = document.getElementById('btn-parts-copy-query');
+      const logBtn = document.getElementById('btn-parts-log-cost');
+      const clrBtn = document.getElementById('btn-parts-clear-hist');
+      if (!sel || !openBtn) return;
+      sel.addEventListener('change', renderPartsVehMeta);
+      document.querySelectorAll('.parts-chip').forEach(c => {
+        c.addEventListener('click', () => {
+          if (inp) inp.value = c.dataset.part || '';
+        });
+      });
+      function buildSummary() {
+        const v = getSelectedPartsVehicle();
+        const part = inp ? inp.value.trim() : '';
+        const vin = v && v.vin ? String(v.vin).trim().toUpperCase() : '';
+        const car = v && v.vehicle ? String(v.vehicle).trim() : '';
+        return { v, part, vin, car, label: [car, part].filter(Boolean).join(' — ') || vin || 'PartsTech Lookup' };
+      }
+      openBtn.addEventListener('click', () => {
+        const info = buildSummary();
+        const toCopy = info.vin.length >= 8 ? info.vin : [info.car, info.part].filter(Boolean).join(' ');
+        if (toCopy && typeof copyText === 'function') {
+          try { copyText(toCopy, 'Copied ' + toCopy + ' — opening PartsTech'); } catch (e) {}
+        }
+        const hist = loadPartsHist().filter(h => h.label !== info.label);
+        hist.unshift({ vehId: info.v ? info.v.id : '', part: info.part, vin: info.vin, label: info.label });
+        savePartsHist(hist);
+        renderPartsHist();
+        window.open('https://app.partstech.com/', '_blank', 'noopener,noreferrer');
+      });
+      if (copyVinBtn) copyVinBtn.addEventListener('click', () => {
+        const info = buildSummary();
+        if (!info.vin) { showToast('No VIN on selected vehicle'); return; }
+        copyText(info.vin, 'VIN copied!');
+      });
+      if (copyQBtn) copyQBtn.addEventListener('click', () => {
+        const info = buildSummary();
+        const txt = [info.car, info.part].filter(Boolean).join(' ');
+        if (!txt) { showToast('Pick a car or enter a part'); return; }
+        copyText(txt, 'Copied: ' + txt);
+      });
+      if (logBtn) logBtn.addEventListener('click', () => {
+        const v = getSelectedPartsVehicle();
+        if (!v) { showToast('Select a vehicle first'); return; }
+        if (typeof openEditModal === 'function') {
+          openEditModal(v.id);
+        } else if (typeof openModal === 'function') {
+          openModal(v);
+        }
+      });
+      if (clrBtn) clrBtn.addEventListener('click', () => {
+        savePartsHist([]);
+        renderPartsHist();
+        showToast('Lookup history cleared');
+      });
+    })();
+
+    (function initPartsTechLiveAPI() {
+      const PT_CFG_KEY = STORAGE_KEY.replace(/_vehicles_v1$/, '') + '_pt_cfg_v1';
+      const DEFAULT_PT_WORKER = 'https://partstech-proxy.abduobeidat.workers.dev/';
+      function loadPtCfg() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(PT_CFG_KEY) || '{}') || {};
+          return { url: saved.url || DEFAULT_PT_WORKER, secret: saved.secret || '' };
+        } catch (e) {
+          return { url: DEFAULT_PT_WORKER, secret: '' };
+        }
+      }
+      function savePtCfg(c) {
+        try { localStorage.setItem(PT_CFG_KEY, JSON.stringify(c)); } catch (e) {}
+      }
+      const urlEl = document.getElementById('parts-worker-url');
+      const secEl = document.getElementById('parts-app-secret');
+      const saveBtn = document.getElementById('btn-parts-save-cfg');
+      const statEl = document.getElementById('parts-api-status');
+      const searchBtn = document.getElementById('btn-parts-live-search');
+      const resEl = document.getElementById('parts-live-results');
+      const detEl = document.getElementById('parts-api-details');
+      if (!searchBtn || !resEl) return;
+
+      const cfg0 = loadPtCfg();
+      if (urlEl) urlEl.value = cfg0.url;
+      if (secEl) secEl.value = cfg0.secret;
+      const sumEl = document.getElementById('parts-api-summary');
+      function updatePtBadge(hasSec) {
+        if (sumEl) {
+          sumEl.textContent = hasSec ? 'PartsTech API Connected ✓' : 'API Connection (enter Secret Key once)';
+          sumEl.style.color = hasSec ? 'var(--green)' : 'var(--text-secondary)';
+        }
+        if (detEl && hasSec) detEl.open = false;
+      }
+      updatePtBadge(!!cfg0.secret);
+      if (statEl && cfg0.secret) statEl.textContent = 'Ready — Secret Key saved on this phone.';
+
+      if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+          const u = (urlEl ? urlEl.value.trim() : '') || DEFAULT_PT_WORKER;
+          const s = secEl ? secEl.value.trim() : '';
+          savePtCfg({ url: u, secret: s });
+          updatePtBadge(!!s);
+          if (statEl) statEl.textContent = s ? 'Saved! Ready for live PartsTech search.' : 'Worker URL saved — add APP_SECRET.';
+          showToast('PartsTech connection saved');
+        });
+      }
+
+      function extractParts(payload) {
+        const out = [];
+        const root = payload && payload.data ? payload.data : payload;
+        if (!root) return out;
+        // Handle PartsTech catalog/search array or nested suppliers/parts
+        const suppliers = Array.isArray(root) ? root : (root.suppliers || root.results || root.parts || root.items || []);
+        suppliers.forEach(item => {
+          if (!item || typeof item !== 'object') return;
+          if (Array.isArray(item.parts)) {
+            const supName = item.name || item.supplierName || 'Supplier';
+            item.parts.forEach(p => {
+              if (!p) return;
+              const priceObj = p.price || {};
+              const costVal = Number(priceObj.cost ?? priceObj.list ?? p.unitPrice ?? p.price ?? 0) || 0;
+              out.push({
+                name: p.partName || p.name || p.description || 'Part',
+                brand: (p.brand && (p.brand.brandName || p.brand.name)) || p.brandName || '',
+                num: p.partNumber || p.sku || '',
+                supplier: supName,
+                price: costVal,
+                avail: p.availability || (p.stock != null ? ('Stock: ' + p.stock) : '')
+              });
+            });
+          } else {
+            const priceObj = item.price || {};
+            const costVal = Number(typeof priceObj === 'object' ? (priceObj.cost ?? priceObj.list ?? 0) : priceObj) || 0;
+            out.push({
+              name: item.partName || item.name || item.description || item.title || 'Part',
+              brand: (item.brand && (item.brand.brandName || item.brand.name)) || item.brandName || '',
+              num: item.partNumber || item.sku || '',
+              supplier: item.supplierName || (item.supplier && item.supplier.name) || 'PartsTech',
+              price: costVal,
+              avail: item.availability || ''
+            });
+          }
+        });
+        return out.slice(0, 20);
+      }
+
+      searchBtn.addEventListener('click', async () => {
+        const cfg = loadPtCfg();
+        if (!cfg.secret) {
+          if (detEl) detEl.open = true;
+          showToast('Enter APP_SECRET under API Connection first');
+          return;
+        }
+        const v = (typeof getSelectedPartsVehicle === 'function') ? getSelectedPartsVehicle() : null;
+        const inp = document.getElementById('parts-query-input');
+        const keyword = inp ? inp.value.trim() : '';
+        const vin = v && v.vin ? String(v.vin).replace(/\s+/g, '').toUpperCase() : '';
+        if (!vin || vin.length < 11) {
+          showToast('Select a vehicle with a full 17-char VIN');
+          return;
+        }
+        if (!keyword) {
+          showToast('Enter a part name or tap a chip');
+          if (inp) inp.focus();
+          return;
+        }
+        searchBtn.disabled = true;
+        searchBtn.textContent = 'Searching PartsTech…';
+        resEl.innerHTML = '<p style="margin:6px 0;font-size:12.5px;color:var(--text-tertiary);text-align:center;">Checking suppliers…</p>';
+        try {
+          const resp = await fetch(cfg.url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'search', vin, keyword, secret: cfg.secret })
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data || !data.ok) {
+            const msg = (data && (data.error || (data.data && data.data.message))) || ('Error ' + resp.status);
+            throw new Error(msg);
+          }
+          const parts = extractParts(data);
+          if (!parts.length) {
+            resEl.innerHTML = '<p style="margin:6px 0;font-size:12.5px;color:var(--text-tertiary);text-align:center;">No matching parts returned. Try another keyword or open PartsTech Website.</p>';
+            return;
+          }
+          resEl.innerHTML = parts.map((p, i) =>
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--border);">' +
+              '<div style="min-width:0;flex:1;">' +
+                '<div style="font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(p.name) + '</div>' +
+                '<div style="font-size:11.5px;color:var(--text-tertiary);">' + escapeHtml([p.brand, p.num, p.supplier, p.avail].filter(Boolean).join(' · ')) + '</div>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">' +
+                '<span class="tabular" style="font-size:13px;font-weight:800;color:var(--text);">' + (p.price > 0 ? '$' + p.price.toFixed(2) : '—') + '</span>' +
+                (p.price > 0 ? '<button type="button" class="snap-restore-btn tap" data-add-pt="' + i + '">+ Add</button>' : '') +
+              '</div>' +
+            '</div>'
+          ).join('');
+          resEl.querySelectorAll('[data-add-pt]').forEach(b => {
+            b.addEventListener('click', () => {
+              const chosen = parts[parseInt(b.dataset.addPt, 10)];
+              if (!chosen || !v) return;
+              if (!Array.isArray(v.costs)) v.costs = [];
+              v.costs.push({
+                label: (chosen.name + (chosen.num ? ' (' + chosen.num + ')' : '')).slice(0, 60),
+                category: 'Parts',
+                amount: Number(chosen.price.toFixed(2)),
+                paymentMethod: 'Card',
+                note: chosen.supplier || 'PartsTech'
+              });
+              v.cost = Number(v.costs.reduce((s, c) => s + (parseFloat(c.amount) || 0), 0).toFixed(2));
+              v.updatedAt = (typeof nextTs === 'function') ? nextTs(v.updatedAt || '') : new Date().toISOString();
+              saveState();
+              if (typeof render === 'function') render();
+              if (typeof scheduleSync === 'function') { markSyncPending(true); scheduleSync(150); }
+              showToast('Added $' + chosen.price.toFixed(2) + ' to ' + (v.vehicle || 'car'));
+            });
+          });
+        } catch (err) {
+          resEl.innerHTML = '<div style="padding:9px 10px;border-radius:12px;background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.22);font-size:12px;color:var(--red);">' + escapeHtml(String(err && err.message ? err.message : err)) + '</div>';
+        } finally {
+          searchBtn.disabled = false;
+          searchBtn.textContent = 'Search Live PartsTech';
+        }
+      });
     })();
 </script>
 
