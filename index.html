@@ -4532,7 +4532,7 @@
           </div>
           <div id="parts-src-tabs" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--bg);padding:4px;border-radius:12px;border:1px solid var(--border);margin:8px 0 12px;">
             <button type="button" class="tap parts-src-btn active" data-psrc="partstech" style="height:32px;border:0;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;background:var(--accent);color:#fff;">PartsTech</button>
-            <button type="button" class="tap parts-src-btn" data-psrc="carpart" style="height:32px;border:0;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;background:transparent;color:var(--text-secondary);">Car-Part</button>
+            <button type="button" class="tap parts-src-btn" data-psrc="repairlink" style="height:32px;border:0;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;background:transparent;color:var(--text-secondary);">RepairLink</button>
             <button type="button" class="tap parts-src-btn" data-psrc="rockauto" style="height:32px;border:0;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;background:transparent;color:var(--text-secondary);">RockAuto</button>
           </div>
           <p id="parts-src-desc" style="margin:0 0 10px;font-size:12.5px;color:var(--text-secondary);">New wholesale parts — live API search &amp; one-tap jump to PartsTech.</p>
@@ -4557,14 +4557,14 @@
             <button type="button" class="btn-sec tap parts-chip" data-part="TPMS Sensor" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">TPMS</button>
           </div>
 
-          <div id="parts-carpart-panel" class="hidden" style="margin-bottom:10px;">
-            <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
-              <input id="parts-zip-input" type="text" inputmode="numeric" maxlength="10" placeholder="ZIP code (optional)" class="input" style="flex:1;min-width:0;font-size:13.5px;padding:8px 10px;" />
-              <button id="btn-carpart-reload" type="button" class="btn-sec tap" style="height:36px;padding:0 12px;border-radius:10px;font-size:12.5px;font-weight:700;flex-shrink:0;">Reload</button>
-              <button id="btn-carpart-open" type="button" class="btn-add tap" style="height:36px;padding:0 12px;border-radius:10px;font-size:12.5px;font-weight:700;flex-shrink:0;">Full ↗</button>
+          <div id="parts-repairlink-panel" class="hidden" style="margin-bottom:10px;">
+            <div style="display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-bottom:8px;">
+              <span style="margin-right:auto;font-size:12px;font-weight:700;color:var(--text-secondary);">RepairLink Shop (OEM)</span>
+              <button id="btn-repairlink-reload" type="button" class="btn-sec tap" style="height:36px;padding:0 12px;border-radius:10px;font-size:12.5px;font-weight:700;flex-shrink:0;">Reload</button>
+              <button id="btn-repairlink-open" type="button" class="btn-add tap" style="height:36px;padding:0 12px;border-radius:10px;font-size:12.5px;font-weight:700;flex-shrink:0;">Full ↗</button>
             </div>
-            <iframe id="carpart-iframe" title="Car-Part.com" data-src="https://www.car-part.com/" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:70vh;min-height:520px;border:1px solid var(--border);border-radius:12px;background:#fff;display:block;"></iframe>
-            <p style="margin:6px 2px 0;font-size:11px;color:var(--text-tertiary);text-align:center;">If the frame stays blank on your phone, tap <b>Full ↗</b> to open Car-Part.com directly.</p>
+            <iframe id="repairlink-iframe" title="RepairLink Shop" data-src="https://repairlinkshop.com/" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:70vh;min-height:520px;border:1px solid var(--border);border-radius:12px;background:#fff;display:block;"></iframe>
+            <p style="margin:6px 2px 0;font-size:11px;color:var(--text-tertiary);text-align:center;">If the frame stays blank or login loops on iPhone, tap <b>Full ↗</b> to open RepairLink directly.</p>
           </div>
 
           <div id="parts-rockauto-panel" class="hidden" style="margin-bottom:10px;">
@@ -11113,15 +11113,14 @@
     })();
 
     (function initPartsSourceSwitcher() {
-      const ZIP_KEY = STORAGE_KEY.replace(/_vehicles_v1$/, '') + '_parts_zip_v1';
       const CHIPS_BY_SRC = {
         partstech: ['Front Brake Pads', 'Alternator', 'Battery', 'Starter', 'Radiator', 'Oil Filter', 'Control Arm', 'TPMS Sensor'],
-        carpart: ['Engine', 'Transmission', 'Headlight', 'Front Bumper', 'Door', 'Fender', 'Wheel', 'Side Mirror'],
+        repairlink: ['Front Brake Pads', 'Alternator', 'Water Pump', 'Headlight', 'Ignition Coil', 'Radiator', 'Control Arm', 'Sensor'],
         rockauto: ['Brake Pads', 'Brake Rotors', 'Alternator', 'Starter', 'Spark Plugs', 'Control Arm', 'Radiator', 'Wheel Bearing']
       };
       const DESC_BY_SRC = {
         partstech: 'New wholesale parts — live API search & one-tap jump to PartsTech.',
-        carpart: 'Used OEM salvage yard parts — copies your vehicle & opens Car-Part.com.',
+        repairlink: 'OEM dealer parts by VIN — opens RepairLink Shop inside this tab.',
         rockauto: 'Aftermarket price check — copies your vehicle & part for RockAuto.'
       };
       const btns = document.querySelectorAll('.parts-src-btn');
@@ -11129,26 +11128,18 @@
       const ptAct = document.getElementById('parts-pt-actions');
       const ptDet = document.getElementById('parts-api-details');
       const ptRes = document.getElementById('parts-live-results');
-      const cpPanel = document.getElementById('parts-carpart-panel');
+      const rlPanel = document.getElementById('parts-repairlink-panel');
       const raPanel = document.getElementById('parts-rockauto-panel');
       const chipsWrap = document.getElementById('parts-quick-chips');
-      const zipEl = document.getElementById('parts-zip-input');
-      const cpBtn = document.getElementById('btn-carpart-open');
+      const rlBtn = document.getElementById('btn-repairlink-open');
       const raBtn = document.getElementById('btn-rockauto-open');
       if (!btns.length) return;
-
-      if (zipEl) {
-        try { zipEl.value = localStorage.getItem(ZIP_KEY) || ''; } catch (e) {}
-        zipEl.addEventListener('input', () => {
-          try { localStorage.setItem(ZIP_KEY, zipEl.value.trim()); } catch (e) {}
-        });
-      }
 
       function renderChips(src) {
         if (!chipsWrap) return;
         const list = CHIPS_BY_SRC[src] || CHIPS_BY_SRC.partstech;
         chipsWrap.innerHTML = list.map(label =>
-          '<button type="button" class="btn-sec tap parts-chip" data-part="' + escapeHtml(label) + '" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">' + escapeHtml(label.replace('Front Brake Pads', 'Brake Pads').replace('TPMS Sensor', 'TPMS').replace('Front Bumper', 'Bumper').replace('Side Mirror', 'Mirror')) + '</button>'
+          '<button type="button" class="btn-sec tap parts-chip" data-part="' + escapeHtml(label) + '" style="height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;">' + escapeHtml(label.replace('Front Brake Pads', 'Brake Pads').replace('TPMS Sensor', 'TPMS')) + '</button>'
         ).join('');
         chipsWrap.querySelectorAll('.parts-chip').forEach(c => {
           c.addEventListener('click', () => {
@@ -11169,12 +11160,12 @@
         if (ptAct) ptAct.classList.toggle('hidden', src !== 'partstech');
         if (ptDet) ptDet.classList.toggle('hidden', src !== 'partstech');
         if (ptRes) ptRes.classList.toggle('hidden', src !== 'partstech');
-        if (cpPanel) cpPanel.classList.toggle('hidden', src !== 'carpart');
+        if (rlPanel) rlPanel.classList.toggle('hidden', src !== 'repairlink');
         if (raPanel) raPanel.classList.toggle('hidden', src !== 'rockauto');
-        if (src === 'carpart') {
-          const cpFrame = document.getElementById('carpart-iframe');
-          if (cpFrame && !cpFrame.getAttribute('src') && cpFrame.dataset.src) {
-            cpFrame.setAttribute('src', cpFrame.dataset.src);
+        if (src === 'repairlink') {
+          const rlFrame = document.getElementById('repairlink-iframe');
+          if (rlFrame && !rlFrame.getAttribute('src') && rlFrame.dataset.src) {
+            rlFrame.setAttribute('src', rlFrame.dataset.src);
           }
         }
         renderChips(src);
@@ -11182,14 +11173,13 @@
 
       btns.forEach(b => b.addEventListener('click', () => selectSource(b.dataset.psrc)));
 
-      function copyCarPartAndSave(sourceName, url) {
+      function copyAndOpen(sourceName, url) {
         const v = (typeof getSelectedPartsVehicle === 'function') ? getSelectedPartsVehicle() : null;
         const inp = document.getElementById('parts-query-input');
         const part = inp ? inp.value.trim() : '';
         const car = v && v.vehicle ? String(v.vehicle).trim() : '';
         const vin = v && v.vin ? String(v.vin).trim().toUpperCase() : '';
-        const zip = zipEl ? zipEl.value.trim() : '';
-        const summary = [car, part, (sourceName === 'Car-Part' && zip) ? ('ZIP ' + zip) : ''].filter(Boolean).join(' ');
+        const summary = sourceName === 'RepairLink' ? (vin || [car, part].filter(Boolean).join(' ')) : [car, part].filter(Boolean).join(' ');
         if (summary && typeof copyText === 'function') {
           try { copyText(summary, 'Copied "' + summary + '" — opening ' + sourceName); } catch (e) {}
         }
@@ -11203,16 +11193,16 @@
         window.open(url, '_blank', 'noopener,noreferrer');
       }
 
-      const cpReloadBtn = document.getElementById('btn-carpart-reload');
-      if (cpReloadBtn) cpReloadBtn.addEventListener('click', () => {
-        const cpFrame = document.getElementById('carpart-iframe');
-        if (cpFrame && cpFrame.dataset.src) {
-          cpFrame.setAttribute('src', 'about:blank');
-          setTimeout(() => cpFrame.setAttribute('src', cpFrame.dataset.src), 80);
+      const rlReloadBtn = document.getElementById('btn-repairlink-reload');
+      if (rlReloadBtn) rlReloadBtn.addEventListener('click', () => {
+        const rlFrame = document.getElementById('repairlink-iframe');
+        if (rlFrame && rlFrame.dataset.src) {
+          rlFrame.setAttribute('src', 'about:blank');
+          setTimeout(() => rlFrame.setAttribute('src', rlFrame.dataset.src), 80);
         }
       });
-      if (cpBtn) cpBtn.addEventListener('click', () => copyCarPartAndSave('Car-Part', 'https://www.car-part.com/'));
-      if (raBtn) raBtn.addEventListener('click', () => copyCarPartAndSave('RockAuto', 'https://www.rockauto.com/'));
+      if (rlBtn) rlBtn.addEventListener('click', () => copyAndOpen('RepairLink', 'https://repairlinkshop.com/'));
+      if (raBtn) raBtn.addEventListener('click', () => copyAndOpen('RockAuto', 'https://www.rockauto.com/'));
     })();
 </script>
 
