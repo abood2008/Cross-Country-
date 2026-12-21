@@ -7145,9 +7145,11 @@
       renderInventory();
     });
     document.getElementById('btn-empty-clear').addEventListener('click', () => {
-      state.filter = 'all'; state.monthFilter = 'all'; state.makeFilter = 'all'; state.search = '';
-      document.getElementById('search-input').value = '';
+      state.filter = 'all'; state.monthFilter = 'all'; state.makeFilter = 'all'; state.agingMin = 0; state.search = '';
+      const si = document.getElementById('search-input');
+      if (si) si.value = '';
       renderInventory();
+      if (typeof renderAgingBar === 'function') renderAgingBar();
     });
 
     document.querySelectorAll('#totals-period-seg button').forEach(btn => {
