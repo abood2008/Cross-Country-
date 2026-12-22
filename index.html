@@ -4314,6 +4314,78 @@
       padding: 0 14px !important;
     }
 
+  
+    /* === v83 Hero Scan Button + Full-Width Save + Pill Status Bar === */
+    .hero-scan-btn {
+      width: 100%; height: 48px; border: 0; border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent, #2563EB), var(--accent-dark, #1D4ED8));
+      color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      cursor: pointer; box-shadow: 0 6px 18px rgba(var(--accent-rgb, 37,99,235), 0.32);
+      transition: transform 0.12s ease;
+    }
+    .hero-scan-btn:active { transform: scale(0.985); }
+    html.dark[data-palette="titanium"] .hero-scan-btn,
+    html[data-palette="champagne"] .hero-scan-btn,
+    html.dark[data-palette="champagne"] .hero-scan-btn,
+    html[data-palette="cyan"] .hero-scan-btn,
+    html.dark[data-palette="cyan"] .hero-scan-btn { color: #0F172A; }
+
+    .or-divider {
+      display: flex; align-items: center; gap: 10px;
+      margin: 4px 0; color: var(--text-tertiary); font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    }
+    .or-divider::before, .or-divider::after {
+      content: ""; flex: 1; height: 1px; background: var(--border);
+    }
+
+    .hero-save-btn {
+      width: 100%; height: 48px; border: 0; border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent, #2563EB), var(--accent-dark, #1D4ED8));
+      color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700;
+      cursor: pointer; margin-top: 8px;
+      box-shadow: 0 6px 18px rgba(var(--accent-rgb, 37,99,235), 0.30);
+    }
+    .hero-save-btn:active { transform: scale(0.985); }
+    html.dark[data-palette="titanium"] .hero-save-btn,
+    html[data-palette="champagne"] .hero-save-btn,
+    html.dark[data-palette="champagne"] .hero-save-btn,
+    html[data-palette="cyan"] .hero-save-btn,
+    html.dark[data-palette="cyan"] .hero-save-btn { color: #0F172A; }
+
+    /* Pill-style Inventory Status Filter Bar matching mockup */
+    #tab-inventory .status-seg {
+      background: transparent !important;
+      border: 0 !important;
+      padding: 2px 0 !important;
+      gap: 8px !important;
+    }
+    #tab-inventory .status-seg-btn {
+      border-radius: 999px !important;
+      height: 34px !important;
+      border: 1px solid var(--border) !important;
+      background: var(--surface) !important;
+      color: var(--text-secondary) !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+    }
+    #tab-inventory .status-seg-btn.active {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(var(--accent-rgb, 37,99,235), 0.30) !important;
+    }
+    html.dark[data-palette="titanium"] #tab-inventory .status-seg-btn.active,
+    html[data-palette="champagne"] #tab-inventory .status-seg-btn.active,
+    html.dark[data-palette="champagne"] #tab-inventory .status-seg-btn.active,
+    html[data-palette="cyan"] #tab-inventory .status-seg-btn.active,
+    html.dark[data-palette="cyan"] #tab-inventory .status-seg-btn.active { color: #0F172A !important; }
+
+    /* Crisp emerald profit glow in dark mode */
+    html.dark .v-profit.pos, html.dark .profit-pos, html.dark .vc-profit.pos {
+      color: #10B981 !important;
+    }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -4902,6 +4974,11 @@
       </div>
       <form id="vehicle-form" class="form">
         <input type="hidden" id="field-id" />
+        <button id="btn-hero-scan-vin" type="button" class="hero-scan-btn tap">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>Scan VIN Barcode</span>
+        </button>
+        <div class="or-divider">OR</div>
         <div>
           <label for="field-date" class="field-label">Purchase Date</label>
           <input id="field-date" type="date" required class="input" style="width:100%;max-width:100%;min-width:0;box-sizing:border-box;" />
@@ -5184,6 +5261,7 @@
 
 
         <button id="modal-delete" type="button" class="btn-danger tap hidden">Delete Vehicle</button>
+              <button id="btn-hero-save-vehicle" type="button" class="hero-save-btn tap">Save Vehicle</button>
       </form>
     </div>
   </div>
@@ -11487,6 +11565,22 @@
         mo.observe(modal, { attributes: true, attributeFilter: ['class'] });
       }
       syncPills();
+    })();
+  </script>
+
+
+  <script>
+    (function initHeroModalButtons() {
+      const heroScan = document.getElementById('btn-hero-scan-vin');
+      const realScan = document.getElementById('btn-scan-vin');
+      if (heroScan && realScan) {
+        heroScan.addEventListener('click', () => realScan.click());
+      }
+      const heroSave = document.getElementById('btn-hero-save-vehicle');
+      const realSave = document.getElementById('modal-save');
+      if (heroSave && realSave) {
+        heroSave.addEventListener('click', () => realSave.click());
+      }
     })();
   </script>
 
