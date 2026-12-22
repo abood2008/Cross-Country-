@@ -5376,6 +5376,94 @@ html:not(.dark) #tab-inventory .ledger-card {
 }
 </style>
 
+
+<style id="v90-edit-fix">
+/* 1) Last 8 VIN: colored only, regular weight (less bold) */
+.v89-vin-last8 {
+  color: #60A5FA !important;
+  font-weight: 400 !important;
+}
+html:not(.dark) .v89-vin-last8 {
+  color: #2563EB !important;
+  font-weight: 400 !important;
+}
+
+/* 2) Hide Add Vehicle top shell when editing an existing vehicle */
+#vehicle-modal.v90-is-edit #v86-add-shell {
+  display: none !important;
+}
+#vehicle-modal.v90-is-edit #vehicle-form {
+  display: flex !important;
+}
+
+/* 3) Fix crushed Purchase Price / Purchase Date / Sell row inside #vehicle-form */
+#v88-manual-price-date {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+#v90-price-date-pair {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+#v90-price-date-pair > div,
+#v90-price-date-pair input,
+#modal-sell-wrap,
+#modal-sell-wrap input {
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#vehicle-form #field-date {
+  height: 44px !important;
+  line-height: 1.2 !important;
+  padding: 0 10px !important;
+  font-size: 14px !important;
+}
+
+/* 4) Match Edit Vehicle font & input styling to Add Vehicle */
+#vehicle-form .field-label {
+  font-family: inherit !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--text-secondary) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  margin-bottom: 6px !important;
+}
+#vehicle-form .input,
+#vehicle-form select,
+#vehicle-form .fancy-preset-select {
+  font-family: inherit !important;
+  font-size: 14.5px !important;
+  height: 44px !important;
+  border-radius: 12px !important;
+  background: #0B1120 !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  color: var(--text) !important;
+}
+#vehicle-form #field-vin {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  font-size: 14.5px !important;
+}
+html:not(.dark) #vehicle-form .input,
+html:not(.dark) #vehicle-form select,
+html:not(.dark) #vehicle-form .fancy-preset-select {
+  background: #F8FAFC !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+#vehicle-form .modal-section-title,
+#vehicle-form h4 {
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--text) !important;
+}
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -13555,6 +13643,71 @@ html:not(.dark) #tab-inventory .ledger-card {
 
   setTimeout(apply, 350);
   setTimeout(apply, 850);
+})();
+</script>
+
+
+<script id="v90-edit-fix-js">
+(function initV90EditFix() {
+  function setup() {
+    const modal = document.getElementById('vehicle-modal');
+    const form = document.getElementById('vehicle-form');
+    if (!modal || !form) return;
+
+    // 1) Fix crushed Purchase Price / Purchase Date / Sell layout inside #vehicle-form
+    const priceGrid = document.getElementById('modal-price-grid');
+    const priceInp = document.getElementById('field-price');
+    const dateInp = document.getElementById('field-date');
+    const sellWrap = document.getElementById('modal-sell-wrap');
+    if (priceInp && dateInp && !document.getElementById('v90-price-date-pair')) {
+      const priceCol = priceInp.parentElement;
+      const dateCol = dateInp.parentElement;
+      const wrap = document.getElementById('v88-manual-price-date') || (priceGrid ? priceGrid.parentElement : null);
+      if (priceCol && dateCol && wrap) {
+        const pair = document.createElement('div');
+        pair.id = 'v90-price-date-pair';
+        pair.appendChild(priceCol);
+        pair.appendChild(dateCol);
+        if (priceGrid && priceGrid.parentElement === wrap) {
+          wrap.insertBefore(pair, priceGrid);
+          if (sellWrap) wrap.insertBefore(sellWrap, priceGrid);
+          priceGrid.style.display = 'none';
+        } else {
+          form.insertBefore(pair, form.firstChild);
+          if (sellWrap) pair.insertAdjacentElement('afterend', sellWrap);
+        }
+      }
+    }
+
+    // 2) Move Arbitration Window directly under Auction (#modal-bought-from-wrap)
+    const bfWrap = document.getElementById('modal-bought-from-wrap');
+    const arbWrap = document.getElementById('modal-arb-wrap');
+    if (bfWrap && arbWrap && bfWrap.nextElementSibling !== arbWrap) {
+      bfWrap.insertAdjacentElement('afterend', arbWrap);
+    }
+
+    // 3) Toggle Edit vs Add mode cleanly whenever modal opens
+    function syncMode() {
+      const idVal = (document.getElementById('field-id') || {}).value || '';
+      const isEdit = idVal.trim().length > 0;
+      modal.classList.toggle('v90-is-edit', isEdit);
+      if (isEdit) {
+        form.classList.remove('v86-collapsed');
+      }
+    }
+
+    const obs = new MutationObserver(() => {
+      if (!modal.classList.contains('hidden')) {
+        syncMode();
+        setTimeout(syncMode, 40);
+      }
+    });
+    obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+    syncMode();
+  }
+
+  setTimeout(setup, 400);
+  setTimeout(setup, 950);
 })();
 </script>
 
