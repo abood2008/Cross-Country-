@@ -4492,6 +4492,836 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+<style id="v86-exact-mockup">
+/* ===== v86 EXACT MOCKUP DESIGN ===== */
+:root {
+  --v86-bg: #070B14;
+  --v86-card: #111827;
+  --v86-card-2: #0F172A;
+  --v86-border: rgba(148, 163, 184, 0.16);
+  --v86-blue: #3B82F6;
+  --v86-blue-glow: rgba(59, 130, 246, 0.35);
+  --v86-green: #10B981;
+  --v86-amber: #F59E0B;
+  --v86-red: #EF4444;
+}
+html:not([data-theme="dark"]) {
+  --v86-bg: #F2F4F8;
+  --v86-card: #FFFFFF;
+  --v86-card-2: #F8FAFC;
+  --v86-border: rgba(15, 23, 42, 0.1);
+}
+
+/* Inventory top summary card */
+#v86-inv-summary {
+  margin: 0 0 12px 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.45) 0%, rgba(17, 24, 39, 0.94) 60%, rgba(15, 23, 42, 0.98) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.38);
+  box-shadow: 0 0 24px rgba(59, 130, 246, 0.12), inset 0 1px 0 rgba(255,255,255,0.06);
+  display: grid;
+  grid-template-columns: 0.9fr 1fr 1.25fr;
+  gap: 8px;
+  align-items: center;
+}
+html:not([data-theme="dark"]) #v86-inv-summary {
+  background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);
+  border-color: rgba(59, 130, 246, 0.25);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+#v86-inv-summary .v86-sum-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+#v86-inv-summary .v86-sum-lbl {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+#v86-inv-summary .v86-roi-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #34D399;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+/* Inventory 2-row toolbar: Search full width + 3 equal buttons */
+#tab-inventory .toolbar-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+#tab-inventory .search-wrap {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+}
+#tab-inventory .search-input {
+  height: 44px !important;
+  border-radius: 12px !important;
+  background: rgba(15, 23, 42, 0.85) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  font-size: 14px !important;
+}
+html:not([data-theme="dark"]) #tab-inventory .search-input {
+  background: #FFFFFF !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+#tab-inventory .tool-btn {
+  width: 100% !important;
+  height: 40px !important;
+  border-radius: 12px !important;
+  justify-content: center !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  background: rgba(17, 24, 39, 0.9) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+html:not([data-theme="dark"]) #tab-inventory .tool-btn {
+  background: #FFFFFF !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Inventory horizontal scrollable pill bar */
+#v86-pill-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 12px 0;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+#v86-pill-bar::-webkit-scrollbar { display: none; }
+.v86-fpill {
+  flex: 0 0 auto;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(17, 24, 39, 0.85);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.15s, border-color 0.15s;
+}
+html:not([data-theme="dark"]) .v86-fpill {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+.v86-fpill.active {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%) !important;
+  border-color: #60A5FA !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 16px rgba(59, 130, 246, 0.35);
+}
+
+/* Hide legacy duplicate status seg inside Inventory once v86 pill bar is shown */
+#tab-inventory .status-seg { display: none !important; }
+#tab-inventory .quick-pills-bar { display: none !important; }
+#tab-inventory #aging-filter-bar { display: none !important; }
+
+/* Inventory vehicle cards with LEFT photo thumbnail */
+#tab-inventory .vehicle-card {
+  border-radius: 16px !important;
+  padding: 12px 14px !important;
+  background: #111827 !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  border-left: 1px solid rgba(148, 163, 184, 0.18) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22) !important;
+}
+html:not([data-theme="dark"]) #tab-inventory .vehicle-card {
+  background: #FFFFFF !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  border-left-color: rgba(15, 23, 42, 0.1) !important;
+}
+.v86-card-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.v86-thumb {
+  width: 66px;
+  height: 58px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #E8ECF2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.v86-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.v86-thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #F1F5F9 0%, #E2E8F0 100%);
+  color: #475569;
+}
+.v86-card-body {
+  min-width: 0;
+  flex: 1;
+}
+.v86-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.015em;
+}
+.v86-card-vin {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v86-card-vin .vin-copy-btn {
+  color: #3B82F6 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 2px !important;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.v86-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.v86-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+.v86-badge-notitle {
+  background: rgba(245, 158, 11, 0.18);
+  color: #FBBF24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+.v86-badge-title {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34D399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.v86-badge-age-red {
+  background: rgba(239, 68, 68, 0.18);
+  color: #F87171;
+  border: 1px solid rgba(239, 68, 68, 0.32);
+}
+.v86-badge-age-ok {
+  background: rgba(59, 130, 246, 0.15);
+  color: #93C5FD;
+  border: 1px solid rgba(59, 130, 246, 0.28);
+}
+.v86-badge-sold {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34D399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.v86-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.v86-card-footer strong {
+  color: var(--text);
+  font-weight: 700;
+  margin-left: 3px;
+}
+
+/* ===== TOTALS EXACT MOCKUP ===== */
+#v86-totals-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.v86-tot-eyebrow {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-transform: uppercase;
+}
+.v86-tot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.v86-tot-head h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.v86-tot-filter-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(17, 24, 39, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.v86-tot-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #131B2E;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 3px;
+}
+html:not([data-theme="dark"]) .v86-tot-seg {
+  background: #E2E8F0;
+}
+.v86-tot-seg button {
+  height: 32px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.v86-tot-seg button.active {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  color: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
+}
+.v86-hero-card {
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.35) 0%, rgba(17, 24, 39, 0.96) 55%, rgba(15, 23, 42, 0.98) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  box-shadow: 0 0 28px rgba(59, 130, 246, 0.14);
+}
+html:not([data-theme="dark"]) .v86-hero-card {
+  background: linear-gradient(135deg, #DBEAFE 0%, #FFFFFF 100%);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+.v86-hero-lbl {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.v86-hero-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+.v86-hero-val {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+}
+.v86-hero-delta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #34D399;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 5px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.v86-hero-delta.neg {
+  color: #F87171;
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+.v86-hero-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.v86-hero-stats strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Monthly Profit dual-bar chart card */
+.v86-chart-card {
+  padding: 15px 16px;
+  border-radius: 18px;
+  background: #111827;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+html:not([data-theme="dark"]) .v86-chart-card {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+.v86-chart-bars {
+  height: 150px;
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  align-items: end;
+  position: relative;
+  padding-bottom: 22px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(148, 163, 184, 0.1) 0px,
+    rgba(148, 163, 184, 0.1) 1px,
+    transparent 1px,
+    transparent 32px
+  );
+}
+.v86-bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  position: relative;
+}
+.v86-bar-pair {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 100%;
+  width: 100%;
+  justify-content: center;
+}
+.v86-bar-blue {
+  width: 34%;
+  max-width: 14px;
+  min-height: 6px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #60A5FA 0%, #2563EB 100%);
+}
+.v86-bar-green {
+  width: 34%;
+  max-width: 14px;
+  min-height: 6px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+}
+.v86-bar-lbl {
+  position: absolute;
+  bottom: -20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+/* Alert tiles */
+.totals-alert-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+}
+.totals-alert-tile {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 13px 12px !important;
+  border-radius: 14px !important;
+  text-align: left !important;
+  cursor: pointer;
+}
+.totals-alert-tile.amber {
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.36) 0%, rgba(28, 25, 23, 0.92) 100%) !important;
+  border: 1px solid rgba(245, 158, 11, 0.34) !important;
+}
+.totals-alert-tile.red {
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.38) 0%, rgba(28, 20, 22, 0.92) 100%) !important;
+  border: 1px solid rgba(239, 68, 68, 0.34) !important;
+}
+.totals-alert-tile .tat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+.totals-alert-tile.amber .tat-icon { background: rgba(245, 158, 11, 0.2); color: #FBBF24; }
+.totals-alert-tile.red .tat-icon { background: rgba(239, 68, 68, 0.2); color: #F87171; }
+.totals-alert-tile .tat-num { font-size: 14px; font-weight: 700; color: var(--text); }
+.totals-alert-tile.amber .tat-sub { font-size: 11.5px; color: #FBBF24; font-weight: 600; }
+.totals-alert-tile.red .tat-sub { font-size: 11.5px; color: #F87171; font-weight: 600; }
+
+/* Top Vehicles card */
+.top-veh-card {
+  border-radius: 18px !important;
+  background: #111827 !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  overflow: hidden;
+}
+html:not([data-theme="dark"]) .top-veh-card {
+  background: #FFFFFF !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+.top-veh-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+.top-veh-thumb {
+  width: 50px;
+  height: 40px;
+  border-radius: 9px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: linear-gradient(145deg, #F1F5F9 0%, #E2E8F0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  font-size: 18px;
+}
+.top-veh-profit {
+  font-size: 14px;
+  font-weight: 700;
+  color: #34D399;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Hide legacy duplicate Totals widgets so v86 exact layout shines */
+#tab-totals #header-ticker,
+#tab-totals #profit-sparkline-card,
+#tab-totals #totals-period-seg {
+  display: none !important;
+}
+
+/* ===== ADD VEHICLE MODAL EXACT MOCKUP ===== */
+#vehicle-modal .sheet {
+  background: #0F172A !important;
+  border-top-left-radius: 24px !important;
+  border-top-right-radius: 24px !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+html:not([data-theme="dark"]) #vehicle-modal .sheet {
+  background: #FFFFFF !important;
+}
+#vehicle-modal .sheet-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 10px 18px 14px 18px !important;
+  border-bottom: none !important;
+}
+#vehicle-modal #modal-title {
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  order: 1;
+}
+#vehicle-modal #modal-cancel {
+  order: 2;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(148, 163, 184, 0.16) !important;
+  color: var(--text-secondary) !important;
+  font-size: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#vehicle-modal #modal-cancel::before {
+  content: "×";
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+}
+#vehicle-modal #modal-save {
+  display: none !important;
+}
+#v86-add-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 18px 20px 18px;
+}
+.v86-scan-hero {
+  width: 100%;
+  height: 48px;
+  border-radius: 13px;
+  border: none;
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-shadow: 0 4px 18px rgba(59, 130, 246, 0.35);
+  cursor: pointer;
+}
+.v86-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+}
+.v86-or::before, .v86-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(148, 163, 184, 0.2);
+}
+.v86-fld-lbl {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+.v86-vin-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.v86-vin-box input {
+  width: 100%;
+  height: 46px;
+  padding: 0 44px 0 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1.5px solid #3B82F6;
+  color: var(--text);
+  font-size: 15px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+html:not([data-theme="dark"]) .v86-vin-box input {
+  background: #F8FAFC;
+}
+.v86-vin-scan-ico {
+  position: absolute;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.v86-decoded-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.v86-decoded-row.hidden { display: none; }
+.v86-decoded-pill {
+  background: #10B981;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.v86-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.v86-inp {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: var(--text);
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+}
+html:not([data-theme="dark"]) .v86-inp {
+  background: #F8FAFC;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+.v86-title-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.v86-tpill {
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(30, 41, 59, 0.72);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+html:not([data-theme="dark"]) .v86-tpill {
+  background: #F1F5F9;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+.v86-tpill.active-notitle {
+  background: #F59E0B !important;
+  border-color: #FBBF24 !important;
+  color: #111827 !important;
+}
+.v86-tpill.active-title {
+  background: #10B981 !important;
+  border-color: #34D399 !important;
+  color: #062118 !important;
+}
+.v86-tpill.active-pending {
+  background: #3B82F6 !important;
+  border-color: #60A5FA !important;
+  color: #FFFFFF !important;
+}
+.v86-notes {
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: var(--text);
+  font-size: 14px;
+  box-sizing: border-box;
+  resize: vertical;
+  outline: none;
+  font-family: inherit;
+}
+html:not([data-theme="dark"]) .v86-notes {
+  background: #F8FAFC;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+.v86-more-toggle {
+  width: 100%;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px dashed rgba(148, 163, 184, 0.28);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.v86-save-hero {
+  width: 100%;
+  height: 48px;
+  border-radius: 13px;
+  border: none;
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  color: #FFFFFF;
+  font-size: 15.5px;
+  font-weight: 700;
+  box-shadow: 0 4px 18px rgba(59, 130, 246, 0.35);
+  cursor: pointer;
+}
+#vehicle-form.v86-collapsed {
+  display: none !important;
+}
+
+/* Bottom nav active top blue bar indicator */
+.bottom-nav .nav-btn.active {
+  position: relative;
+}
+.bottom-nav .nav-btn.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 2.5px;
+  border-radius: 0 0 3px 3px;
+  background: #3B82F6;
+}
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -11847,6 +12677,565 @@
       setTimeout(() => { try { updateTotalsExtras(); injectCardPhotos(); } catch (e) {} }, 250);
     })();
   </script>
+
+
+<script id="v86-exact-mockup-js">
+(function initV86ExactMockup() {
+  const BRAND = "CROSS COUNTRY";
+  const CAR_SVG = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l-1.5-4.5A2 2 0 0 1 6.4 10h11.2a2 2 0 0 1 1.9 2.5L18 17"/><path d="M7.5 10l1.5-3.5h6L16.5 10"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg>';
+  const SCAN_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>';
+  const CAM_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+
+  function esc(s) {
+    return (typeof escapeHtml === 'function') ? escapeHtml(String(s == null ? '' : s)) : String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+  function isPriv() {
+    return document.body.classList.contains('privacy-on') || (typeof state !== 'undefined' && state.privacy);
+  }
+  function fmtMoney(n) {
+    if (isPriv()) return '••••';
+    const v = Number(n || 0);
+    if (typeof formatUSD === 'function') return formatUSD(v);
+    return (v < 0 ? '-$' : '$') + Math.abs(v).toLocaleString(undefined, { maximumFractionDigits: 0 });
+  }
+  function fmtWhole(n) {
+    if (isPriv()) return '••••';
+    const v = Number(n || 0);
+    return (v < 0 ? '-$' : '$') + Math.abs(Math.round(v)).toLocaleString();
+  }
+  function activeVehs() {
+    if (typeof state === 'undefined' || !Array.isArray(state.vehicles)) return [];
+    return state.vehicles.filter(v => v && !v._meta && !String(v.id || '').startsWith('__'));
+  }
+
+  // ----- 1) INVENTORY SUMMARY CARD + PILL BAR -----
+  let v86Chip = 'all'; // 'all' | 'stock' | 'sold' | 'notitle' | '30' | '60'
+  function ensureInvChrome() {
+    const tab = document.getElementById('tab-inventory');
+    if (!tab) return;
+    if (!document.getElementById('v86-inv-summary')) {
+      const sum = document.createElement('div');
+      sum.id = 'v86-inv-summary';
+      sum.innerHTML =
+        '<div><div class="v86-sum-val" id="v86-sum-count">0</div><div class="v86-sum-lbl">In Stock <span style="color:#10B981;">↗</span></div></div>' +
+        '<div><div class="v86-sum-val" id="v86-sum-inv">••••</div><div class="v86-sum-lbl">Invested</div></div>' +
+        '<div style="text-align:right;"><div class="v86-sum-val" id="v86-sum-prof">••••</div><div class="v86-sum-lbl" style="justify-content:flex-end;">Est. Profit <span class="v86-roi-pill" id="v86-sum-roi">+0%</span></div></div>';
+      const sticky = tab.querySelector('.inv-sticky-bar');
+      if (sticky) tab.insertBefore(sum, sticky);
+      else tab.prepend(sum);
+    }
+    if (!document.getElementById('v86-pill-bar')) {
+      const bar = document.createElement('div');
+      bar.id = 'v86-pill-bar';
+      const defs = [
+        ['all', 'All'], ['stock', 'In Stock'], ['sold', 'Sold'],
+        ['notitle', 'No Title'], ['30', '30d+'], ['60', '60d+']
+      ];
+      bar.innerHTML = defs.map(([k, lbl]) => '<button type="button" class="v86-fpill tap" data-v86chip="' + k + '">' + lbl + '</button>').join('');
+      const sticky = tab.querySelector('.inv-sticky-bar');
+      if (sticky) sticky.insertAdjacentElement('afterend', bar);
+      bar.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-v86chip]');
+        if (!b) return;
+        v86Chip = b.dataset.v86chip;
+        if (typeof state !== 'undefined') {
+          if (v86Chip === 'all') { state.filter = 'all'; state.agingMin = 0; }
+          else if (v86Chip === 'stock') { state.filter = 'stock'; state.agingMin = 0; }
+          else if (v86Chip === 'sold') { state.filter = 'sold'; state.agingMin = 0; }
+          else if (v86Chip === 'notitle') { state.filter = 'stock'; state.agingMin = 0; }
+          else if (v86Chip === '30') { state.filter = 'stock'; state.agingMin = 30; }
+          else if (v86Chip === '60') { state.filter = 'stock'; state.agingMin = 60; }
+        }
+        if (typeof renderInventory === 'function') renderInventory();
+      });
+    }
+    const si = document.getElementById('search-input');
+    if (si) si.placeholder = 'Search inventory by VIN, make, model...';
+  }
+
+  function refreshInvChrome() {
+    ensureInvChrome();
+    const vehs = activeVehs();
+    const inStock = vehs.filter(v => !(Number(v.sell || 0) > 0));
+    const sold = vehs.filter(v => Number(v.sell || 0) > 0);
+    const invested = vehs.reduce((s, v) => s + (Number(v.price || 0) + Number(v.cost || 0)), 0);
+    const profit = vehs.reduce((s, v) => s + (Number(v.sell || 0) - Number(v.price || 0) - Number(v.cost || 0)), 0);
+    const roi = invested > 0 ? (profit / invested) * 100 : 0;
+
+    const cEl = document.getElementById('v86-sum-count');
+    const iEl = document.getElementById('v86-sum-inv');
+    const pEl = document.getElementById('v86-sum-prof');
+    const rEl = document.getElementById('v86-sum-roi');
+    if (cEl) cEl.textContent = String(inStock.length);
+    if (iEl) iEl.textContent = fmtWhole(invested);
+    if (pEl) pEl.textContent = fmtWhole(profit);
+    if (rEl) {
+      rEl.textContent = (roi >= 0 ? '↗ +' : '↘ ') + roi.toFixed(1) + '%';
+      rEl.style.color = roi >= 0 ? '#34D399' : '#F87171';
+    }
+
+    const bar = document.getElementById('v86-pill-bar');
+    if (bar) {
+      bar.querySelectorAll('.v86-fpill').forEach(b => {
+        const k = b.dataset.v86chip;
+        b.classList.toggle('active', k === v86Chip);
+        if (k === 'all') b.textContent = 'All (' + vehs.length + ')';
+      });
+    }
+
+    // Filter cards for No Title chip client-side cleanly
+    if (v86Chip === 'notitle') {
+      const byId = {};
+      vehs.forEach(v => { byId[v.id] = v; });
+      document.querySelectorAll('#vehicle-list .swipe-row[data-swipe-id]').forEach(row => {
+        const v = byId[row.dataset.swipeId];
+        if (v && v.chkTitle) row.style.display = 'none';
+        else row.style.display = '';
+      });
+    } else {
+      document.querySelectorAll('#vehicle-list .swipe-row[data-swipe-id]').forEach(row => {
+        row.style.display = '';
+      });
+    }
+  }
+
+  // Upgrade buildCardRow output to EXACT screenshot layout with LEFT photo thumb
+  function patchBuildCardRow() {
+    if (typeof buildCardRow !== 'function') return;
+    buildCardRow = function(v) {
+      const profit = (typeof getProfit === 'function') ? getProfit(v) : (Number(v.sell || 0) - Number(v.price || 0) - Number(v.cost || 0));
+      const isSold = Number(v.sell || 0) > 0;
+      const days = (typeof getDaysInStock === 'function') ? getDaysInStock(v) : null;
+      const thumbHtml = v.photoDataUrl
+        ? '<div class="v86-thumb"><img src="' + v.photoDataUrl + '" alt="" /></div>'
+        : '<div class="v86-thumb"><div class="v86-thumb-fallback">' + CAR_SVG + '</div></div>';
+      const vinTxt = v.vin ? ('VIN: ' + esc(v.vin)) : 'No VIN';
+      const copyBtn = v.vin ? '<button type="button" class="vin-copy-btn" data-copy-vin="' + esc(v.vin) + '" aria-label="Copy VIN">' + ((typeof COPY_ICON_SVG !== 'undefined') ? COPY_ICON_SVG : '⧉') + '</button>' : '';
+      const titleBadge = v.chkTitle
+        ? '<span class="v86-badge v86-badge-title">Title In Hand</span>'
+        : '<span class="v86-badge v86-badge-notitle">No Title</span>';
+      const ageBadge = (days !== null)
+        ? '<span class="v86-badge ' + (days >= 30 ? 'v86-badge-age-red' : 'v86-badge-age-ok') + '">' + days + 'd</span>'
+        : '';
+      const soldBadge = isSold ? '<span class="v86-badge v86-badge-sold">✓ Sold</span>' : '';
+      const profitColor = profit > 0 ? '#34D399' : profit < 0 ? '#F87171' : 'var(--text)';
+      return '<div role="button" tabindex="0" data-edit-id="' + esc(v.id) + '" class="card vehicle-card ' + (isSold ? 'sold-card' : '') + '">' +
+        '<div class="v86-card-top">' +
+          thumbHtml +
+          '<div class="v86-card-body">' +
+            '<h3 class="v86-card-title">' + esc(v.vehicle || 'Vehicle') + '</h3>' +
+            '<div class="v86-card-vin"><span>' + vinTxt + '</span>' + copyBtn + '</div>' +
+            '<div class="v86-card-badges">' + soldBadge + titleBadge + ageBadge + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="v86-card-footer">' +
+          '<span>Buy:<strong>' + fmtMoney(v.price) + '</strong></span>' +
+          '<span>Cost:<strong>' + fmtMoney(v.cost) + '</strong></span>' +
+          '<span>Profit:<strong style="color:' + (isPriv() ? 'var(--text)' : profitColor) + ';">' + fmtMoney(profit) + '</strong></span>' +
+        '</div>' +
+      '</div>';
+    };
+  }
+
+  // ----- 2) TOTALS EXACT MOCKUP -----
+  let v86TotPeriod = 'month'; // 'month' | 'quarter' | 'year'
+  function ensureTotalsUI() {
+    const tab = document.getElementById('tab-totals');
+    if (!tab || document.getElementById('v86-totals-wrap')) return;
+    const wrap = document.createElement('div');
+    wrap.id = 'v86-totals-wrap';
+    wrap.innerHTML =
+      '<div class="v86-tot-eyebrow">🚗 ' + esc(BRAND) + '</div>' +
+      '<div class="v86-tot-head"><h2>Totals</h2><button type="button" class="v86-tot-filter-btn tap" id="v86-tot-filter-btn" aria-label="Filter"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg></button></div>' +
+      '<div class="v86-tot-seg" id="v86-tot-seg">' +
+        '<button type="button" class="active" data-vp="month">Month</button>' +
+        '<button type="button" data-vp="quarter">Quarter</button>' +
+        '<button type="button" data-vp="year">Year</button>' +
+      '</div>' +
+      '<div class="v86-hero-card">' +
+        '<div class="v86-hero-lbl"><span style="color:#3B82F6;font-size:15px;">▊</span> Net Profit</div>' +
+        '<div class="v86-hero-mid">' +
+          '<div class="v86-hero-val" id="v86-tot-net">$0</div>' +
+          '<div class="v86-hero-delta" id="v86-tot-delta">↗ +0% vs last</div>' +
+        '</div>' +
+        '<div class="v86-hero-stats">' +
+          '<span>🚗 Cars Sold: <strong id="v86-tot-sold">0</strong></span><span>·</span>' +
+          '<span>↗ Avg Profit: <strong id="v86-tot-avg">$0</strong></span><span>·</span>' +
+          '<span>📅 Avg Days: <strong id="v86-tot-days">0</strong></span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="v86-chart-card">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;">' +
+          '<div><div style="font-size:15.5px;font-weight:700;color:var(--text);">Monthly Profit</div><div style="font-size:12px;color:var(--text-tertiary);" id="v86-chart-range">Last 6 Months</div></div>' +
+          '<div style="display:flex;gap:10px;font-size:11px;color:var(--text-secondary);"><span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#3B82F6;display:inline-block;"></span>Invested</span><span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#10B981;display:inline-block;"></span>Profit</span></div>' +
+        '</div>' +
+        '<div class="v86-chart-bars" id="v86-chart-bars"></div>' +
+      '</div>';
+    tab.prepend(wrap);
+
+    wrap.querySelector('#v86-tot-seg').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-vp]');
+      if (!b) return;
+      v86TotPeriod = b.dataset.vp;
+      wrap.querySelectorAll('#v86-tot-seg button').forEach(x => x.classList.toggle('active', x === b));
+      refreshTotalsUI();
+    });
+    const fb = wrap.querySelector('#v86-tot-filter-btn');
+    if (fb) fb.addEventListener('click', () => {
+      const leg = document.getElementById('totals-period-seg');
+      if (leg) leg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Wire Missing Titles tile to actually filter Inventory to No Title!
+    const ntBtn = document.getElementById('tot-tile-notitle');
+    if (ntBtn) {
+      ntBtn.onclick = () => {
+        v86Chip = 'notitle';
+        if (typeof state !== 'undefined') { state.filter = 'stock'; state.agingMin = 0; }
+        if (typeof switchTab === 'function') switchTab('inventory');
+        if (typeof renderInventory === 'function') renderInventory();
+      };
+    }
+    const agBtn = document.getElementById('tot-tile-aging');
+    if (agBtn) {
+      agBtn.onclick = () => {
+        v86Chip = '30';
+        if (typeof state !== 'undefined') { state.filter = 'stock'; state.agingMin = 30; }
+        if (typeof switchTab === 'function') switchTab('inventory');
+        if (typeof renderInventory === 'function') renderInventory();
+      };
+    }
+  }
+
+  function parseVehDate(v) {
+    const raw = (Number(v.sell || 0) > 0 && v.soldDate) ? v.soldDate : v.date;
+    if (!raw) return null;
+    const d = new Date(raw.includes('T') ? raw : (raw + 'T12:00:00'));
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function refreshTotalsUI() {
+    ensureTotalsUI();
+    const vehs = activeVehs();
+    const now = new Date();
+    const curY = now.getFullYear(), curM = now.getMonth();
+    const curQ = Math.floor(curM / 3);
+
+    function inRange(d, y, m, q, mode) {
+      if (!d) return false;
+      if (mode === 'year') return d.getFullYear() === y;
+      if (mode === 'quarter') return d.getFullYear() === y && Math.floor(d.getMonth() / 3) === q;
+      return d.getFullYear() === y && d.getMonth() === m;
+    }
+
+    const soldVehs = vehs.filter(v => Number(v.sell || 0) > 0);
+    const curSold = soldVehs.filter(v => inRange(parseVehDate(v), curY, curM, curQ, v86TotPeriod));
+    const prevY = v86TotPeriod === 'year' ? curY - 1 : (v86TotPeriod === 'quarter' ? (curQ === 0 ? curY - 1 : curY) : (curM === 0 ? curY - 1 : curY));
+    const prevM = curM === 0 ? 11 : curM - 1;
+    const prevQ = curQ === 0 ? 3 : curQ - 1;
+    const prevSold = soldVehs.filter(v => inRange(parseVehDate(v), prevY, prevM, prevQ, v86TotPeriod));
+
+    const netCur = curSold.reduce((s, v) => s + (Number(v.sell || 0) - Number(v.price || 0) - Number(v.cost || 0)), 0);
+    const netPrev = prevSold.reduce((s, v) => s + (Number(v.sell || 0) - Number(v.price || 0) - Number(v.cost || 0)), 0);
+    const netDisplay = curSold.length ? netCur : vehs.reduce((s, v) => s + (Number(v.sell || 0) - Number(v.price || 0) - Number(v.cost || 0)), 0);
+
+    const avgProf = curSold.length ? netCur / curSold.length : 0;
+    const daysArr = curSold.map(v => (typeof getDaysInStock === 'function' ? getDaysInStock(v) : null)).filter(d => d !== null);
+    const avgDays = daysArr.length ? Math.round(daysArr.reduce((a, b) => a + b, 0) / daysArr.length) : 0;
+
+    const netEl = document.getElementById('v86-tot-net');
+    const dEl = document.getElementById('v86-tot-delta');
+    const sEl = document.getElementById('v86-tot-sold');
+    const aEl = document.getElementById('v86-tot-avg');
+    const dyEl = document.getElementById('v86-tot-days');
+
+    if (netEl) netEl.textContent = fmtWhole(netDisplay);
+    if (sEl) sEl.textContent = String(curSold.length);
+    if (aEl) aEl.textContent = fmtWhole(avgProf);
+    if (dyEl) dyEl.textContent = String(avgDays);
+    if (dEl) {
+      if (netPrev !== 0) {
+        const pct = ((netCur - netPrev) / Math.abs(netPrev)) * 100;
+        dEl.textContent = (pct >= 0 ? '↗ +' : '↘ ') + pct.toFixed(1) + '% vs last ' + v86TotPeriod;
+        dEl.classList.toggle('neg', pct < 0);
+      } else {
+        dEl.textContent = curSold.length ? ('↗ ' + curSold.length + ' sold this ' + v86TotPeriod) : ('No sales this ' + v86TotPeriod);
+        dEl.classList.toggle('neg', false);
+      }
+    }
+
+    // Dual-bar 6-month chart
+    const barsEl = document.getElementById('v86-chart-bars');
+    const rangeEl = document.getElementById('v86-chart-range');
+    if (barsEl) {
+      const mNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const buckets = [];
+      for (let i = 5; i >= 0; i--) {
+        const dt = new Date(curY, curM - i, 1);
+        const y = dt.getFullYear(), m = dt.getMonth();
+        const inM = vehs.filter(v => { const d = parseVehDate(v); return d && d.getFullYear() === y && d.getMonth() === m; });
+        const inv = inM.reduce((s, v) => s + Number(v.price || 0) + Number(v.cost || 0), 0);
+        const prof = inM.filter(v => Number(v.sell || 0) > 0).reduce((s, v) => s + Math.max(0, Number(v.sell || 0) - Number(v.price || 0) - Number(v.cost || 0)), 0);
+        buckets.push({ lbl: mNames[m], inv, prof });
+      }
+      if (rangeEl) rangeEl.textContent = buckets[0].lbl + ' - ' + buckets[5].lbl;
+      const maxVal = Math.max(100, ...buckets.map(b => Math.max(b.inv, b.prof)));
+      barsEl.innerHTML = buckets.map(b => {
+        const h1 = Math.max(6, Math.round((b.inv / maxVal) * 120));
+        const h2 = Math.max(6, Math.round((b.prof / maxVal) * 120));
+        return '<div class="v86-bar-group"><div class="v86-bar-pair">' +
+          '<div class="v86-bar-blue" style="height:' + h1 + 'px;" title="Invested: $' + Math.round(b.inv).toLocaleString() + '"></div>' +
+          '<div class="v86-bar-green" style="height:' + h2 + 'px;" title="Profit: $' + Math.round(b.prof).toLocaleString() + '"></div>' +
+        '</div><span class="v86-bar-lbl">' + b.lbl + '</span></div>';
+      }).join('');
+    }
+
+    // Accurate Missing Titles (using v.chkTitle!) & Aging 30d+
+    const inStock = vehs.filter(v => !(Number(v.sell || 0) > 0));
+    const missingTitle = inStock.filter(v => !v.chkTitle).length;
+    const aging30 = inStock.filter(v => {
+      const d = (typeof getDaysInStock === 'function') ? getDaysInStock(v) : null;
+      return d !== null && d >= 30;
+    }).length;
+    const ntEl = document.getElementById('tot-notitle-count');
+    const agEl = document.getElementById('tot-aging-count');
+    if (ntEl) ntEl.textContent = missingTitle + ' Missing Title' + (missingTitle === 1 ? '' : 's');
+    if (agEl) agEl.textContent = aging30 + ' Aging 30d+';
+
+    // Top Vehicles list (fallback silhouette thumb if no photo)
+    const listEl = document.getElementById('top-vehicles-list');
+    if (listEl) {
+      const ranked = soldVehs
+        .map(v => ({ v, profit: Number(v.sell || 0) - Number(v.price || 0) - Number(v.cost || 0) }))
+        .sort((a, b) => b.profit - a.profit)
+        .slice(0, 3);
+      if (!ranked.length) {
+        listEl.innerHTML = '<div style="padding:12px 14px;font-size:12.5px;color:var(--text-tertiary);">Mark a vehicle as sold to see your top performers here.</div>';
+      } else {
+        listEl.innerHTML = ranked.map(x => {
+          const v = x.v;
+          const th = v.photoDataUrl
+            ? '<img class="top-veh-thumb" src="' + v.photoDataUrl + '" alt="" />'
+            : '<div class="top-veh-thumb">' + CAR_SVG + '</div>';
+          const d = (typeof getDaysInStock === 'function') ? getDaysInStock(v) : null;
+          const sub = [v.soldDate ? ('Sold ' + v.soldDate) : '', d !== null ? (d + ' Days on lot') : ''].filter(Boolean).join(' · ');
+          return '<div class="top-veh-row">' + th +
+            '<div style="min-width:0;flex:1;"><div style="font-size:13.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(v.vehicle || 'Vehicle') + '</div>' +
+            (sub ? '<div style="font-size:11.5px;color:var(--text-tertiary);margin-top:1px;">' + esc(sub) + '</div>' : '') +
+            '</div><div class="top-veh-profit" style="color:' + (x.profit >= 0 ? '#34D399' : '#F87171') + ';">' + (isPriv() ? '••••' : ((x.profit >= 0 ? '+$' : '-$') + Math.abs(Math.round(x.profit)).toLocaleString())) + '</div></div>';
+        }).join('');
+      }
+    }
+  }
+
+  // ----- 3) ADD VEHICLE MODAL EXACT MOCKUP SHELL -----
+  function ensureAddModalShell() {
+    const sheet = document.querySelector('#vehicle-modal .sheet');
+    const form = document.getElementById('vehicle-form');
+    if (!sheet || !form || document.getElementById('v86-add-shell')) return;
+
+    const shell = document.createElement('div');
+    shell.id = 'v86-add-shell';
+    shell.innerHTML =
+      '<button type="button" class="v86-scan-hero tap" id="v86-scan-btn">' + CAM_SVG + '<span>Scan VIN Barcode</span></button>' +
+      '<div class="v86-or">OR</div>' +
+      '<div>' +
+        '<label class="v86-fld-lbl">VIN (Vehicle Identification Number)</label>' +
+        '<div class="v86-vin-box">' +
+          '<input id="v86-vin-inp" type="text" maxlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 1GNSKHKC4KR396805" />' +
+          '<button type="button" class="v86-vin-scan-ico tap" id="v86-vin-scan-ico" aria-label="Scan VIN">' + SCAN_SVG + '</button>' +
+        '</div>' +
+        '<div class="v86-decoded-row hidden" id="v86-decoded-row">' +
+          '<span class="v86-decoded-pill">Decoded ✓</span>' +
+          '<span id="v86-decoded-txt"></span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="v86-2col">' +
+        '<div><label class="v86-fld-lbl">Buy Price ($)</label><input id="v86-price-inp" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" class="v86-inp tabular" /></div>' +
+        '<div><label class="v86-fld-lbl">Date Bought</label><input id="v86-date-inp" type="date" class="v86-inp" /></div>' +
+      '</div>' +
+      '<div>' +
+        '<label class="v86-fld-lbl">Title Status</label>' +
+        '<div class="v86-title-pills" id="v86-title-pills">' +
+          '<button type="button" data-ts="notitle" class="v86-tpill active-notitle">● No Title</button>' +
+          '<button type="button" data-ts="title" class="v86-tpill">Title In Hand</button>' +
+          '<button type="button" data-ts="pending" class="v86-tpill">Pending</button>' +
+        '</div>' +
+      '</div>' +
+      '<div>' +
+        '<label class="v86-fld-lbl">Notes / Auction</label>' +
+        '<textarea id="v86-notes-inp" class="v86-notes" placeholder="Enter auction details, lot number, or vehicle notes..."></textarea>' +
+      '</div>' +
+      '<button type="button" class="v86-more-toggle tap" id="v86-more-toggle">More Details, Auction &amp; Photo ▾</button>' +
+      '<button type="button" class="v86-save-hero tap" id="v86-save-btn">Save Vehicle</button>';
+
+    form.parentNode.insertBefore(shell, form);
+    form.classList.add('v86-collapsed');
+
+    const v86Vin = shell.querySelector('#v86-vin-inp');
+    const realVin = document.getElementById('field-vin');
+    const v86Price = shell.querySelector('#v86-price-inp');
+    const realPrice = document.getElementById('field-price');
+    const v86Date = shell.querySelector('#v86-date-inp');
+    const realDate = document.getElementById('field-date');
+    const realChkTitle = document.getElementById('chk-title');
+    const realScan = document.getElementById('btn-scan-vin');
+    const realDecode = document.getElementById('btn-decode-vin');
+    const realSave = document.getElementById('modal-save');
+    const moreBtn = shell.querySelector('#v86-more-toggle');
+    const decRow = shell.querySelector('#v86-decoded-row');
+    const decTxt = shell.querySelector('#v86-decoded-txt');
+
+    let curTitleState = 'notitle';
+    function paintTitlePills(ts) {
+      curTitleState = ts;
+      shell.querySelectorAll('#v86-title-pills button').forEach(b => {
+        b.className = 'v86-tpill';
+        if (b.dataset.ts === ts) {
+          if (ts === 'notitle') { b.classList.add('active-notitle'); b.textContent = '● No Title'; }
+          else if (ts === 'title') { b.classList.add('active-title'); b.textContent = '● Title In Hand'; }
+          else { b.classList.add('active-pending'); b.textContent = '● Pending'; }
+        } else {
+          b.textContent = b.dataset.ts === 'notitle' ? 'No Title' : (b.dataset.ts === 'title' ? 'Title In Hand' : 'Pending');
+        }
+      });
+      if (realChkTitle) {
+        realChkTitle.checked = (ts === 'title');
+        if (typeof syncChecklistPillUI === 'function') syncChecklistPillUI();
+      }
+    }
+
+    function updateDecodedBanner() {
+      const y = (document.getElementById('field-year') || {}).value || '';
+      const mk = (document.getElementById('field-make') || {}).value || '';
+      const md = (document.getElementById('field-model') || {}).value || '';
+      const eng = (document.getElementById('field-engine') || {}).value || '';
+      const drv = (document.getElementById('field-drive') || {}).value || '';
+      const summary = [ [y, mk, md].filter(Boolean).join(' '), eng, drv ].filter(Boolean).join(' · ');
+      if (summary) {
+        decTxt.textContent = summary;
+        decRow.classList.remove('hidden');
+      } else {
+        decRow.classList.add('hidden');
+      }
+    }
+
+    function syncFromRealForm() {
+      if (v86Vin && realVin) v86Vin.value = realVin.value || '';
+      if (v86Price && realPrice) v86Price.value = realPrice.value || '';
+      if (v86Date && realDate) v86Date.value = realDate.value || '';
+      const vid = (document.getElementById('field-id') || {}).value || '';
+      const existing = vid ? activeVehs().find(x => x.id === vid) : null;
+      const nEl = shell.querySelector('#v86-notes-inp');
+      if (nEl) nEl.value = (existing && existing.notes) ? existing.notes : '';
+      if (existing && existing.chkTitle) paintTitlePills('title');
+      else if (existing && existing.titlePending) paintTitlePills('pending');
+      else paintTitlePills('notitle');
+      updateDecodedBanner();
+    }
+
+    if (v86Vin && realVin) {
+      v86Vin.addEventListener('input', () => {
+        const val = v86Vin.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, '').slice(0, 17);
+        v86Vin.value = val;
+        realVin.value = val;
+        realVin.dispatchEvent(new Event('input', { bubbles: true }));
+        if (val.length === 17 && realDecode) {
+          realDecode.click();
+          setTimeout(updateDecodedBanner, 650);
+          setTimeout(updateDecodedBanner, 1400);
+        }
+      });
+    }
+    if (v86Price && realPrice) {
+      v86Price.addEventListener('input', () => {
+        realPrice.value = v86Price.value;
+        realPrice.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    }
+    if (v86Date && realDate) {
+      v86Date.addEventListener('input', () => {
+        realDate.value = v86Date.value;
+        realDate.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    }
+    shell.querySelector('#v86-title-pills').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-ts]');
+      if (!b) return;
+      paintTitlePills(b.dataset.ts);
+    });
+    if (moreBtn) moreBtn.addEventListener('click', () => {
+      const collapsed = form.classList.toggle('v86-collapsed');
+      moreBtn.textContent = collapsed ? 'More Details, Auction & Photo ▾' : 'Hide Extra Details ▴';
+    });
+    const scan1 = shell.querySelector('#v86-scan-btn');
+    const scan2 = shell.querySelector('#v86-vin-scan-ico');
+    if (scan1 && realScan) scan1.addEventListener('click', () => realScan.click());
+    if (scan2 && realScan) scan2.addEventListener('click', () => realScan.click());
+
+    const saveBtn = shell.querySelector('#v86-save-btn');
+    if (saveBtn && realSave) saveBtn.addEventListener('click', () => {
+      // Persist pending title & notes onto the vehicle record cleanly after save
+      const notesVal = (shell.querySelector('#v86-notes-inp') || {}).value || '';
+      const tsVal = curTitleState;
+      const targetVin = (v86Vin ? v86Vin.value : '').trim().toUpperCase();
+      const targetId = (document.getElementById('field-id') || {}).value || '';
+      realSave.click();
+      setTimeout(() => {
+        const vehs = activeVehs();
+        const v = targetId ? vehs.find(x => x.id === targetId) : (targetVin ? vehs.find(x => String(x.vin || '').toUpperCase() === targetVin) : vehs[0]);
+        if (v) {
+          v.notes = notesVal;
+          v.chkTitle = (tsVal === 'title');
+          v.titlePending = (tsVal === 'pending');
+          if (typeof saveVehicles === 'function') saveVehicles();
+          if (typeof renderInventory === 'function') renderInventory();
+          if (typeof renderTotals === 'function') renderTotals();
+        }
+      }, 120);
+    });
+
+    // Sync whenever modal opens
+    const modal = document.getElementById('vehicle-modal');
+    if (modal) {
+      const obs = new MutationObserver(() => {
+        if (!modal.classList.contains('hidden')) {
+          setTimeout(syncFromRealForm, 30);
+          form.classList.add('v86-collapsed');
+          if (moreBtn) moreBtn.textContent = 'More Details, Auction & Photo ▾';
+        }
+      });
+      obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+    }
+    // Also sync whenever VIN field changes (e.g. from barcode scanner)
+    if (realVin) realVin.addEventListener('change', () => setTimeout(syncFromRealForm, 100));
+  }
+
+  // Hook render functions
+  patchBuildCardRow();
+  if (typeof renderInventory === 'function') {
+    const _origRI = renderInventory;
+    renderInventory = function() {
+      _origRI.apply(this, arguments);
+      try { refreshInvChrome(); } catch (e) {}
+    };
+  }
+  if (typeof renderTotals === 'function') {
+    const _origRT = renderTotals;
+    renderTotals = function() {
+      _origRT.apply(this, arguments);
+      try { refreshTotalsUI(); } catch (e) {}
+    };
+  }
+  // Also re-render privacy mask changes live
+  const privBtn = document.getElementById('btn-privacy');
+  if (privBtn) privBtn.addEventListener('click', () => setTimeout(() => { try { refreshInvChrome(); refreshTotalsUI(); if (typeof renderInventory === 'function') renderInventory(); } catch (e) {} }, 40));
+
+  setTimeout(() => {
+    try { ensureInvChrome(); ensureTotalsUI(); ensureAddModalShell(); refreshInvChrome(); refreshTotalsUI(); if (typeof renderInventory === 'function') renderInventory(); } catch (e) {}
+  }, 180);
+})();
+</script>
 
 </body>
 </html>
