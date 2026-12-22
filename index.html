@@ -5464,6 +5464,73 @@ html:not(.dark) #vehicle-form .fancy-preset-select {
 }
 </style>
 
+
+<style id="v91-edit-polish">
+/* 1) Hide Paste VIN in Edit Vehicle only */
+#vehicle-modal.v90-is-edit #v89-manual-paste-vin {
+  display: none !important;
+}
+
+/* 2) Clean 2-column Sell ($) | Sold Date row */
+#v91-sell-solddate-pair {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+#v91-sell-solddate-pair > div,
+#v91-sell-solddate-pair input {
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* 3) Show More toggle for Recon, Warranty & Recalls */
+#v91-show-more-btn {
+  width: 100%;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px dashed rgba(148, 163, 184, 0.34);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 2px;
+}
+html:not(.dark) #v91-show-more-btn {
+  background: #F1F5F9;
+  border-color: rgba(15, 23, 42, 0.22);
+}
+.v91-extra-hidden {
+  display: none !important;
+}
+
+/* 4) Uniform font match inside Edit Vehicle */
+#vehicle-form,
+#vehicle-form label,
+#vehicle-form button,
+#vehicle-form input,
+#vehicle-form select,
+#vehicle-form textarea,
+#vehicle-form span,
+#vehicle-form p,
+#vehicle-form h3,
+#vehicle-form h4 {
+  font-family: inherit;
+}
+#vehicle-form #field-vin,
+#vehicle-form .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+#vehicle-form #modal-sold-date-wrap,
+#vehicle-form #field-sold-date {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -13708,6 +13775,71 @@ html:not(.dark) #vehicle-form .fancy-preset-select {
 
   setTimeout(setup, 400);
   setTimeout(setup, 950);
+})();
+</script>
+
+
+<script id="v91-edit-polish-js">
+(function initV91EditPolish() {
+  function setup() {
+    const modal = document.getElementById('vehicle-modal');
+    const form = document.getElementById('vehicle-form');
+    if (!modal || !form) return;
+
+    // 1) Move Sold Date directly next to Sell ($) at the top
+    const sellWrap = document.getElementById('modal-sell-wrap');
+    const soldDateInp = document.getElementById('field-sold-date');
+    if (sellWrap && soldDateInp && !document.getElementById('v91-sell-solddate-pair')) {
+      const soldDateCol = soldDateInp.parentElement;
+      if (soldDateCol) {
+        const pair = document.createElement('div');
+        pair.id = 'v91-sell-solddate-pair';
+        sellWrap.insertAdjacentElement('beforebegin', pair);
+        pair.appendChild(sellWrap);
+        pair.appendChild(soldDateCol);
+      }
+    }
+
+    // 2) Add Show More button to hide/show Recon, Warranty & Recalls
+    const recon = document.getElementById('modal-recon-wrap');
+    const recall = document.getElementById('modal-recall-box');
+    const warranty = document.getElementById('modal-warranty-box');
+    const extras = [recon, recall, warranty].filter(Boolean);
+
+    if (extras.length && !document.getElementById('v91-show-more-btn')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'v91-show-more-btn';
+      btn.className = 'tap';
+      btn.textContent = 'Show More (Recon, Warranty & Recalls) ▾';
+      extras[0].insertAdjacentElement('beforebegin', btn);
+
+      let expanded = false;
+      function paintExtras() {
+        extras.forEach(el => el.classList.toggle('v91-extra-hidden', !expanded));
+        btn.textContent = expanded
+          ? 'Show Less (Recon, Warranty & Recalls) ▴'
+          : 'Show More (Recon, Warranty & Recalls) ▾';
+      }
+      btn.addEventListener('click', () => {
+        expanded = !expanded;
+        paintExtras();
+      });
+
+      // Collapse again whenever modal opens fresh
+      const obs = new MutationObserver(() => {
+        if (!modal.classList.contains('hidden')) {
+          expanded = false;
+          paintExtras();
+        }
+      });
+      obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+      paintExtras();
+    }
+  }
+
+  setTimeout(setup, 480);
+  setTimeout(setup, 1050);
 })();
 </script>
 
