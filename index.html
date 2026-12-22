@@ -5265,6 +5265,74 @@ html:not(.dark) .v86-more-toggle {
 }
 </style>
 
+
+<style id="v88-modal-polish">
+/* Hide duplicate hero Scan / OR / Save inside legacy #vehicle-form */
+#vehicle-form #btn-hero-scan-vin,
+#vehicle-form .or-divider,
+#vehicle-form #btn-hero-save-vehicle {
+  display: none !important;
+}
+
+/* Keep single Save Vehicle button pinned at the bottom of the sheet AFTER #vehicle-form */
+#v86-save-btn {
+  margin: 12px 18px 22px 18px !important;
+  width: calc(100% - 36px) !important;
+}
+#v86-add-shell {
+  padding-bottom: 6px !important;
+}
+
+/* Put Purchase Price ($) and Purchase Date side by side inside manual #vehicle-form */
+#v88-manual-price-date {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+#v88-manual-price-date > div {
+  min-width: 0;
+}
+
+/* Top shell Photo row */
+.v88-photo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #0B1120;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+}
+html:not(.dark) .v88-photo-row {
+  background: #F8FAFC;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+.v88-photo-thumb {
+  width: 44px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  display: none;
+  flex-shrink: 0;
+}
+.v88-photo-thumb.show { display: block; }
+.v88-photo-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -13229,6 +13297,133 @@ html:not(.dark) .v86-more-toggle {
   setTimeout(() => {
     try { upgradeNavIcons(); ensureInvChrome(); ensureTotalsUI(); ensureAddModalShell(); refreshInvChrome(); refreshTotalsUI(); if (typeof renderInventory === 'function') renderInventory(); } catch (e) {}
   }, 180);
+})();
+</script>
+
+
+<script id="v88-modal-polish-js">
+(function initV88ModalPolish() {
+  function setup() {
+    const shell = document.getElementById('v86-add-shell');
+    const form = document.getElementById('vehicle-form');
+    if (!shell || !form || shell.dataset.v88 === '1') return;
+    shell.dataset.v88 = '1';
+
+    // 1) Move the single Save Vehicle button AFTER #vehicle-form so it's always at the bottom
+    const saveBtn = document.getElementById('v86-save-btn');
+    if (saveBtn && form.parentNode) {
+      form.insertAdjacentElement('afterend', saveBtn);
+    }
+
+    // 2) Add Mileage + Photo row inside top shell right before More toggle
+    const moreBtn = document.getElementById('v86-more-toggle');
+    const realMileage = document.getElementById('field-mileage');
+    const realPhotoInp = document.getElementById('field-photo-input');
+    const realPhotoImg = document.getElementById('modal-photo-img');
+
+    const extraWrap = document.createElement('div');
+    extraWrap.style.display = 'flex';
+    extraWrap.style.flexDirection = 'column';
+    extraWrap.style.gap = '12px';
+    extraWrap.innerHTML =
+      '<div>' +
+        '<label class="v86-fld-lbl">Mileage</label>' +
+        '<input id="v88-mileage-inp" type="number" min="0" inputmode="numeric" placeholder="e.g. 84,200 mi" class="v86-inp tabular" />' +
+      '</div>' +
+      '<div class="v88-photo-row">' +
+        '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
+          '<img id="v88-photo-thumb" class="v88-photo-thumb" alt="" />' +
+          '<div style="min-width:0;">' +
+            '<div style="font-size:13px;font-weight:700;color:var(--text);">Photo / Title</div>' +
+            '<div id="v88-photo-sub" style="font-size:11.5px;color:var(--text-tertiary);">Auto-compressed thumbnail</div>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" class="v88-photo-btn tap" id="v88-photo-btn">+ Photo</button>' +
+      '</div>';
+
+    if (moreBtn) shell.insertBefore(extraWrap, moreBtn);
+    else shell.appendChild(extraWrap);
+
+    const v88Mil = extraWrap.querySelector('#v88-mileage-inp');
+    const v88PhotoBtn = extraWrap.querySelector('#v88-photo-btn');
+    const v88PhotoThumb = extraWrap.querySelector('#v88-photo-thumb');
+    const v88PhotoSub = extraWrap.querySelector('#v88-photo-sub');
+
+    if (v88Mil && realMileage) {
+      v88Mil.addEventListener('input', () => {
+        realMileage.value = v88Mil.value;
+        realMileage.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    }
+    if (v88PhotoBtn && realPhotoInp) {
+      v88PhotoBtn.addEventListener('click', () => realPhotoInp.click());
+    }
+
+    function syncTopExtras() {
+      if (v88Mil && realMileage) v88Mil.value = realMileage.value || '';
+      if (realPhotoImg && realPhotoImg.getAttribute('src') && !realPhotoImg.closest('.hidden')) {
+        v88PhotoThumb.src = realPhotoImg.src;
+        v88PhotoThumb.classList.add('show');
+        if (v88PhotoSub) v88PhotoSub.textContent = 'Photo attached';
+        if (v88PhotoBtn) v88PhotoBtn.textContent = 'Change';
+      } else if (realPhotoImg && realPhotoImg.getAttribute('src') && realPhotoImg.getAttribute('src').startsWith('data:image')) {
+        v88PhotoThumb.src = realPhotoImg.src;
+        v88PhotoThumb.classList.add('show');
+        if (v88PhotoSub) v88PhotoSub.textContent = 'Photo attached';
+        if (v88PhotoBtn) v88PhotoBtn.textContent = 'Change';
+      } else {
+        v88PhotoThumb.classList.remove('show');
+        v88PhotoThumb.removeAttribute('src');
+        if (v88PhotoSub) v88PhotoSub.textContent = 'Auto-compressed thumbnail';
+        if (v88PhotoBtn) v88PhotoBtn.textContent = '+ Photo';
+      }
+    }
+
+    if (realPhotoInp) {
+      realPhotoInp.addEventListener('change', () => {
+        setTimeout(syncTopExtras, 350);
+        setTimeout(syncTopExtras, 900);
+      });
+    }
+
+    // 3) Inside manual #vehicle-form: pair Purchase Price ($) and Purchase Date side-by-side & rename labels
+    const realPrice = document.getElementById('field-price');
+    const realDate = document.getElementById('field-date');
+    if (realPrice) {
+      const pLbl = form.querySelector('label[for="field-price"]');
+      if (pLbl) pLbl.textContent = 'Purchase Price ($)';
+    }
+    const bfWrap = document.getElementById('modal-bought-from-wrap');
+    if (bfWrap) {
+      const bfLbl = bfWrap.querySelector('label');
+      if (bfLbl) bfLbl.textContent = 'Auction';
+    }
+    if (realPrice && realDate && !document.getElementById('v88-manual-price-date')) {
+      const priceCol = realPrice.parentElement;
+      const dateCol = realDate.parentElement;
+      if (priceCol && dateCol && dateCol.parentElement === form) {
+        const pair = document.createElement('div');
+        pair.id = 'v88-manual-price-date';
+        priceCol.insertAdjacentElement('beforebegin', pair);
+        pair.appendChild(priceCol);
+        pair.appendChild(dateCol);
+      }
+    }
+
+    const modal = document.getElementById('vehicle-modal');
+    if (modal) {
+      const obs = new MutationObserver(() => {
+        if (!modal.classList.contains('hidden')) {
+          setTimeout(syncTopExtras, 60);
+        }
+      });
+      obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+    }
+    syncTopExtras();
+  }
+
+  setTimeout(setup, 280);
+  setTimeout(setup, 700);
 })();
 </script>
 
