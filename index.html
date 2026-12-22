@@ -5827,6 +5827,133 @@ html:not(.dark) #vehicle-modal .sheet-head {
 }
 </style>
 
+
+<style id="v96-fixes">
+/* 1) Force #vehicle-form to single-column flex so NO row ever gets squeezed half-width */
+#vehicle-modal #vehicle-form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#vehicle-modal.v90-is-edit #vehicle-form {
+  display: flex !important;
+}
+#vehicle-modal #vehicle-form > * {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  grid-column: 1 / -1 !important;
+  box-sizing: border-box !important;
+}
+#v92-arb-countdown {
+  display: inline-flex !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+}
+#v92-arb-countdown.hidden {
+  display: none !important;
+}
+#v91-sell-solddate-pair {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+/* 2) Edit Vehicle header: Cancel (left) | Edit Vehicle (center) | Save (right) */
+#vehicle-modal.v90-is-edit .sheet-head {
+  display: grid !important;
+  grid-template-columns: 72px 1fr 72px !important;
+  align-items: center !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+}
+#vehicle-modal.v90-is-edit #modal-cancel {
+  order: 1 !important;
+  justify-self: start !important;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  color: #3B82F6 !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  border-radius: 0 !important;
+  padding: 4px 0 !important;
+}
+#vehicle-modal.v90-is-edit #modal-cancel::before {
+  content: none !important;
+  display: none !important;
+}
+#vehicle-modal.v90-is-edit #modal-title {
+  order: 2 !important;
+  text-align: center !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+}
+#vehicle-modal.v90-is-edit #modal-save {
+  order: 3 !important;
+  justify-self: end !important;
+  display: inline-flex !important;
+  background: transparent !important;
+  color: #3B82F6 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  border: none !important;
+  padding: 4px 0 !important;
+}
+#vehicle-modal.v90-is-edit #v86-save-btn {
+  display: none !important;
+}
+
+/* 3) Plain subtle text (NO pill) for Engine & Drivetrain next to title */
+#v95-spec-badge {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #94A3B8 !important;
+  white-space: nowrap !important;
+}
+html:not(.dark) #v95-spec-badge {
+  color: #64748B !important;
+}
+.v96-inline-spec {
+  font-size: 12px;
+  font-weight: 500;
+  color: #94A3B8;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+html:not(.dark) .v96-inline-spec {
+  color: #64748B;
+}
+.v94-spec-pill {
+  display: none !important;
+}
+
+/* 4) Homogeneous clean font inside Edit Vehicle */
+#vehicle-modal,
+#vehicle-modal * {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+}
+#vehicle-modal #field-vin,
+#vehicle-modal .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+#vehicle-modal .sheet-head {
+  z-index: 25 !important;
+}
+#vehicle-modal #vehicle-form {
+  padding-top: 10px !important;
+}
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -14672,6 +14799,47 @@ html:not(.dark) #vehicle-modal .sheet-head {
 
   setTimeout(apply, 950);
   setTimeout(apply, 1700);
+})();
+</script>
+
+
+<script id="v96-fixes-js">
+(function initV96Fixes() {
+  function fmtSpec(eng, drv) {
+    const e = String(eng || '').trim();
+    const d = String(drv || '').trim();
+    return [e, d].filter(Boolean).join(' · ');
+  }
+
+  // Show engine & drivetrain as plain subtle text right NEXT to the car title on Inventory cards (no pill!)
+  function applyCardInlineSpecs() {
+    if (typeof state === 'undefined' || !Array.isArray(state.vehicles)) return;
+    const byId = {};
+    state.vehicles.forEach(v => { if (v && v.id) byId[v.id] = v; });
+    document.querySelectorAll('#tab-inventory .vehicle-card[data-edit-id]').forEach(card => {
+      const titleEl = card.querySelector('.v86-card-title');
+      if (!titleEl || titleEl.querySelector('.v96-inline-spec')) return;
+      const v = byId[card.getAttribute('data-edit-id')];
+      if (!v) return;
+      const txt = fmtSpec(v.engine, v.drive || v.drivetrain);
+      if (!txt) return;
+      const sp = document.createElement('span');
+      sp.className = 'v96-inline-spec';
+      sp.textContent = '· ' + txt;
+      titleEl.appendChild(sp);
+    });
+  }
+
+  if (typeof renderInventory === 'function') {
+    const _origRI = renderInventory;
+    renderInventory = function() {
+      _origRI.apply(this, arguments);
+      setTimeout(applyCardInlineSpecs, 25);
+    };
+  }
+
+  setTimeout(applyCardInlineSpecs, 350);
+  setTimeout(applyCardInlineSpecs, 900);
 })();
 </script>
 
