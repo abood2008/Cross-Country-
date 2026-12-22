@@ -5531,6 +5531,87 @@ html:not(.dark) #v91-show-more-btn {
 }
 </style>
 
+
+<style id="v92-arb-and-polish">
+/* 1) Fix double-box dropdown color glitch on Auction & Quick Add Expense */
+#vehicle-form .fancy-select-wrap,
+#vehicle-form .fancy-preset-wrap {
+  background: #0B1120 !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  border-radius: 12px !important;
+  height: 44px !important;
+  overflow: hidden !important;
+}
+html:not(.dark) #vehicle-form .fancy-select-wrap,
+html:not(.dark) #vehicle-form .fancy-preset-wrap {
+  background: #F8FAFC !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+#vehicle-form .fancy-preset-select,
+#vehicle-form .fancy-select-wrap select,
+#vehicle-form .fancy-preset-wrap select {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  height: 42px !important;
+  color: var(--text) !important;
+}
+
+/* 2) Live Arbitration Countdown Pill in Edit Vehicle */
+#v92-arb-countdown {
+  margin-top: 7px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#v92-arb-countdown.hidden { display: none !important; }
+#v92-arb-countdown.ok {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34D399;
+  border: 1px solid rgba(16, 185, 129, 0.34);
+}
+#v92-arb-countdown.warn {
+  background: rgba(245, 158, 11, 0.18);
+  color: #FBBF24;
+  border: 1px solid rgba(245, 158, 11, 0.38);
+}
+#v92-arb-countdown.exp {
+  background: rgba(239, 68, 68, 0.18);
+  color: #F87171;
+  border: 1px solid rgba(239, 68, 68, 0.36);
+}
+
+/* 3) Compact Arbitration Badge on Inventory Cards */
+.v92-arb-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+.v92-arb-pill.ok {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93C5FD;
+  border: 1px solid rgba(59, 130, 246, 0.32);
+}
+.v92-arb-pill.warn {
+  background: rgba(245, 158, 11, 0.18);
+  color: #FBBF24;
+  border: 1px solid rgba(245, 158, 11, 0.36);
+}
+.v92-arb-pill.exp {
+  background: rgba(239, 68, 68, 0.18);
+  color: #F87171;
+  border: 1px solid rgba(239, 68, 68, 0.34);
+}
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -13840,6 +13921,159 @@ html:not(.dark) #v91-show-more-btn {
 
   setTimeout(setup, 480);
   setTimeout(setup, 1050);
+})();
+</script>
+
+
+<script id="v92-arb-and-polish-js">
+(function initV92ArbAndPolish() {
+  function calcArbInfo(dateStr, arbDaysRaw) {
+    const days = parseInt(arbDaysRaw, 10);
+    if (!dateStr || !days || days <= 0) return null;
+    const base = new Date(dateStr.includes('T') ? dateStr : (dateStr + 'T12:00:00'));
+    if (isNaN(base.getTime())) return null;
+    const end = new Date(base.getTime() + days * 86400000);
+    const today = new Date();
+    today.setHours(12, 0, 0, 0);
+    const diff = Math.ceil((end.getTime() - today.getTime()) / 86400000);
+    const endLbl = end.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    if (diff > 3) return { state: 'ok', diff, endLbl, label: 'Arb: ' + diff + 'd left', full: '⏱ ' + diff + ' days left in arbitration (ends ' + endLbl + ')' };
+    if (diff > 0) return { state: 'warn', diff, endLbl, label: 'Arb: ' + diff + 'd left', full: '⚠ Only ' + diff + ' day' + (diff === 1 ? '' : 's') + ' left (ends ' + endLbl + ')' };
+    if (diff === 0) return { state: 'warn', diff, endLbl, label: 'Arb ends today', full: '⚠ Arbitration ends today (' + endLbl + ')' };
+    return { state: 'exp', diff, endLbl, label: 'Arb exp', full: 'Arbitration expired ' + Math.abs(diff) + 'd ago (' + endLbl + ')' };
+  }
+
+  function setup() {
+    const modal = document.getElementById('vehicle-modal');
+    const form = document.getElementById('vehicle-form');
+    if (!modal || !form) return;
+
+    // 1) Move Mileage row ABOVE Purchase Price / Purchase Date row
+    const mileageWrap = document.getElementById('modal-mileage-wrap');
+    const priceDateWrap = document.getElementById('v88-manual-price-date') || document.getElementById('v90-price-date-pair');
+    if (mileageWrap && priceDateWrap) {
+      priceDateWrap.insertAdjacentElement('beforebegin', mileageWrap);
+    }
+
+    // 2) Move Sell ($) | Sold Date pair directly UNDER Arbitration Window
+    const arbWrap = document.getElementById('modal-arb-wrap');
+    const sellPair = document.getElementById('v91-sell-solddate-pair');
+    if (arbWrap && sellPair) {
+      arbWrap.insertAdjacentElement('afterend', sellPair);
+    }
+
+    // 3) Move Show More button directly under Sell ($) | Sold Date & group pic 2 items under it
+    const showBtn = document.getElementById('v91-show-more-btn');
+    const editExtras = document.getElementById('modal-edit-extras');
+    const profitBox = document.getElementById('modal-profit-box');
+    const photoBox = document.getElementById('modal-photo-box');
+    const recon = document.getElementById('modal-recon-wrap');
+    const recall = document.getElementById('modal-recall-box');
+    const warranty = document.getElementById('modal-warranty-box');
+    const grouped = [editExtras, profitBox, photoBox, recon, warranty, recall].filter(Boolean);
+
+    if (showBtn && sellPair && !showBtn.dataset.v92wired) {
+      showBtn.dataset.v92wired = '1';
+      sellPair.insertAdjacentElement('afterend', showBtn);
+      // Place pic 2 items right after Show More
+      let cursor = showBtn;
+      grouped.forEach(el => {
+        cursor.insertAdjacentElement('afterend', el);
+        cursor = el;
+      });
+      showBtn.textContent = 'Show More ▾';
+
+      let expanded = false;
+      function paint() {
+        grouped.forEach(el => el.classList.toggle('v91-extra-hidden', !expanded));
+        showBtn.textContent = expanded ? 'Show Less ▴' : 'Show More ▾';
+      }
+      // Replace old listener cleanly by cloning button
+      const freshBtn = showBtn.cloneNode(true);
+      showBtn.parentNode.replaceChild(freshBtn, showBtn);
+      freshBtn.addEventListener('click', () => {
+        expanded = !expanded;
+        grouped.forEach(el => el.classList.toggle('v91-extra-hidden', !expanded));
+        freshBtn.textContent = expanded ? 'Show Less ▴' : 'Show More ▾';
+      });
+      const obs = new MutationObserver(() => {
+        if (!modal.classList.contains('hidden')) {
+          expanded = false;
+          grouped.forEach(el => el.classList.add('v91-extra-hidden'));
+          freshBtn.textContent = 'Show More ▾';
+          updateArbCountdown();
+        }
+      });
+      obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+      grouped.forEach(el => el.classList.add('v91-extra-hidden'));
+    }
+
+    // 4) Live Arbitration Countdown inside Edit Vehicle
+    const arbSel = document.getElementById('field-arb');
+    const dateInp = document.getElementById('field-date');
+    let pill = document.getElementById('v92-arb-countdown');
+    if (arbSel && !pill) {
+      pill = document.createElement('div');
+      pill.id = 'v92-arb-countdown';
+      pill.className = 'hidden';
+      arbSel.insertAdjacentElement('afterend', pill);
+    }
+    function updateArbCountdown() {
+      if (!pill || !arbSel || !dateInp) return;
+      const info = calcArbInfo(dateInp.value, arbSel.value);
+      if (!info) {
+        pill.className = 'hidden';
+        pill.textContent = '';
+        return;
+      }
+      pill.className = info.state;
+      pill.textContent = info.full;
+    }
+    if (arbSel && !arbSel.dataset.v92) {
+      arbSel.dataset.v92 = '1';
+      arbSel.addEventListener('change', updateArbCountdown);
+    }
+    if (dateInp && !dateInp.dataset.v92) {
+      dateInp.dataset.v92 = '1';
+      dateInp.addEventListener('change', updateArbCountdown);
+      dateInp.addEventListener('input', updateArbCountdown);
+    }
+    updateArbCountdown();
+  }
+
+  // 5) Inject compact Arbitration countdown pill on Inventory Cards for in-stock vehicles
+  function injectCardArbPills() {
+    if (typeof state === 'undefined' || !Array.isArray(state.vehicles)) return;
+    const byId = {};
+    state.vehicles.forEach(v => { if (v && v.id) byId[v.id] = v; });
+    document.querySelectorAll('#tab-inventory .vehicle-card[data-edit-id]').forEach(card => {
+      if (card.querySelector('.v92-arb-pill')) return;
+      const v = byId[card.getAttribute('data-edit-id')];
+      if (!v || Number(v.sell || 0) > 0) return;
+      const arbVal = v.arb || v.arbDays || v.arbitrationDays || '';
+      const info = calcArbInfo(v.date, arbVal);
+      if (!info) return;
+      const badges = card.querySelector('.v86-card-badges');
+      if (badges) {
+        const sp = document.createElement('span');
+        sp.className = 'v92-arb-pill ' + info.state;
+        sp.textContent = info.label;
+        badges.appendChild(sp);
+      }
+    });
+  }
+
+  if (typeof renderInventory === 'function') {
+    const _origRI = renderInventory;
+    renderInventory = function() {
+      _origRI.apply(this, arguments);
+      setTimeout(injectCardArbPills, 15);
+    };
+  }
+
+  setTimeout(setup, 550);
+  setTimeout(setup, 1150);
+  setTimeout(injectCardArbPills, 400);
 })();
 </script>
 
