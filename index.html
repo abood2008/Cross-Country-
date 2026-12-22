@@ -4415,6 +4415,79 @@
     #ptr-indicator.loading .ptr-dot { animation: ptrPulse 0.7s ease-in-out infinite alternate; }
     @keyframes ptrPulse { from { opacity: 0.35; transform: scale(0.8); } to { opacity: 1; transform: scale(1.2); } }
 
+  
+    /* === v85 Add Vehicle exact reorder + Totals Alert Tiles + Card Photo Thumbnails === */
+    #btn-scan-vin { display: none !important; }
+    #vehicle-form { display: flex !important; flex-direction: column !important; gap: 12px !important; }
+    #vehicle-form > * { order: 20; }
+    #vehicle-form > #btn-hero-scan-vin { order: 1; }
+    #vehicle-form > .or-divider { order: 2; }
+    #vehicle-form > #vf-vin-wrap { order: 3; }
+    #vehicle-form > #modal-price-grid { order: 4; }
+    #vehicle-form > #vf-date-wrap { order: 5; }
+    #vehicle-form > #vf-details-wrap { order: 6; }
+    #vehicle-form > #btn-hero-save-vehicle { order: 99; }
+
+    /* Hero Totals Card + Alert Tiles matching mockup */
+    #tab-totals #header-ticker.kpi-ticker {
+      border-radius: 18px !important;
+      padding: 16px 14px !important;
+      background: linear-gradient(145deg, rgba(var(--accent-rgb, 37,99,235), 0.20) 0%, var(--surface) 65%) !important;
+      border: 1px solid rgba(var(--accent-rgb, 37,99,235), 0.38) !important;
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.24) !important;
+    }
+    .totals-alert-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0;
+    }
+    .totals-alert-tile {
+      display: flex; align-items: center; gap: 10px;
+      padding: 13px 12px; border-radius: 16px; border: 1px solid transparent;
+      text-align: left; cursor: pointer; font-family: inherit;
+      transition: transform 0.12s ease;
+    }
+    .totals-alert-tile:active { transform: scale(0.98); }
+    .totals-alert-tile.amber {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.32);
+    }
+    .totals-alert-tile.red {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.32);
+    }
+    .tat-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px;
+    }
+    .totals-alert-tile.amber .tat-icon { background: rgba(245, 158, 11, 0.22); color: #F59E0B; }
+    .totals-alert-tile.red .tat-icon { background: rgba(239, 68, 68, 0.22); color: #EF4444; }
+    .tat-num { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.2; }
+    .tat-sub { font-size: 11.5px; font-weight: 600; margin-top: 2px; }
+    .totals-alert-tile.amber .tat-sub { color: #F59E0B; }
+    .totals-alert-tile.red .tat-sub { color: #F87171; }
+
+    .top-veh-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; margin-bottom: 12px;
+    }
+    .top-veh-row {
+      display: flex; align-items: center; gap: 11px;
+      padding: 10px 13px; border-top: 1px solid var(--border);
+    }
+    .top-veh-row:first-of-type { border-top: 0; }
+    .top-veh-thumb {
+      width: 44px; height: 44px; border-radius: 10px; object-fit: cover;
+      background: var(--bg); flex-shrink: 0; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .top-veh-profit { font-size: 14.5px; font-weight: 800; color: #10B981; white-space: nowrap; }
+
+    /* Card photo thumbnail inside Inventory */
+    .cc-card-thumb {
+      width: 56px; height: 56px; border-radius: 11px; object-fit: cover;
+      border: 1px solid var(--border); background: var(--bg); flex-shrink: 0;
+    }
+    .cc-thumb-row { display: flex; align-items: center; gap: 11px; }
+
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -4570,6 +4643,29 @@
           <span id="spark-selected-val" class="spark-val kt-val">$0</span>
         </div>
         <div id="spark-bars" class="spark-bars"></div>
+      </div>
+      <div class="totals-alert-grid" id="totals-alert-grid">
+        <button type="button" class="totals-alert-tile amber tap" id="tot-tile-notitle">
+          <span class="tat-icon">⚠</span>
+          <div>
+            <div class="tat-num" id="tot-notitle-count">0 Missing Titles</div>
+            <div class="tat-sub">Action required</div>
+          </div>
+        </button>
+        <button type="button" class="totals-alert-tile red tap" id="tot-tile-aging">
+          <span class="tat-icon">⏱</span>
+          <div>
+            <div class="tat-num" id="tot-aging-count">0 Aging 30d+</div>
+            <div class="tat-sub">Needs attention</div>
+          </div>
+        </button>
+      </div>
+      <div class="top-veh-card" id="top-vehicles-card">
+        <div class="list-head" style="display:flex;align-items:center;justify-content:space-between;">
+          <h2 style="margin:0;">Top Vehicles</h2>
+          <button type="button" class="link-btn tap" id="btn-top-veh-all" style="font-size:12.5px;font-weight:700;color:var(--accent);">View All</button>
+        </div>
+        <div id="top-vehicles-list"></div>
       </div>
 
         <div class="status-seg" id="totals-period-seg" role="tablist" aria-label="Totals period">
@@ -11641,6 +11737,114 @@
         }
         dist = 0;
       }, { passive: true });
+    })();
+  </script>
+
+
+  <script>
+    (function initV85Upgrades() {
+      // Tag #vehicle-form direct children so CSS flexbox order matches mockup cleanly
+      const dateInp = document.getElementById('field-date');
+      if (dateInp && dateInp.parentElement && dateInp.parentElement.parentElement && dateInp.parentElement.parentElement.id === 'vehicle-form') {
+        dateInp.parentElement.id = 'vf-date-wrap';
+      }
+      const vinInp = document.getElementById('field-vin');
+      if (vinInp) {
+        let el = vinInp;
+        while (el && el.parentElement && el.parentElement.id !== 'vehicle-form') el = el.parentElement;
+        if (el && el.parentElement && el.parentElement.id === 'vehicle-form') el.id = 'vf-vin-wrap';
+      }
+      const yrInp = document.getElementById('field-year');
+      if (yrInp) {
+        let el = yrInp;
+        while (el && el.parentElement && el.parentElement.id !== 'vehicle-form') el = el.parentElement;
+        if (el && el.parentElement && el.parentElement.id === 'vehicle-form') el.id = 'vf-details-wrap';
+      }
+
+      // Update Totals Alert Tiles + Top Vehicles
+      function updateTotalsExtras() {
+        if (typeof state === 'undefined' || !Array.isArray(state.vehicles)) return;
+        const vehs = state.vehicles.filter(v => v && !v._meta && !String(v.id || '').startsWith('__'));
+        let noTitle = 0, aging30 = 0;
+        vehs.forEach(v => {
+          const sold = Number(v.sell || 0) > 0;
+          if (!sold && (v.hasTitle === false || String(v.titleStatus || '').toLowerCase().includes('no'))) noTitle++;
+          if (!sold && typeof getDaysInStock === 'function') {
+            const d = getDaysInStock(v);
+            if (d !== null && d >= 30) aging30++;
+          }
+        });
+        const ntEl = document.getElementById('tot-notitle-count');
+        const agEl = document.getElementById('tot-aging-count');
+        if (ntEl) ntEl.textContent = noTitle + ' Missing Title' + (noTitle === 1 ? '' : 's');
+        if (agEl) agEl.textContent = aging30 + ' Aging 30d+';
+
+        const listEl = document.getElementById('top-vehicles-list');
+        if (!listEl) return;
+        const ranked = vehs
+          .map(v => ({ v, profit: (Number(v.sell || 0) - Number(v.price || 0) - Number(v.cost || 0)) }))
+          .filter(x => Number(x.v.sell || 0) > 0)
+          .sort((a, b) => b.profit - a.profit)
+          .slice(0, 3);
+        if (!ranked.length) {
+          listEl.innerHTML = '<div style="padding:12px 13px;font-size:12.5px;color:var(--text-tertiary);">Mark a vehicle as sold to see your top performers here.</div>';
+          return;
+        }
+        listEl.innerHTML = ranked.map(x => {
+          const v = x.v;
+          const img = v.photoDataUrl ? '<img class="top-veh-thumb" src="' + v.photoDataUrl + '" alt="" />' : '<div class="top-veh-thumb">🚗</div>';
+          const sign = x.profit >= 0 ? '+$' : '-$';
+          const sub = [v.soldDate ? ('Sold ' + v.soldDate) : '', (typeof getDaysInStock === 'function' && getDaysInStock(v) !== null) ? (getDaysInStock(v) + 'd on lot') : ''].filter(Boolean).join(' · ');
+          return '<div class="top-veh-row">' + img +
+            '<div style="min-width:0;flex:1;"><div style="font-size:13.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (typeof escapeHtml === 'function' ? escapeHtml(v.vehicle || 'Vehicle') : (v.vehicle || 'Vehicle')) + '</div>' +
+            (sub ? '<div style="font-size:11.5px;color:var(--text-tertiary);margin-top:1px;">' + (typeof escapeHtml === 'function' ? escapeHtml(sub) : sub) + '</div>' : '') +
+            '</div><div class="top-veh-profit" style="color:' + (x.profit >= 0 ? '#10B981' : '#F87171') + ';">' + sign + Math.abs(x.profit).toLocaleString(undefined, { maximumFractionDigits: 0 }) + '</div></div>';
+        }).join('');
+      }
+
+      // Wire Alert Tile clicks
+      const ntBtn = document.getElementById('tot-tile-notitle');
+      if (ntBtn) ntBtn.addEventListener('click', () => { if (typeof switchTab === 'function') switchTab('inventory'); });
+      const agBtn = document.getElementById('tot-tile-aging');
+      if (agBtn) agBtn.addEventListener('click', () => {
+        if (typeof state !== 'undefined') { state.agingMin = 30; state.filter = 'stock'; }
+        if (typeof switchTab === 'function') switchTab('inventory');
+        if (typeof renderInventory === 'function') renderInventory();
+        if (typeof renderAgingBar === 'function') renderAgingBar();
+      });
+      const allBtn = document.getElementById('btn-top-veh-all');
+      if (allBtn) allBtn.addEventListener('click', () => { if (typeof switchTab === 'function') switchTab('inventory'); });
+
+      // Inject photo thumbnails onto Inventory cards whenever a vehicle has photoDataUrl
+      function injectCardPhotos() {
+        if (typeof state === 'undefined' || !Array.isArray(state.vehicles)) return;
+        const map = {};
+        state.vehicles.forEach(v => { if (v && v.id && v.photoDataUrl) map[v.id] = v.photoDataUrl; });
+        document.querySelectorAll('.v-card[data-id], .swipe-row[data-id] .v-card').forEach(card => {
+          if (card.querySelector('.cc-card-thumb')) return;
+          const id = card.getAttribute('data-id') || (card.closest('[data-id]') && card.closest('[data-id]').getAttribute('data-id'));
+          const src = id && map[id];
+          if (!src) return;
+          const titleEl = card.querySelector('.v-title, .vc-title, h3');
+          if (titleEl && titleEl.parentElement && !titleEl.parentElement.classList.contains('cc-thumb-row')) {
+            const img = document.createElement('img');
+            img.className = 'cc-card-thumb';
+            img.src = src;
+            img.alt = '';
+            titleEl.insertAdjacentElement('beforebegin', img);
+          }
+        });
+      }
+
+      if (typeof renderTotals === 'function') {
+        const _origRT = renderTotals;
+        renderTotals = function () { _origRT.apply(this, arguments); try { updateTotalsExtras(); } catch (e) {} };
+      }
+      if (typeof renderInventory === 'function') {
+        const _origRI = renderInventory;
+        renderInventory = function () { _origRI.apply(this, arguments); setTimeout(injectCardPhotos, 10); };
+      }
+      setTimeout(() => { try { updateTotalsExtras(); injectCardPhotos(); } catch (e) {} }, 250);
     })();
   </script>
 
