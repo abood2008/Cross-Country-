@@ -5703,6 +5703,130 @@ html:not(.dark) #v93-exp-more-btn {
 }
 </style>
 
+
+<style id="v94-final-polish">
+/* 1) Homogeneous clean sans-serif font across the entire app */
+html, body, button, input, select, textarea, label, h1, h2, h3, h4, p, span, div {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+}
+.mono, #field-vin, .v86-card-vin > span:first-child {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+
+/* 2) Engine & Drivetrain pill on Inventory cards (e.g. 2.5L · AWD) */
+.v94-spec-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  line-height: 1.4;
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-secondary);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+html:not(.dark) .v94-spec-pill {
+  background: #F1F5F9;
+  color: #334155;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+</style>
+
+
+<style id="v95-polish">
+/* 1) Vehicle Details compact card: smaller subtle muted gray pill NEXT to title */
+#v93-details-card {
+  align-items: center !important;
+}
+#v95-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+#v95-spec-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  color: #94A3B8;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+html:not(.dark) #v95-spec-badge {
+  background: #E2E8F0;
+  color: #475569;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+#v95-spec-badge.hidden { display: none !important; }
+#v93-details-sub { display: none !important; }
+
+/* 2) Sell ($) | Sold Date fit cleanly inside page width (iOS date picker safe) */
+#v91-sell-solddate-pair {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+#v91-sell-solddate-pair > div {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+#v91-sell-solddate-pair input,
+#v91-sell-solddate-pair #field-sold-date,
+#v91-sell-solddate-pair #field-sell {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: 0 10px !important;
+  font-size: 14px !important;
+  height: 44px !important;
+  -webkit-appearance: none !important;
+}
+
+/* 3) Muted gray text when Auction dropdown is on "Select" */
+select.v95-placeholder-active {
+  color: #64748B !important;
+}
+html:not(.dark) select.v95-placeholder-active {
+  color: #94A3B8 !important;
+}
+
+/* 4) Smooth reliable scrolling inside Edit Vehicle modal on iPhone Safari */
+#vehicle-modal .sheet {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 92dvh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+}
+#vehicle-modal #vehicle-form {
+  overflow: visible !important;
+  flex: 0 0 auto !important;
+  padding-bottom: 44px !important;
+  max-height: none !important;
+}
+#vehicle-modal .sheet-head {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 15 !important;
+  background: #0F172A !important;
+  flex-shrink: 0 !important;
+}
+html:not(.dark) #vehicle-modal .sheet-head {
+  background: #FFFFFF !important;
+}
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -14310,6 +14434,244 @@ html:not(.dark) #v93-exp-more-btn {
 
   setTimeout(setup, 650);
   setTimeout(setup, 1300);
+})();
+</script>
+
+
+<script id="v94-final-polish-js">
+(function initV94FinalPolish() {
+  function fmtEngineDrive(eng, drv) {
+    const e = String(eng || '').trim();
+    const d = String(drv || '').trim();
+    if (!e && !d) return '';
+    return [e, d].filter(Boolean).join('  ·  ');
+  }
+
+  function apply() {
+    const modal = document.getElementById('vehicle-modal');
+
+    // 1) Guarantee Show More (Recon, Warranty & Recalls) ALWAYS opens & closes cleanly
+    const expBtn = document.getElementById('v93-exp-more-btn');
+    const recon = document.getElementById('modal-recon-wrap');
+    const warranty = document.getElementById('modal-warranty-box');
+    const recall = document.getElementById('modal-recall-box');
+    const rwr = [recon, warranty, recall].filter(Boolean);
+
+    if (expBtn && rwr.length && !expBtn.dataset.v94fixed) {
+      const cleanBtn = expBtn.cloneNode(true);
+      cleanBtn.dataset.v94fixed = '1';
+      expBtn.parentNode.replaceChild(cleanBtn, expBtn);
+
+      let isOpen = false;
+      function setRwrState(open) {
+        isOpen = open;
+        rwr.forEach(el => {
+          el.classList.remove('v91-extra-hidden', 'v93-hidden', 'hidden');
+          if (open) {
+            el.style.removeProperty('display');
+          } else {
+            el.style.setProperty('display', 'none', 'important');
+          }
+        });
+        cleanBtn.textContent = open
+          ? 'Show Less (Recon, Warranty & Recalls) ▴'
+          : 'Show More (Recon, Warranty & Recalls) ▾';
+      }
+
+      cleanBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setRwrState(!isOpen);
+      });
+
+      if (modal) {
+        const obs = new MutationObserver(() => {
+          if (!modal.classList.contains('hidden')) {
+            setRwrState(false);
+          }
+        });
+        obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+      }
+      setRwrState(false);
+    }
+
+    // 2) Ensure Vehicle Details compact card shows engine size & drivetrain clearly
+    function refreshDetailsSpec() {
+      const tEl = document.getElementById('v93-details-title');
+      const sEl = document.getElementById('v93-details-sub');
+      if (!tEl || !sEl) return;
+      const vid = (document.getElementById('field-id') || {}).value || '';
+      const vObj = (vid && typeof state !== 'undefined' && Array.isArray(state.vehicles))
+        ? state.vehicles.find(x => x && x.id === vid)
+        : null;
+      const y = (document.getElementById('field-year') || {}).value || (vObj && vObj.year) || '';
+      const mk = (document.getElementById('field-make') || {}).value || (vObj && vObj.make) || '';
+      const md = (document.getElementById('field-model') || {}).value || (vObj && vObj.model) || '';
+      const eng = (document.getElementById('field-engine') || {}).value || (vObj && vObj.engine) || '';
+      const drv = (document.getElementById('field-drive') || {}).value || (vObj && (vObj.drive || vObj.drivetrain)) || '';
+      const title = [y, mk, md].filter(Boolean).join(' ') || (vObj && vObj.vehicle) || 'Vehicle Details';
+      tEl.textContent = title;
+      const spec = fmtEngineDrive(eng, drv);
+      sEl.textContent = spec || 'Tap Edit to add Engine & Drivetrain';
+      sEl.style.color = spec ? 'var(--text-secondary)' : 'var(--text-tertiary)';
+    }
+
+    if (modal && !modal.dataset.v94spec) {
+      modal.dataset.v94spec = '1';
+      const obs2 = new MutationObserver(() => {
+        if (!modal.classList.contains('hidden')) {
+          setTimeout(refreshDetailsSpec, 100);
+          setTimeout(refreshDetailsSpec, 300);
+        }
+      });
+      obs2.observe(modal, { attributes: true, attributeFilter: ['class'] });
+      ['field-engine', 'field-drive', 'field-year', 'field-make', 'field-model'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', refreshDetailsSpec);
+          el.addEventListener('change', refreshDetailsSpec);
+        }
+      });
+    }
+    refreshDetailsSpec();
+
+    // 3) Inject Engine & Drivetrain pill on Inventory Cards (e.g. 2.5L · AWD)
+    injectSpecPills();
+  }
+
+  function injectSpecPills() {
+    if (typeof state === 'undefined' || !Array.isArray(state.vehicles)) return;
+    const byId = {};
+    state.vehicles.forEach(v => { if (v && v.id) byId[v.id] = v; });
+    document.querySelectorAll('#tab-inventory .vehicle-card[data-edit-id]').forEach(card => {
+      if (card.querySelector('.v94-spec-pill')) return;
+      const v = byId[card.getAttribute('data-edit-id')];
+      if (!v) return;
+      const txt = fmtEngineDrive(v.engine, v.drive || v.drivetrain);
+      if (!txt) return;
+      const badges = card.querySelector('.v86-card-badges');
+      if (badges) {
+        const sp = document.createElement('span');
+        sp.className = 'v94-spec-pill';
+        sp.textContent = txt;
+        badges.appendChild(sp);
+      }
+    });
+  }
+
+  if (typeof renderInventory === 'function') {
+    const _origRI = renderInventory;
+    renderInventory = function() {
+      _origRI.apply(this, arguments);
+      setTimeout(injectSpecPills, 20);
+    };
+  }
+
+  setTimeout(apply, 800);
+  setTimeout(apply, 1500);
+})();
+</script>
+
+
+<script id="v95-polish-js">
+(function initV95Polish() {
+  function fmtSpec(eng, drv) {
+    const e = String(eng || '').trim();
+    const d = String(drv || '').trim();
+    return [e, d].filter(Boolean).join(' · ');
+  }
+
+  function apply() {
+    const modal = document.getElementById('vehicle-modal');
+    if (!modal) return;
+
+    // 1) Move engine & drivetrain into a small muted pill NEXT to title in Vehicle Details card
+    const card = document.getElementById('v93-details-card');
+    const titleEl = document.getElementById('v93-details-title');
+    if (card && titleEl && !document.getElementById('v95-title-row')) {
+      const row = document.createElement('div');
+      row.id = 'v95-title-row';
+      titleEl.parentNode.insertBefore(row, titleEl);
+      row.appendChild(titleEl);
+      const badge = document.createElement('span');
+      badge.id = 'v95-spec-badge';
+      badge.className = 'hidden';
+      row.appendChild(badge);
+    }
+
+    function syncSpecBadge() {
+      const badge = document.getElementById('v95-spec-badge');
+      if (!badge) return;
+      const vid = (document.getElementById('field-id') || {}).value || '';
+      const vObj = (vid && typeof state !== 'undefined' && Array.isArray(state.vehicles))
+        ? state.vehicles.find(x => x && x.id === vid)
+        : null;
+      const eng = (document.getElementById('field-engine') || {}).value || (vObj && vObj.engine) || '';
+      const drv = (document.getElementById('field-drive') || {}).value || (vObj && (vObj.drive || vObj.drivetrain)) || '';
+      const txt = fmtSpec(eng, drv);
+      if (txt) {
+        badge.textContent = txt;
+        badge.classList.remove('hidden');
+      } else {
+        badge.textContent = '';
+        badge.classList.add('hidden');
+      }
+    }
+
+    // 2) Move Arbitration countdown counter strictly ABOVE the Sell ($) | Sold Date row
+    const arbCount = document.getElementById('v92-arb-countdown');
+    const sellPair = document.getElementById('v91-sell-solddate-pair');
+    if (arbCount && sellPair) {
+      sellPair.insertAdjacentElement('beforebegin', arbCount);
+      arbCount.style.marginTop = '0px';
+      arbCount.style.marginBottom = '2px';
+    }
+
+    // 3) Auction dropdown placeholder: "Select" in muted gray
+    ['field-bought-from', 'v86-auction-sel'].forEach(id => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const firstOpt = sel.querySelector('option[value=""]');
+      if (firstOpt) firstOpt.textContent = 'Select';
+      function paintColor() {
+        sel.classList.toggle('v95-placeholder-active', !sel.value);
+      }
+      if (!sel.dataset.v95gray) {
+        sel.dataset.v95gray = '1';
+        sel.addEventListener('change', paintColor);
+      }
+      paintColor();
+    });
+
+    // Re-sync whenever modal opens
+    if (!modal.dataset.v95obs) {
+      modal.dataset.v95obs = '1';
+      const obs = new MutationObserver(() => {
+        if (!modal.classList.contains('hidden')) {
+          setTimeout(() => {
+            syncSpecBadge();
+            ['field-bought-from', 'v86-auction-sel'].forEach(id => {
+              const sel = document.getElementById(id);
+              if (sel) sel.classList.toggle('v95-placeholder-active', !sel.value);
+            });
+          }, 80);
+          setTimeout(syncSpecBadge, 260);
+        }
+      });
+      obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+      ['field-engine', 'field-drive'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', syncSpecBadge);
+          el.addEventListener('change', syncSpecBadge);
+        }
+      });
+    }
+    syncSpecBadge();
+  }
+
+  setTimeout(apply, 950);
+  setTimeout(apply, 1700);
 })();
 </script>
 
