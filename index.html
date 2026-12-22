@@ -5991,6 +5991,43 @@ html:not(.dark) .v96-inline-spec {
 }
 </style>
 
+
+<style id="v98-fixes">
+/* 1) Un-squish Save Vehicle button inside flex column sheet */
+#v86-save-btn {
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  line-height: 48px !important;
+  padding: 0 18px !important;
+  margin: 12px 18px 24px 18px !important;
+  width: calc(100% - 36px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+/* 2) Clean Add Vehicle manual view: hide edit-only rows when adding a NEW vehicle */
+#vehicle-modal:not(.v90-is-edit) #v91-sell-solddate-pair,
+#vehicle-modal:not(.v90-is-edit) #v91-show-more-btn,
+#vehicle-modal:not(.v90-is-edit) #v93-exp-more-btn,
+#vehicle-modal:not(.v90-is-edit) #v92-arb-countdown {
+  display: none !important;
+}
+
+/* 3) Make Inventory card thumbnail clearly tappable */
+.v86-thumb {
+  cursor: pointer !important;
+  position: relative;
+}
+.v86-thumb:active {
+  transform: scale(0.95);
+}
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -14941,6 +14978,127 @@ html:not(.dark) .v96-inline-spec {
 
   setTimeout(fixSellRowParent, 1050);
   setTimeout(fixSellRowParent, 1800);
+})();
+</script>
+
+
+<script id="v98-fixes-js">
+(function initV98Fixes() {
+  // 1) Guarantee Show More (Split, Profit & Photo) ALWAYS opens & closes cleanly
+  function fixTopShowMore() {
+    const modal = document.getElementById('vehicle-modal');
+    const btn = document.getElementById('v91-show-more-btn');
+    const editExtras = document.getElementById('modal-edit-extras');
+    const profitBox = document.getElementById('modal-profit-box');
+    const photoBox = document.getElementById('modal-photo-box');
+    const items = [editExtras, profitBox, photoBox].filter(Boolean);
+    if (!btn || !items.length || btn.dataset.v98fixed) return;
+
+    const fresh = btn.cloneNode(true);
+    fresh.dataset.v98fixed = '1';
+    btn.parentNode.replaceChild(fresh, btn);
+
+    let open = false;
+    function setState(val) {
+      open = val;
+      items.forEach(el => {
+        el.classList.remove('v91-extra-hidden', 'v93-hidden', 'hidden');
+        if (open) el.style.removeProperty('display');
+        else el.style.setProperty('display', 'none', 'important');
+      });
+      fresh.textContent = open
+        ? 'Show Less (Split, Profit & Photo) ▴'
+        : 'Show More (Split, Profit & Photo) ▾';
+    }
+
+    fresh.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setState(!open);
+    });
+
+    if (modal) {
+      const obs = new MutationObserver(() => {
+        if (!modal.classList.contains('hidden')) {
+          setState(false);
+        }
+      });
+      obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+    }
+    setState(false);
+  }
+
+  // 2) Tap ANY Inventory card photo thumbnail to add/change that car's photo directly
+  let targetPhotoVehId = null;
+  let quickPhotoInp = document.getElementById('v98-quick-photo-input');
+  if (!quickPhotoInp) {
+    quickPhotoInp = document.createElement('input');
+    quickPhotoInp.type = 'file';
+    quickPhotoInp.accept = 'image/*';
+    quickPhotoInp.id = 'v98-quick-photo-input';
+    quickPhotoInp.style.display = 'none';
+    document.body.appendChild(quickPhotoInp);
+  }
+
+  function compressImageFile(file, maxW, quality) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxW / (img.width || maxW));
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(cv.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  quickPhotoInp.addEventListener('change', async () => {
+    const file = quickPhotoInp.files && quickPhotoInp.files[0];
+    if (!file || !targetPhotoVehId) return;
+    try {
+      const dataUrl = await compressImageFile(file, 480, 0.78);
+      if (typeof state !== 'undefined' && Array.isArray(state.vehicles)) {
+        const v = state.vehicles.find(x => x && x.id === targetPhotoVehId);
+        if (v) {
+          v.photoDataUrl = dataUrl;
+          v.updatedAt = new Date().toISOString();
+          if (typeof saveVehicles === 'function') saveVehicles();
+          if (typeof renderInventory === 'function') renderInventory();
+          if (typeof showToast === 'function') showToast('Photo saved');
+        }
+      }
+    } catch (e) {
+      if (typeof showToast === 'function') showToast('Could not load photo');
+    } finally {
+      quickPhotoInp.value = '';
+      targetPhotoVehId = null;
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    const thumb = e.target.closest('.v86-thumb');
+    if (!thumb) return;
+    const card = thumb.closest('.vehicle-card[data-edit-id]');
+    if (!card) return;
+    e.preventDefault();
+    e.stopPropagation();
+    targetPhotoVehId = card.getAttribute('data-edit-id');
+    quickPhotoInp.click();
+  }, true);
+
+  setTimeout(fixTopShowMore, 1150);
+  setTimeout(fixTopShowMore, 1900);
 })();
 </script>
 
