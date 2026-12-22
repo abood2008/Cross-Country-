@@ -5612,6 +5612,97 @@ html:not(.dark) #vehicle-form .fancy-preset-wrap {
 }
 </style>
 
+
+<style id="v93-edit-clean">
+/* 1) Compact Vehicle Details summary card inside Edit Vehicle */
+#v93-details-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: #0B1120;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+html:not(.dark) #v93-details-card {
+  background: #F8FAFC;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+#v93-details-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#v93-details-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+#v93-details-edit-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  background: rgba(59, 130, 246, 0.14);
+  color: #60A5FA;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.v93-hidden {
+  display: none !important;
+}
+
+/* 2) Full-width Mileage row under Vehicle Details */
+#modal-mileage-wrap {
+  width: 100% !important;
+  grid-column: 1 / -1 !important;
+}
+#modal-mileage-wrap input {
+  width: 100% !important;
+}
+
+/* 3) Auction | Arbitration Window side by side in ONE clean row */
+#v93-auc-arb-pair {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+  width: 100% !important;
+  align-items: start !important;
+}
+#v93-auc-arb-pair > div {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+#v93-auc-arb-pair select {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* 4) Dedicated Show More toggle under Expenses for Recon, Warranty & Recalls */
+#v93-exp-more-btn {
+  width: 100%;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px dashed rgba(148, 163, 184, 0.34);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+html:not(.dark) #v93-exp-more-btn {
+  background: #F1F5F9;
+  border-color: rgba(15, 23, 42, 0.22);
+}
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -14074,6 +14165,151 @@ html:not(.dark) #vehicle-form .fancy-preset-wrap {
   setTimeout(setup, 550);
   setTimeout(setup, 1150);
   setTimeout(injectCardArbPills, 400);
+})();
+</script>
+
+
+<script id="v93-edit-clean-js">
+(function initV93EditClean() {
+  function setup() {
+    const modal = document.getElementById('vehicle-modal');
+    const form = document.getElementById('vehicle-form');
+    if (!modal || !form) return;
+
+    // 1) Compact collapsible Vehicle Details summary card
+    const yrInp = document.getElementById('field-year');
+    const mkInp = document.getElementById('field-make');
+    const mdInp = document.getElementById('field-model');
+    const engInp = document.getElementById('field-engine');
+    const drvInp = document.getElementById('field-drive');
+    let detailsWrap = document.getElementById('vf-details-wrap');
+    if (!detailsWrap && yrInp) {
+      let el = yrInp;
+      while (el && el.parentElement && el.parentElement !== form) el = el.parentElement;
+      if (el && el.parentElement === form) detailsWrap = el;
+    }
+
+    function updateDetailsCard() {
+      const tEl = document.getElementById('v93-details-title');
+      const sEl = document.getElementById('v93-details-sub');
+      if (!tEl || !sEl) return;
+      const y = yrInp ? yrInp.value.trim() : '';
+      const mk = mkInp ? mkInp.value.trim() : '';
+      const md = mdInp ? mdInp.value.trim() : '';
+      const eng = engInp ? engInp.value.trim() : '';
+      const drv = drvInp ? drvInp.value.trim() : '';
+      tEl.textContent = [y, mk, md].filter(Boolean).join(' ') || 'Vehicle Details';
+      sEl.textContent = [eng, drv].filter(Boolean).join(' · ') || 'Tap Edit to change Year, Make, Model or Engine';
+    }
+
+    if (detailsWrap && !document.getElementById('v93-details-card')) {
+      const card = document.createElement('div');
+      card.id = 'v93-details-card';
+      card.innerHTML =
+        '<div style="min-width:0;flex:1;">' +
+          '<div id="v93-details-title">Vehicle Details</div>' +
+          '<div id="v93-details-sub">Tap Edit to change Year, Make, Model or Engine</div>' +
+        '</div>' +
+        '<button type="button" id="v93-details-edit-btn" class="tap">Edit</button>';
+      detailsWrap.insertAdjacentElement('beforebegin', card);
+      detailsWrap.classList.add('v93-hidden');
+
+      const eBtn = card.querySelector('#v93-details-edit-btn');
+      eBtn.addEventListener('click', () => {
+        const hid = detailsWrap.classList.toggle('v93-hidden');
+        eBtn.textContent = hid ? 'Edit' : 'Done';
+        updateDetailsCard();
+      });
+      [yrInp, mkInp, mdInp, engInp, drvInp].filter(Boolean).forEach(inp => {
+        inp.addEventListener('input', updateDetailsCard);
+        inp.addEventListener('change', updateDetailsCard);
+      });
+    }
+
+    // 2) Move Mileage UNDER Vehicle Details (full-width)
+    const mileageWrap = document.getElementById('modal-mileage-wrap');
+    if (mileageWrap && detailsWrap) {
+      detailsWrap.insertAdjacentElement('afterend', mileageWrap);
+    }
+
+    // 3) Pair Auction and Arbitration Window in ONE clean row
+    const bfWrap = document.getElementById('modal-bought-from-wrap');
+    const arbWrap = document.getElementById('modal-arb-wrap');
+    const arbCountdown = document.getElementById('v92-arb-countdown');
+    if (bfWrap && arbWrap && !document.getElementById('v93-auc-arb-pair')) {
+      const pair = document.createElement('div');
+      pair.id = 'v93-auc-arb-pair';
+      bfWrap.insertAdjacentElement('beforebegin', pair);
+      pair.appendChild(bfWrap);
+      pair.appendChild(arbWrap);
+      if (arbCountdown) pair.insertAdjacentElement('afterend', arbCountdown);
+    }
+
+    // 4) Move Recon, Warranty & Recalls under a dedicated Show More button directly under Expenses
+    const costsBox = document.getElementById('modal-costs-box');
+    const recon = document.getElementById('modal-recon-wrap');
+    const warranty = document.getElementById('modal-warranty-box');
+    const recall = document.getElementById('modal-recall-box');
+    const rwr = [recon, warranty, recall].filter(Boolean);
+
+    if (costsBox && rwr.length && !document.getElementById('v93-exp-more-btn')) {
+      const expBtn = document.createElement('button');
+      expBtn.type = 'button';
+      expBtn.id = 'v93-exp-more-btn';
+      expBtn.className = 'tap';
+      expBtn.textContent = 'Show More (Recon, Warranty & Recalls) ▾';
+      costsBox.insertAdjacentElement('afterend', expBtn);
+
+      let cursor = expBtn;
+      rwr.forEach(el => {
+        cursor.insertAdjacentElement('afterend', el);
+        el.classList.remove('v91-extra-hidden');
+        el.classList.add('v93-hidden');
+        cursor = el;
+      });
+
+      let expOpen = false;
+      expBtn.addEventListener('click', () => {
+        expOpen = !expOpen;
+        rwr.forEach(el => el.classList.toggle('v93-hidden', !expOpen));
+        expBtn.textContent = expOpen
+          ? 'Show Less (Recon, Warranty & Recalls) ▴'
+          : 'Show More (Recon, Warranty & Recalls) ▾';
+      });
+
+      // Reset cleanly whenever modal opens
+      const obs = new MutationObserver(() => {
+        if (!modal.classList.contains('hidden')) {
+          expOpen = false;
+          rwr.forEach(el => el.classList.add('v93-hidden'));
+          expBtn.textContent = 'Show More (Recon, Warranty & Recalls) ▾';
+          if (detailsWrap) {
+            detailsWrap.classList.add('v93-hidden');
+            const eb = document.getElementById('v93-details-edit-btn');
+            if (eb) eb.textContent = 'Edit';
+          }
+          setTimeout(updateDetailsCard, 60);
+        }
+      });
+      obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    // Update top Show More label so it's super clear what's under Sell
+    const topMore = document.getElementById('v91-show-more-btn');
+    if (topMore) {
+      topMore.textContent = 'Show More (Split, Profit & Photo) ▾';
+      const mo = new MutationObserver(() => {
+        if (topMore.textContent === 'Show More ▾') topMore.textContent = 'Show More (Split, Profit & Photo) ▾';
+        if (topMore.textContent === 'Show Less ▴') topMore.textContent = 'Show Less (Split, Profit & Photo) ▴';
+      });
+      mo.observe(topMore, { childList: true, characterData: true, subtree: true });
+    }
+
+    updateDetailsCard();
+  }
+
+  setTimeout(setup, 650);
+  setTimeout(setup, 1300);
 })();
 </script>
 
