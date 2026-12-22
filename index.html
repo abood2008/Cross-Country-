@@ -6028,6 +6028,26 @@ html:not(.dark) .v96-inline-spec {
 }
 </style>
 
+
+<style id="v99-fixes">
+/* In Add Vehicle (new car), show Year/Make/Model/Engine/Drivetrain directly (no summary card) */
+#vehicle-modal:not(.v90-is-edit) #v93-details-card {
+  display: none !important;
+}
+#vehicle-modal:not(.v90-is-edit) #vf-details-wrap {
+  display: block !important;
+}
+#vehicle-modal:not(.v90-is-edit) #v91-sell-solddate-pair {
+  display: none !important;
+}
+/* Ensure Save Vehicle button stays crisp 48px */
+#v86-save-btn {
+  flex: 0 0 auto !important;
+  height: 48px !important;
+  min-height: 48px !important;
+}
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -15099,6 +15119,110 @@ html:not(.dark) .v96-inline-spec {
 
   setTimeout(fixTopShowMore, 1150);
   setTimeout(fixTopShowMore, 1900);
+})();
+</script>
+
+
+<script id="v99-fixes-js">
+(function initV99Fixes() {
+  function syncAddVsEdit() {
+    const modal = document.getElementById('vehicle-modal');
+    if (!modal) return;
+    const isEdit = modal.classList.contains('v90-is-edit') || Boolean(((document.getElementById('field-id') || {}).value || '').trim());
+
+    // 1) Strictly hide Sell ($) | Sold Date when ADDING a new vehicle (overrides inline !important!)
+    const sellPair = document.getElementById('v91-sell-solddate-pair');
+    if (sellPair) {
+      if (isEdit) {
+        sellPair.style.setProperty('display', 'grid', 'important');
+        sellPair.style.setProperty('grid-template-columns', 'minmax(0,1fr) minmax(0,1fr)', 'important');
+        sellPair.style.setProperty('gap', '10px', 'important');
+        sellPair.style.setProperty('width', '100%', 'important');
+      } else {
+        sellPair.style.setProperty('display', 'none', 'important');
+      }
+    }
+
+    // 2) In ADD mode, show Year/Make/Model/Engine/Drivetrain directly instead of collapsed summary card
+    const detCard = document.getElementById('v93-details-card');
+    const detWrap = document.getElementById('vf-details-wrap');
+    if (!isEdit) {
+      if (detCard) detCard.style.setProperty('display', 'none', 'important');
+      if (detWrap) {
+        detWrap.classList.remove('v93-hidden', 'hidden');
+        detWrap.style.removeProperty('display');
+      }
+    } else {
+      if (detCard) detCard.style.removeProperty('display');
+    }
+  }
+
+  // 3) Single rock-solid delegated click handler for BOTH Show More buttons (no stale clones/races!)
+  let topOpen = false;
+  let expOpen = false;
+
+  function applyTopShowMore(open) {
+    topOpen = open;
+    const btn = document.getElementById('v91-show-more-btn');
+    ['modal-edit-extras', 'modal-profit-box', 'modal-photo-box'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('v91-extra-hidden', 'v93-hidden', 'hidden');
+      if (open) {
+        el.style.setProperty('display', el.id === 'modal-edit-extras' ? 'grid' : 'flex', 'important');
+      } else {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+    if (btn) btn.textContent = open ? 'Show Less (Split, Profit & Photo) ▴' : 'Show More (Split, Profit & Photo) ▾';
+  }
+
+  function applyExpShowMore(open) {
+    expOpen = open;
+    const btn = document.getElementById('v93-exp-more-btn');
+    ['modal-recon-wrap', 'modal-warranty-box', 'modal-recall-box'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('v91-extra-hidden', 'v93-hidden', 'hidden');
+      if (open) {
+        el.style.removeProperty('display');
+      } else {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+    if (btn) btn.textContent = open ? 'Show Less (Recon, Warranty & Recalls) ▴' : 'Show More (Recon, Warranty & Recalls) ▾';
+  }
+
+  document.addEventListener('click', (e) => {
+    const tBtn = e.target.closest('#v91-show-more-btn');
+    if (tBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      applyTopShowMore(!topOpen);
+      return;
+    }
+    const eBtn = e.target.closest('#v93-exp-more-btn');
+    if (eBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      applyExpShowMore(!expOpen);
+      return;
+    }
+  }, true);
+
+  const modal = document.getElementById('vehicle-modal');
+  if (modal) {
+    const obs = new MutationObserver(() => {
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(() => { syncAddVsEdit(); applyTopShowMore(false); applyExpShowMore(false); }, 60);
+        setTimeout(syncAddVsEdit, 220);
+        setTimeout(syncAddVsEdit, 500);
+      }
+    });
+    obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  setTimeout(() => { syncAddVsEdit(); applyTopShowMore(false); applyExpShowMore(false); }, 1300);
 })();
 </script>
 
