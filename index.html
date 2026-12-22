@@ -6065,6 +6065,14 @@ html:not(.dark) .v96-inline-spec {
 }
 </style>
 
+
+<style id="v101-add-collapsed">
+/* Default Add Vehicle manual form strictly hidden until "More (Add Manually)" is tapped */
+#vehicle-modal:not(.v90-is-edit) #vehicle-form.v86-collapsed {
+  display: none !important;
+}
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -15240,6 +15248,34 @@ html:not(.dark) .v96-inline-spec {
   }
 
   setTimeout(() => { syncAddVsEdit(); applyTopShowMore(false); applyExpShowMore(false); }, 1300);
+})();
+</script>
+
+
+<script id="v101-add-collapsed-js">
+(function initV101AddCollapsed() {
+  const modal = document.getElementById('vehicle-modal');
+  const form = document.getElementById('vehicle-form');
+  const moreBtn = document.getElementById('v86-more-toggle');
+  if (!modal || !form) return;
+
+  function enforceCollapsedOnAdd() {
+    const isEdit = modal.classList.contains('v90-is-edit') || Boolean(((document.getElementById('field-id') || {}).value || '').trim());
+    if (!isEdit) {
+      form.classList.add('v86-collapsed');
+      const mb = document.getElementById('v86-more-toggle');
+      if (mb) mb.textContent = 'More (Add Manually) ▾';
+    }
+  }
+
+  const obs = new MutationObserver(() => {
+    if (!modal.classList.contains('hidden')) {
+      enforceCollapsedOnAdd();
+      setTimeout(enforceCollapsedOnAdd, 80);
+    }
+  });
+  obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+  enforceCollapsedOnAdd();
 })();
 </script>
 
