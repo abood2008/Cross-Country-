@@ -5333,6 +5333,49 @@ html:not(.dark) .v88-photo-row {
 }
 </style>
 
+
+<style id="v89-tweaks">
+/* Last 8 characters of VIN highlighted cleanly in Cards mode */
+.v89-vin-last8 {
+  color: #60A5FA;
+  font-weight: 700;
+}
+html:not(.dark) .v89-vin-last8 {
+  color: #2563EB;
+}
+
+/* Match List & Mini font style cleanly to Cards mode */
+#tab-inventory .ledger-card .mr-name,
+#tab-inventory .ledger-card .li-name,
+#tab-inventory .ledger-card .mini-title,
+#tab-inventory .ledger-card .list-title,
+#tab-inventory .ledger-card h3,
+#tab-inventory .ledger-card h4 {
+  font-family: inherit !important;
+  font-size: 15.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--text) !important;
+}
+#tab-inventory .ledger-card .li-vin,
+#tab-inventory .ledger-card .mr-vin,
+#tab-inventory .ledger-card .mr-date {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+}
+#tab-inventory .ledger-card {
+  border-radius: 16px !important;
+  background: #111827 !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+}
+html:not(.dark) #tab-inventory .ledger-card {
+  background: #FFFFFF !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -13424,6 +13467,94 @@ html:not(.dark) .v88-photo-row {
 
   setTimeout(setup, 280);
   setTimeout(setup, 700);
+})();
+</script>
+
+
+<script id="v89-tweaks-js">
+(function initV89Tweaks() {
+  function apply() {
+    // 1) Swap Title Status row with Mileage row in top Add Vehicle shell
+    const shell = document.getElementById('v86-add-shell');
+    if (shell && !shell.dataset.v89swapped) {
+      const titlePills = document.getElementById('v86-title-pills');
+      const mileageInp = document.getElementById('v88-mileage-inp');
+      if (titlePills && mileageInp) {
+        const titleRow = titlePills.parentElement;
+        const mileageRow = mileageInp.parentElement;
+        if (titleRow && mileageRow && titleRow !== mileageRow) {
+          const tParent = titleRow.parentNode;
+          const mParent = mileageRow.parentNode;
+          const tNext = titleRow.nextSibling;
+          const mNext = mileageRow.nextSibling;
+          mParent.insertBefore(titleRow, mNext);
+          tParent.insertBefore(mileageRow, tNext);
+          shell.dataset.v89swapped = '1';
+        }
+      }
+    }
+
+    // 2) Add Paste VIN button inside manual #vehicle-form under More
+    const realVin = document.getElementById('field-vin');
+    const decodeBtn = document.getElementById('btn-decode-vin');
+    if (realVin && decodeBtn && !document.getElementById('v89-manual-paste-vin')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'v89-manual-paste-vin';
+      btn.className = 'v86-paste-btn tap';
+      btn.textContent = 'Paste VIN';
+      btn.style.marginRight = '4px';
+      decodeBtn.insertAdjacentElement('beforebegin', btn);
+      btn.addEventListener('click', async () => {
+        try {
+          const txt = await navigator.clipboard.readText();
+          if (txt) {
+            const val = String(txt).toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, '').slice(0, 17);
+            realVin.value = val;
+            realVin.dispatchEvent(new Event('input', { bubbles: true }));
+            if (val.length === 17) decodeBtn.click();
+            if (typeof showToast === 'function') showToast('VIN pasted');
+          }
+        } catch (e) {
+          realVin.focus();
+          if (typeof showToast === 'function') showToast('Tap & hold VIN box to paste');
+        }
+      });
+    }
+
+    // 3) Highlight last 8 characters of VIN in Cards mode
+    highlightCardVins();
+  }
+
+  function highlightCardVins() {
+    document.querySelectorAll('#tab-inventory .v86-card-vin > span:first-child').forEach(sp => {
+      if (sp.dataset.v89vin === '1') return;
+      const raw = sp.textContent || '';
+      const m = raw.match(/^(VIN:\s*)([A-Z0-9]+)$/i);
+      if (m && m[2].length > 8) {
+        const prefix = m[1];
+        const vin = m[2];
+        const head = vin.slice(0, -8);
+        const tail = vin.slice(-8);
+        sp.innerHTML = prefix + head + '<span class="v89-vin-last8">' + tail + '</span>';
+        sp.dataset.v89vin = '1';
+      } else if (m && m[2].length > 0 && m[2].length <= 8) {
+        sp.innerHTML = m[1] + '<span class="v89-vin-last8">' + m[2] + '</span>';
+        sp.dataset.v89vin = '1';
+      }
+    });
+  }
+
+  if (typeof renderInventory === 'function') {
+    const _origRI = renderInventory;
+    renderInventory = function() {
+      _origRI.apply(this, arguments);
+      setTimeout(highlightCardVins, 10);
+    };
+  }
+
+  setTimeout(apply, 350);
+  setTimeout(apply, 850);
 })();
 </script>
 
