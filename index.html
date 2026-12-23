@@ -9221,6 +9221,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
         mileage: parseMileage(v.mileage),
         engine: String(v.engine || '').trim(),
         color: String(v.color || '').trim(),
+        notes: String(v.notes || '').trim(),
         drive: ['FWD','RWD','AWD','4WD'].includes(String(v.drive || '').toUpperCase()) ? String(v.drive).toUpperCase() : '',
         reconChecks: normalizeReconChecks(v.reconChecks),
         arbDays: ['7','14','21','30','psi'].includes(String(v.arbDays || '')) ? String(v.arbDays) : '',
@@ -10147,6 +10148,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
       const _enAdd = document.getElementById('field-engine'); if (_enAdd) _enAdd.value = '';
       const _drAdd = document.getElementById('field-drive'); if (_drAdd) _drAdd.value = '';
       const _coAdd = document.getElementById('field-color'); if (_coAdd) _coAdd.value = '';
+      const _noAdd = document.getElementById('field-notes'); if (_noAdd) _noAdd.value = '';
       modalCosts = [];
       document.getElementById('modal-delete').classList.add('hidden');
       document.getElementById('btn-scan-vin').classList.remove('hidden');
@@ -10261,6 +10263,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
         mileage: parseMileage((document.getElementById('field-mileage') || {}).value),
         engine: ((document.getElementById('field-engine') || {}).value || '').trim(),
         color: ((document.getElementById('field-color') || {}).value || '').trim(),
+        notes: ((document.getElementById('field-notes') || {}).value || '').trim(),
         drive: ((document.getElementById('field-drive') || {}).value || '').trim().toUpperCase(),
         reconChecks: getReconChecksFromUI(),
         arbDays: (document.getElementById('field-arb') || {}).value || '',
@@ -18885,6 +18888,8 @@ body.v117-modal-open #v114-sticky-pill {
   const COLORS = ['White','Pearl White','Black','Silver','Gray','Charcoal','Blue','Navy Blue','Red','Burgundy','Green','Brown','Tan','Beige','Gold','Orange','Yellow','Purple'];
   const CUSTOM_VAL = '__OTHER__';
 
+  const _nativeSelVal = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+
   function ensureOption(sel, val) {
     if (!sel || val === undefined || val === null) return;
     const v = String(val).trim();
@@ -18897,9 +18902,6 @@ body.v117-modal-open #v114-sticky-pill {
       const otherOpt = Array.from(sel.options).find(o => o.value === CUSTOM_VAL);
       if (otherOpt) sel.insertBefore(opt, otherOpt);
       else sel.appendChild(opt);
-    } else {
-      const match = Array.from(sel.options).find(o => o.value.toLowerCase() === v.toLowerCase());
-      if (match) sel.value = match.value;
     }
   }
 
@@ -18915,7 +18917,7 @@ body.v117-modal-open #v114-sticky-pill {
     if (cur && cur !== CUSTOM_VAL) {
       ensureOption(mSel, cur);
       const match = Array.from(mSel.options).find(o => o.value.toLowerCase() === String(cur).toLowerCase());
-      if (match) mSel.value = match.value;
+      if (match) _nativeSelVal.set.call(mSel, match.value);
     }
   }
 
@@ -18929,7 +18931,7 @@ body.v117-modal-open #v114-sticky-pill {
         for (let y = 2027; y >= 1980; y--) html += '<option value="' + y + '">' + y + '</option>';
         html += '<option value="' + CUSTOM_VAL + '">Other…</option>';
         yrEl.innerHTML = html;
-        if (cur) { ensureOption(yrEl, cur); yrEl.value = cur; }
+        if (cur) { ensureOption(yrEl, cur); _nativeSelVal.set.call(yrEl, cur); }
       }
     }
     // Make
@@ -18940,7 +18942,7 @@ body.v117-modal-open #v114-sticky-pill {
         mkEl.innerHTML = '<option value="">Make...</option>' +
           MAKES.map(m => '<option value="' + m + '">' + m + '</option>').join('') +
           '<option value="' + CUSTOM_VAL + '">Other (Type)…</option>';
-        if (cur) { ensureOption(mkEl, cur); mkEl.value = cur; }
+        if (cur) { ensureOption(mkEl, cur); _nativeSelVal.set.call(mkEl, cur); }
       }
     }
     // Color
@@ -18951,7 +18953,7 @@ body.v117-modal-open #v114-sticky-pill {
         coEl.innerHTML = '<option value="">Select Color…</option>' +
           COLORS.map(c => '<option value="' + c + '">' + c + '</option>').join('') +
           '<option value="' + CUSTOM_VAL + '">Other (Type)…</option>';
-        if (cur) { ensureOption(coEl, cur); coEl.value = cur; }
+        if (cur) { ensureOption(coEl, cur); _nativeSelVal.set.call(coEl, cur); }
       }
     }
     // Model
@@ -18989,7 +18991,7 @@ body.v117-modal-open #v114-sticky-pill {
           const typed = window.prompt('Enter custom ' + label + ':');
           if (typed && typed.trim()) {
             ensureOption(el, typed.trim());
-            el.value = typed.trim();
+            _nativeSelVal.set.call(el, typed.trim());
           } else {
             el.selectedIndex = 0;
           }
@@ -19020,6 +19022,735 @@ body.v117-modal-open #v114-sticky-pill {
 
   upgradeSelects();
   syncModalBodyClass();
+})();
+</script>
+<style id="v119-polish">
+/* ==========================================================
+   v119 — COLOR SWATCH DOT + COPY VIN ON CARD + NATIVE FEEL
+   ========================================================== */
+
+/* 1) Color swatch dot next to specs on Inventory cards & Edit Vehicle */
+.v119-color-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  margin-right: 4px;
+  vertical-align: -0.5px;
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+  flex-shrink: 0;
+}
+html.dark .v119-color-dot {
+  border-color: rgba(255, 255, 255, 0.34);
+}
+.v119-edit-color-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  display: inline-block;
+  flex-shrink: 0;
+  border: 1px solid rgba(15, 23, 42, 0.24);
+  margin-right: 2px;
+}
+
+/* 2) Copy VIN button inline on Inventory card */
+.v115-vin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  margin-top: 1px;
+}
+.v115-vin-row .v115-vin {
+  margin-top: 0 !important;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.v119-copy-vin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: #F1F5F9;
+  color: #475569;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+html.dark .v119-copy-vin-btn {
+  background: rgba(30, 41, 59, 0.85);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #CBD5E1;
+}
+.v119-copy-vin-btn:active {
+  transform: scale(0.88);
+}
+.v119-copy-vin-btn.copied {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #059669;
+}
+html.dark .v119-copy-vin-btn.copied {
+  color: #34D399;
+}
+
+/* 3) Native tap feedback on cards, quick actions & tab dock */
+#tab-inventory .vehicle-card.v115-rendered {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease !important;
+  -webkit-tap-highlight-color: transparent;
+}
+#tab-inventory .vehicle-card.v115-rendered:active {
+  transform: scale(0.985) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+}
+.v105-qa-btn:active,
+nav.bottom-nav .tab-btn:active {
+  transform: scale(0.94) !important;
+}
+
+/* 4) Smoothly hide floating tab dock while typing on mobile */
+nav.bottom-nav, .bottom-nav {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease !important;
+}
+body.v119-kb-open nav.bottom-nav,
+body.v119-kb-open .bottom-nav {
+  transform: translateY(130%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+</style>
+<script id="v119-polish-js">
+(function initV119Polish() {
+  const COLOR_MAP = {
+    'white': '#FFFFFF',
+    'pearl white': '#F8F7F2',
+    'black': '#111827',
+    'silver': '#CBD5E1',
+    'gray': '#6B7280',
+    'grey': '#6B7280',
+    'charcoal': '#374151',
+    'blue': '#2563EB',
+    'navy blue': '#1E3A8A',
+    'navy': '#1E3A8A',
+    'red': '#DC2626',
+    'burgundy': '#7F1D1D',
+    'green': '#15803D',
+    'brown': '#78350F',
+    'tan': '#D2B48C',
+    'beige': '#E5D3B3',
+    'gold': '#CA8A04',
+    'orange': '#EA580C',
+    'yellow': '#EAB308',
+    'purple': '#7E22CE'
+  };
+
+  const COPY_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  const CHECK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+  function colorHex(name) {
+    const k = String(name || '').trim().toLowerCase();
+    if (!k) return '';
+    if (COLOR_MAP[k]) return COLOR_MAP[k];
+    for (const key of Object.keys(COLOR_MAP)) {
+      if (k.includes(key)) return COLOR_MAP[key];
+    }
+    return '#94A3B8';
+  }
+
+  function copyText(txt, done) {
+    if (!txt) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+    } else {
+      fallbackCopy(txt, done);
+    }
+  }
+  function fallbackCopy(txt, done) {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    if (done) done();
+  }
+
+  // Decorate rendered v115 Inventory cards with Color swatch dot + Copy VIN button
+  function decorateCards() {
+    if (typeof state === 'undefined' || !Array.isArray(state.vehicles)) return;
+    document.querySelectorAll('#tab-inventory .vehicle-card.v115-rendered[data-edit-id]').forEach(card => {
+      const v = state.vehicles.find(x => x && x.id === card.dataset.editId);
+      if (!v) return;
+
+      // Color swatch dot beside specs (or create compact specs line if only color is set)
+      const col = String(v.color || '').trim();
+      const bodyEl = card.querySelector('.v115-body');
+      if (col && bodyEl && !card.querySelector('.v119-color-dot')) {
+        const dot = '<span class="v119-color-dot" title="' + col.replace(/"/g, '&quot;') + '" style="background:' + colorHex(col) + ';"></span>';
+        let specsEl = bodyEl.querySelector('.v115-specs');
+        if (specsEl) {
+          specsEl.innerHTML = dot + specsEl.innerHTML;
+        } else {
+          const titleEl = bodyEl.querySelector('.v115-title');
+          specsEl = document.createElement('div');
+          specsEl.className = 'v115-specs';
+          specsEl.innerHTML = dot + col;
+          if (titleEl && titleEl.nextSibling) bodyEl.insertBefore(specsEl, titleEl.nextSibling);
+          else if (titleEl) titleEl.after(specsEl);
+        }
+      }
+
+      // Copy VIN button right next to the VIN
+      const vin = String(v.vin || '').trim().toUpperCase();
+      const vinEl = card.querySelector('.v115-vin');
+      if (vin && vinEl && !card.querySelector('.v119-copy-vin-btn')) {
+        const row = document.createElement('div');
+        row.className = 'v115-vin-row';
+        vinEl.parentNode.insertBefore(row, vinEl);
+        row.appendChild(vinEl);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'v119-copy-vin-btn';
+        btn.setAttribute('aria-label', 'Copy VIN');
+        btn.setAttribute('data-copy-vin', vin);
+        btn.innerHTML = COPY_SVG;
+        row.appendChild(btn);
+      }
+    });
+  }
+
+  // Handle Copy VIN click without opening Edit Vehicle
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.v119-copy-vin-btn');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const vin = btn.getAttribute('data-copy-vin') || '';
+    if (!vin) return;
+    copyText(vin, () => {
+      btn.classList.add('copied');
+      btn.innerHTML = CHECK_SVG;
+      if (typeof showToast === 'function') showToast('VIN copied');
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = COPY_SVG;
+      }, 1500);
+    });
+  }, true);
+
+  // Color swatch dot inside Edit Vehicle Color row
+  function syncEditColorDot() {
+    const wrap = document.getElementById('v116-color-wrap');
+    const sel = document.getElementById('field-color');
+    if (!wrap || !sel) return;
+    const modal = document.getElementById('vehicle-modal');
+    if (!modal || !modal.classList.contains('v90-is-edit')) return;
+    let dot = wrap.querySelector('.v119-edit-color-dot');
+    const val = (sel.value || '').trim();
+    if (!val) {
+      if (dot) dot.remove();
+      return;
+    }
+    if (!dot) {
+      dot = document.createElement('span');
+      dot.className = 'v119-edit-color-dot';
+      wrap.insertBefore(dot, sel);
+    }
+    dot.style.background = colorHex(val);
+  }
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'field-color') syncEditColorDot();
+  });
+
+  // Hide floating tab dock while typing & dismiss keyboard cleanly on Save/Cancel/outside tap
+  function isTextField(el) {
+    if (!el) return false;
+    const t = el.tagName;
+    if (t === 'TEXTAREA') return true;
+    if (t === 'INPUT') {
+      const ty = (el.type || 'text').toLowerCase();
+      return !['checkbox','radio','button','submit','reset','file','date','range','color'].includes(ty);
+    }
+    return false;
+  }
+  document.addEventListener('focusin', (e) => {
+    if (isTextField(e.target)) document.body.classList.add('v119-kb-open');
+  });
+  document.addEventListener('focusout', () => {
+    setTimeout(() => {
+      if (!isTextField(document.activeElement)) {
+        document.body.classList.remove('v119-kb-open');
+      }
+    }, 80);
+  });
+  document.addEventListener('pointerdown', (e) => {
+    const ae = document.activeElement;
+    if (!isTextField(ae)) return;
+    if (e.target === ae || e.target.closest('input, textarea, select, label')) return;
+    if (e.target.closest('#modal-save, #modal-cancel, .modal-close, .btn-primary')) {
+      ae.blur();
+      return;
+    }
+    // Dismiss keyboard when tapping empty backdrop/non-interactive areas
+    if (!e.target.closest('button, a')) {
+      ae.blur();
+    }
+  }, { passive: true });
+
+  // Hook renderInventory + observe modal open
+  if (typeof renderInventory === 'function') {
+    const _origInv = renderInventory;
+    window.renderInventory = function() {
+      const res = _origInv.apply(this, arguments);
+      setTimeout(decorateCards, 50);
+      return res;
+    };
+  }
+  const modal = document.getElementById('vehicle-modal');
+  if (modal) {
+    new MutationObserver(() => {
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(syncEditColorDot, 120);
+        setTimeout(syncEditColorDot, 450);
+      } else {
+        document.body.classList.remove('v119-kb-open');
+      }
+    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
+  const listEl = document.getElementById('vehicle-list');
+  if (listEl) {
+    new MutationObserver(() => {
+      setTimeout(decorateCards, 40);
+    }).observe(listEl, { childList: true, subtree: true });
+  }
+  setTimeout(decorateCards, 500);
+  setTimeout(decorateCards, 1200);
+})();
+</script>
+<style id="v120-features">
+/* ==========================================================
+   v120 — TAB ALERT DOT + EXPENSE CHIPS + NOTES + NOTE BADGE
+   ========================================================== */
+
+/* 1) Red count alert dot on Totals tab */
+nav.bottom-nav .tab-btn[data-tab="totals"] {
+  position: relative !important;
+}
+#v120-totals-badge {
+  position: absolute;
+  top: 2px;
+  right: calc(50% - 20px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #EF4444;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 2px 6px rgba(239, 68, 68, 0.45);
+  pointer-events: none;
+  z-index: 3;
+}
+html.dark #v120-totals-badge {
+  box-shadow: 0 0 0 2px #0F172A, 0 2px 6px rgba(239, 68, 68, 0.55);
+}
+#v120-totals-badge.hidden {
+  display: none !important;
+}
+
+/* 2) One-tap Expense shortcut chips */
+#v120-exp-chips-wrap {
+  margin-top: 8px;
+  margin-bottom: 2px;
+}
+.v120-exp-chips-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748B;
+  margin-bottom: 5px;
+}
+html.dark .v120-exp-chips-label {
+  color: #94A3B8;
+}
+.v120-exp-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 3px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.v120-exp-chips::-webkit-scrollbar {
+  display: none;
+}
+.v120-exp-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: #F1F5F9;
+  color: #1E293B;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+html.dark .v120-exp-chip {
+  background: rgba(30, 41, 59, 0.85);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #E2E8F0;
+}
+.v120-exp-chip:active {
+  transform: scale(0.93);
+  background: rgba(29, 78, 216, 0.12);
+}
+
+/* 3) Vehicle Notes Card (below Expenses in Edit Vehicle) */
+#v120-notes-card {
+  position: relative;
+  margin-top: 12px;
+  padding: 12px 14px 13px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+}
+#v120-notes-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #1D4ED8;
+}
+html.dark #v120-notes-card {
+  background: #111827;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+html.dark #v120-notes-card::before {
+  background: #3B82F6;
+}
+.v120-notes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.v120-notes-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0F172A;
+}
+html.dark .v120-notes-title {
+  color: #F8FAFC;
+}
+.v120-notes-status {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748B;
+}
+.v120-notes-status.has-note {
+  color: #1D4ED8;
+}
+html.dark .v120-notes-status.has-note {
+  color: #3B82F6;
+}
+#field-notes {
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #F8FAFC;
+  color: #0F172A;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.45;
+  resize: vertical;
+  box-sizing: border-box;
+  outline: none;
+}
+#field-notes:focus {
+  border-color: #1D4ED8;
+  background: #FFFFFF;
+}
+html.dark #field-notes {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+
+/* 4) Tiny Note badge on Inventory cards */
+.v120-note-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.12);
+  color: #B45309;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+html.dark .v120-note-badge {
+  background: rgba(245, 158, 11, 0.20);
+  border-color: rgba(251, 191, 36, 0.38);
+  color: #FBBF24;
+}
+.v120-note-badge:active {
+  transform: scale(0.88);
+}
+</style>
+<script id="v120-features-js">
+(function initV120Features() {
+  const EXP_PRESETS = [
+    { label: 'Auction Fee', icon: '🏷️' },
+    { label: 'Transport', icon: '🚚' },
+    { label: 'Detail', icon: '✨' },
+    { label: 'Oil Change', icon: '🛢️' },
+    { label: 'Tires', icon: '🛞' },
+    { label: 'Parts', icon: '🔧' },
+    { label: 'Inspection', icon: '📋' }
+  ];
+  const NOTE_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>';
+
+  function daysSince(dateStr) {
+    if (!dateStr) return 0;
+    const d = new Date(dateStr.includes('T') ? dateStr : (dateStr + 'T12:00:00'));
+    if (isNaN(d.getTime())) return 0;
+    return Math.max(0, Math.floor((Date.now() - d.getTime()) / 86400000));
+  }
+
+  // 1) Update red alert count badge on Totals tab
+  function updateTotalsBadge() {
+    const totalsBtn = document.querySelector('nav.bottom-nav .tab-btn[data-tab="totals"]');
+    if (!totalsBtn) return;
+    let badge = document.getElementById('v120-totals-badge');
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.id = 'v120-totals-badge';
+      badge.className = 'hidden';
+      totalsBtn.appendChild(badge);
+    }
+    if (typeof state === 'undefined' || !Array.isArray(state.vehicles)) {
+      badge.classList.add('hidden');
+      return;
+    }
+    const count = state.vehicles.filter(v => {
+      if (!v) return false;
+      const isSold = Number(v.sell || v.sellPrice || 0) > 0 && Boolean(v.soldDate);
+      if (isSold) return false;
+      return !v.chkTitle || daysSince(v.date || v.purchaseDate) >= 30;
+    }).length;
+    if (count > 0) {
+      badge.textContent = count > 99 ? '99+' : String(count);
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+    }
+  }
+
+  // 2) Inject one-tap Expense shortcut chips inside Expenses card above + Add / Hide
+  function injectExpChips() {
+    const box = document.getElementById('modal-costs-box');
+    if (!box || document.getElementById('v120-exp-chips-wrap')) return;
+    const wrap = document.createElement('div');
+    wrap.id = 'v120-exp-chips-wrap';
+    wrap.innerHTML =
+      '<div class="v120-exp-chips-label">Quick Add Shortcuts</div>' +
+      '<div class="v120-exp-chips">' +
+        EXP_PRESETS.map(p =>
+          '<button type="button" class="v120-exp-chip" data-exp-preset="' + p.label + '">' +
+            '<span>' + p.icon + '</span><span>' + p.label + '</span>' +
+          '</button>'
+        ).join('') +
+      '</div>';
+    const actions = document.getElementById('v112-exp-actions');
+    if (actions && actions.parentElement === box) {
+      box.insertBefore(wrap, actions);
+    } else {
+      box.appendChild(wrap);
+    }
+    wrap.addEventListener('click', (e) => {
+      const chip = e.target.closest('.v120-exp-chip');
+      if (!chip) return;
+      const label = chip.getAttribute('data-exp-preset') || '';
+      if (typeof modalCosts === 'undefined' || !Array.isArray(modalCosts)) return;
+      // Expand list if currently hidden
+      const list = document.getElementById('cost-items-list');
+      if (list && (list.classList.contains('hidden') || list.style.display === 'none')) {
+        const toggleBtn = document.querySelector('#v112-exp-actions .v112-exp-toggle');
+        if (toggleBtn) toggleBtn.click();
+      }
+      modalCosts.push({
+        id: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+        label: label,
+        amount: 0,
+        paymentMethod: '',
+        checkNumber: ''
+      });
+      if (typeof expandedCostIdx !== 'undefined') expandedCostIdx = modalCosts.length - 1;
+      if (typeof renderModalCosts === 'function') renderModalCosts();
+      setTimeout(() => {
+        const amts = document.querySelectorAll('#cost-items-list input[data-cost-field="amount"]');
+        if (amts.length) {
+          const last = amts[amts.length - 1];
+          last.focus();
+          try { last.select(); } catch (err) {}
+        }
+      }, 60);
+    });
+  }
+
+  // 3) Inject Vehicle Notes card below Expenses inside Edit Vehicle
+  function injectNotesCard() {
+    const box = document.getElementById('modal-costs-box');
+    if (!box || document.getElementById('v120-notes-card')) return;
+    const card = document.createElement('div');
+    card.id = 'v120-notes-card';
+    card.innerHTML =
+      '<div class="v120-notes-head">' +
+        '<span class="v120-notes-title">' + NOTE_SVG + '<span>Notes</span></span>' +
+        '<span id="v120-notes-status" class="v120-notes-status">Optional</span>' +
+      '</div>' +
+      '<textarea id="field-notes" placeholder="Auction announcements, spare key, promised repairs, buyer hold…"></textarea>';
+    box.after(card);
+
+    const ta = document.getElementById('field-notes');
+    if (ta) {
+      ta.addEventListener('input', syncNotesStatus);
+    }
+  }
+
+  function syncNotesStatus() {
+    const ta = document.getElementById('field-notes');
+    const st = document.getElementById('v120-notes-status');
+    if (!ta || !st) return;
+    const has = (ta.value || '').trim().length > 0;
+    st.textContent = has ? 'Saved on Save' : 'Optional';
+    st.classList.toggle('has-note', has);
+  }
+
+  function syncNotesFromVehicle() {
+    injectNotesCard();
+    injectExpChips();
+    const ta = document.getElementById('field-notes');
+    const id = ((document.getElementById('field-id') || {}).value || '').trim();
+    const card = document.getElementById('v120-notes-card');
+    if (!ta || !card) return;
+    const modal = document.getElementById('vehicle-modal');
+    const isEdit = modal && modal.classList.contains('v90-is-edit');
+    card.style.display = isEdit ? 'block' : 'none';
+    if (isEdit && id && typeof state !== 'undefined' && Array.isArray(state.vehicles)) {
+      const v = state.vehicles.find(x => x && x.id === id);
+      if (v && document.activeElement !== ta) {
+        ta.value = v.notes || '';
+      }
+    }
+    syncNotesStatus();
+  }
+
+  // 4) Tiny Note badge on Inventory cards that have notes
+  function decorateNoteBadges() {
+    if (typeof state === 'undefined' || !Array.isArray(state.vehicles)) return;
+    document.querySelectorAll('#tab-inventory .vehicle-card.v115-rendered[data-edit-id]').forEach(card => {
+      if (card.querySelector('.v120-note-badge')) return;
+      const v = state.vehicles.find(x => x && x.id === card.dataset.editId);
+      if (!v || !String(v.notes || '').trim()) return;
+      const vinRow = card.querySelector('.v115-vin-row') || card.querySelector('.v115-vin');
+      if (!vinRow) return;
+      const badge = document.createElement('button');
+      badge.type = 'button';
+      badge.className = 'v120-note-badge';
+      badge.setAttribute('aria-label', 'View note');
+      badge.setAttribute('data-note-preview', String(v.notes).trim());
+      badge.innerHTML = NOTE_SVG;
+      if (vinRow.classList.contains('v115-vin-row')) {
+        const copyBtn = vinRow.querySelector('.v119-copy-vin-btn');
+        if (copyBtn) vinRow.insertBefore(badge, copyBtn);
+        else vinRow.appendChild(badge);
+      } else {
+        vinRow.appendChild(badge);
+      }
+    });
+  }
+
+  // Tapping the tiny note badge previews the note in a toast without hijacking card edit
+  document.addEventListener('click', (e) => {
+    const nb = e.target.closest('.v120-note-badge');
+    if (!nb) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const txt = nb.getAttribute('data-note-preview') || '';
+    if (txt && typeof showToast === 'function') {
+      const short = txt.length > 90 ? (txt.slice(0, 87) + '…') : txt;
+      showToast('Note: ' + short);
+    }
+  }, true);
+
+  // Hooks
+  if (typeof renderInventory === 'function') {
+    const _origInv = renderInventory;
+    window.renderInventory = function() {
+      const res = _origInv.apply(this, arguments);
+      setTimeout(() => { updateTotalsBadge(); decorateNoteBadges(); }, 60);
+      return res;
+    };
+  }
+  const modal = document.getElementById('vehicle-modal');
+  if (modal) {
+    new MutationObserver(() => {
+      if (!modal.classList.contains('hidden')) {
+        syncNotesFromVehicle();
+        setTimeout(syncNotesFromVehicle, 160);
+        setTimeout(syncNotesFromVehicle, 480);
+      } else {
+        setTimeout(updateTotalsBadge, 80);
+      }
+    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
+  const listEl = document.getElementById('vehicle-list');
+  if (listEl) {
+    new MutationObserver(() => {
+      setTimeout(() => { decorateNoteBadges(); updateTotalsBadge(); }, 50);
+    }).observe(listEl, { childList: true, subtree: true });
+  }
+
+  injectNotesCard();
+  injectExpChips();
+  setTimeout(() => { updateTotalsBadge(); decorateNoteBadges(); }, 600);
+  setTimeout(() => { updateTotalsBadge(); decorateNoteBadges(); }, 1500);
 })();
 </script>
 </body>
