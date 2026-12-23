@@ -7285,6 +7285,94 @@ html.dark #vehicle-modal.v90-is-edit #v107-info-group input[type="date"] {
   font-weight: 500 !important;
 }
 </style>
+<style id="v110-final-clean">
+/* ==========================================================
+   v110 — FIX MILEAGE OVERLAP, ARB CLIP, DATE ALIGN, SHOW MORE
+   ========================================================== */
+
+/* 1) Fix Mileage "84,200" overlapping "mi" suffix */
+#vehicle-modal.v90-is-edit #v107-info-group #modal-mileage-wrap > div {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 5px !important;
+  flex: 1 1 auto !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #modal-mileage-wrap .mileage-unit,
+#vehicle-modal.v90-is-edit #v107-info-group #modal-mileage-wrap .unit-suffix,
+#vehicle-modal.v90-is-edit #v107-info-group #modal-mileage-wrap span {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+  color: #64748B !important;
+  flex-shrink: 0 !important;
+  pointer-events: none !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #modal-mileage-wrap input {
+  position: static !important;
+  flex: 0 1 130px !important;
+  width: 130px !important;
+  min-width: 70px !important;
+  padding-right: 0 !important;
+  text-align: right !important;
+}
+
+/* 2) Fix Arbitration banner right-edge clipping inside VEHICLE INFORMATION */
+#vehicle-modal.v90-is-edit #v107-info-group #v92-arb-countdown {
+  width: calc(100% - 32px) !important;
+  max-width: calc(100% - 32px) !important;
+  margin: 6px 16px !important;
+  box-sizing: border-box !important;
+  border-radius: 10px !important;
+  padding: 8px 12px !important;
+  font-size: 12.5px !important;
+}
+
+/* 3) Force iOS Safari Purchase Date & Sold Date strictly flush-right */
+#vehicle-modal.v90-is-edit #v107-info-group input[type="date"] {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: 180px !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  text-align: right !important;
+  display: block !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group input[type="date"]::-webkit-date-and-time-value {
+  text-align: right !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 4) Move "Show More (Split, Profit & Photo)" BELOW Expenses */
+#vehicle-modal.v90-is-edit #vehicle-form > #v93-details-card { order: 1 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v105-quick-actions { order: 2 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #vf-details-wrap { order: 3 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v107-info-group { order: 4 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-costs-box { order: 5 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v91-show-more-btn { order: 6 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-edit-extras { order: 7 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-profit-box { order: 8 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-photo-box { order: 9 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v93-exp-more-btn { order: 10 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-recon-wrap { order: 11 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-warranty-box { order: 12 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-recall-box { order: 13 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-delete,
+#vehicle-modal.v90-is-edit #vehicle-form > #btn-delete-vehicle { order: 30 !important; }
+</style>
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -17268,6 +17356,45 @@ html.dark #vehicle-modal.v90-is-edit #v107-info-group input[type="date"] {
   }
   setTimeout(lockAllRowsIntoInfoGroup, 700);
   setTimeout(lockAllRowsIntoInfoGroup, 1600);
+})();
+</script>
+<script id="v110-final-clean-js">
+(function initV110FinalClean() {
+  function tidy() {
+    // Clean Mileage placeholder so it never looks cramped beside "mi"
+    const mInp = document.getElementById('field-mileage');
+    if (mInp && (!mInp.placeholder || mInp.placeholder.includes('84,200'))) {
+      mInp.placeholder = '0';
+    }
+    // Physically move #v91-show-more-btn + its 3 boxes right below #modal-costs-box in Edit mode
+    const modal = document.getElementById('vehicle-modal');
+    const form = document.getElementById('vehicle-form');
+    const costs = document.getElementById('modal-costs-box');
+    const topMore = document.getElementById('v91-show-more-btn');
+    if (modal && form && costs && topMore && modal.classList.contains('v90-is-edit')) {
+      costs.insertAdjacentElement('afterend', topMore);
+      let cursor = topMore;
+      ['modal-edit-extras', 'modal-profit-box', 'modal-photo-box'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          cursor.insertAdjacentElement('afterend', el);
+          cursor = el;
+        }
+      });
+    }
+  }
+
+  const modal = document.getElementById('vehicle-modal');
+  if (modal) {
+    new MutationObserver(() => {
+      if (!modal.classList.contains('hidden')) {
+        tidy();
+        setTimeout(tidy, 100);
+        setTimeout(tidy, 320);
+      }
+    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
+  setTimeout(tidy, 800);
 })();
 </script>
 </body>
