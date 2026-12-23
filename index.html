@@ -15875,7 +15875,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
     if (modal) {
       const obs = new MutationObserver(() => {
         if (!modal.classList.contains('hidden')) {
-          setTimeout(syncFromRealForm, 30);
+          
           form.classList.add('v86-collapsed');
           if (moreBtn) moreBtn.textContent = 'More (Add Manually) ▾';
         }
@@ -16025,7 +16025,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
     if (modal) {
       const obs = new MutationObserver(() => {
         if (!modal.classList.contains('hidden')) {
-          setTimeout(syncTopExtras, 60);
+          
         }
       });
       obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
@@ -16179,7 +16179,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
     const obs = new MutationObserver(() => {
       if (!modal.classList.contains('hidden')) {
         syncMode();
-        setTimeout(syncMode, 40);
+        
       }
     });
     obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
@@ -16637,8 +16637,8 @@ html.dark .v115-footer .v115-sep { color: #334155; }
       modal.dataset.v94spec = '1';
       const obs2 = new MutationObserver(() => {
         if (!modal.classList.contains('hidden')) {
-          setTimeout(refreshDetailsSpec, 100);
-          setTimeout(refreshDetailsSpec, 300);
+          
+          
         }
       });
       obs2.observe(modal, { attributes: true, attributeFilter: ['class'] });
@@ -16886,7 +16886,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
           fixSellRowParent();
           collapseExpensesListByDefault();
         }, 120);
-        setTimeout(collapseExpensesListByDefault, 280);
+        
       }
     });
     obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
@@ -17111,9 +17111,9 @@ html.dark .v115-footer .v115-sep { color: #334155; }
   if (modal) {
     const obs = new MutationObserver(() => {
       if (!modal.classList.contains('hidden')) {
-        setTimeout(() => { syncAddVsEdit(); applyTopShowMore(false); applyExpShowMore(false); }, 60);
-        setTimeout(syncAddVsEdit, 220);
-        setTimeout(syncAddVsEdit, 500);
+        
+        
+        
       }
     });
     obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
@@ -17143,7 +17143,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
   const obs = new MutationObserver(() => {
     if (!modal.classList.contains('hidden')) {
       enforceCollapsedOnAdd();
-      setTimeout(enforceCollapsedOnAdd, 80);
+      
     }
   });
   obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
@@ -17195,8 +17195,8 @@ html.dark .v115-footer .v115-sep { color: #334155; }
     const obs = new MutationObserver(() => {
       if (!modal.classList.contains('hidden')) {
         moveDetailsUnderVin();
-        setTimeout(moveDetailsUnderVin, 90);
-        setTimeout(moveDetailsUnderVin, 280);
+        
+        
       }
     });
     obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
@@ -17497,8 +17497,8 @@ html.dark .v115-footer .v115-sep { color: #334155; }
     new MutationObserver(() => {
       if (!modal.classList.contains('hidden')) {
         refreshEditUI();
-        setTimeout(refreshEditUI, 100);
-        setTimeout(refreshEditUI, 320);
+        
+        
       }
     }).observe(modal, { attributes: true, attributeFilter: ['class'] });
   }
@@ -17601,8 +17601,8 @@ html.dark .v115-footer .v115-sep { color: #334155; }
   if (modal) {
     new MutationObserver(() => {
       if (!modal.classList.contains('hidden')) {
-        setTimeout(addIconsToQuickActions, 80);
-        setTimeout(addIconsToQuickActions, 320);
+        
+        
       }
     }).observe(modal, { attributes: true, attributeFilter: ['class'] });
   }
@@ -17782,10 +17782,10 @@ html.dark .v115-footer .v115-sep { color: #334155; }
   if (modal) {
     new MutationObserver(() => {
       if (!modal.classList.contains('hidden')) {
-        setTimeout(groupInfoRows, 80);
-        setTimeout(groupInfoRows, 260);
+        
+        
       } else {
-        setTimeout(groupInfoRows, 100);
+        
       }
     }).observe(modal, { attributes: true, attributeFilter: ['class'] });
   }
@@ -17842,9 +17842,9 @@ html.dark .v115-footer .v115-sep { color: #334155; }
     new MutationObserver(() => {
       if (!modal.classList.contains('hidden')) {
         runAll();
-        setTimeout(runAll, 90);
-        setTimeout(runAll, 260);
-        setTimeout(runAll, 560);
+        
+        
+        
       }
     }).observe(modal, { attributes: true, attributeFilter: ['class'] });
   }
@@ -17952,8 +17952,8 @@ html.dark .v115-footer .v115-sep { color: #334155; }
     new MutationObserver(() => {
       if (!modal.classList.contains('hidden')) {
         tidy();
-        setTimeout(tidy, 100);
-        setTimeout(tidy, 320);
+        
+        
       }
     }).observe(modal, { attributes: true, attributeFilter: ['class'] });
   }
@@ -18015,8 +18015,8 @@ html.dark .v115-footer .v115-sep { color: #334155; }
     new MutationObserver(() => {
       if (!modal.classList.contains('hidden')) {
         runAll();
-        setTimeout(runAll, 120);
-        setTimeout(runAll, 380);
+        
+        
       }
     }).observe(modal, { attributes: true, attributeFilter: ['class'] });
   }
@@ -18134,8 +18134,8 @@ html.dark .v115-footer .v115-sep { color: #334155; }
     new MutationObserver(() => {
       if (!modal.classList.contains('hidden')) {
         runAll();
-        setTimeout(runAll, 120);
-        setTimeout(runAll, 360);
+        
+        
       }
     }).observe(modal, { attributes: true, attributeFilter: ['class'] });
   }
@@ -18185,13 +18185,13 @@ html.dark .v115-footer .v115-sep { color: #334155; }
       if (!modal.classList.contains('hidden')) {
         syncBothDollars();
         lockArbInline();
-        setTimeout(() => { syncBothDollars(); lockArbInline(); }, 100);
-        setTimeout(() => { syncBothDollars(); lockArbInline(); }, 450);
-        setTimeout(() => { syncBothDollars(); lockArbInline(); }, 950);
+        
+        
+        
       }
     }).observe(modal, { attributes: true, attributeFilter: ['class'] });
   }
-  setTimeout(() => { syncBothDollars(); lockArbInline(); }, 950);
+  
 })();
 </script>
 <script id="v114-brand-suite-js">
@@ -18692,7 +18692,7 @@ html.dark #v114-sticky-pill .v114-sp-green {
     new MutationObserver(() => {
       if (!modal.classList.contains('hidden')) {
         syncAddAndColor();
-        setTimeout(syncAddAndColor, 120);
+        
       }
     }).observe(modal, { attributes: true, attributeFilter: ['class'] });
   }
@@ -19314,7 +19314,7 @@ body.v119-kb-open .bottom-nav {
   if (modal) {
     new MutationObserver(() => {
       if (!modal.classList.contains('hidden')) {
-        setTimeout(syncEditColorDot, 120);
+        
       } else {
         document.body.classList.remove('v119-kb-open');
       }
@@ -19727,7 +19727,7 @@ html.dark .v120-note-badge {
     new MutationObserver(() => {
       if (!modal.classList.contains('hidden')) {
         syncNotesFromVehicle();
-        setTimeout(syncNotesFromVehicle, 160);
+        
       } else {
         setTimeout(updateTotalsBadge, 80);
       }
