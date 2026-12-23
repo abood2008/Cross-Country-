@@ -17889,9 +17889,6 @@ html.dark .v115-footer .v115-sep { color: #334155; }
       if (id === 'v90-price-date-pair' && grp.querySelector('#v88-manual-price-date #v90-price-date-pair')) return;
       if (el.parentElement !== grp) {
         grp.appendChild(el);
-      } else {
-        // Re-append to guarantee exact DOM order
-        grp.appendChild(el);
       }
     });
 
@@ -17917,10 +17914,6 @@ html.dark .v115-footer .v115-sep { color: #334155; }
     new MutationObserver(() => {
       if (!modal.classList.contains('hidden')) {
         lockAllRowsIntoInfoGroup();
-        setTimeout(lockAllRowsIntoInfoGroup, 60);
-        setTimeout(lockAllRowsIntoInfoGroup, 200);
-        setTimeout(lockAllRowsIntoInfoGroup, 450);
-        setTimeout(lockAllRowsIntoInfoGroup, 850);
       }
     }).observe(modal, { attributes: true, attributeFilter: ['class'] });
   }
@@ -19937,6 +19930,96 @@ html.dark .v120-note-badge {
 
   syncExactDollars();
   setTimeout(syncCardNoteBadges, 200);
+})();
+</script>
+<style id="v123-lock-final">
+/* 1) Lock Sell Price & Sold Date visible immediately on frame 0 inside Edit Vehicle (ZERO popup jump!) */
+#vehicle-modal.v90-is-edit #v107-info-group #v91-sell-solddate-pair {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+  width: 100% !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #modal-sell-wrap,
+#vehicle-modal.v90-is-edit #v107-info-group #modal-sold-date-wrap {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 2) Keep Note badge + Copy VIN icon cleanly side-by-side inside every card VIN row */
+.v115-vin-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  width: 100% !important;
+}
+.v115-vin-row .v115-vin {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.v120-note-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 24px !important;
+  height: 22px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 7px !important;
+  border: 1px solid rgba(245, 158, 11, 0.50) !important;
+  background: rgba(245, 158, 11, 0.16) !important;
+  color: #B45309 !important;
+  flex: 0 0 auto !important;
+  z-index: 2 !important;
+}
+html.dark .v120-note-badge {
+  color: #FBBF24 !important;
+  background: rgba(245, 158, 11, 0.24) !important;
+}
+</style>
+<style id="v124-notes-order-fix">
+/* CRITICAL FIX: place #v120-notes-card RIGHT BELOW Expenses (order 6), NOT default order 0 at top! */
+#vehicle-modal.v90-is-edit #vehicle-form > #v120-notes-card {
+  order: 6 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+#vehicle-modal.v90-is-edit #vehicle-form > #v91-show-more-btn { order: 7 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-edit-extras { order: 8 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-profit-box { order: 9 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-photo-box { order: 10 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v93-exp-more-btn { order: 11 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-recon-wrap { order: 12 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-warranty-box { order: 13 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-recall-box { order: 14 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-delete,
+#vehicle-modal.v90-is-edit #vehicle-form > #btn-delete-vehicle { order: 30 !important; }
+</style>
+<script id="v124-notes-order-fix-js">
+(function initV124() {
+  function resetModalScroll() {
+    const modal = document.getElementById('vehicle-modal');
+    if (!modal) return;
+    modal.scrollTop = 0;
+    const sheet = modal.querySelector('.modal-sheet, .modal-card, .modal-body, form');
+    if (sheet && sheet.scrollTop) sheet.scrollTop = 0;
+    if (modal.firstElementChild && modal.firstElementChild.scrollTop) modal.firstElementChild.scrollTop = 0;
+  }
+  const modal = document.getElementById('vehicle-modal');
+  if (modal) {
+    new MutationObserver(() => {
+      if (!modal.classList.contains('hidden')) {
+        resetModalScroll();
+      }
+    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
 })();
 </script>
 </body>
