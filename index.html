@@ -6946,6 +6946,107 @@ html.dark #vehicle-modal.v90-is-edit #v107-info-group select {
   transition: none !important;
 }
 </style>
+<style id="v108-pixel-match">
+/* ==========================================================
+   v108 — PIXEL-MATCH FIXES FROM LIVE IPHONE SCREENSHOT
+   ========================================================== */
+
+/* 1) Lot Hero Card: crisp single-line Stock# · Xd on lot + tighter card */
+#v105-hero-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 5px !important;
+  margin-top: 2px !important;
+}
+.v108-stock-line {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+  font-size: 11.5px !important;
+  color: #64748B !important;
+  line-height: 1.2 !important;
+}
+html.dark .v108-stock-line {
+  color: #94A3B8 !important;
+}
+
+/* 2) Tighten VEHICLE INFORMATION rows so Expenses peeks into view */
+#vehicle-modal.v90-is-edit #v107-info-group .v107-group-hdr {
+  padding: 10px 16px 6px !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #v90-price-date-pair > div,
+#vehicle-modal.v90-is-edit #v107-info-group #v93-auc-arb-pair > div,
+#vehicle-modal.v90-is-edit #v107-info-group #v91-sell-solddate-pair > div,
+#vehicle-modal.v90-is-edit #v107-info-group #modal-mileage-wrap {
+  min-height: 40px !important;
+  padding: 4px 16px !important;
+}
+
+/* 3) Strip Auction inner pill box + icon completely so it sits flush-right */
+#vehicle-modal.v90-is-edit #v107-info-group .fancy-select-wrap,
+#vehicle-modal.v90-is-edit #v107-info-group .fancy-preset-wrap {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  min-height: 32px !important;
+  height: 32px !important;
+  width: auto !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  justify-content: flex-end !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group .fancy-select-icon,
+#vehicle-modal.v90-is-edit #v107-info-group .fancy-preset-icon {
+  display: none !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group .fancy-select-wrap select,
+#vehicle-modal.v90-is-edit #v107-info-group select {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 2px 0 0 !important;
+  text-align: right !important;
+  text-align-last: right !important;
+  margin-left: auto !important;
+  width: auto !important;
+  max-width: 100% !important;
+}
+
+/* 4) Force Purchase Date & Sold Date strictly flush-right */
+#vehicle-modal.v90-is-edit #v107-info-group #field-date,
+#vehicle-modal.v90-is-edit #v107-info-group #field-sold-date,
+#vehicle-modal.v90-is-edit #v107-info-group input[type="date"] {
+  text-align: right !important;
+  margin-left: auto !important;
+  justify-content: flex-end !important;
+  display: inline-flex !important;
+  width: auto !important;
+  min-width: 120px !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+/* 5) Force Sell ($) and Sold Date to STACK vertically as 2 separate clean rows */
+#vehicle-modal.v90-is-edit #v107-info-group #v91-sell-solddate-pair {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+  width: 100% !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #v91-sell-solddate-pair > div {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+</style>
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -16032,8 +16133,8 @@ html.dark #vehicle-modal.v90-is-edit #v107-info-group select {
     const sellPair = document.getElementById('v91-sell-solddate-pair');
     if (sellPair) {
       if (isEdit) {
-        sellPair.style.setProperty('display', 'grid', 'important');
-        sellPair.style.setProperty('grid-template-columns', 'minmax(0,1fr) minmax(0,1fr)', 'important');
+        sellPair.style.setProperty('display', 'flex', 'important');
+        sellPair.style.setProperty('flex-direction', 'column', 'important');
         sellPair.style.setProperty('gap', '10px', 'important');
         sellPair.style.setProperty('width', '100%', 'important');
       } else {
@@ -16803,6 +16904,58 @@ html.dark #vehicle-modal.v90-is-edit #v107-info-group select {
 
   setTimeout(() => { groupInfoRows(); wrapSwipeCards(); }, 700);
   setTimeout(wrapSwipeCards, 1600);
+})();
+</script>
+<script id="v108-pixel-match-js">
+(function initV108PixelMatch() {
+  function fixStockSingleLine() {
+    const meta = document.getElementById('v105-hero-meta');
+    if (!meta || meta.querySelector('.v108-stock-line')) return;
+    const status = meta.querySelector('#v105-hero-status');
+    const parts = Array.from(meta.childNodes).filter(n => n !== status);
+    if (!parts.length) return;
+    const txt = parts.map(n => (n.textContent || '').trim()).filter(Boolean).join(' ').replace(/\s*·\s*/g, ' · ');
+    const line = document.createElement('span');
+    line.className = 'v108-stock-line';
+    line.textContent = txt;
+    parts.forEach(n => n.remove());
+    meta.insertBefore(line, status || null);
+  }
+
+  function fixSellPairStacked() {
+    const modal = document.getElementById('vehicle-modal');
+    if (!modal || !modal.classList.contains('v90-is-edit')) return;
+    const sellPair = document.getElementById('v91-sell-solddate-pair');
+    if (sellPair) {
+      sellPair.style.setProperty('display', 'flex', 'important');
+      sellPair.style.setProperty('flex-direction', 'column', 'important');
+      sellPair.style.setProperty('grid-template-columns', 'none', 'important');
+      sellPair.style.setProperty('gap', '0px', 'important');
+      sellPair.style.setProperty('width', '100%', 'important');
+    }
+  }
+
+  function runAll() {
+    fixStockSingleLine();
+    fixSellPairStacked();
+  }
+
+  const modal = document.getElementById('vehicle-modal');
+  if (modal) {
+    new MutationObserver(() => {
+      if (!modal.classList.contains('hidden')) {
+        runAll();
+        setTimeout(runAll, 90);
+        setTimeout(runAll, 260);
+        setTimeout(runAll, 560);
+      }
+    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
+  const meta = document.getElementById('v105-hero-meta');
+  if (meta) {
+    new MutationObserver(fixStockSingleLine).observe(meta, { childList: true });
+  }
+  setTimeout(runAll, 800);
 })();
 </script>
 </body>
