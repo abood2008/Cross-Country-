@@ -19779,13 +19779,7 @@ html.dark .v120-note-badge {
 }
 
 /* 2) Smooth zero-flicker GPU layer for Edit Vehicle sheet */
-#vehicle-modal .modal-sheet,
-#vehicle-modal .modal-card,
-#vehicle-modal > div {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
+/* v126: removed translateZ(0) to keep iOS Safari button hit-testing exact */
 #vehicle-modal.v90-is-edit #v105-hero-meta {
   min-height: 40px !important;
   display: flex !important;
@@ -20015,72 +20009,6 @@ html.dark .v120-note-badge {
       if (!modal.classList.contains('hidden')) {
         resetModalScroll();
       }
-    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
-  }
-})();
-</script>
-<style id="v125-zero-flicker">
-/* Zero-flicker modal reveal: hide the modal sheet while legacy DOM observers settle, then fade in rock-solid */
-#vehicle-modal.v125-settling {
-  opacity: 0 !important;
-  transition: none !important;
-}
-#vehicle-modal:not(.hidden):not(.v125-settling) {
-  opacity: 1 !important;
-  transition: opacity 0.14s ease-out !important;
-}
-</style>
-<script id="v125-zero-flicker-js">
-(function initV125ZeroFlicker() {
-  let _settleTimer = null;
-
-  function settleAndReveal() {
-    const modal = document.getElementById('vehicle-modal');
-    if (!modal || modal.classList.contains('hidden')) return;
-    if (_settleTimer) { clearTimeout(_settleTimer); _settleTimer = null; }
-    modal.classList.add('v125-settling');
-    // Reset scroll immediately while hidden
-    modal.scrollTop = 0;
-    const sheet = modal.querySelector('.modal-sheet, .modal-card, .modal-body, form');
-    if (sheet) sheet.scrollTop = 0;
-    if (modal.firstElementChild) modal.firstElementChild.scrollTop = 0;
-
-    // Wait just 150ms for all MutationObservers/DOM layout passes to finish completely while invisible,
-    // then fade in ONE rock-solid frame with zero jump, zero wrap, zero fluctuation.
-    _settleTimer = setTimeout(() => {
-      modal.scrollTop = 0;
-      if (sheet) sheet.scrollTop = 0;
-      if (modal.firstElementChild) modal.firstElementChild.scrollTop = 0;
-      modal.classList.remove('v125-settling');
-      _settleTimer = null;
-    }, 150);
-  }
-
-  // Wrap openEditModal so settling starts BEFORE the very first painted frame
-  if (typeof window.openEditModal === 'function') {
-    const _orig = window.openEditModal;
-    window.openEditModal = function() {
-      const modal = document.getElementById('vehicle-modal');
-      if (modal) modal.classList.add('v125-settling');
-      const res = _orig.apply(this, arguments);
-      settleAndReveal();
-      return res;
-    };
-  }
-
-  // Also cover any other open trigger via MutationObserver
-  const modal = document.getElementById('vehicle-modal');
-  if (modal) {
-    let wasHidden = modal.classList.contains('hidden');
-    new MutationObserver(() => {
-      const isHidden = modal.classList.contains('hidden');
-      if (wasHidden && !isHidden) {
-        settleAndReveal();
-      } else if (isHidden) {
-        if (_settleTimer) { clearTimeout(_settleTimer); _settleTimer = null; }
-        modal.classList.remove('v125-settling');
-      }
-      wasHidden = isHidden;
     }).observe(modal, { attributes: true, attributeFilter: ['class'] });
   }
 })();
