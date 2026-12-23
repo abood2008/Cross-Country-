@@ -6185,6 +6185,31 @@ html:not(.dark) #vehicle-modal #modal-costs-box button[class*="toggle"] {
   border-color: rgba(15, 23, 42, 0.12) !important;
 }
 </style>
+<style id="v104-edit-order">
+/* Edit Vehicle ONLY: override legacy flex order so Vehicle card sits directly under VIN */
+#vehicle-modal.v90-is-edit #vehicle-form > #vf-vin-wrap { order: 1 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v93-details-card { order: 2 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #vf-details-wrap { order: 3 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v88-manual-price-date,
+#vehicle-modal.v90-is-edit #vehicle-form > #v90-price-date-pair,
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-price-grid,
+#vehicle-modal.v90-is-edit #vehicle-form > #vf-date-wrap { order: 4 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-mileage-wrap { order: 5 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v93-auc-arb-pair { order: 6 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v92-arb-countdown { order: 7 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v91-sell-solddate-pair { order: 8 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v91-show-more-btn { order: 9 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-edit-extras { order: 10 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-profit-box { order: 11 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-photo-box { order: 12 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-costs-box { order: 13 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v93-exp-more-btn { order: 14 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-recon-wrap { order: 15 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-warranty-box { order: 16 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-recall-box { order: 17 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-delete,
+#vehicle-modal.v90-is-edit #vehicle-form > #btn-delete-vehicle { order: 30 !important; }
+</style>
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
