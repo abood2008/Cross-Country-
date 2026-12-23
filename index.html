@@ -16483,7 +16483,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
       bfWrap.insertAdjacentElement('beforebegin', pair);
       pair.appendChild(bfWrap);
       pair.appendChild(arbWrap);
-      if (arbCountdown) pair.insertAdjacentElement('afterend', arbCountdown);
+      /* v128: stopped ripping Passed out of Arbitration Window */
     }
 
     // 4) Move Recon, Warranty & Recalls under a dedicated Show More button directly under Expenses
@@ -16739,7 +16739,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
     const arbCount = document.getElementById('v92-arb-countdown');
     const sellPair = document.getElementById('v91-sell-solddate-pair');
     if (arbCount && sellPair) {
-      sellPair.insertAdjacentElement('beforebegin', arbCount);
+      /* v128: stopped ripping Passed out of Arbitration Window */
       arbCount.style.marginTop = '0px';
       arbCount.style.marginBottom = '2px';
     }
@@ -16855,7 +16855,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
       }
     }
     if (arbCount && arbCount.parentElement !== form) {
-      sellPair.insertAdjacentElement('beforebegin', arbCount);
+      /* v128: stopped ripping Passed out of Arbitration Window */
     }
     // Strip any inline width/flex constraints on sellPair children
     sellPair.style.cssText = 'display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; gap:10px !important; width:100% !important; max-width:100% !important; box-sizing:border-box !important;';
@@ -20011,6 +20011,127 @@ html.dark .v120-note-badge {
       }
     }).observe(modal, { attributes: true, attributeFilter: ['class'] });
   }
+})();
+</script>
+<style id="v127-dollar-zero-gap">
+/* ==========================================================
+   v127 — TRUE 0px GAP BETWEEN "$" AND NUMBER ON iOS SAFARI
+   ========================================================== */
+#vehicle-modal.v90-is-edit #v107-info-group .v112-dollar-wrap {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 0 !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  max-width: 160px !important;
+  flex: 0 0 auto !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group .v112-dollar-sign {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  color: #0F172A !important;
+  flex: 0 0 auto !important;
+}
+html.dark #vehicle-modal.v90-is-edit #v107-info-group .v112-dollar-sign {
+  color: #F8FAFC !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group .v112-dollar-wrap input,
+#vehicle-modal.v90-is-edit #v91-sell-solddate-pair #field-sell,
+#vehicle-modal.v90-is-edit #v107-info-group #field-price {
+  /* text-align: left guarantees "$" ALWAYS touches the very first digit with ZERO gap on iOS Safari! */
+  text-align: left !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  flex: 0 0 auto !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  field-sizing: content !important;
+}
+</style>
+<script id="v127-dollar-zero-gap-js">
+(function initV127() {
+  const _c = document.createElement('canvas');
+  const _g = _c.getContext('2d');
+
+  function fitFlush(inp) {
+    if (!inp) return;
+    const modal = document.getElementById('vehicle-modal');
+    if (!modal || !modal.classList.contains('v90-is-edit')) {
+      inp.style.removeProperty('width');
+      return;
+    }
+    const cs = window.getComputedStyle(inp);
+    const val = String(inp.value || inp.placeholder || '0.00');
+    _g.font = (cs.fontWeight || '600') + ' ' + (cs.fontSize || '14.5px') + ' ' + (cs.fontFamily || '-apple-system, sans-serif');
+    const px = Math.ceil(_g.measureText(val).width) + 2;
+    inp.style.setProperty('width', Math.max(22, px) + 'px', 'important');
+    inp.style.setProperty('text-align', 'left', 'important');
+  }
+
+  function fitAll() {
+    fitFlush(document.getElementById('field-price'));
+    fitFlush(document.getElementById('field-sell'));
+  }
+
+  ['field-price', 'field-sell'].forEach(id => {
+    const inp = document.getElementById(id);
+    if (!inp) return;
+    inp.addEventListener('input', () => fitFlush(inp));
+    inp.addEventListener('change', () => fitFlush(inp));
+    inp.addEventListener('blur', () => fitFlush(inp));
+  });
+
+  if (typeof window.openEditModal === 'function') {
+    const _orig = window.openEditModal;
+    window.openEditModal = function() {
+      const res = _orig.apply(this, arguments);
+      fitAll();
+      return res;
+    };
+  }
+  fitAll();
+})();
+</script>
+<script id="v128-stop-arb-tug">
+(function initV128() {
+  // Keep Passed badge permanently inside Arbitration Window & keep Expenses expanded on open (frame 0)
+  function settleOnce() {
+    const arbWrap = document.getElementById('modal-arb-wrap');
+    const arbBadge = document.getElementById('v92-arb-countdown');
+    if (arbWrap && arbBadge && arbBadge.parentElement !== arbWrap) {
+      const sel = arbWrap.querySelector('select');
+      if (sel) arbWrap.insertBefore(arbBadge, sel);
+      else arbWrap.appendChild(arbBadge);
+    }
+    const list = document.getElementById('cost-items-list');
+    if (list && list.classList.contains('costs-collapsed')) {
+      list.classList.remove('costs-collapsed');
+    }
+  }
+  if (typeof window.openEditModal === 'function') {
+    const _orig = window.openEditModal;
+    window.openEditModal = function() {
+      const res = _orig.apply(this, arguments);
+      settleOnce();
+      return res;
+    };
+  }
+  settleOnce();
 })();
 </script>
 </body>
