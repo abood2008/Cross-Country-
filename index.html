@@ -6210,6 +6210,252 @@ html:not(.dark) #vehicle-modal #modal-costs-box button[class*="toggle"] {
 #vehicle-modal.v90-is-edit #vehicle-form > #modal-delete,
 #vehicle-modal.v90-is-edit #vehicle-form > #btn-delete-vehicle { order: 30 !important; }
 </style>
+<style id="v105-pro-upgrade">
+/* ===== 1) Edit Vehicle: Lot Hero Card ===== */
+#v105-hero-thumb {
+  width: 58px;
+  height: 48px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #64748B;
+}
+#v105-hero-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#v105-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+#v105-hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+#v105-hero-status.ok {
+  background: rgba(16, 185, 129, 0.16);
+  color: #10B981;
+}
+#v105-hero-status.sold {
+  background: rgba(59, 130, 246, 0.16);
+  color: #3B82F6;
+}
+#v105-hero-status.warn {
+  background: rgba(245, 158, 11, 0.18);
+  color: #D97706;
+}
+html.dark #v105-hero-status.warn { color: #FBBF24; }
+html.dark #v105-hero-status.sold { color: #60A5FA; }
+html.dark #v105-hero-status.ok { color: #34D399; }
+
+/* ===== 2) Edit Vehicle: Auction-Lane Quick Actions ===== */
+#v105-quick-actions {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+  -webkit-overflow-scrolling: touch;
+}
+#v105-quick-actions::-webkit-scrollbar { display: none; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v105-quick-actions {
+  display: flex !important;
+  order: 2 !important;
+}
+#vehicle-modal.v90-is-edit #vehicle-form > #v93-details-card {
+  order: 1 !important;
+}
+#vehicle-modal.v90-is-edit #vehicle-form > #vf-vin-wrap {
+  order: 0 !important;
+}
+.v105-qa-btn {
+  flex: 1 0 auto;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  background: rgba(59, 130, 246, 0.09);
+  color: #2563EB;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+html.dark .v105-qa-btn {
+  color: #93C5FD;
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.32);
+}
+.v105-qa-btn:active { transform: scale(0.96); }
+
+/* ===== 3) Edit Vehicle: Sticky Bottom Profit Bar ===== */
+#v105-profit-bar {
+  display: none;
+  position: sticky;
+  bottom: 0;
+  z-index: 16;
+  margin-top: auto;
+  padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(15, 23, 42, 0.10);
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+html.dark #v105-profit-bar {
+  background: rgba(15, 23, 42, 0.92);
+  border-top-color: rgba(148, 163, 184, 0.18);
+}
+#vehicle-modal.v90-is-edit #v105-profit-bar {
+  display: flex !important;
+}
+.v105-pb-grp { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.v105-pb-col { display: flex; flex-direction: column; line-height: 1.15; }
+.v105-pb-lbl { font-size: 10px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+.v105-pb-val { font-size: 15px; font-weight: 800; color: var(--text); }
+.v105-pb-val.pos { color: #10B981; }
+.v105-pb-val.neg { color: #EF4444; }
+.v105-pb-pill {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--text-secondary);
+}
+.v105-pb-pill.strong { background: #10B981; color: #FFFFFF; }
+.v105-pb-pill.thin { background: rgba(245, 158, 11, 0.18); color: #D97706; }
+html.dark .v105-pb-pill.thin { color: #FBBF24; }
+.v105-pb-pill.loss { background: rgba(239, 68, 68, 0.18); color: #EF4444; }
+
+/* ===== 4) Inventory Cards: Color-Coded Margin Gauge Bar ===== */
+.v105-gauge-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+  margin-top: 8px;
+  margin-bottom: -2px;
+}
+.v105-gauge-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.v105-gauge-fill.strong { background: linear-gradient(90deg, #10B981, #22C55E); }
+.v105-gauge-fill.thin { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+.v105-gauge-fill.loss { background: linear-gradient(90deg, #EF4444, #F87171); }
+.v105-gauge-fill.none { background: rgba(148, 163, 184, 0.35); }
+
+/* ===== 5) Totals Tab: Action Queue Card ===== */
+#v105-action-queue {
+  margin: 12px 0;
+  border-radius: 16px;
+  background: var(--card, #FFFFFF);
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.10));
+  overflow: hidden;
+}
+html.dark #v105-action-queue {
+  background: #111827;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+.v105-aq-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--border, rgba(15, 23, 42, 0.08));
+}
+.v105-aq-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+}
+.v105-aq-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #D97706;
+}
+html.dark .v105-aq-count { color: #FBBF24; }
+.v105-aq-row {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--border, rgba(15, 23, 42, 0.07));
+  background: transparent;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+}
+.v105-aq-row:last-child { border-bottom: 0; }
+.v105-aq-row:active { background: rgba(59, 130, 246, 0.08); }
+.v105-aq-thumb {
+  width: 44px;
+  height: 36px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: rgba(148, 163, 184, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748B;
+}
+.v105-aq-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v105-aq-mid { flex: 1; min-width: 0; }
+.v105-aq-tag { font-size: 10.5px; font-weight: 700; color: var(--text-secondary); }
+.v105-aq-name { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v105-aq-sub { font-size: 11px; color: var(--text-secondary); }
+.v105-aq-day {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.v105-aq-day.warn { background: rgba(245, 158, 11, 0.16); color: #D97706; }
+.v105-aq-day.red { background: rgba(239, 68, 68, 0.16); color: #EF4444; }
+html.dark .v105-aq-day.warn { color: #FBBF24; }
+html.dark .v105-aq-day.red { color: #F87171; }
+</style>
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -15469,6 +15715,342 @@ html:not(.dark) #vehicle-modal #modal-costs-box button[class*="toggle"] {
   }
   setTimeout(moveDetailsUnderVin, 400);
   setTimeout(moveDetailsUnderVin, 1400);
+})();
+</script>
+<script id="v105-pro-upgrade-js">
+(function initV105ProUpgrade() {
+  const CAR_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 12l2-5h8l2 5M4 12h16v5H4z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>';
+
+  function fmtMoney(n) {
+    if (document.body.classList.contains('privacy-blur')) return '••••';
+    const abs = Math.abs(n || 0);
+    const s = '$' + abs.toLocaleString(undefined, { maximumFractionDigits: 0 });
+    return n < 0 ? '-' + s : s;
+  }
+
+  function daysSince(dateStr) {
+    if (!dateStr) return 0;
+    const d = new Date(dateStr.includes('T') ? dateStr : (dateStr + 'T12:00:00'));
+    if (isNaN(d.getTime())) return 0;
+    return Math.max(0, Math.floor((Date.now() - d.getTime()) / 86400000));
+  }
+
+  function vehCosts(v) {
+    if (!v) return 0;
+    if (Array.isArray(v.costs)) return v.costs.reduce((sum, c) => sum + (parseFloat(c && c.amount) || 0), 0);
+    return parseFloat(v.totalCost || v.otherCosts || 0) || 0;
+  }
+
+  function currentVeh() {
+    const id = ((document.getElementById('field-id') || {}).value || '').trim();
+    if (!id || typeof state === 'undefined' || !Array.isArray(state.vehicles)) return null;
+    return state.vehicles.find(x => x && x.id === id) || null;
+  }
+
+  // ---- 1) Lot Hero Card inside Edit Vehicle ----
+  function upgradeHeroCard() {
+    const card = document.getElementById('v93-details-card');
+    if (!card) return;
+    const v = currentVeh();
+
+    let thumb = document.getElementById('v105-hero-thumb');
+    if (!thumb) {
+      thumb = document.createElement('div');
+      thumb.id = 'v105-hero-thumb';
+      thumb.title = 'Tap to change photo';
+      card.insertBefore(thumb, card.firstChild);
+      thumb.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const fileInp = document.getElementById('v98-quick-photo-input');
+        const cur = currentVeh();
+        if (fileInp && cur) {
+          // Delegate to existing photo button if present
+          const modalPhotoBtn = document.querySelector('#modal-photo-box input[type="file"], #field-photo');
+          if (modalPhotoBtn) { modalPhotoBtn.click(); return; }
+        }
+        const photoInp = document.querySelector('#modal-photo-box input[type="file"], #field-photo');
+        if (photoInp) photoInp.click();
+      });
+    }
+    if (v && v.photoDataUrl) {
+      thumb.innerHTML = '<img src="' + v.photoDataUrl + '" alt="" />';
+    } else {
+      thumb.innerHTML = CAR_SVG;
+    }
+
+    const titleWrap = document.getElementById('v95-title-row') || document.getElementById('v93-details-title');
+    let meta = document.getElementById('v105-hero-meta');
+    if (!meta && titleWrap && titleWrap.parentNode) {
+      meta = document.createElement('div');
+      meta.id = 'v105-hero-meta';
+      titleWrap.insertAdjacentElement('afterend', meta);
+    }
+    if (meta && v) {
+      const vin = String(v.vin || '').trim().toUpperCase();
+      const stk = vin.length >= 8 ? vin.slice(-8) : (vin || '');
+      const d = daysSince(v.date || v.purchaseDate);
+      const isSold = Number(v.sell || v.sellPrice || 0) > 0 && Boolean(v.soldDate);
+      const noTitle = !v.chkTitle;
+      const stCls = isSold ? 'sold' : (noTitle ? 'warn' : 'ok');
+      const stTxt = isSold ? '● Sold' : (noTitle ? '● No Title' : '● In Stock');
+      meta.innerHTML =
+        (stk ? '<span>Stock# ' + stk + '</span>' : '') +
+        (d > 0 ? '<span>· ' + d + 'd on lot</span>' : '') +
+        '<span id="v105-hero-status" class="' + stCls + '">' + stTxt + '</span>';
+    }
+  }
+
+  // ---- 2) Auction-Lane Quick Actions row ----
+  function ensureQuickActions() {
+    const form = document.getElementById('vehicle-form');
+    const card = document.getElementById('v93-details-card');
+    if (!form || !card || document.getElementById('v105-quick-actions')) return;
+
+    const bar = document.createElement('div');
+    bar.id = 'v105-quick-actions';
+    bar.innerHTML =
+      '<button type="button" class="v105-qa-btn" data-qa="copy">Copy VIN</button>' +
+      '<button type="button" class="v105-qa-btn" data-qa="parts">Parts</button>' +
+      '<button type="button" class="v105-qa-btn" data-qa="deal">Deal Sheet</button>' +
+      '<button type="button" class="v105-qa-btn" data-qa="recalls">Recalls</button>';
+    card.insertAdjacentElement('afterend', bar);
+
+    bar.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.v105-qa-btn');
+      if (!btn) return;
+      const act = btn.dataset.qa;
+      const v = currentVeh();
+      if (act === 'copy') {
+        const vin = ((document.getElementById('field-vin') || {}).value || '').trim().toUpperCase();
+        if (!vin) return;
+        try { await navigator.clipboard.writeText(vin); } catch (_) {}
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      } else if (act === 'parts') {
+        const cancelBtn = document.getElementById('modal-cancel');
+        if (cancelBtn) cancelBtn.click();
+        const partsTabBtn = document.querySelector('.tab-btn[data-tab="parts"]');
+        if (partsTabBtn) partsTabBtn.click();
+        setTimeout(() => {
+          const sel = document.getElementById('parts-veh-select');
+          if (sel && v) { sel.value = v.id; sel.dispatchEvent(new Event('change')); }
+        }, 120);
+      } else if (act === 'deal') {
+        const dsModal = document.getElementById('deal-sheet-modal');
+        const dsTrigger = document.querySelector('[data-action="deal-sheet"], #btn-deal-sheet, #btn-print-deal-sheet');
+        if (dsTrigger) { dsTrigger.click(); return; }
+        if (dsModal) dsModal.classList.remove('hidden');
+        else if (typeof showToast === 'function') showToast('Deal Sheet ready in menu');
+      } else if (act === 'recalls') {
+        const expBtn = document.getElementById('v93-exp-more-btn');
+        if (expBtn && expBtn.dataset.v102Open !== '1') expBtn.click();
+        setTimeout(() => {
+          const rb = document.getElementById('modal-recall-box');
+          if (rb) rb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
+      }
+    });
+  }
+
+  // ---- 3) Sticky Bottom Profit Bar ----
+  function updateProfitBar() {
+    const sheet = document.querySelector('#vehicle-modal .sheet');
+    if (!sheet) return;
+    let bar = document.getElementById('v105-profit-bar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'v105-profit-bar';
+      bar.innerHTML =
+        '<div class="v105-pb-grp">' +
+          '<div class="v105-pb-col"><span class="v105-pb-lbl">All-In</span><span id="v105-pb-allin" class="v105-pb-val">$0</span></div>' +
+          '<div class="v105-pb-col"><span class="v105-pb-lbl">Profit</span><span id="v105-pb-profit" class="v105-pb-val">—</span></div>' +
+        '</div>' +
+        '<span id="v105-pb-pill" class="v105-pb-pill">Pending</span>';
+      sheet.appendChild(bar);
+    }
+
+    const buy = parseFloat((document.getElementById('field-price') || {}).value) || 0;
+    const sell = parseFloat((document.getElementById('field-sell') || {}).value) || 0;
+    const costTxt = ((document.getElementById('modal-costs-total') || {}).textContent || '').replace(/[^0-9.-]/g, '');
+    const cost = parseFloat(costTxt) || 0;
+    const allIn = buy + cost;
+
+    const allInEl = document.getElementById('v105-pb-allin');
+    const profEl = document.getElementById('v105-pb-profit');
+    const pillEl = document.getElementById('v105-pb-pill');
+    if (!allInEl || !profEl || !pillEl) return;
+
+    allInEl.textContent = fmtMoney(allIn);
+    if (sell <= 0) {
+      profEl.textContent = '—';
+      profEl.className = 'v105-pb-val';
+      pillEl.textContent = 'Pending';
+      pillEl.className = 'v105-pb-pill';
+      return;
+    }
+    const prof = sell - allIn;
+    const margin = allIn > 0 ? (prof / allIn) * 100 : 0;
+    const priv = document.body.classList.contains('privacy-blur');
+    profEl.textContent = priv ? '••••' : ((prof >= 0 ? '+' : '') + fmtMoney(prof));
+    profEl.className = 'v105-pb-val ' + (prof >= 0 ? 'pos' : 'neg');
+    pillEl.textContent = priv ? '••%' : (margin.toFixed(1) + '% margin');
+    pillEl.className = 'v105-pb-pill ' + (prof < 0 ? 'loss' : (margin >= 15 ? 'strong' : 'thin'));
+  }
+
+  // ---- 4) Inventory Cards: Color-Coded Margin Gauge Bar ----
+  function injectMarginGauges() {
+    if (typeof state === 'undefined' || !Array.isArray(state.vehicles)) return;
+    document.querySelectorAll('.vehicle-card[data-edit-id]').forEach(card => {
+      if (card.querySelector('.v105-gauge-track')) return;
+      const footer = card.querySelector('.v86-card-footer');
+      if (!footer) return;
+      const v = state.vehicles.find(x => x && x.id === card.dataset.editId);
+      if (!v) return;
+      const buy = parseFloat(v.price || v.purchasePrice || 0) || 0;
+      const cost = vehCosts(v);
+      const sell = parseFloat(v.sell || v.sellPrice || 0) || 0;
+      const allIn = buy + cost;
+
+      let cls = 'none';
+      let pct = 100;
+      if (sell > 0 && allIn > 0) {
+        const prof = sell - allIn;
+        const margin = (prof / allIn) * 100;
+        cls = prof < 0 ? 'loss' : (margin >= 15 ? 'strong' : 'thin');
+        pct = Math.max(10, Math.min(100, Math.round(Math.abs(margin) * 2.5)));
+      }
+      const track = document.createElement('div');
+      track.className = 'v105-gauge-track';
+      track.innerHTML = '<div class="v105-gauge-fill ' + cls + '" style="width:' + pct + '%;"></div>';
+      footer.insertAdjacentElement('beforebegin', track);
+    });
+  }
+
+  // ---- 5) Totals Tab: Action Queue Card ----
+  function renderActionQueue() {
+    const totalsTab = document.getElementById('tab-totals');
+    if (!totalsTab || typeof state === 'undefined' || !Array.isArray(state.vehicles)) return;
+    const anchor = totalsTab.querySelector('.totals-alert-grid');
+    if (!anchor) return;
+
+    let box = document.getElementById('v105-action-queue');
+    const urgent = state.vehicles
+      .filter(v => {
+        if (!v) return false;
+        const isSold = Number(v.sell || v.sellPrice || 0) > 0 && Boolean(v.soldDate);
+        if (isSold) return false;
+        const noTitle = !v.chkTitle;
+        const days = daysSince(v.date || v.purchaseDate);
+        return noTitle || days >= 30;
+      })
+      .map(v => {
+        const days = daysSince(v.date || v.purchaseDate);
+        const noTitle = !v.chkTitle;
+        return { v, days, noTitle, aging: days >= 30 };
+      })
+      .sort((a, b) => b.days - a.days);
+
+    if (!urgent.length) {
+      if (box) box.remove();
+      return;
+    }
+
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'v105-action-queue';
+      anchor.insertAdjacentElement('afterend', box);
+      box.addEventListener('click', (e) => {
+        const row = e.target.closest('.v105-aq-row[data-vid]');
+        if (!row) return;
+        const vid = row.dataset.vid;
+        if (typeof openEditModal === 'function') openEditModal(vid);
+      });
+    }
+
+    const shown = urgent.slice(0, 5);
+    box.innerHTML =
+      '<div class="v105-aq-head">' +
+        '<span class="v105-aq-title">Action Queue</span>' +
+        '<span class="v105-aq-count">' + urgent.length + ' Urgent</span>' +
+      '</div>' +
+      shown.map(item => {
+        const v = item.v;
+        const name = [v.year, v.make, v.model].filter(Boolean).join(' ') || 'Vehicle';
+        const vin = String(v.vin || '').trim().toUpperCase();
+        const stk = vin.length >= 8 ? ('Stock# ' + vin.slice(-8)) : '';
+        const tag = item.aging && item.noTitle ? 'No Title · Aging 30d+' : (item.aging ? 'Aging 30d+' : 'Missing Title');
+        const badgeCls = item.days >= 30 ? 'red' : 'warn';
+        const thumbHtml = v.photoDataUrl ? '<img src="' + v.photoDataUrl + '" alt="" />' : CAR_SVG;
+        return (
+          '<button type="button" class="v105-aq-row" data-vid="' + v.id + '">' +
+            '<div class="v105-aq-thumb">' + thumbHtml + '</div>' +
+            '<div class="v105-aq-mid">' +
+              '<div class="v105-aq-tag">' + tag + '</div>' +
+              '<div class="v105-aq-name">' + name + '</div>' +
+              (stk ? '<div class="v105-aq-sub">' + stk + '</div>' : '') +
+            '</div>' +
+            '<span class="v105-aq-day ' + badgeCls + '">' + item.days + 'd</span>' +
+            '<span style="color:var(--text-tertiary);font-size:16px;">›</span>' +
+          '</button>'
+        );
+      }).join('');
+  }
+
+  // ---- Wire up listeners & observers ----
+  function refreshEditUI() {
+    ensureQuickActions();
+    upgradeHeroCard();
+    updateProfitBar();
+  }
+
+  const modal = document.getElementById('vehicle-modal');
+  if (modal) {
+    new MutationObserver(() => {
+      if (!modal.classList.contains('hidden')) {
+        refreshEditUI();
+        setTimeout(refreshEditUI, 100);
+        setTimeout(refreshEditUI, 320);
+      }
+    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  ['field-price', 'field-sell'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', updateProfitBar);
+  });
+  const costsTotalEl = document.getElementById('modal-costs-total');
+  if (costsTotalEl) {
+    new MutationObserver(updateProfitBar).observe(costsTotalEl, { childList: true, characterData: true, subtree: true });
+  }
+
+  if (typeof renderInventory === 'function') {
+    const _origInv = renderInventory;
+    window.renderInventory = function() {
+      const res = _origInv.apply(this, arguments);
+      setTimeout(injectMarginGauges, 20);
+      return res;
+    };
+  }
+  if (typeof renderTotals === 'function') {
+    const _origTot = renderTotals;
+    window.renderTotals = function() {
+      const res = _origTot.apply(this, arguments);
+      setTimeout(renderActionQueue, 30);
+      return res;
+    };
+  }
+
+  // Initial pass
+  setTimeout(() => {
+    injectMarginGauges();
+    renderActionQueue();
+    refreshEditUI();
+  }, 600);
+  setTimeout(() => {
+    injectMarginGauges();
+    renderActionQueue();
+  }, 1500);
 })();
 </script>
 </body>
