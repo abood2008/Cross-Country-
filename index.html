@@ -17281,9 +17281,9 @@ html.dark .v115-footer .v115-sep { color: #334155; }
       const noTitle = !v.chkTitle;
       const stCls = isSold ? 'sold' : (noTitle ? 'warn' : 'ok');
       const stTxt = isSold ? '● Sold' : (noTitle ? '● No Title' : '● In Stock');
+      const metaLine = [stk ? ('Stock# ' + stk) : '', d > 0 ? (d + 'd on lot') : ''].filter(Boolean).join(' · ');
       meta.innerHTML =
-        (stk ? '<span>Stock# ' + stk + '</span>' : '') +
-        (d > 0 ? '<span>· ' + d + 'd on lot</span>' : '') +
+        (metaLine ? '<span class="v108-stock-line">' + metaLine + '</span>' : '') +
         '<span id="v105-hero-status" class="' + stCls + '">' + stTxt + '</span>';
     }
   }
@@ -18382,7 +18382,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
             '<div class="v115-meta ' + ageCls + '">' +
               (stk ? ('Stock: ' + stk + ' · ') : '') + lotTxt + missingHtml +
             '</div>' +
-            '<div class="v115-vin">' + vinHtml + '</div>' +
+            '<div class="v115-vin-row"><div class="v115-vin">' + vinHtml + '</div>' + (String(v.notes || '').trim() ? '<button type="button" class="v120-note-badge" aria-label="View note" data-note-preview="' + String(v.notes).trim().replace(/"/g, '&quot;') + '"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></button>' : '') + '</div>' +
             '<div class="v115-bar-track"><div class="v115-bar-fill ' + ageCls + '" style="width:' + barPct + '%;"></div></div>' +
           '</div>' +
         '</div>' +
@@ -19213,10 +19213,13 @@ body.v119-kb-open .bottom-nav {
       const vin = String(v.vin || '').trim().toUpperCase();
       const vinEl = card.querySelector('.v115-vin');
       if (vin && vinEl && !card.querySelector('.v119-copy-vin-btn')) {
-        const row = document.createElement('div');
-        row.className = 'v115-vin-row';
-        vinEl.parentNode.insertBefore(row, vinEl);
-        row.appendChild(vinEl);
+        let row = card.querySelector('.v115-vin-row');
+        if (!row) {
+          row = document.createElement('div');
+          row.className = 'v115-vin-row';
+          vinEl.parentNode.insertBefore(row, vinEl);
+          row.appendChild(vinEl);
+        }
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'v119-copy-vin-btn';
