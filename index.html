@@ -7373,6 +7373,87 @@ html.dark #vehicle-modal.v90-is-edit #v107-info-group input[type="date"] {
 #vehicle-modal.v90-is-edit #vehicle-form > #modal-delete,
 #vehicle-modal.v90-is-edit #vehicle-form > #btn-delete-vehicle { order: 30 !important; }
 </style>
+<style id="v111-polish">
+/* 1) Fix Auction overlapping chevron: hide custom SVG & use clean native arrows identical to Arbitration Window */
+#vehicle-modal.v90-is-edit #v107-info-group #modal-bought-from-wrap .fancy-select-arrow,
+#vehicle-modal.v90-is-edit #v107-info-group #modal-bought-from-wrap .fancy-select-chevron,
+#vehicle-modal.v90-is-edit #v107-info-group #modal-bought-from-wrap svg {
+  display: none !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #modal-bought-from-wrap select {
+  -webkit-appearance: menulist !important;
+  appearance: auto !important;
+  padding-right: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  text-align: right !important;
+  text-align-last: right !important;
+}
+
+/* 2) Clean compact "Passed" arbitration text */
+#vehicle-modal.v90-is-edit #v107-info-group #v92-arb-countdown.exp {
+  background: rgba(148, 163, 184, 0.12) !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  color: #64748B !important;
+  font-weight: 600 !important;
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+  text-align: right !important;
+}
+html.dark #vehicle-modal.v90-is-edit #v107-info-group #v92-arb-countdown.exp {
+  color: #94A3B8 !important;
+}
+
+/* 3) Sold Date "-/-/-" placeholder when empty (tappable into native iOS date picker) */
+#v111-solddate-host {
+  position: relative !important;
+}
+#v111-solddate-ph {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #94A3B8;
+  pointer-events: none;
+  z-index: 1;
+}
+#v111-solddate-ph.hidden {
+  display: none !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #field-sold-date.v111-empty {
+  color: transparent !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #field-sold-date.v111-empty::-webkit-date-and-time-value {
+  opacity: 0 !important;
+}
+
+/* 4) Expenses card: hide Quick add expense & put Total inline beside Expenses heading */
+#vehicle-modal #modal-costs-box .fancy-preset-wrap {
+  display: none !important;
+}
+#vehicle-modal #modal-costs-box .costs-head {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+#vehicle-modal #modal-costs-box .costs-head > div:first-child {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+#vehicle-modal #modal-costs-box .costs-head > div:first-child > p {
+  margin: 0 0 0 auto !important;
+  white-space: nowrap !important;
+  font-size: 13.5px !important;
+}
+</style>
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -15701,7 +15782,7 @@ html.dark #vehicle-modal.v90-is-edit #v107-info-group input[type="date"] {
     if (diff > 3) return { state: 'ok', diff, endLbl, label: 'Arb: ' + diff + 'd left', full: '⏱ ' + diff + ' days left in arbitration (ends ' + endLbl + ')' };
     if (diff > 0) return { state: 'warn', diff, endLbl, label: 'Arb: ' + diff + 'd left', full: '⚠ Only ' + diff + ' day' + (diff === 1 ? '' : 's') + ' left (ends ' + endLbl + ')' };
     if (diff === 0) return { state: 'warn', diff, endLbl, label: 'Arb ends today', full: '⚠ Arbitration ends today (' + endLbl + ')' };
-    return { state: 'exp', diff, endLbl, label: 'Arb exp', full: 'Arbitration expired ' + Math.abs(diff) + 'd ago (' + endLbl + ')' };
+    return { state: 'exp', diff, endLbl, label: 'Arb exp', full: 'Passed' };
   }
 
   function setup() {
@@ -17395,6 +17476,70 @@ html.dark #vehicle-modal.v90-is-edit #v107-info-group input[type="date"] {
     }).observe(modal, { attributes: true, attributeFilter: ['class'] });
   }
   setTimeout(tidy, 800);
+})();
+</script>
+<script id="v111-polish-js">
+(function initV111Polish() {
+  // 1) Replace expired arbitration message with simply "Passed"
+  function simplifyArbPassed() {
+    const el = document.getElementById('v92-arb-countdown');
+    if (el && el.classList.contains('exp')) {
+      if (el.textContent.trim() !== 'Passed') el.textContent = 'Passed';
+    }
+  }
+
+  // 2) "-/-/-" placeholder for empty Sold Date
+  function syncSoldDatePlaceholder() {
+    const inp = document.getElementById('field-sold-date');
+    if (!inp || !inp.parentElement) return;
+    const host = inp.parentElement;
+    host.id = host.id || 'v111-solddate-host';
+    let ph = document.getElementById('v111-solddate-ph');
+    if (!ph) {
+      ph = document.createElement('span');
+      ph.id = 'v111-solddate-ph';
+      ph.textContent = '-/-/-';
+      host.appendChild(ph);
+    }
+    const isEmpty = !String(inp.value || '').trim();
+    ph.classList.toggle('hidden', !isEmpty);
+    inp.classList.toggle('v111-empty', isEmpty);
+  }
+
+  function runAll() {
+    simplifyArbPassed();
+    syncSoldDatePlaceholder();
+  }
+
+  const sdInp = document.getElementById('field-sold-date');
+  if (sdInp) {
+    sdInp.addEventListener('input', syncSoldDatePlaceholder);
+    sdInp.addEventListener('change', syncSoldDatePlaceholder);
+    sdInp.addEventListener('focus', () => {
+      const ph = document.getElementById('v111-solddate-ph');
+      if (ph) ph.classList.add('hidden');
+      sdInp.classList.remove('v111-empty');
+    });
+    sdInp.addEventListener('blur', syncSoldDatePlaceholder);
+  }
+
+  const arbEl = document.getElementById('v92-arb-countdown');
+  if (arbEl) {
+    new MutationObserver(simplifyArbPassed).observe(arbEl, { childList: true, characterData: true, attributes: true, subtree: true });
+  }
+
+  const modal = document.getElementById('vehicle-modal');
+  if (modal) {
+    new MutationObserver(() => {
+      if (!modal.classList.contains('hidden')) {
+        runAll();
+        setTimeout(runAll, 120);
+        setTimeout(runAll, 380);
+      }
+    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  setTimeout(runAll, 700);
 })();
 </script>
 </body>
