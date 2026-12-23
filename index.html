@@ -7454,6 +7454,112 @@ html.dark #vehicle-modal.v90-is-edit #v107-info-group #v92-arb-countdown.exp {
   font-size: 13.5px !important;
 }
 </style>
+<style id="v112-final-polish">
+/* 1) Put Arbitration status ("Passed" / "Xd left") INLINE inside the Arbitration Window row */
+#vehicle-modal.v90-is-edit #v107-info-group #modal-arb-wrap {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #modal-arb-wrap #v92-arb-countdown {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 2px 0 auto !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #modal-arb-wrap #v92-arb-countdown.hidden {
+  display: none !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #modal-arb-wrap select {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  margin-left: 0 !important;
+}
+
+/* 2) Crisp inline "$" prefix for Purchase Price & Sell Price */
+.v112-dollar-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 2px !important;
+  margin-left: auto !important;
+}
+.v112-dollar-sign {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #64748B;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+html.dark .v112-dollar-sign { color: #94A3B8; }
+#vehicle-modal.v90-is-edit #v107-info-group .v112-dollar-wrap input {
+  width: auto !important;
+  max-width: 110px !important;
+  min-width: 56px !important;
+  flex: 0 0 auto !important;
+  text-align: right !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 3) Expenses header: hide "+ Cost" button; show clean bottom "+ Add" & "Hide / Show" row */
+#vehicle-modal #modal-costs-box #btn-add-cost-item {
+  display: none !important;
+}
+#vehicle-modal #modal-costs-box .costs-head {
+  padding-bottom: 2px !important;
+}
+#v112-exp-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+.v112-exp-btn {
+  height: 36px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  touch-action: manipulation;
+}
+.v112-exp-add {
+  background: #1D4ED8;
+  color: #FFFFFF;
+  border: 0;
+}
+html.dark .v112-exp-add { background: #3B82F6; }
+.v112-exp-toggle {
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+}
+html.dark .v112-exp-toggle {
+  background: rgba(30, 41, 59, 0.72);
+  color: #E2E8F0;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+/* Hide the built-in separate "Show/Hide expenses (N)" toggle so only our clean bottom bar appears */
+#vehicle-modal #modal-costs-box > button[id*="toggle"],
+#vehicle-modal #modal-costs-box .costs-toggle-btn {
+  display: none !important;
+}
+</style>
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -17540,6 +17646,124 @@ html.dark #vehicle-modal.v90-is-edit #v107-info-group #v92-arb-countdown.exp {
   }
 
   setTimeout(runAll, 700);
+})();
+</script>
+<script id="v112-final-polish-js">
+(function initV112FinalPolish() {
+  // 1) Move #v92-arb-countdown right INSIDE #modal-arb-wrap before the <select>
+  function inlineArbBadge() {
+    const arbWrap = document.getElementById('modal-arb-wrap');
+    const arbBadge = document.getElementById('v92-arb-countdown');
+    if (!arbWrap || !arbBadge) return;
+    const sel = arbWrap.querySelector('select');
+    if (sel && arbBadge.parentElement !== arbWrap) {
+      arbWrap.insertBefore(arbBadge, sel);
+    }
+  }
+
+  // 2) Add inline "$" prefix before Purchase Price and Sell Price
+  function wrapDollarInput(id) {
+    const inp = document.getElementById(id);
+    if (!inp || (inp.parentElement && inp.parentElement.classList.contains('v112-dollar-wrap'))) return;
+    const wrap = document.createElement('span');
+    wrap.className = 'v112-dollar-wrap';
+    const sign = document.createElement('span');
+    sign.className = 'v112-dollar-sign';
+    sign.textContent = '$';
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(sign);
+    wrap.appendChild(inp);
+  }
+
+  // 3) Expenses: show list by default + add bottom "+ Add" & "Hide / Show" bar
+  function findBuiltInToggle(box) {
+    return Array.from(box.querySelectorAll('button')).find(b => {
+      if (b.closest('#v112-exp-actions')) return false;
+      const t = (b.textContent || '').toLowerCase();
+      return t.includes('expenses (') && (t.includes('show') || t.includes('hide'));
+    });
+  }
+
+  function setupExpenseBar() {
+    const box = document.getElementById('modal-costs-box');
+    if (!box) return;
+
+    // Ensure built-in toggle starts expanded (showing expenses!)
+    const builtIn = findBuiltInToggle(box);
+    if (builtIn) {
+      builtIn.style.setProperty('display', 'none', 'important');
+      const t = (builtIn.textContent || '').toLowerCase();
+      if (t.includes('show expenses')) {
+        builtIn.click();
+      }
+    }
+
+    let bar = document.getElementById('v112-exp-actions');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'v112-exp-actions';
+      bar.innerHTML =
+        '<button type="button" class="v112-exp-btn v112-exp-add" id="v112-btn-add">+ Add</button>' +
+        '<button type="button" class="v112-exp-btn v112-exp-toggle" id="v112-btn-hide">Hide</button>';
+      box.appendChild(bar);
+
+      const addBtn = bar.querySelector('#v112-btn-add');
+      const togBtn = bar.querySelector('#v112-btn-hide');
+
+      addBtn.addEventListener('click', () => {
+        const list = box.querySelector('#modal-costs-list, .costs-list');
+        const bi = findBuiltInToggle(box);
+        if (bi && (bi.textContent || '').toLowerCase().includes('show expenses')) {
+          bi.click();
+        }
+        if (list) list.style.removeProperty('display');
+        togBtn.textContent = 'Hide';
+        const realAdd = document.getElementById('btn-add-cost-item');
+        if (realAdd) realAdd.click();
+      });
+
+      togBtn.addEventListener('click', () => {
+        const list = box.querySelector('#modal-costs-list, .costs-list');
+        const bi = findBuiltInToggle(box);
+        const currentlyHidden = togBtn.textContent === 'Show';
+        if (bi) {
+          bi.click();
+        } else if (list) {
+          list.style.display = currentlyHidden ? '' : 'none';
+        }
+        if (list) {
+          if (currentlyHidden) list.style.removeProperty('display');
+          else list.style.setProperty('display', 'none', 'important');
+        }
+        togBtn.textContent = currentlyHidden ? 'Hide' : 'Show';
+      });
+    } else {
+      // Reset to visible ("Hide") on fresh open
+      const list = box.querySelector('#modal-costs-list, .costs-list');
+      if (list) list.style.removeProperty('display');
+      const togBtn = bar.querySelector('#v112-btn-hide');
+      if (togBtn) togBtn.textContent = 'Hide';
+    }
+  }
+
+  function runAll() {
+    inlineArbBadge();
+    wrapDollarInput('field-price');
+    wrapDollarInput('field-sell');
+    setupExpenseBar();
+  }
+
+  const modal = document.getElementById('vehicle-modal');
+  if (modal) {
+    new MutationObserver(() => {
+      if (!modal.classList.contains('hidden')) {
+        runAll();
+        setTimeout(runAll, 120);
+        setTimeout(runAll, 360);
+      }
+    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
+  setTimeout(runAll, 750);
 })();
 </script>
 </body>
