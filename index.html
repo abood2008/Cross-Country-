@@ -6747,6 +6747,205 @@ html.dark .v105-aq-thumb {
   font-weight: 500;
 }
 </style>
+<style id="v107-grouped-and-swipe">
+/* ==========================================================
+   v107 — GROUPED "VEHICLE INFORMATION" CARD + RIGHT-SWIPE
+   ========================================================== */
+
+/* Exact Edit Vehicle order matching mockup */
+#vehicle-modal.v90-is-edit #vehicle-form > #v93-details-card { order: 1 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v105-quick-actions { order: 2 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #vf-details-wrap { order: 3 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v107-info-group { order: 4 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #vf-vin-wrap { order: 5 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v91-show-more-btn { order: 9 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-edit-extras { order: 10 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-profit-box { order: 11 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-photo-box { order: 12 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-costs-box { order: 13 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v93-exp-more-btn { order: 14 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-recon-wrap { order: 15 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-warranty-box { order: 16 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-recall-box { order: 17 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-delete,
+#vehicle-modal.v90-is-edit #vehicle-form > #btn-delete-vehicle { order: 30 !important; }
+
+/* Hide grouped card when adding a new vehicle */
+#vehicle-modal:not(.v90-is-edit) #v107-info-group {
+  display: contents !important;
+}
+#vehicle-modal:not(.v90-is-edit) .v107-group-hdr {
+  display: none !important;
+}
+
+/* Grouped iOS-style white card inside Edit Vehicle */
+#vehicle-modal.v90-is-edit #v107-info-group {
+  display: flex !important;
+  flex-direction: column !important;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.07) !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+  gap: 0 !important;
+}
+html.dark #vehicle-modal.v90-is-edit #v107-info-group {
+  background: #111827 !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.30) !important;
+}
+.v107-group-hdr {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748B;
+  padding: 13px 16px 8px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+html.dark .v107-group-hdr {
+  color: #94A3B8;
+  border-bottom-color: rgba(148, 163, 184, 0.12);
+}
+
+/* Make every row inside #v107-info-group a clean horizontal label-left / input-right row */
+#vehicle-modal.v90-is-edit #v107-info-group #v90-price-date-pair,
+#vehicle-modal.v90-is-edit #v107-info-group #v88-manual-price-date,
+#vehicle-modal.v90-is-edit #v107-info-group #v93-auc-arb-pair,
+#vehicle-modal.v90-is-edit #v107-info-group #v91-sell-solddate-pair {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #v90-price-date-pair > div,
+#vehicle-modal.v90-is-edit #v107-info-group #v93-auc-arb-pair > div,
+#vehicle-modal.v90-is-edit #v107-info-group #v91-sell-solddate-pair > div,
+#vehicle-modal.v90-is-edit #v107-info-group #modal-mileage-wrap {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 8px 16px !important;
+  min-height: 46px !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+html.dark #vehicle-modal.v90-is-edit #v107-info-group #v90-price-date-pair > div,
+html.dark #vehicle-modal.v90-is-edit #v107-info-group #v93-auc-arb-pair > div,
+html.dark #vehicle-modal.v90-is-edit #v107-info-group #v91-sell-solddate-pair > div,
+html.dark #vehicle-modal.v90-is-edit #v107-info-group #modal-mileage-wrap {
+  border-bottom-color: rgba(148, 163, 184, 0.12) !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #v91-sell-solddate-pair > div:last-child {
+  border-bottom: 0 !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group label,
+#vehicle-modal.v90-is-edit #v107-info-group .field-label {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #0F172A !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+html.dark #vehicle-modal.v90-is-edit #v107-info-group label,
+html.dark #vehicle-modal.v90-is-edit #v107-info-group .field-label {
+  color: #E2E8F0 !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group input,
+#vehicle-modal.v90-is-edit #v107-info-group select,
+#vehicle-modal.v90-is-edit #v107-info-group .fancy-select-wrap {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  text-align: right !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  color: #0F172A !important;
+  padding: 0 !important;
+  min-height: 34px !important;
+  height: 34px !important;
+  width: auto !important;
+  max-width: 62% !important;
+  flex: 1 1 auto !important;
+}
+html.dark #vehicle-modal.v90-is-edit #v107-info-group input,
+html.dark #vehicle-modal.v90-is-edit #v107-info-group select {
+  color: #F8FAFC !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group .fancy-select-wrap {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group .fancy-select-icon {
+  display: none !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #v92-arb-countdown {
+  margin: 6px 14px !important;
+}
+
+/* Keep Mileage unit badge subtle */
+#vehicle-modal.v90-is-edit #v107-info-group .mileage-unit,
+#vehicle-modal.v90-is-edit #v107-info-group .unit-suffix {
+  font-size: 12.5px !important;
+  color: #64748B !important;
+}
+
+/* ===== RIGHT-SWIPE TO PIN & MARK SOLD ===== */
+.v107-swipe-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.v107-swipe-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 152px;
+  display: flex;
+  align-items: stretch;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.v107-swipe-wrap.swiping .v107-swipe-bg,
+.v107-swipe-wrap.open .v107-swipe-bg {
+  opacity: 1;
+}
+.v107-sw-btn {
+  flex: 1;
+  border: 0;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+}
+.v107-sw-pin { background: #F59E0B; }
+.v107-sw-sold { background: #10B981; }
+.v107-swipe-wrap > .vehicle-card {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  touch-action: pan-y;
+}
+.v107-swipe-wrap.swiping > .vehicle-card {
+  transition: none !important;
+}
+</style>
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -16416,6 +16615,194 @@ html.dark .v105-aq-thumb {
 
   setTimeout(run, 750);
   setTimeout(run, 1700);
+})();
+</script>
+<script id="v107-grouped-and-swipe-js">
+(function initV107GroupedAndSwipe() {
+  // ---- 1) Group Edit Vehicle fields into unified "VEHICLE INFORMATION" card ----
+  function groupInfoRows() {
+    const modal = document.getElementById('vehicle-modal');
+    const form = document.getElementById('vehicle-form');
+    if (!modal || !form) return;
+
+    const isEdit = modal.classList.contains('v90-is-edit') || Boolean(((document.getElementById('field-id') || {}).value || '').trim());
+    let grp = document.getElementById('v107-info-group');
+
+    if (isEdit) {
+      if (!grp) {
+        grp = document.createElement('div');
+        grp.id = 'v107-info-group';
+        grp.innerHTML = '<div class="v107-group-hdr">Vehicle Information</div>';
+        const qa = document.getElementById('v105-quick-actions');
+        if (qa && qa.parentElement === form) {
+          qa.insertAdjacentElement('afterend', grp);
+        } else {
+          form.appendChild(grp);
+        }
+      }
+      const orderIds = [
+        'v88-manual-price-date',
+        'v90-price-date-pair',
+        'modal-mileage-wrap',
+        'v93-auc-arb-pair',
+        'v92-arb-countdown',
+        'v91-sell-solddate-pair'
+      ];
+      orderIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.parentElement !== grp) {
+          // Avoid nesting v90-price-date-pair inside v88-manual-price-date separately
+          if (id === 'v90-price-date-pair' && grp.querySelector('#v88-manual-price-date #v90-price-date-pair')) return;
+          grp.appendChild(el);
+        }
+      });
+    } else if (grp) {
+      // Restore children back to #vehicle-form when switching to Add mode
+      Array.from(grp.children).forEach(ch => {
+        if (ch.classList && ch.classList.contains('v107-group-hdr')) return;
+        form.appendChild(ch);
+      });
+      grp.remove();
+    }
+  }
+
+  // ---- 2) Right-Swipe to Pin / Mark Sold on Inventory cards ----
+  let openWrap = null;
+
+  function closeOpenSwipe() {
+    if (openWrap) {
+      const card = openWrap.querySelector('.vehicle-card');
+      if (card) card.style.transform = '';
+      openWrap.classList.remove('open', 'swiping');
+      openWrap = null;
+    }
+  }
+
+  function wrapSwipeCards() {
+    document.querySelectorAll('#tab-inventory .vehicle-card[data-edit-id]').forEach(card => {
+      if (card.parentElement && card.parentElement.classList.contains('v107-swipe-wrap')) return;
+      const vid = card.dataset.editId;
+      const v = (typeof state !== 'undefined' && Array.isArray(state.vehicles))
+        ? state.vehicles.find(x => x && x.id === vid)
+        : null;
+      const isPinned = Boolean(v && v.pinned);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'v107-swipe-wrap';
+      const bg = document.createElement('div');
+      bg.className = 'v107-swipe-bg';
+      bg.innerHTML =
+        '<button type="button" class="v107-sw-btn v107-sw-pin" data-sw="pin">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + (isPinned ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' +
+          '<span>' + (isPinned ? 'Unpin' : 'Pin') + '</span>' +
+        '</button>' +
+        '<button type="button" class="v107-sw-btn v107-sw-sold" data-sw="sold">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' +
+          '<span>Sold</span>' +
+        '</button>';
+
+      card.parentNode.insertBefore(wrap, card);
+      wrap.appendChild(bg);
+      wrap.appendChild(card);
+
+      bg.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-sw]');
+        if (!b) return;
+        e.stopPropagation();
+        closeOpenSwipe();
+        if (b.dataset.sw === 'pin') {
+          if (typeof state !== 'undefined' && Array.isArray(state.vehicles)) {
+            const target = state.vehicles.find(x => x && x.id === vid);
+            if (target) {
+              target.pinned = !target.pinned;
+              target.updatedAt = new Date().toISOString();
+              if (typeof saveVehicles === 'function') saveVehicles();
+              if (typeof renderInventory === 'function') renderInventory();
+              if (typeof showToast === 'function') showToast(target.pinned ? 'Pinned to top' : 'Unpinned');
+            }
+          }
+        } else if (b.dataset.sw === 'sold') {
+          if (typeof openEditModal === 'function') {
+            openEditModal(vid);
+            setTimeout(() => {
+              const sInp = document.getElementById('field-sell');
+              if (sInp) { sInp.scrollIntoView({ behavior: 'smooth', block: 'center' }); sInp.focus(); }
+            }, 300);
+          }
+        }
+      });
+
+      let startX = 0, startY = 0, dx = 0, active = false;
+      card.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        dx = 0;
+        active = false;
+      }, { passive: true });
+
+      card.addEventListener('touchmove', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        const cx = e.touches[0].clientX - startX;
+        const cy = e.touches[0].clientY - startY;
+        if (!active) {
+          if (Math.abs(cy) > 12) return;
+          if (cx > 12 && Math.abs(cx) > Math.abs(cy)) {
+            active = true;
+            if (openWrap && openWrap !== wrap) closeOpenSwipe();
+            wrap.classList.add('swiping');
+          } else {
+            return;
+          }
+        }
+        dx = Math.max(0, Math.min(168, cx));
+        card.style.transform = 'translateX(' + dx + 'px)';
+      }, { passive: true });
+
+      card.addEventListener('touchend', () => {
+        if (!active) return;
+        wrap.classList.remove('swiping');
+        if (dx > 72) {
+          card.style.transform = 'translateX(152px)';
+          wrap.classList.add('open');
+          openWrap = wrap;
+        } else {
+          card.style.transform = '';
+          wrap.classList.remove('open');
+          if (openWrap === wrap) openWrap = null;
+        }
+        active = false;
+      });
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (openWrap && !openWrap.contains(e.target)) closeOpenSwipe();
+  });
+
+  const modal = document.getElementById('vehicle-modal');
+  if (modal) {
+    new MutationObserver(() => {
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(groupInfoRows, 80);
+        setTimeout(groupInfoRows, 260);
+      } else {
+        setTimeout(groupInfoRows, 100);
+      }
+    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  if (typeof renderInventory === 'function') {
+    const _origInv = renderInventory;
+    window.renderInventory = function() {
+      const res = _origInv.apply(this, arguments);
+      setTimeout(wrapSwipeCards, 40);
+      return res;
+    };
+  }
+
+  setTimeout(() => { groupInfoRows(); wrapSwipeCards(); }, 700);
+  setTimeout(wrapSwipeCards, 1600);
 })();
 </script>
 </body>
