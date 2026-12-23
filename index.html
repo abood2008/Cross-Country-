@@ -6073,6 +6073,118 @@ html:not(.dark) .v96-inline-spec {
 }
 </style>
 
+<style id="v102-show-more-fix">
+#v91-show-more-btn,
+#v93-exp-more-btn {
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+</style>
+<style id="v103-edit-hierarchy">
+/* 1) Prominent active Vehicle Details card directly under VIN in Edit Vehicle */
+#vehicle-modal.v90-is-edit #v93-details-card {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 12px 14px !important;
+  border-radius: 13px !important;
+  background: rgba(59, 130, 246, 0.11) !important;
+  border: 1px solid rgba(59, 130, 246, 0.30) !important;
+  border-left: 4px solid #3B82F6 !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12) !important;
+  margin-top: 2px !important;
+  margin-bottom: 4px !important;
+}
+html:not(.dark) #vehicle-modal.v90-is-edit #v93-details-card {
+  background: #EFF6FF !important;
+  border-color: rgba(37, 99, 235, 0.24) !important;
+  border-left-color: #2563EB !important;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08) !important;
+}
+#v103-veh-kicker {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #60A5FA;
+  margin-bottom: 2px;
+  line-height: 1.1;
+}
+html:not(.dark) #v103-veh-kicker {
+  color: #2563EB;
+}
+#vehicle-modal.v90-is-edit #v93-details-title {
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.25 !important;
+}
+
+/* 2) Unify Expenses / Cost section style to match Edit Vehicle cards */
+#vehicle-modal #modal-costs-box {
+  background: #0B1120 !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  border-radius: 13px !important;
+  padding: 12px 14px !important;
+  gap: 10px !important;
+  box-shadow: none !important;
+}
+html:not(.dark) #vehicle-modal #modal-costs-box {
+  background: #F8FAFC !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+#vehicle-modal #modal-costs-box .costs-head p:first-child {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.005em !important;
+}
+#vehicle-modal #modal-costs-box .costs-head > div > p:last-child {
+  font-size: 12.5px !important;
+  color: var(--text-secondary) !important;
+  margin-top: 2px !important;
+}
+#vehicle-modal #modal-costs-box #modal-costs-total {
+  font-weight: 700 !important;
+  color: var(--text) !important;
+}
+#vehicle-modal #modal-costs-box .fancy-preset-wrap {
+  background: rgba(30, 41, 59, 0.55) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  border-radius: 10px !important;
+  min-height: 42px !important;
+  box-shadow: none !important;
+}
+html:not(.dark) #vehicle-modal #modal-costs-box .fancy-preset-wrap {
+  background: #FFFFFF !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+#vehicle-modal #modal-costs-box .fancy-preset-select {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  height: 42px !important;
+}
+#vehicle-modal #modal-costs-box .costs-toggle-btn,
+#vehicle-modal #modal-costs-box button[id*="costs-toggle"],
+#vehicle-modal #modal-costs-box button[class*="toggle"] {
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  min-height: 40px !important;
+  background: rgba(30, 41, 59, 0.45) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+}
+html:not(.dark) #vehicle-modal #modal-costs-box .costs-toggle-btn,
+html:not(.dark) #vehicle-modal #modal-costs-box button[id*="costs-toggle"],
+html:not(.dark) #vehicle-modal #modal-costs-box button[class*="toggle"] {
+  background: #FFFFFF !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+</style>
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -15183,18 +15295,15 @@ html:not(.dark) .v96-inline-spec {
   }
 
   // 3) Single rock-solid delegated click handler for BOTH Show More buttons (no stale clones/races!)
-  let topOpen = false;
-  let expOpen = false;
-
   function applyTopShowMore(open) {
-    topOpen = open;
     const btn = document.getElementById('v91-show-more-btn');
+    if (btn) btn.dataset.v102Open = open ? '1' : '0';
     ['modal-edit-extras', 'modal-profit-box', 'modal-photo-box'].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.remove('v91-extra-hidden', 'v93-hidden', 'hidden');
       if (open) {
-        el.style.setProperty('display', el.id === 'modal-edit-extras' ? 'grid' : 'flex', 'important');
+        el.style.setProperty('display', 'flex', 'important');
       } else {
         el.style.setProperty('display', 'none', 'important');
       }
@@ -15203,14 +15312,14 @@ html:not(.dark) .v96-inline-spec {
   }
 
   function applyExpShowMore(open) {
-    expOpen = open;
     const btn = document.getElementById('v93-exp-more-btn');
+    if (btn) btn.dataset.v102Open = open ? '1' : '0';
     ['modal-recon-wrap', 'modal-warranty-box', 'modal-recall-box'].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.remove('v91-extra-hidden', 'v93-hidden', 'hidden');
       if (open) {
-        el.style.removeProperty('display');
+        el.style.setProperty('display', id === 'modal-recon-wrap' ? 'block' : 'flex', 'important');
       } else {
         el.style.setProperty('display', 'none', 'important');
       }
@@ -15218,21 +15327,25 @@ html:not(.dark) .v96-inline-spec {
     if (btn) btn.textContent = open ? 'Show Less (Recon, Warranty & Recalls) ▴' : 'Show More (Recon, Warranty & Recalls) ▾';
   }
 
+  function toggleTopShowMore(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); }
+    const btn = document.getElementById('v91-show-more-btn');
+    const isOpen = btn && btn.dataset.v102Open === '1';
+    applyTopShowMore(!isOpen);
+  }
+
+  function toggleExpShowMore(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); }
+    const btn = document.getElementById('v93-exp-more-btn');
+    const isOpen = btn && btn.dataset.v102Open === '1';
+    applyExpShowMore(!isOpen);
+  }
+
   document.addEventListener('click', (e) => {
-    const tBtn = e.target.closest('#v91-show-more-btn');
-    if (tBtn) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      applyTopShowMore(!topOpen);
-      return;
-    }
-    const eBtn = e.target.closest('#v93-exp-more-btn');
-    if (eBtn) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      applyExpShowMore(!expOpen);
-      return;
-    }
+    const tBtn = e.target && e.target.closest ? e.target.closest('#v91-show-more-btn') : null;
+    if (tBtn) { toggleTopShowMore(e); return; }
+    const eBtn = e.target && e.target.closest ? e.target.closest('#v93-exp-more-btn') : null;
+    if (eBtn) { toggleExpShowMore(e); return; }
   }, true);
 
   const modal = document.getElementById('vehicle-modal');
@@ -15279,5 +15392,59 @@ html:not(.dark) .v96-inline-spec {
 })();
 </script>
 
+<script id="v103-edit-hierarchy-js">
+(function initV103EditHierarchy() {
+  function moveDetailsUnderVin() {
+    const modal = document.getElementById('vehicle-modal');
+    const form = document.getElementById('vehicle-form');
+    const vinInp = document.getElementById('field-vin');
+    const detCard = document.getElementById('v93-details-card');
+    const detWrap = document.getElementById('vf-details-wrap');
+    if (!modal || !form || !vinInp || !detCard) return;
+
+    // Add subtle "EDITING VEHICLE" kicker above the vehicle title inside Edit Vehicle
+    if (!document.getElementById('v103-veh-kicker')) {
+      const titleRow = document.getElementById('v95-title-row') || document.getElementById('v93-details-title');
+      if (titleRow && titleRow.parentNode) {
+        const kicker = document.createElement('span');
+        kicker.id = 'v103-veh-kicker';
+        kicker.textContent = 'Vehicle';
+        titleRow.parentNode.insertBefore(kicker, titleRow);
+      }
+    }
+
+    // Find the direct child of #vehicle-form that contains #field-vin
+    let vinWrap = vinInp;
+    while (vinWrap && vinWrap.parentElement && vinWrap.parentElement !== form) {
+      vinWrap = vinWrap.parentElement;
+    }
+    if (!vinWrap || vinWrap.parentElement !== form) return;
+
+    const isEdit = modal.classList.contains('v90-is-edit') || Boolean(((document.getElementById('field-id') || {}).value || '').trim());
+    if (isEdit) {
+      if (vinWrap.nextElementSibling !== detCard) {
+        vinWrap.insertAdjacentElement('afterend', detCard);
+      }
+      if (detWrap && detCard.nextElementSibling !== detWrap) {
+        detCard.insertAdjacentElement('afterend', detWrap);
+      }
+    }
+  }
+
+  const modal = document.getElementById('vehicle-modal');
+  if (modal) {
+    const obs = new MutationObserver(() => {
+      if (!modal.classList.contains('hidden')) {
+        moveDetailsUnderVin();
+        setTimeout(moveDetailsUnderVin, 90);
+        setTimeout(moveDetailsUnderVin, 280);
+      }
+    });
+    obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
+  setTimeout(moveDetailsUnderVin, 400);
+  setTimeout(moveDetailsUnderVin, 1400);
+})();
+</script>
 </body>
 </html>
