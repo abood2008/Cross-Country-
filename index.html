@@ -20134,28 +20134,121 @@ html.dark #vehicle-modal.v90-is-edit #v107-info-group .v112-dollar-sign {
   settleOnce();
 })();
 </script>
-<style id="v130-pure-css-order">
-/* PERMANENT PURE-CSS ORDER for Edit Vehicle VEHICLE INFORMATION card (frame 0, zero JS shifting!) */
+<style id="v131-master-final">
+/* ==========================================================
+   v131 — EXACT LAYOUT MATCH TO USER REFERENCE (9BBA20F3)
+   ========================================================== */
+
+/* 1) EXACT pure-CSS row order inside VEHICLE INFORMATION (zero JS shifting, zero flicker):
+      Color -> Purchase Price/Date -> Mileage -> Auction/Arb -> Sell Price/Sold Date -> Full VIN */
 #vehicle-modal.v90-is-edit #v107-info-group {
   display: flex !important;
   flex-direction: column !important;
+  gap: 0 !important;
 }
 #vehicle-modal.v90-is-edit #v107-info-group > .v107-group-hdr { order: 0 !important; }
+#vehicle-modal.v90-is-edit #v107-info-group > #v116-color-wrap {
+  order: 1 !important;
+  border-top: none !important;
+}
 #vehicle-modal.v90-is-edit #v107-info-group > #v88-manual-price-date,
-#vehicle-modal.v90-is-edit #v107-info-group > #v90-price-date-pair { order: 1 !important; }
-#vehicle-modal.v90-is-edit #v107-info-group > #modal-mileage-wrap { order: 2 !important; }
-#vehicle-modal.v90-is-edit #v107-info-group > #v93-auc-arb-pair { order: 3 !important; }
-#vehicle-modal.v90-is-edit #v107-info-group > #v91-sell-solddate-pair { order: 4 !important; }
-#vehicle-modal.v90-is-edit #v107-info-group > #v116-color-wrap { order: 5 !important; }
-#vehicle-modal.v90-is-edit #v107-info-group > #vf-vin-wrap { order: 6 !important; }
-
-/* Consistent divider hairline on every row inside the grouped card */
+#vehicle-modal.v90-is-edit #v107-info-group > #v90-price-date-pair {
+  order: 2 !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group > #modal-mileage-wrap {
+  order: 3 !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group > #v93-auc-arb-pair {
+  order: 4 !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group > #v91-sell-solddate-pair {
+  order: 5 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+  width: 100% !important;
+}
 #vehicle-modal.v90-is-edit #v107-info-group > #vf-vin-wrap {
+  order: 6 !important;
   border-top: 1px solid rgba(15, 23, 42, 0.06) !important;
   border-bottom: none !important;
 }
 html.dark #vehicle-modal.v90-is-edit #v107-info-group > #vf-vin-wrap {
   border-top-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+/* 2) Clean hairline divider above every row after Color */
+#vehicle-modal.v90-is-edit #v107-info-group > #v88-manual-price-date,
+#vehicle-modal.v90-is-edit #v107-info-group > #v90-price-date-pair,
+#vehicle-modal.v90-is-edit #v107-info-group > #modal-mileage-wrap,
+#vehicle-modal.v90-is-edit #v107-info-group > #v93-auc-arb-pair,
+#vehicle-modal.v90-is-edit #v107-info-group > #v91-sell-solddate-pair {
+  border-top: 1px solid rgba(15, 23, 42, 0.06) !important;
+}
+html.dark #vehicle-modal.v90-is-edit #v107-info-group > #v88-manual-price-date,
+html.dark #vehicle-modal.v90-is-edit #v107-info-group > #v90-price-date-pair,
+html.dark #vehicle-modal.v90-is-edit #v107-info-group > #modal-mileage-wrap,
+html.dark #vehicle-modal.v90-is-edit #v107-info-group > #v93-auc-arb-pair,
+html.dark #vehicle-modal.v90-is-edit #v107-info-group > #v91-sell-solddate-pair {
+  border-top-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+/* 3) EXACT Edit Vehicle main section order: Hero -> Quick Actions -> Info -> Expenses -> Notes -> Show More */
+#vehicle-modal.v90-is-edit #vehicle-form > #v93-details-card { order: 1 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v105-quick-actions { order: 2 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #vf-details-wrap { order: 3 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v107-info-group { order: 4 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-costs-box { order: 5 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v120-notes-card { order: 6 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v91-show-more-btn { order: 7 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-edit-extras { order: 8 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-profit-box { order: 9 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-photo-box { order: 10 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #v93-exp-more-btn { order: 11 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-recon-wrap { order: 12 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-warranty-box { order: 13 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-recall-box { order: 14 !important; }
+#vehicle-modal.v90-is-edit #vehicle-form > #modal-delete,
+#vehicle-modal.v90-is-edit #vehicle-form > #btn-delete-vehicle { order: 30 !important; }
+
+/* 4) TRUE 0px gap between "$" and first digit on Purchase Price & Sell Price */
+#vehicle-modal.v90-is-edit #v107-info-group .v112-dollar-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 0 !important;
+  margin-left: auto !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group .v112-dollar-sign {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group .v112-dollar-wrap input {
+  text-align: left !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  field-sizing: content !important;
+}
+
+/* 5) Guarantee every button inside Edit Vehicle stays cleanly tappable */
+#vehicle-modal button,
+#vehicle-modal a,
+#vehicle-modal select,
+#vehicle-modal input,
+#vehicle-modal textarea {
+  pointer-events: auto !important;
+}
+#v105-quick-actions button {
+  pointer-events: auto !important;
+}
+
+/* 6) Guarantee Color row swatch dot stays neatly next to Silver dropdown */
+#vehicle-modal.v90-is-edit #v107-info-group #v116-color-wrap .v119-edit-color-dot {
+  margin-left: 6px !important;
+  margin-right: auto !important;
 }
 </style>
 </body>
