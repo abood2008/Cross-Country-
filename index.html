@@ -22642,5 +22642,104 @@ html.dark:not(.amoled) .header {
   padding: 0 !important;
 }
 </style>
+
+<style id="v151-full-theme-sync-and-summary-grad">
+/* ==========================================================
+   v151 — FULL THEME SYNC
+          1) Bottom nav active pill + label + icon match active theme
+          2) Totals tab: Month/Quarter/Year pill, Net Profit hero card,
+             Invested chart bar & legend dot match active theme
+          3) Inventory Summary card gets the Pic 3 diagonal gradient
+             + tinted border matching active theme (light & dark)
+          4) Hide legacy All Age / 30d+ / 60d+ row everywhere
+   ========================================================== */
+
+/* 1) Bottom nav active pill — always matches active theme with crisp white icon & label */
+html nav.bottom-nav .tab-btn.active,
+html.dark nav.bottom-nav .tab-btn.active,
+html[data-palette] nav.bottom-nav .tab-btn.active,
+html.dark[data-palette] nav.bottom-nav .tab-btn.active,
+html .bottom-nav .tab-btn.active,
+html.dark .bottom-nav .tab-btn.active {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 34%, transparent) !important;
+}
+html nav.bottom-nav .tab-btn.active *,
+html.dark nav.bottom-nav .tab-btn.active *,
+html .bottom-nav .tab-btn.active svg,
+html.dark .bottom-nav .tab-btn.active svg,
+html .bottom-nav .tab-btn.active span,
+html.dark .bottom-nav .tab-btn.active span {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+/* 2) Totals tab — active Month/Quarter/Year pill, Net Profit card, Invested bar */
+html .v86-tot-seg button.active,
+html.dark .v86-tot-seg button.active,
+html[data-palette] .v86-tot-seg button.active {
+  background: linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 82%, #000) 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 34%, transparent) !important;
+}
+html:not(.dark) .v86-hero-card,
+html:not(.dark)[data-palette] .v86-hero-card {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 15%, #FFFFFF) 0%, color-mix(in srgb, var(--accent) 5%, #FFFFFF) 58%, #FFFFFF 100%) !important;
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent) !important;
+}
+html.dark .v86-hero-card,
+html.dark[data-palette] .v86-hero-card {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 26%, #111A2E) 0%, color-mix(in srgb, var(--accent) 9%, #111A2E) 60%, #111A2E 100%) !important;
+  border-color: color-mix(in srgb, var(--accent) 36%, transparent) !important;
+}
+.v86-hero-card svg {
+  color: var(--accent) !important;
+  stroke: var(--accent) !important;
+}
+.v86-bar-blue,
+.v86-bar-inv {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, #FFF) 0%, var(--accent) 100%) !important;
+}
+.v86-chart-card [style*="#3B82F6"],
+.v86-chart-card [style*="#2563EB"],
+.v86-chart-card [style*="59, 130, 246"],
+.v86-chart-card [style*="37, 99, 235"] {
+  background: var(--accent) !important;
+}
+
+/* 3) Inventory Summary card — exact Pic 3 soft diagonal gradient matching active theme */
+html:not(.dark) #tab-inventory #v86-inv-summary.v145-summary-card,
+html:not(.dark)[data-palette] #tab-inventory #v86-inv-summary.v145-summary-card {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 15%, #FFFFFF) 0%,
+    color-mix(in srgb, var(--accent) 5%, #FFFFFF) 58%,
+    #FFFFFF 100%
+  ) !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent) !important;
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--accent) 10%, rgba(15, 23, 42, 0.05)), 0 1px 2px rgba(15, 23, 42, 0.025) !important;
+}
+html.dark #tab-inventory #v86-inv-summary.v145-summary-card,
+html.dark[data-palette] #tab-inventory #v86-inv-summary.v145-summary-card {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 26%, #111A2E) 0%,
+    color-mix(in srgb, var(--accent) 9%, #111A2E) 60%,
+    #111A2E 100%
+  ) !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+/* 4) Ensure legacy All Age / 30d+ / 60d+ bar stays hidden in both light & dark modes */
+#lot-aging-bar,
+#aging-bar,
+#aging-filter-bar,
+.aging-bar {
+  display: none !important;
+}
+</style>
 </body>
 </html>
