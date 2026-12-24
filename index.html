@@ -20134,5 +20134,29 @@ html.dark #vehicle-modal.v90-is-edit #v107-info-group .v112-dollar-sign {
   settleOnce();
 })();
 </script>
+<style id="v130-pure-css-order">
+/* PERMANENT PURE-CSS ORDER for Edit Vehicle VEHICLE INFORMATION card (frame 0, zero JS shifting!) */
+#vehicle-modal.v90-is-edit #v107-info-group {
+  display: flex !important;
+  flex-direction: column !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group > .v107-group-hdr { order: 0 !important; }
+#vehicle-modal.v90-is-edit #v107-info-group > #v88-manual-price-date,
+#vehicle-modal.v90-is-edit #v107-info-group > #v90-price-date-pair { order: 1 !important; }
+#vehicle-modal.v90-is-edit #v107-info-group > #modal-mileage-wrap { order: 2 !important; }
+#vehicle-modal.v90-is-edit #v107-info-group > #v93-auc-arb-pair { order: 3 !important; }
+#vehicle-modal.v90-is-edit #v107-info-group > #v91-sell-solddate-pair { order: 4 !important; }
+#vehicle-modal.v90-is-edit #v107-info-group > #v116-color-wrap { order: 5 !important; }
+#vehicle-modal.v90-is-edit #v107-info-group > #vf-vin-wrap { order: 6 !important; }
+
+/* Consistent divider hairline on every row inside the grouped card */
+#vehicle-modal.v90-is-edit #v107-info-group > #vf-vin-wrap {
+  border-top: 1px solid rgba(15, 23, 42, 0.06) !important;
+  border-bottom: none !important;
+}
+html.dark #vehicle-modal.v90-is-edit #v107-info-group > #vf-vin-wrap {
+  border-top-color: rgba(148, 163, 184, 0.14) !important;
+}
+</style>
 </body>
 </html>
