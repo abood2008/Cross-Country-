@@ -20251,5 +20251,64 @@ html.dark #vehicle-modal.v90-is-edit #v107-info-group > #v91-sell-solddate-pair 
   margin-right: auto !important;
 }
 </style>
+<script id="v132-final-sell-fix-js">
+(function initV132() {
+  function moveSellAndColorIntoInfoGroup() {
+    const modal = document.getElementById('vehicle-modal');
+    if (!modal || !modal.classList.contains('v90-is-edit')) return;
+    const grp = document.getElementById('v107-info-group');
+    if (!grp) return;
+
+    const vinRow = grp.querySelector('#vf-vin-wrap') || document.getElementById('vf-vin-wrap');
+    const sellPair = document.getElementById('v91-sell-solddate-pair');
+    if (sellPair && sellPair.parentElement !== grp) {
+      if (vinRow && vinRow.parentElement === grp) grp.insertBefore(sellPair, vinRow);
+      else grp.appendChild(sellPair);
+    }
+    const colorWrap = document.getElementById('v116-color-wrap');
+    if (colorWrap && colorWrap.parentElement !== grp) {
+      grp.insertBefore(colorWrap, grp.firstElementChild ? grp.firstElementChild.nextSibling : null);
+    }
+    // Keep Arbitration badge short ("7d left" instead of "7 days left in arbitration") so it NEVER clips
+    const arbBadge = document.getElementById('v92-arb-countdown');
+    const arbWrap = document.getElementById('modal-arb-wrap');
+    if (arbBadge && arbWrap && arbBadge.parentElement !== arbWrap) {
+      const sel = arbWrap.querySelector('select');
+      if (sel) arbWrap.insertBefore(arbBadge, sel);
+      else arbWrap.appendChild(arbBadge);
+    }
+    if (arbBadge) {
+      const t = (arbBadge.textContent || '').trim();
+      const m = t.match(/(\d+)\s*days?\s*left/i);
+      if (m && t !== m[1] + 'd left') {
+        arbBadge.textContent = m[1] + 'd left';
+      }
+    }
+  }
+
+  // Watch #vehicle-form so the instant #v91-sell-solddate-pair is created, it moves straight into #v107-info-group
+  const form = document.getElementById('vehicle-form');
+  if (form) {
+    new MutationObserver(moveSellAndColorIntoInfoGroup).observe(form, { childList: true });
+  }
+  const arbEl = document.getElementById('v92-arb-countdown');
+  if (arbEl) {
+    new MutationObserver(() => {
+      const t = (arbEl.textContent || '').trim();
+      const m = t.match(/(\d+)\s*days?\s*left/i);
+      if (m && t !== m[1] + 'd left') arbEl.textContent = m[1] + 'd left';
+    }).observe(arbEl, { childList: true, characterData: true, subtree: true });
+  }
+  if (typeof window.openEditModal === 'function') {
+    const _orig = window.openEditModal;
+    window.openEditModal = function() {
+      const res = _orig.apply(this, arguments);
+      moveSellAndColorIntoInfoGroup();
+      return res;
+    };
+  }
+  moveSellAndColorIntoInfoGroup();
+})();
+</script>
 </body>
 </html>
