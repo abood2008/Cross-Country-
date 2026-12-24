@@ -22559,5 +22559,88 @@ html.dark #tab-inventory #v86-pill-bar .v86-fpill.active {
   box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 32%, transparent) !important;
 }
 </style>
+
+<style id="v149-visible-atmospheric-wash">
+/* ==========================================================
+   v149 — VISIBLE EDGE-TO-EDGE ATMOSPHERIC TOP GRADIENT WASH
+          (clears opaque .app-shell / .main in dark & light!)
+   ========================================================== */
+
+/* Unblock body gradient by making inner wrappers transparent */
+html:not(.dark) .app-shell,
+html:not(.dark) .main,
+html:not(.dark) #tab-inventory,
+html.dark:not(.amoled) .app-shell,
+html.dark:not(.amoled) .main,
+html.dark:not(.amoled) #tab-inventory {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Crisp, unmistakable, airy atmospheric wash behind header + summary card */
+html:not(.dark),
+html:not(.dark) body {
+  background-color: #F8FAFC !important;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 22%, #FFFFFF) 0%,
+    color-mix(in srgb, var(--accent) 10%, #FFFFFF) 185px,
+    rgba(248, 250, 252, 0) 360px
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 380px !important;
+}
+html.dark:not(.amoled),
+html.dark:not(.amoled) body {
+  background-color: #0B1120 !important;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 34%, #0B1120) 0%,
+    color-mix(in srgb, var(--accent) 12%, #0B1120) 195px,
+    rgba(11, 17, 32, 0) 380px
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 400px !important;
+}
+
+/* Let header blend seamlessly into the top atmospheric wash */
+html:not(.dark) .header {
+  background: color-mix(in srgb, var(--accent) 14%, rgba(255, 255, 255, 0.72)) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  border-bottom-color: transparent !important;
+}
+html.dark:not(.amoled) .header {
+  background: color-mix(in srgb, var(--accent) 22%, rgba(11, 17, 32, 0.76)) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  border-bottom-color: transparent !important;
+}
+</style>
+
+<style id="v150-tight-header-spacing">
+/* v150: Tighter vertical rhythm between Inventory Summary, Pills, and Search row */
+#tab-inventory {
+  padding-top: 2px !important;
+  margin-top: 0 !important;
+}
+#tab-inventory #ptr-indicator {
+  margin: 0 !important;
+}
+#tab-inventory #v86-inv-summary.v145-summary-card {
+  margin: 0 0 8px 0 !important;
+  padding: 13px 16px !important;
+  gap: 8px !important;
+}
+#tab-inventory #v86-pill-bar {
+  margin: 0 0 8px 0 !important;
+  padding: 0 !important;
+}
+#tab-inventory .inv-sticky-bar {
+  margin: 0 0 8px 0 !important;
+  padding: 0 !important;
+}
+</style>
 </body>
 </html>
