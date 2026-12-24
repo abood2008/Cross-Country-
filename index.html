@@ -8706,7 +8706,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
             <svg class="costs-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div id="cost-items-list" class="costs-list"></div>
-          <p id="cost-items-empty" style="margin:0;font-size:13.5px;text-align:center;color:var(--text-tertiary);padding:3px 0;">Tap + Cost to log repairs, payment method, or check #.</p>
+          <p id="cost-items-empty" style="margin:0;font-size:13.5px;text-align:center;color:var(--text-tertiary);padding:3px 0;">Tap + Add to log repairs, payment method, or check #.</p>
         </div>
 
         <div id="modal-arb-wrap">
@@ -16858,7 +16858,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
       /* v128: stopped ripping Passed out of Arbitration Window */
     }
     // Strip any inline width/flex constraints on sellPair children
-    sellPair.style.cssText = 'display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; gap:10px !important; width:100% !important; max-width:100% !important; box-sizing:border-box !important;';
+    sellPair.style.cssText = 'display:flex !important; flex-direction:column !important; grid-template-columns:none !important; gap:0px !important; width:100% !important; max-width:100% !important; box-sizing:border-box !important;';
     Array.from(sellPair.children).forEach(ch => {
       ch.style.width = '100%';
       ch.style.maxWidth = '100%';
@@ -18092,7 +18092,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
         if (bi && (bi.textContent || '').toLowerCase().includes('show expenses')) {
           bi.click();
         }
-        if (list) list.style.removeProperty('display');
+        if (list) { list.classList.remove('costs-collapsed'); list.style.removeProperty('display'); }
         togBtn.textContent = 'Hide';
         const realAdd = document.getElementById('btn-add-cost-item');
         if (realAdd) realAdd.click();
@@ -20308,6 +20308,124 @@ html.dark #vehicle-modal.v90-is-edit #v107-info-group > #v91-sell-solddate-pair 
     };
   }
   moveSellAndColorIntoInfoGroup();
+})();
+</script>
+<style id="v133-sell-stack-and-expenses-fix">
+/* v133: Force Sell Price & Sold Date into 2 SEPARATE full-width rows (identical to Purchase Price & Purchase Date) */
+#vehicle-modal.v90-is-edit #v107-info-group #v91-sell-solddate-pair {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #v91-sell-solddate-pair > div {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 44px !important;
+  padding: 6px 16px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+}
+#vehicle-modal.v90-is-edit #v107-info-group #v91-sell-solddate-pair > div:last-child {
+  border-bottom: 0 !important;
+}
+html.dark #vehicle-modal.v90-is-edit #v107-info-group #v91-sell-solddate-pair > div {
+  border-bottom-color: rgba(148, 163, 184, 0.14) !important;
+}
+/* Ensure populated expenses list is ALWAYS visible unless user manually tapped Hide */
+#vehicle-modal.v90-is-edit #cost-items-list:not(.costs-collapsed) {
+  display: flex !important;
+  flex-direction: column !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+</style>
+<script id="v133-sell-stack-and-expenses-fix-js">
+(function initV133() {
+  function enforceSellStackedAndExpensesVisible() {
+    const modal = document.getElementById('vehicle-modal');
+    if (!modal || !modal.classList.contains('v90-is-edit')) return;
+
+    // 1) Force #v91-sell-solddate-pair inline style to stacked column (beats any legacy inline cssText)
+    const sellPair = document.getElementById('v91-sell-solddate-pair');
+    if (sellPair) {
+      sellPair.style.setProperty('display', 'flex', 'important');
+      sellPair.style.setProperty('flex-direction', 'column', 'important');
+      sellPair.style.setProperty('grid-template-columns', 'none', 'important');
+      sellPair.style.setProperty('gap', '0px', 'important');
+      sellPair.style.setProperty('width', '100%', 'important');
+      sellPair.style.setProperty('max-width', '100%', 'important');
+      Array.from(sellPair.children).forEach(ch => {
+        ch.style.setProperty('width', '100%', 'important');
+        ch.style.setProperty('display', 'flex', 'important');
+        ch.style.setProperty('flex-direction', 'row', 'important');
+        ch.style.setProperty('align-items', 'center', 'important');
+        ch.style.setProperty('justify-content', 'space-between', 'important');
+      });
+    }
+
+    // 2) Ensure Expenses list is always expanded & rendered when entering Edit Vehicle
+    const list = document.getElementById('cost-items-list');
+    if (list) {
+      list.classList.remove('costs-collapsed');
+      list.style.removeProperty('display');
+    }
+    const togBtn = document.getElementById('v112-btn-hide');
+    if (togBtn) togBtn.textContent = 'Hide';
+    const bi = document.getElementById('btn-toggle-costs-list');
+    if (bi && (bi.textContent || '').toLowerCase().includes('show expenses')) {
+      bi.click();
+    }
+    if (typeof renderModalCosts === 'function') {
+      try {
+        if (Array.isArray(modalCosts) && modalCosts.length > 0 && list && list.children.length === 0) {
+          renderModalCosts();
+        }
+      } catch(e) {}
+    }
+
+    // 3) Double-check empty-state copy says "+ Add" (never "+ Cost")
+    const emptyEl = document.getElementById('cost-items-empty');
+    if (emptyEl && emptyEl.textContent && emptyEl.textContent.includes('+ Cost')) {
+      emptyEl.textContent = emptyEl.textContent.replace('+ Cost', '+ Add');
+    }
+  }
+
+  if (typeof window.openEditModal === 'function') {
+    const _origOpenEdit = window.openEditModal;
+    window.openEditModal = function() {
+      const res = _origOpenEdit.apply(this, arguments);
+      // Guarantee modalCosts matches vehicle.costs / fallback cost & renders immediately
+      try {
+        const vid = arguments[0];
+        if (typeof state !== 'undefined' && Array.isArray(state.vehicles)) {
+          const v = state.vehicles.find(item => item.id === vid);
+          if (v && typeof modalCosts !== 'undefined') {
+            if ((!Array.isArray(modalCosts) || modalCosts.length === 0) && Array.isArray(v.costs) && v.costs.length > 0) {
+              modalCosts = v.costs.map(c => ({ ...c }));
+            } else if ((!Array.isArray(modalCosts) || modalCosts.length === 0) && Number(v.cost) > 0) {
+              modalCosts = [{ label: 'Initial Cost', amount: Number(v.cost) }];
+            }
+            if (typeof renderModalCosts === 'function') renderModalCosts();
+          }
+        }
+      } catch(e) {}
+      enforceSellStackedAndExpensesVisible();
+      return res;
+    };
+  }
+
+  enforceSellStackedAndExpensesVisible();
 })();
 </script>
 </body>
