@@ -16866,7 +16866,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
     });
   }
 
-  function collapseExpensesListByDefault() {
+  function collapseExpensesListByDefault() { return; /* v134: disabled auto-hide */
     const costsBox = document.getElementById('modal-costs-box');
     if (!costsBox) return;
     // Find the toggle button ("Hide expenses (N)") and click it if currently expanded
@@ -16884,7 +16884,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
       if (!modal.classList.contains('hidden')) {
         setTimeout(() => {
           fixSellRowParent();
-          collapseExpensesListByDefault();
+          /* v134: disabled */
         }, 120);
         
       }
@@ -16892,8 +16892,8 @@ html.dark .v115-footer .v115-sep { color: #334155; }
     obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
   }
 
-  setTimeout(fixSellRowParent, 1050);
-  setTimeout(fixSellRowParent, 1800);
+  /* v134: disabled */
+  /* v134: disabled */
 })();
 </script>
 
@@ -17326,7 +17326,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
         }, 120);
       } else if (act === 'deal') {
         const dsModal = document.getElementById('deal-sheet-modal');
-        const dsTrigger = document.querySelector('[data-action="deal-sheet"], #btn-deal-sheet, #btn-print-deal-sheet');
+        const dsTrigger = document.getElementById('btn-open-deal-sheet') || document.querySelector('[data-action="deal-sheet"], #btn-deal-sheet, #btn-print-deal-sheet');
         if (dsTrigger) { dsTrigger.click(); return; }
         if (dsModal) dsModal.classList.remove('hidden');
         else if (typeof showToast === 'function') showToast('Deal Sheet ready in menu');
@@ -18236,6 +18236,14 @@ html.dark .v115-footer .v115-sep { color: #334155; }
   }
 
   function updateStickyPill() {
+    if (document.body.classList.contains('privacy-blur') || document.documentElement.classList.contains('privacy-blur')) {
+      const _p = document.getElementById('v114-sticky-pill');
+      if (_p && typeof state !== 'undefined' && Array.isArray(state.vehicles)) {
+        const _act = state.vehicles.filter(v => v && !(Number(v.sell || v.sellPrice || 0) > 0 && Boolean(v.soldDate))).length;
+        _p.innerHTML = '<span class="v114-sp-accent">' + _act + (_act === 1 ? ' Car' : ' Cars') + '</span> · <span>•••• Invested</span> · <span>•••• Est.</span>';
+      }
+      return;
+    }
     if (typeof state === 'undefined' || !Array.isArray(state.vehicles)) return;
     const active = state.vehicles.filter(v => {
       if (!v) return false;
@@ -20426,6 +20434,373 @@ html.dark #vehicle-modal.v90-is-edit #v107-info-group #v91-sell-solddate-pair > 
   }
 
   enforceSellStackedAndExpensesVisible();
+})();
+</script>
+<style id="v134-clean-fixes">
+/* v134: Hide < Prev / 1/1 / Pin / Next > bar in Edit Vehicle */
+#edit-nav-bar,
+#vehicle-modal #edit-nav-bar {
+  display: none !important;
+}
+</style>
+<style id="v135-add-order-and-hero-fix">
+/* v135: 1) Add Vehicle — hide Sell Price & Sold Date, move Purchase / Mileage / Auction UNDER Color */
+#vehicle-modal:not(.v90-is-edit) #v91-sell-solddate-pair {
+  display: none !important;
+}
+#vehicle-modal:not(.v90-is-edit) #vehicle-form {
+  display: flex !important;
+  flex-direction: column !important;
+}
+#vehicle-modal:not(.v90-is-edit) #vehicle-form > #vf-vin-wrap { order: 10 !important; }
+#vehicle-modal:not(.v90-is-edit) #vehicle-form > #vf-details-wrap { order: 11 !important; }
+#vehicle-modal:not(.v90-is-edit) #vehicle-form > #v88-manual-price-date,
+#vehicle-modal:not(.v90-is-edit) #vehicle-form > #v90-price-date-pair,
+#vehicle-modal:not(.v90-is-edit) #vehicle-form > #modal-price-grid { order: 12 !important; }
+#vehicle-modal:not(.v90-is-edit) #vehicle-form > #modal-mileage-wrap { order: 13 !important; }
+#vehicle-modal:not(.v90-is-edit) #vehicle-form > #v93-auc-arb-pair { order: 14 !important; }
+#vehicle-modal:not(.v90-is-edit) #vehicle-form > #v86-save-btn,
+#vehicle-modal:not(.v90-is-edit) #vehicle-form > #btn-hero-save-vehicle { order: 20 !important; }
+
+/* Ensure Hero Vehicle Card is ALWAYS visible in Edit Vehicle */
+#vehicle-modal.v90-is-edit #v93-details-card {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+</style>
+<script id="v135-add-order-and-hero-fix-js">
+(function initV135() {
+  function syncAddEditVisibility() {
+    const modal = document.getElementById('vehicle-modal');
+    if (!modal) return;
+    const isEdit = modal.classList.contains('v90-is-edit');
+    const detCard = document.getElementById('v93-details-card');
+    const sellPair = document.getElementById('v91-sell-solddate-pair');
+    const form = document.getElementById('vehicle-form');
+
+    if (isEdit) {
+      if (detCard) {
+        detCard.style.removeProperty('display');
+        detCard.style.setProperty('display', 'flex', 'important');
+      }
+      if (sellPair) {
+        sellPair.style.setProperty('display', 'flex', 'important');
+        sellPair.style.setProperty('flex-direction', 'column', 'important');
+        sellPair.style.setProperty('grid-template-columns', 'none', 'important');
+        sellPair.style.setProperty('gap', '0px', 'important');
+        sellPair.style.setProperty('width', '100%', 'important');
+      }
+    } else {
+      // ADD mode: hide Hero card & hide Sell Price / Sold Date
+      if (detCard) detCard.style.setProperty('display', 'none', 'important');
+      if (sellPair) sellPair.style.setProperty('display', 'none', 'important');
+
+      // Ensure Purchase, Mileage, Auction are direct children of #vehicle-form so CSS order puts them under Color
+      if (form) {
+        ['v88-manual-price-date', 'v90-price-date-pair', 'modal-mileage-wrap', 'v93-auc-arb-pair'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.parentElement && el.parentElement.id === 'v107-info-group') {
+            form.appendChild(el);
+          }
+        });
+      }
+    }
+  }
+
+  // Wrap openAddModal & openEditModal
+  if (typeof window.openEditModal === 'function') {
+    const _origEdit = window.openEditModal;
+    window.openEditModal = function() {
+      const res = _origEdit.apply(this, arguments);
+      syncAddEditVisibility();
+      return res;
+    };
+  }
+  if (typeof window.openAddModal === 'function') {
+    const _origAdd = window.openAddModal;
+    window.openAddModal = function() {
+      const res = _origAdd.apply(this, arguments);
+      syncAddEditVisibility();
+      return res;
+    };
+  }
+  const modal = document.getElementById('vehicle-modal');
+  if (modal) {
+    new MutationObserver(syncAddEditVisibility).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
+  syncAddEditVisibility();
+})();
+</script>
+<style id="v136-theme-unify">
+/* ==========================================================
+   v136 — FULL THEME SYNC (zero leftover blue when switching themes)
+   ========================================================== */
+:root,
+html,
+html.dark,
+html[data-palette] {
+  --v114-brand: var(--accent) !important;
+  --v114-brand-soft: color-mix(in srgb, var(--accent) 12%, transparent) !important;
+  --v114-brand-border: color-mix(in srgb, var(--accent) 28%, transparent) !important;
+  accent-color: var(--accent);
+}
+
+/* Modal Header Cancel / Save & primary actions follow active theme */
+#vehicle-modal .sheet-action,
+#vehicle-modal #modal-cancel,
+#vehicle-modal #modal-save,
+#vehicle-modal .link-btn,
+#vehicle-modal #btn-decode-vin {
+  color: var(--accent) !important;
+}
+
+/* Top card bars, Notes bar, Expenses bar, Quick Actions, Add/Save buttons */
+html:not(.dark) #vehicle-modal.v90-is-edit #v93-details-card::before,
+html.dark #vehicle-modal.v90-is-edit #v93-details-card::before,
+html:not(.dark) #vehicle-modal.v90-is-edit #modal-costs-box::before,
+html.dark #vehicle-modal.v90-is-edit #modal-costs-box::before,
+html:not(.dark) #vehicle-modal.v90-is-edit #v120-notes-card::before,
+html.dark #vehicle-modal.v90-is-edit #v120-notes-card::before {
+  background: var(--accent) !important;
+}
+
+#vehicle-modal .v105-qa-btn,
+#vehicle-modal #v93-details-edit-btn,
+#vehicle-modal #btn-paste-vin,
+#vehicle-modal .v110-paste-vin-btn {
+  background: color-mix(in srgb, var(--accent) 12%, transparent) !important;
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent) !important;
+  color: var(--accent) !important;
+}
+
+#v112-exp-actions .v112-exp-add,
+#btn-add-top,
+#v86-save-btn,
+#btn-hero-save-vehicle,
+.bottom-nav .tab-btn.active,
+.tab-bar .tab-btn.active {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+/* Inventory card VIN last-8, sticky pill accent, active filter/segment pills */
+.v115-vin-last8,
+.v115-vin-accent,
+#v114-sticky-pill .v114-sp-accent,
+#vehicle-modal .v115-vin-last8 {
+  color: var(--accent) !important;
+}
+#vehicle-modal input:focus,
+#vehicle-modal select:focus,
+#vehicle-modal textarea:focus,
+.search-input:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent) !important;
+}
+.status-seg-btn.active,
+.v120-exp-chip:active {
+  border-color: var(--accent) !important;
+}
+.costs-count-pill {
+  background: color-mix(in srgb, var(--accent) 15%, transparent) !important;
+  color: var(--accent) !important;
+}
+/* Active theme border on modal progress / scrollbar accent */
+#scroll-progress-bar {
+  background: var(--accent) !important;
+}
+</style>
+<style id="v137-privacy-and-add-sell-fix">
+/* v137: 1) Hide Est. Profit % badge when Privacy Mode is ON */
+body.privacy-blur #v86-sum-roi,
+body.privacy-blur .v86-roi-pill,
+body.privacy-blur #v114-sticky-pill .v114-sp-green,
+html.privacy-blur #v86-sum-roi,
+html.privacy-blur .v86-roi-pill {
+  display: none !important;
+}
+
+/* 2) Guarantee Sell Price & Sold Date are completely gone in Add Vehicle mode */
+#vehicle-modal:not(.v90-is-edit) #v91-sell-solddate-pair,
+#vehicle-modal:not(.v90-is-edit) #modal-sell-wrap {
+  display: none !important;
+}
+</style>
+<script id="v137-privacy-and-add-sell-fix-js">
+(function initV137() {
+  function isPriv() {
+    try {
+      return document.body.classList.contains('privacy-blur') ||
+             document.documentElement.classList.contains('privacy-blur');
+    } catch (e) { return false; }
+  }
+
+  function maskStickyPillIfPrivate() {
+    const pill = document.getElementById('v114-sticky-pill');
+    if (!pill) return;
+    if (isPriv()) {
+      const txt = pill.textContent || '';
+      const m = txt.match(/(\d+\s*Cars?)/i);
+      const countLabel = m ? m[1] : '';
+      pill.innerHTML =
+        (countLabel ? '<span class="v114-sp-accent">' + countLabel + '</span> · ' : '') +
+        '<span>•••• Invested</span> · ' +
+        '<span>•••• Est.</span>';
+    }
+  }
+
+  function hideSellInAddMode() {
+    const modal = document.getElementById('vehicle-modal');
+    if (!modal || modal.classList.contains('v90-is-edit')) return;
+    const sellPair = document.getElementById('v91-sell-solddate-pair');
+    if (sellPair) sellPair.style.setProperty('display', 'none', 'important');
+    const sellWrap = document.getElementById('modal-sell-wrap');
+    if (sellWrap) sellWrap.style.setProperty('display', 'none', 'important');
+    const soldInp = document.getElementById('field-sold-date');
+    if (soldInp && soldInp.parentElement) {
+      soldInp.parentElement.style.setProperty('display', 'none', 'important');
+    }
+  }
+
+  function restoreSellInEditMode() {
+    const modal = document.getElementById('vehicle-modal');
+    if (!modal || !modal.classList.contains('v90-is-edit')) return;
+    const sellPair = document.getElementById('v91-sell-solddate-pair');
+    if (sellPair) sellPair.style.setProperty('display', 'flex', 'important');
+    const sellWrap = document.getElementById('modal-sell-wrap');
+    if (sellWrap) sellWrap.style.removeProperty('display');
+    const soldInp = document.getElementById('field-sold-date');
+    if (soldInp && soldInp.parentElement) {
+      soldInp.parentElement.style.removeProperty('display');
+    }
+  }
+
+  // Watch sticky pill text so any scroll update respects Privacy Mode immediately
+  const pill = document.getElementById('v114-sticky-pill');
+  if (pill) {
+    new MutationObserver(() => {
+      if (isPriv() && !(pill.textContent || '').includes('••••')) {
+        maskStickyPillIfPrivate();
+      }
+    }).observe(pill, { childList: true, characterData: true, subtree: true });
+  }
+
+  // Watch body class for Privacy Mode toggle
+  new MutationObserver(() => {
+    if (isPriv()) maskStickyPillIfPrivate();
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+  // Watch modal class for Add vs Edit
+  const modal = document.getElementById('vehicle-modal');
+  if (modal) {
+    new MutationObserver(() => {
+      if (modal.classList.contains('v90-is-edit')) restoreSellInEditMode();
+      else hideSellInAddMode();
+    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  if (typeof window.openAddModal === 'function') {
+    const _origAdd = window.openAddModal;
+    window.openAddModal = function() {
+      const res = _origAdd.apply(this, arguments);
+      hideSellInAddMode();
+      return res;
+    };
+  }
+  if (typeof window.openEditModal === 'function') {
+    const _origEdit = window.openEditModal;
+    window.openEditModal = function() {
+      const res = _origEdit.apply(this, arguments);
+      restoreSellInEditMode();
+      return res;
+    };
+  }
+
+  if (isPriv()) maskStickyPillIfPrivate();
+  hideSellInAddMode();
+})();
+</script>
+<style id="v138-real-privacy-fix">
+/* v138: Hide Profit % pill whenever REAL Privacy Mode is ON (uses .v138-priv-on on <body>) */
+body.v138-priv-on #v86-sum-roi,
+body.v138-priv-on .v86-roi-pill,
+body.v138-priv-on #v114-sticky-pill .v114-sp-green {
+  display: none !important;
+}
+</style>
+<script id="v138-real-privacy-fix-js">
+(function initV138RealPrivacy() {
+  const PKEY = 'cross_country_privacy_v1';
+  function isRealPrivacyOn() {
+    try {
+      if (localStorage.getItem(PKEY) === '1') return true;
+    } catch (e) {}
+    const topBtn = document.getElementById('btn-privacy-top');
+    if (topBtn && topBtn.classList.contains('active')) return true;
+    if (document.body.classList.contains('privacy-blur')) return true;
+    return false;
+  }
+
+  function syncRealPrivacyUI() {
+    const on = isRealPrivacyOn();
+    document.body.classList.toggle('v138-priv-on', on);
+
+    // 1) Est. Profit % pill
+    const roiEl = document.getElementById('v86-sum-roi');
+    if (roiEl) {
+      if (on) roiEl.style.setProperty('display', 'none', 'important');
+      else roiEl.style.removeProperty('display');
+    }
+
+    // 2) Sticky scroll summary pill
+    const pill = document.getElementById('v114-sticky-pill');
+    if (pill && on) {
+      const txt = pill.textContent || '';
+      const m = txt.match(/(\d+\s*Cars?)/i);
+      let carLabel = m ? m[1] : '';
+      if (!carLabel && typeof state !== 'undefined' && Array.isArray(state.vehicles)) {
+        const act = state.vehicles.filter(v => v && !(Number(v.sell || v.sellPrice || 0) > 0 && Boolean(v.soldDate))).length;
+        carLabel = act + (act === 1 ? ' Car' : ' Cars');
+      }
+      const nextHtml =
+        (carLabel ? '<span class="v114-sp-accent">' + carLabel + '</span> · ' : '') +
+        '<span>**** Invested</span> · <span>**** Est.</span>';
+      if (pill.innerHTML !== nextHtml) pill.innerHTML = nextHtml;
+    }
+  }
+
+  // Watch sticky pill so scroll updates NEVER leak dollars while private
+  const pill = document.getElementById('v114-sticky-pill');
+  if (pill) {
+    new MutationObserver(() => {
+      if (isRealPrivacyOn() && !(pill.textContent || '').includes('****')) {
+        syncRealPrivacyUI();
+      }
+    }).observe(pill, { childList: true, characterData: true, subtree: true });
+  }
+
+  // Watch #v86-sum-roi so inventory re-renders never unhide it while private
+  const roi = document.getElementById('v86-sum-roi');
+  if (roi) {
+    new MutationObserver(() => {
+      if (isRealPrivacyOn()) roi.style.setProperty('display', 'none', 'important');
+    }).observe(roi, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+  }
+
+  // Watch privacy toggle button class & clicks
+  const topBtn = document.getElementById('btn-privacy-top');
+  if (topBtn) {
+    new MutationObserver(syncRealPrivacyUI).observe(topBtn, { attributes: true, attributeFilter: ['class'] });
+    topBtn.addEventListener('click', () => requestAnimationFrame(syncRealPrivacyUI));
+  }
+  const swBtn = document.getElementById('settings-privacy-switch');
+  if (swBtn) {
+    swBtn.addEventListener('click', () => requestAnimationFrame(syncRealPrivacyUI));
+  }
+  window.addEventListener('scroll', () => { if (isRealPrivacyOn()) syncRealPrivacyUI(); }, { passive: true });
+
+  syncRealPrivacyUI();
 })();
 </script>
 </body>
