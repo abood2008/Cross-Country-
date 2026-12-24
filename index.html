@@ -9706,7 +9706,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
 
       listEl.querySelectorAll('[data-edit-id]').forEach(row => {
         row.addEventListener('click', e => {
-          if (e.target.closest('[data-copy-vin]')) return;
+          if (e.target.closest('[data-copy-vin], .v120-note-badge, .v140-inline-note')) return;
           openEditModal(row.dataset.editId);
         });
       });
@@ -21157,6 +21157,7 @@ html.dark .v140-note-ta {
       badge.classList.remove('v140-open');
     });
 
+    ['click','touchstart','pointerdown','mousedown'].forEach(evName => strip.addEventListener(evName, ev => ev.stopPropagation()));
     card.appendChild(strip);
     badge.classList.add('v140-open');
     requestAnimationFrame(() => autoGrow(ta));
