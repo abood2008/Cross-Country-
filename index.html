@@ -7944,7 +7944,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
       <div class="header-top">
         <div class="brand">
           <span class="brand-dot"></span>
-          <h1 id="header-title" class="header-title"><span class="cc-logo" id="cc-brand-tap" role="button" tabindex="0" aria-label="Cross Country"><svg class="cc-crest-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="ccRing" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1E3A8A"/></linearGradient><linearGradient id="ccWing" x1="8" y1="24" x2="28" y2="12" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient></defs><circle cx="18" cy="18" r="15.5" stroke="url(#ccRing)" stroke-width="2.2" fill="url(#ccRing)" fill-opacity="0.09"/><path d="M18 4.5 L20 11 H16 L18 4.5Z" fill="url(#ccRing)" opacity="0.85"/><path d="M8.5 23.5 C12.5 14, 19.5 12, 27.5 14.5 C21.5 15.8, 16.5 18.8, 13 24.5 Z" fill="url(#ccWing)"/><path d="M11 26.2 C16 21, 22 19.2, 28 20.5" stroke="url(#ccRing)" stroke-width="2" stroke-linecap="round" opacity="0.8"/></svg><span class="cc-word-wrap"><span class="cc-logo-word">CROSS</span><span class="cc-logo-sub">COUNTRY</span></span></span></h1>
+          <h1 id="header-title" class="header-title"><span class="cc-logo" id="cc-brand-tap" role="button" tabindex="0" aria-label="Cross Country"><svg class="cc-crest-svg v145-logo-b" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="33" height="33" rx="9" fill="var(--accent)"/><path d="M16.2 13.4A5.4 5.4 0 1 0 16.2 22.6" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M23.5 13.4A5.4 5.4 0 0 0 16.1 19.6C15.5 21.1 14.3 22.2 12.7 22.5" stroke="#FFFFFF" stroke-width="3.0" stroke-linecap="round" opacity="0.22"/><path d="M24.2 14.0A5.2 5.2 0 1 0 24.1 22.2" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round"/><path d="M16.1 22.2C17.8 22.2 19.0 18.6 22.6 18.6H26.4" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round"/><path d="M25.0 15.8L28.6 18.6L25.0 21.4Z" fill="#FFFFFF"/></svg><span class="cc-word-wrap"><span class="cc-logo-word">CROSS</span><span class="cc-logo-sub">COUNTRY</span></span></span></h1>
         </div>
         <div class="header-actions">
           <button id="btn-toggle-ticker" type="button" aria-label="Hide or show summary bar" title="Hide / Show Totals" class="icon-btn tap"><svg id="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg id="icon-eye-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
@@ -21568,6 +21568,534 @@ html.dark #tab-inventory .v115-footer {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
+  }
+})();
+</script>
+
+<style id="v144-color-and-add-layout">
+/* ==========================================================
+   v144 — COLOR UPGRADE #1: Atmospheric Top Gradient Wash
+          COLOR UPGRADE #2: Color-Coded Left Status Stripe
+          ADD VEHICLE: Color next to Mileage (Scan & Manual)
+   ========================================================== */
+
+/* --- Color #1: Atmospheric top gradient wash (follows all 12 themes) --- */
+#tab-inventory {
+  position: relative !important;
+}
+#tab-inventory::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 290px;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 13%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 5.5%, transparent) 52%,
+    transparent 100%
+  );
+}
+html.dark #tab-inventory::before {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 18%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 6%, transparent) 55%,
+    transparent 100%
+  );
+}
+#tab-inventory > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Color #2: Color-coded 4px left status stripe on inventory cards --- */
+#tab-inventory .vehicle-card.v115-rendered {
+  position: relative !important;
+  border-left-width: 4px !important;
+  border-left-style: solid !important;
+  border-left-color: #10B981 !important;
+}
+#tab-inventory .vehicle-card.v115-rendered[data-v144-status="fresh"] {
+  border-left-color: #10B981 !important;
+}
+#tab-inventory .vehicle-card.v115-rendered[data-v144-status="mid"] {
+  border-left-color: #F59E0B !important;
+}
+#tab-inventory .vehicle-card.v115-rendered[data-v144-status="old"] {
+  border-left-color: #EF4444 !important;
+}
+#tab-inventory .vehicle-card.v115-rendered[data-v144-status="sold"] {
+  border-left-color: var(--accent) !important;
+}
+/* Adjust footer negative left margin slightly for the 4px left border */
+#tab-inventory .vehicle-card.v115-rendered .v115-footer {
+  margin-left: -14px !important;
+  margin-right: -14px !important;
+}
+
+/* --- Add Vehicle: Scan option 2-col Mileage | Color row --- */
+.v144-scan-mi-color-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 10px !important;
+  align-items: end !important;
+}
+.v144-scan-mi-color-row > div {
+  min-width: 0 !important;
+}
+#v144-scan-color-sel {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  height: 44px !important;
+  appearance: auto !important;
+  -webkit-appearance: menulist !important;
+}
+
+/* --- Add Vehicle: Manual entry 2-col Mileage | Color row --- */
+#vehicle-modal:not(.v90-is-edit) #v144-manual-mi-color-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 10px !important;
+  align-items: end !important;
+  order: 13 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+#vehicle-modal:not(.v90-is-edit) #v144-manual-mi-color-row > #modal-mileage-wrap,
+#vehicle-modal:not(.v90-is-edit) #v144-manual-mi-color-row > #v116-color-wrap {
+  margin: 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+#vehicle-modal:not(.v90-is-edit) #v144-manual-mi-color-row #field-mileage,
+#vehicle-modal:not(.v90-is-edit) #v144-manual-mi-color-row #field-color {
+  width: 100% !important;
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+}
+#vehicle-modal.v90-is-edit #v144-manual-mi-color-row {
+  display: contents !important;
+}
+</style>
+<script id="v144-color-and-add-layout-js">
+(function() {
+  /* 1) Sync color-coded left status stripe on every rendered Inventory card */
+  function syncCardStripes() {
+    document.querySelectorAll('#tab-inventory .vehicle-card.v115-rendered').forEach(card => {
+      const badge = card.querySelector('.v115-day-badge');
+      const hasNoTitle = !!card.querySelector('.v115-notitle');
+      let st = 'fresh';
+      if (badge) {
+        if (badge.classList.contains('sold')) st = 'sold';
+        else if (badge.classList.contains('old')) st = 'old';
+        else if (badge.classList.contains('mid') || hasNoTitle) st = 'mid';
+        else st = 'fresh';
+      } else if (hasNoTitle) {
+        st = 'mid';
+      }
+      if (card.getAttribute('data-v144-status') !== st) {
+        card.setAttribute('data-v144-status', st);
+      }
+    });
+  }
+
+  /* 2) Copy color options from #field-color into #v144-scan-color-sel */
+  function syncScanColorOptions() {
+    const src = document.getElementById('field-color');
+    const dst = document.getElementById('v144-scan-color-sel');
+    if (!src || !dst) return;
+    if (src.options.length > 1 && dst.options.length !== src.options.length) {
+      const prev = dst.value || src.value || '';
+      dst.innerHTML = src.innerHTML;
+      dst.value = prev;
+    } else if (dst.value !== src.value) {
+      dst.value = src.value || '';
+    }
+  }
+
+  /* 3) Add Vehicle — Scan mode: place Color right next to Mileage */
+  function ensureScanMileageColorRow() {
+    const mil = document.getElementById('v88-mileage-inp');
+    if (!mil || document.getElementById('v144-scan-color-sel')) return;
+    const milWrap = mil.parentElement;
+    if (!milWrap || !milWrap.parentElement) return;
+
+    const row = document.createElement('div');
+    row.className = 'v144-scan-mi-color-row';
+    milWrap.parentElement.insertBefore(row, milWrap);
+    row.appendChild(milWrap);
+
+    const colWrap = document.createElement('div');
+    const lbl = document.createElement('label');
+    lbl.className = 'v86-fld-lbl';
+    lbl.setAttribute('for', 'v144-scan-color-sel');
+    lbl.textContent = 'Color';
+
+    const sel = document.createElement('select');
+    sel.id = 'v144-scan-color-sel';
+    sel.className = 'v86-inp';
+    sel.setAttribute('aria-label', 'Color');
+    sel.innerHTML = '<option value="">Select Color…</option>';
+
+    colWrap.appendChild(lbl);
+    colWrap.appendChild(sel);
+    row.appendChild(colWrap);
+
+    syncScanColorOptions();
+
+    sel.addEventListener('change', () => {
+      const real = document.getElementById('field-color');
+      if (real) {
+        real.value = sel.value;
+        real.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  }
+
+  /* 4) Add Vehicle — Manual mode: place Mileage & Color on the same row */
+  function syncManualMileageColorRow() {
+    const modal = document.getElementById('vehicle-modal');
+    const form = document.getElementById('vehicle-form');
+    const miWrap = document.getElementById('modal-mileage-wrap');
+    const coWrap = document.getElementById('v116-color-wrap');
+    const infoGrp = document.getElementById('v107-info-group');
+    if (!modal || !form || !miWrap || !coWrap) return;
+
+    const isEdit = modal.classList.contains('v90-is-edit');
+    let row = document.getElementById('v144-manual-mi-color-row');
+
+    if (isEdit) {
+      // Restore #v116-color-wrap into #v107-info-group for Edit Vehicle
+      if (infoGrp && coWrap.parentElement !== infoGrp) {
+        infoGrp.insertBefore(coWrap, infoGrp.firstChild);
+      }
+      // Keep #modal-mileage-wrap visible in Edit mode where it belongs
+      if (row && miWrap.parentElement === row) {
+        form.insertBefore(miWrap, row);
+      }
+      return;
+    }
+
+    // Add mode: group Mileage and Color side by side in the same row
+    if (!row) {
+      row = document.createElement('div');
+      row.id = 'v144-manual-mi-color-row';
+      form.appendChild(row);
+    }
+    if (miWrap.parentElement !== row) row.appendChild(miWrap);
+    if (coWrap.parentElement !== row) row.appendChild(coWrap);
+  }
+
+  function runAll() {
+    syncCardStripes();
+    ensureScanMileageColorRow();
+    syncScanColorOptions();
+    syncManualMileageColorRow();
+  }
+
+  if (typeof window.renderInventory === 'function' && !window.__v144InvWrapped) {
+    window.__v144InvWrapped = true;
+    const _origInv = window.renderInventory;
+    window.renderInventory = function() {
+      const res = _origInv.apply(this, arguments);
+      setTimeout(syncCardStripes, 0);
+      return res;
+    };
+  }
+
+  if (typeof window.openAddModal === 'function' && !window.__v144AddWrapped) {
+    window.__v144AddWrapped = true;
+    const _origAdd = window.openAddModal;
+    window.openAddModal = function() {
+      const res = _origAdd.apply(this, arguments);
+      setTimeout(() => {
+        ensureScanMileageColorRow();
+        syncScanColorOptions();
+        const dst = document.getElementById('v144-scan-color-sel');
+        if (dst) dst.value = '';
+        syncManualMileageColorRow();
+      }, 20);
+      return res;
+    };
+  }
+
+  if (typeof window.openEditModal === 'function' && !window.__v144EditWrapped) {
+    window.__v144EditWrapped = true;
+    const _origEdit = window.openEditModal;
+    window.openEditModal = function() {
+      const res = _origEdit.apply(this, arguments);
+      setTimeout(() => {
+        syncManualMileageColorRow();
+        syncScanColorOptions();
+      }, 20);
+      return res;
+    };
+  }
+
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'field-color') {
+      const dst = document.getElementById('v144-scan-color-sel');
+      if (dst && dst.value !== e.target.value) dst.value = e.target.value || '';
+    }
+  });
+
+  function boot() {
+    runAll();
+    const list = document.getElementById('vehicle-list');
+    if (list) {
+      new MutationObserver(syncCardStripes).observe(list, { childList: true, subtree: true });
+    }
+    const modal = document.getElementById('vehicle-modal');
+    if (modal) {
+      new MutationObserver(() => {
+        ensureScanMileageColorRow();
+        syncScanColorOptions();
+        syncManualMileageColorRow();
+      }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+    }
+    setTimeout(runAll, 180);
+    setTimeout(runAll, 600);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+
+<style id="v145-header-summary-style">
+/* ==========================================================
+   v145 — NEW INVENTORY SUMMARY HEADER CARD + LOGO B
+   ========================================================== */
+.v145-logo-b {
+  width: 30px !important;
+  height: 30px !important;
+  flex-shrink: 0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 28%, transparent) !important;
+}
+
+#v86-inv-summary.v145-summary-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 15px 18px 16px !important;
+  margin: 0 0 12px 0 !important;
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+html.dark #v86-inv-summary.v145-summary-card {
+  background: rgba(17, 24, 39, 0.92) !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32) !important;
+}
+.v145-sum-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+html.dark .v145-sum-title {
+  color: #F8FAFC;
+}
+.v145-sum-grid {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.v145-sum-left {
+  flex: 0 0 auto;
+  min-width: 112px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.v145-sum-total {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+html.dark .v145-sum-total {
+  color: #FFFFFF;
+}
+.v145-sum-sub {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #64748B;
+  line-height: 1.2;
+}
+html.dark .v145-sum-sub {
+  color: #94A3B8;
+}
+.v145-sum-divider {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
+  margin: 2px 0;
+}
+html.dark .v145-sum-divider {
+  background: rgba(148, 163, 184, 0.16);
+}
+.v145-sum-right {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.v145-sum-dots {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+html.dark .v145-sum-dots {
+  color: #CBD5E1;
+}
+.v145-sum-dot-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.v145-sum-dot-item strong {
+  color: #0F172A;
+  font-weight: 800;
+}
+html.dark .v145-sum-dot-item strong {
+  color: #F8FAFC;
+}
+.v145-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.v145-dot.in-stock { background: #10B981; }
+.v145-dot.sold { background: #A89F91; }
+.v145-sum-avg {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #64748B;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+html.dark .v145-sum-avg {
+  color: #94A3B8;
+}
+.v145-sum-avg strong {
+  color: #0F172A;
+  font-weight: 700;
+}
+html.dark .v145-sum-avg strong {
+  color: #F8FAFC;
+}
+</style>
+<script id="v145-header-summary-js">
+(function() {
+  function calcAvgDays(inStockVehs) {
+    if (!inStockVehs.length) return 0;
+    const now = Date.now();
+    let sum = 0, cnt = 0;
+    inStockVehs.forEach(v => {
+      let d = null;
+      if (typeof getDaysInStock === 'function') {
+        const res = getDaysInStock(v);
+        if (typeof res === 'number' && isFinite(res) && res >= 0) d = res;
+      }
+      if (d === null && v.date) {
+        const t = new Date(v.date + 'T00:00:00').getTime();
+        if (!isNaN(t)) d = Math.max(0, Math.floor((now - t) / 86400000));
+      }
+      if (d !== null) { sum += d; cnt++; }
+    });
+    return cnt > 0 ? Math.round(sum / cnt) : 0;
+  }
+
+  function renderV145Summary() {
+    const sum = document.getElementById('v86-inv-summary');
+    if (!sum) return;
+
+    if (!sum.classList.contains('v145-summary-card')) {
+      sum.classList.add('v145-summary-card');
+      sum.innerHTML =
+        '<div class="v145-sum-title">Inventory Summary</div>' +
+        '<div class="v145-sum-grid">' +
+          '<div class="v145-sum-left">' +
+            '<div class="v145-sum-total" id="v145-sum-total">0 Vehicles</div>' +
+            '<div class="v145-sum-sub">Active Fleet</div>' +
+          '</div>' +
+          '<div class="v145-sum-divider"></div>' +
+          '<div class="v145-sum-right">' +
+            '<div class="v145-sum-dots">' +
+              '<span class="v145-sum-dot-item"><span class="v145-dot in-stock"></span><strong id="v145-sum-stock">0</strong> In Stock</span>' +
+              '<span class="v145-sum-dot-item"><span class="v145-dot sold"></span><strong id="v145-sum-sold">0</strong> Sold</span>' +
+            '</div>' +
+            '<div class="v145-sum-avg">Avg. Days on Lot: <strong id="v145-sum-avg-days">0 days</strong></div>' +
+          '</div>' +
+        '</div>' +
+        '<span id="v86-sum-count" style="display:none;">0</span>' +
+        '<span id="v86-sum-inv" style="display:none;"></span>' +
+        '<span id="v86-sum-prof" style="display:none;"></span>' +
+        '<span id="v86-sum-roi" style="display:none;"></span>';
+    }
+
+    const vehs = (typeof state !== 'undefined' && Array.isArray(state.vehicles)) ? state.vehicles : [];
+    const total = vehs.length;
+    const inStockVehs = vehs.filter(v => !(Number(v.sell) > 0));
+    const stock = inStockVehs.length;
+    const sold = total - stock;
+    const avgDays = calcAvgDays(inStockVehs);
+
+    const elTotal = document.getElementById('v145-sum-total');
+    const elStock = document.getElementById('v145-sum-stock');
+    const elSold = document.getElementById('v145-sum-sold');
+    const elAvg = document.getElementById('v145-sum-avg-days');
+    if (elTotal) elTotal.textContent = total + (total === 1 ? ' Vehicle' : ' Vehicles');
+    if (elStock) elStock.textContent = String(stock);
+    if (elSold) elSold.textContent = String(sold);
+    if (elAvg) elAvg.textContent = avgDays + (avgDays === 1 ? ' day' : ' days');
+  }
+
+  if (typeof window.renderInventory === 'function' && !window.__v145InvWrapped) {
+    window.__v145InvWrapped = true;
+    const _orig = window.renderInventory;
+    window.renderInventory = function() {
+      const res = _orig.apply(this, arguments);
+      setTimeout(renderV145Summary, 0);
+      return res;
+    };
+  }
+
+  function boot() {
+    renderV145Summary();
+    setTimeout(renderV145Summary, 160);
+    setTimeout(renderV145Summary, 550);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
 })();
 </script>
