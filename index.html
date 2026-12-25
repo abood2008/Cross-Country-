@@ -18230,7 +18230,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
     if (typeof state === 'undefined' || !Array.isArray(state.vehicles)) return;
     document.querySelectorAll('#tab-inventory .vehicle-card[data-edit-id]').forEach(card => {
       const thumb = card.querySelector('.v86-thumb');
-      if (!thumb || thumb.querySelector('.v114-age-dot')) return;
+      if (!thumb || thumb.querySelector('.v114-age-dot') || thumb.querySelector('.v115-day-badge')) return;
       const v = state.vehicles.find(x => x && x.id === card.dataset.editId);
       if (!v) return;
       const isSold = Number(v.sell || v.sellPrice || 0) > 0 && Boolean(v.soldDate);
@@ -24135,6 +24135,7 @@ html.dark .v155-exp-inp {
 
       let wrap = footer.querySelector('.v155-footer-actions');
       const soldBtn = footer.querySelector('.v154-mark-sold-btn');
+      if (footer.closest('.vehicle-card')?.querySelector('.v172-mini-actions')) return;
       if (!wrap) {
         wrap = document.createElement('div');
         wrap.className = 'v155-footer-actions';
@@ -24841,6 +24842,7 @@ html.dark[data-palette="graphite"] .v154-mark-sold-btn {
       const track = card.querySelector('.v115-bar-track');
       if (!body || !track) return;
 
+      if (card.querySelector('.v172-mini-actions')) return;
       let barRow = card.querySelector('.v159-bar-row');
       if (!barRow) {
         barRow = document.createElement('div');
@@ -26092,5 +26094,153 @@ html.dark #tab-inventory .vehicle-card.v115-rendered .v115-day-badge.sold {
   background: #0F172A !important;
 }
 </style>
+
+<style id="v174-style">
+/* 1) Kill duplicate legacy v114-age-dot pill on v115 cards so ONLY ONE flat age pill renders */
+#tab-inventory .vehicle-card.v115-rendered .v114-age-dot {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Single flat age pill with clean colored dot — zero shadow, zero border, zero double layer */
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge,
+html.dark #tab-inventory .vehicle-card.v115-rendered .v115-day-badge {
+  position: absolute !important;
+  top: 6px !important;
+  left: 6px !important;
+  z-index: 2 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 2.5px 8px !important;
+  border-radius: 999px !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  outline: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge::before {
+  content: '' !important;
+  display: inline-block !important;
+  width: 5.5px !important;
+  height: 5.5px !important;
+  border-radius: 999px !important;
+  background: currentColor !important;
+  flex-shrink: 0 !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge::after {
+  content: none !important;
+  display: none !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge.fresh,
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge.mid,
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge.old,
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge.sold {
+  background: #FFFFFF !important;
+}
+html.dark #tab-inventory .vehicle-card.v115-rendered .v115-day-badge.fresh,
+html.dark #tab-inventory .vehicle-card.v115-rendered .v115-day-badge.mid,
+html.dark #tab-inventory .vehicle-card.v115-rendered .v115-day-badge.old,
+html.dark #tab-inventory .vehicle-card.v115-rendered .v115-day-badge.sold {
+  background: #0F172A !important;
+}
+
+/* 2) Permanently hide any stray/duplicate + Exp or Mark Sold buttons outside .v172-mini-actions */
+#tab-inventory .vehicle-card.v115-rendered .v159-bar-row .v155-footer-actions,
+#tab-inventory .vehicle-card.v115-rendered .v159-bar-row .v155-quick-exp-btn,
+#tab-inventory .vehicle-card.v115-rendered .v159-bar-row .v154-mark-sold-btn,
+#tab-inventory .vehicle-card.v115-rendered .v115-footer .v155-footer-actions,
+#tab-inventory .vehicle-card.v115-rendered .v115-footer .v155-quick-exp-btn,
+#tab-inventory .vehicle-card.v115-rendered .v115-footer .v154-mark-sold-btn {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v159-bar-row {
+  display: block !important;
+  width: 100% !important;
+  margin-top: 7px !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v159-bar-row .v115-bar-track,
+#tab-inventory .vehicle-card.v115-rendered .v115-bar-track.v172-full-bar {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  height: 6px !important;
+  margin-top: 7px !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v159-bar-row .v115-bar-track {
+  margin-top: 0 !important;
+}
+</style>
+<script id="v174-js">
+(function initV174Cleanup() {
+  function cleanCards() {
+    document.querySelectorAll('#tab-inventory .vehicle-card.v115-rendered').forEach(card => {
+      // 1) Remove duplicate v114-age-dot pill so only .v115-day-badge remains
+      card.querySelectorAll('.v114-age-dot').forEach(el => el.remove());
+
+      // 2) Keep only ONE progress bar directly inside .v115-body and remove stray duplicate action buttons
+      const hasMini = !!card.querySelector('.v172-mini-actions');
+      if (hasMini) {
+        card.querySelectorAll('.v155-footer-actions').forEach(el => el.remove());
+        card.querySelectorAll('.v155-quick-exp-btn, .v154-mark-sold-btn').forEach(btn => {
+          if (!btn.closest('.v172-mini-actions')) btn.remove();
+        });
+        card.querySelectorAll('.v159-bar-row').forEach(row => {
+          const track = row.querySelector('.v115-bar-track');
+          if (track && row.parentNode) {
+            track.classList.add('v172-full-bar');
+            row.parentNode.insertBefore(track, row);
+          }
+          row.remove();
+        });
+      }
+    });
+  }
+
+  function boot() {
+    cleanCards();
+    const list = document.getElementById('vehicle-list');
+    if (list && typeof MutationObserver === 'function') {
+      const obs = new MutationObserver(() => setTimeout(cleanCards, 0));
+      obs.observe(list, { childList: true });
+    }
+    ['renderInventory', 'renderAll'].forEach(fn => {
+      const orig = window[fn];
+      if (typeof orig === 'function' && !orig._v174Wrapped) {
+        const w = function() {
+          const r = orig.apply(this, arguments);
+          setTimeout(cleanCards, 0);
+          setTimeout(cleanCards, 40);
+          return r;
+        };
+        w._v174Wrapped = true;
+        window[fn] = w;
+      }
+    });
+    setTimeout(cleanCards, 60);
+    setTimeout(cleanCards, 250);
+    setTimeout(cleanCards, 700);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
 </body>
 </html>
