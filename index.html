@@ -24591,5 +24591,67 @@ html.dark .v156-tp-swatch { color: #94A3B8; }
 })();
 </script>
 
+
+<style id="v157-style">
+.v155-quick-exp-btn,
+.v154-mark-sold-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  height: 25px !important;
+  padding: 0 9px !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+}
+.v155-quick-exp-btn svg,
+.v154-mark-sold-btn svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+  flex-shrink: 0;
+}
+</style>
+<script id="v157-js">
+(function initV157Icons() {
+  // Style 3: Wrench & Tag icon for + Exp
+  const WRENCH_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>' +
+    '</svg>';
+
+  // Style 2: Price Tag & Check icon for Mark Sold
+  const TAG_CHECK_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/>' +
+      '<polyline points="7.5 11.5 9.8 13.8 14.5 9.1"/>' +
+    '</svg>';
+
+  function applyIcons() {
+    document.querySelectorAll('.v155-quick-exp-btn').forEach(btn => {
+      if (btn.dataset.v157Icon === '1') return;
+      btn.dataset.v157Icon = '1';
+      btn.innerHTML = WRENCH_SVG + '<span>+ Exp</span>';
+    });
+    document.querySelectorAll('.v154-mark-sold-btn').forEach(btn => {
+      if (btn.dataset.v157Icon === '1') return;
+      btn.dataset.v157Icon = '1';
+      btn.innerHTML = TAG_CHECK_SVG + '<span>Mark Sold</span>';
+    });
+  }
+
+  function boot() {
+    applyIcons();
+    const list = document.getElementById('vehicle-list');
+    if (list) new MutationObserver(applyIcons).observe(list, { childList: true, subtree: true });
+    setTimeout(applyIcons, 120);
+    setTimeout(applyIcons, 450);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
 </body>
 </html>
