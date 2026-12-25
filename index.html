@@ -25251,21 +25251,25 @@ html.dark.v161-scrolled .header {
 }
 #v160-del-photo-btn:active { transform: scale(0.96) !important; }
 
-/* 2) Taller vehicle photo matching the card height down to the green/red progress bar */
+/* 2) Fixed crisp vehicle photo height aligned cleanly with the green/red progress bar (never over-stretches portrait photos) */
 #tab-inventory .vehicle-card.v115-rendered .v115-top {
-  align-items: stretch !important;
+  align-items: flex-start !important;
 }
 #tab-inventory .vehicle-card.v115-rendered .v115-thumb {
-  width: 102px !important;
-  height: auto !important;
-  min-height: 108px !important;
-  align-self: stretch !important;
+  width: 98px !important;
+  height: 102px !important;
+  min-height: 102px !important;
+  max-height: 102px !important;
+  align-self: flex-start !important;
   border-radius: 14px !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
 }
 #tab-inventory .vehicle-card.v115-rendered .v115-thumb img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
+  object-position: center !important;
   display: block !important;
 }
 </style>
@@ -25420,6 +25424,160 @@ html.dark .v140-note-ta {
     window.renderInventory = wrapped;
   }
   setTimeout(labelIconButtons, 300);
+})();
+</script>
+
+<style id="v168-style">
+#v165-lb-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+#photo-lightbox-close,
+#v168-upload-photo-btn,
+#v160-del-photo-btn {
+  height: 42px !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 0 18px !important;
+  min-width: 0 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+}
+#v168-upload-photo-btn {
+  background: var(--accent, #2563EB) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30) !important;
+  position: relative !important;
+  z-index: 100006 !important;
+  pointer-events: auto !important;
+}
+#v168-upload-photo-btn:active { transform: scale(0.96) !important; }
+#v168-upload-photo-btn svg { width: 15px; height: 15px; display: block; }
+</style>
+<script id="v168-js">
+(function initV168LightboxUpload() {
+  let lbTargetVid = null;
+
+  function ensureUploadBtnAndInput() {
+    const lb = document.getElementById('photo-lightbox');
+    if (!lb) return;
+    const bar = document.getElementById('v165-lb-actions');
+    const delBtn = document.getElementById('v160-del-photo-btn');
+    if (!bar) return;
+
+    let fileInp = document.getElementById('v168-lb-file-input');
+    if (!fileInp) {
+      fileInp = document.createElement('input');
+      fileInp.type = 'file';
+      fileInp.accept = 'image/*';
+      fileInp.id = 'v168-lb-file-input';
+      fileInp.style.display = 'none';
+      fileInp.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+          let url = '';
+          if (typeof compressImageToDataUrl === 'function') {
+            url = await compressImageToDataUrl(file, 640, 0.68);
+            if (url.length > 38000) url = await compressImageToDataUrl(file, 440, 0.56);
+            if (url.length > 44000) url = await compressImageToDataUrl(file, 320, 0.48);
+          } else {
+            url = await new Promise((res, rej) => {
+              const r = new FileReader();
+              r.onload = () => res(String(r.result || ''));
+              r.onerror = rej;
+              r.readAsDataURL(file);
+            });
+          }
+          const vid = lbTargetVid || (document.getElementById('field-id')?.value || '').trim();
+          const vehs = (typeof state !== 'undefined' && Array.isArray(state.vehicles)) ? state.vehicles : [];
+          const v = vid ? vehs.find(x => x && x.id === vid) : null;
+          if (v) {
+            v.photoDataUrl = url;
+            v.photo = url;
+            v.updatedAt = new Date().toISOString();
+          }
+          if (typeof modalPhotoDataUrl !== 'undefined') {
+            try { modalPhotoDataUrl = url; } catch (err) {}
+          }
+          if (typeof updateModalPhotoUI === 'function') {
+            try { updateModalPhotoUI(); } catch (err) {}
+          }
+          const lbImg = document.getElementById('photo-lightbox-img');
+          if (lbImg) lbImg.src = url;
+          if (typeof saveVehicles === 'function') saveVehicles();
+          if (typeof renderInventory === 'function') renderInventory();
+          if (typeof showToast === 'function') showToast('Photo updated ✓');
+        } catch (err) {
+          if (typeof showToast === 'function') showToast('Could not read photo');
+        }
+      });
+      document.body.appendChild(fileInp);
+    }
+
+    let upBtn = document.getElementById('v168-upload-photo-btn');
+    if (!upBtn) {
+      upBtn = document.createElement('button');
+      upBtn.id = 'v168-upload-photo-btn';
+      upBtn.type = 'button';
+      upBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>' +
+          '<polyline points="17 8 12 3 7 8"/>' +
+          '<line x1="12" y1="3" x2="12" y2="15"/>' +
+        '</svg>' +
+        '<span>Upload</span>';
+      upBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        fileInp.click();
+      });
+    }
+    if (upBtn.parentElement !== bar) {
+      if (delBtn && delBtn.parentElement === bar) bar.insertBefore(upBtn, delBtn);
+      else bar.appendChild(upBtn);
+    }
+  }
+
+  // Track which vehicle opened the lightbox & prevent card file-picker from popping up over the lightbox
+  document.addEventListener('click', (e) => {
+    const thumb = e.target.closest('#tab-inventory .v115-thumb');
+    if (thumb) {
+      const card = thumb.closest('.vehicle-card[data-edit-id]');
+      lbTargetVid = card ? card.getAttribute('data-edit-id') : null;
+      const img = thumb.querySelector('img');
+      if (img && img.src) {
+        // Ensure we only show the lightbox (with Upload button inside it)
+        const lb = document.getElementById('photo-lightbox');
+        const lbImg = document.getElementById('photo-lightbox-img');
+        if (lb && lbImg) {
+          lbImg.src = img.src;
+          lb.classList.remove('hidden');
+        }
+        setTimeout(ensureUploadBtnAndInput, 0);
+      }
+      return;
+    }
+    if (e.target.closest('#modal-photo-img') || e.target.closest('#btn-view-photo')) {
+      lbTargetVid = (document.getElementById('field-id')?.value || '').trim() || null;
+      setTimeout(ensureUploadBtnAndInput, 0);
+    }
+  }, true);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(ensureUploadBtnAndInput, 250));
+  else setTimeout(ensureUploadBtnAndInput, 250);
 })();
 </script>
 </body>
