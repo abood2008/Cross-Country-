@@ -23442,6 +23442,7 @@ body.privacy-blur .v154-eb-val {
     showMiniToast('Sale saved ✓');
   }
 
+  window.__v154OpenSellModal = openSellModal;
   function injectMarkSoldButtons() {
     const vehs = (typeof state !== 'undefined' && Array.isArray(state.vehicles)) ? state.vehicles : [];
     const byId = {};
@@ -24104,6 +24105,7 @@ html.dark .v155-exp-inp {
     showToast('Added ' + disp + ' ' + selectedCat + ' ✓');
   }
 
+  window.__v155OpenExpModal = openExpModal;
   function injectQuickExpButtons() {
     const vehs = (typeof state !== 'undefined' && Array.isArray(state.vehicles)) ? state.vehicles : [];
     const byId = {};
@@ -25563,6 +25565,9 @@ html.dark .v140-note-ta {
         const lb = document.getElementById('photo-lightbox');
         const lbImg = document.getElementById('photo-lightbox-img');
         if (lb && lbImg) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
           lbImg.src = img.src;
           lb.classList.remove('hidden');
         }
@@ -25578,6 +25583,210 @@ html.dark .v140-note-ta {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(ensureUploadBtnAndInput, 250));
   else setTimeout(ensureUploadBtnAndInput, 250);
+})();
+</script>
+
+<style id="v169-style">
+/* #1 Smarter empty photo slot with soft theme tint + subtle "+ Photo" label */
+#tab-inventory .vehicle-card.v115-rendered .v115-thumb.v169-empty {
+  background: color-mix(in srgb, var(--accent) 8%, #F8FAFC) !important;
+  border: 1.25px dashed color-mix(in srgb, var(--accent) 32%, rgba(148, 163, 184, 0.45)) !important;
+  color: var(--accent) !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+}
+html.dark #tab-inventory .vehicle-card.v115-rendered .v115-thumb.v169-empty {
+  background: color-mix(in srgb, var(--accent) 14%, #0F172A) !important;
+  border-color: color-mix(in srgb, var(--accent) 42%, rgba(148, 163, 184, 0.28)) !important;
+  color: var(--accent) !important;
+}
+.v169-add-photo-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* #2 Flush right-edge alignment between VIN row buttons and 32x32 progress-bar icons */
+#tab-inventory .vehicle-card.v115-rendered .v115-body {
+  padding-right: 0 !important;
+  margin-right: 0 !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-vin-row,
+#tab-inventory .vehicle-card.v115-rendered .v159-bar-row {
+  width: 100% !important;
+  padding-right: 0 !important;
+  margin-right: 0 !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+}
+
+/* #3 Crisp frosted age badge (10d / 35d) readable over bright or dark photos */
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge {
+  border: 1px solid rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(10px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16) !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge.fresh {
+  background: rgba(255, 255, 255, 0.86) !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge.mid {
+  background: rgba(255, 255, 255, 0.86) !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge.old {
+  background: rgba(255, 255, 255, 0.86) !important;
+}
+html.dark #tab-inventory .vehicle-card.v115-rendered .v115-day-badge {
+  border-color: rgba(255, 255, 255, 0.20) !important;
+  background: rgba(15, 23, 42, 0.78) !important;
+}
+</style>
+<script id="v169-js">
+(function initV169CardRestore() {
+  const WRENCH_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>' +
+    '</svg>';
+  const TAG_CHECK_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>' +
+      '<circle cx="7" cy="7" r="1.2" fill="currentColor" stroke="none"/>' +
+      '<polyline points="10.5 13 12.2 14.7 15.5 11.4"/>' +
+    '</svg>';
+
+  let isSyncing = false;
+  let queued = false;
+
+  function ensureCardUI() {
+    if (isSyncing) { queued = true; return; }
+    isSyncing = true;
+    try {
+      const vehs = (typeof state !== 'undefined' && Array.isArray(state.vehicles)) ? state.vehicles : [];
+      const byId = {};
+      vehs.forEach(v => { if (v && v.id) byId[v.id] = v; });
+
+      document.querySelectorAll('#tab-inventory .vehicle-card.v115-rendered').forEach(card => {
+        const vid = card.getAttribute('data-edit-id');
+        const v = vid ? byId[vid] : null;
+        if (!v) return;
+
+        // #1 Empty photo slot polish
+        const thumb = card.querySelector('.v115-thumb');
+        if (thumb) {
+          const hasImg = !!thumb.querySelector('img');
+          thumb.classList.toggle('v169-empty', !hasImg);
+          const lbl = thumb.querySelector('.v169-add-photo-lbl');
+          if (!hasImg && !lbl) {
+            const span = document.createElement('span');
+            span.className = 'v169-add-photo-lbl';
+            span.textContent = '+ Photo';
+            thumb.appendChild(span);
+          } else if (hasImg && lbl) {
+            lbl.remove();
+          }
+        }
+
+        // Always keep inline progress-bar row + 32x32 square buttons intact after pull-to-refresh / sync
+        const track = card.querySelector('.v115-bar-track');
+        let barRow = card.querySelector('.v159-bar-row');
+        if (track && !barRow) {
+          barRow = document.createElement('div');
+          barRow.className = 'v159-bar-row';
+          track.parentNode.insertBefore(barRow, track);
+          barRow.appendChild(track);
+        }
+        if (!barRow) return;
+
+        // Remove any duplicate buttons left inside .v115-footer
+        const footer = card.querySelector('.v115-footer');
+        if (footer) {
+          footer.querySelectorAll('.v155-footer-actions, .v155-quick-exp-btn, .v154-mark-sold-btn').forEach(el => el.remove());
+        }
+
+        let wrap = barRow.querySelector('.v155-footer-actions');
+        if (!wrap) {
+          wrap = document.createElement('div');
+          wrap.className = 'v155-footer-actions';
+          barRow.appendChild(wrap);
+        }
+
+        if (!wrap.querySelector('.v155-quick-exp-btn')) {
+          const expBtn = document.createElement('button');
+          expBtn.type = 'button';
+          expBtn.className = 'v155-quick-exp-btn';
+          expBtn.setAttribute('aria-label', 'Add Expense');
+          expBtn.setAttribute('title', 'Add Expense');
+          expBtn.innerHTML = WRENCH_SVG;
+          expBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            if (typeof window.__v155OpenExpModal === 'function') window.__v155OpenExpModal(vid);
+          });
+          wrap.insertBefore(expBtn, wrap.firstChild);
+        }
+
+        const isSold = Number(v.sell) > 0;
+        const existingSold = wrap.querySelector('.v154-mark-sold-btn');
+        if (isSold && existingSold) {
+          existingSold.remove();
+        } else if (!isSold && !existingSold) {
+          const soldBtn = document.createElement('button');
+          soldBtn.type = 'button';
+          soldBtn.className = 'v154-mark-sold-btn';
+          soldBtn.setAttribute('aria-label', 'Mark Sold');
+          soldBtn.setAttribute('title', 'Mark Sold');
+          soldBtn.innerHTML = TAG_CHECK_SVG;
+          soldBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            if (typeof window.__v154OpenSellModal === 'function') window.__v154OpenSellModal(vid);
+          });
+          wrap.appendChild(soldBtn);
+        }
+      });
+    } finally {
+      isSyncing = false;
+      if (queued) {
+        queued = false;
+        setTimeout(ensureCardUI, 16);
+      }
+    }
+  }
+
+  function wrapFn(name) {
+    const orig = window[name];
+    if (typeof orig !== 'function' || orig._v169Wrapped) return;
+    const wrapped = function() {
+      const r = orig.apply(this, arguments);
+      setTimeout(ensureCardUI, 0);
+      return r;
+    };
+    wrapped._v169Wrapped = true;
+    window[name] = wrapped;
+  }
+
+  function boot() {
+    wrapFn('renderInventory');
+    wrapFn('renderAll');
+    ensureCardUI();
+    const list = document.getElementById('vehicle-list');
+    if (list && typeof MutationObserver === 'function') {
+      const obs = new MutationObserver(() => {
+        if (!isSyncing) setTimeout(ensureCardUI, 0);
+      });
+      obs.observe(list, { childList: true });
+    }
+    setTimeout(ensureCardUI, 120);
+    setTimeout(ensureCardUI, 450);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 </body>
