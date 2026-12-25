@@ -7948,7 +7948,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
         </div>
         <div class="header-actions">
           <button id="btn-toggle-ticker" type="button" aria-label="Hide or show summary bar" title="Hide / Show Totals" class="icon-btn tap"><svg id="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg id="icon-eye-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
-          <button id="btn-privacy-top" type="button" aria-label="Privacy mode: hide dollar amounts" title="Hide / Show $ Amounts" class="icon-btn tap"><svg id="icon-priv-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><svg id="icon-priv-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></button>
+          <button id="btn-privacy-top" type="button" aria-label="Privacy mode: hide dollar amounts" title="Hide / Show $ Amounts" class="icon-btn tap"><svg id="icon-priv-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg id="icon-priv-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
           <button id="btn-settings-top" type="button" aria-label="Settings" title="Settings" class="icon-btn tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
           <button id="btn-add-top" type="button" class="btn-add tap">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -24155,6 +24155,435 @@ html.dark .v155-exp-inp {
     if (list) new MutationObserver(injectQuickExpButtons).observe(list, { childList: true, subtree: true });
     setTimeout(refreshAll, 200);
     setTimeout(refreshAll, 600);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
+
+<style id="v156-style">
+/* Duplicate VIN Smart Warning Banner */
+#v156-dup-vin-banner {
+  display: none;
+  margin-top: 8px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: #FFF7E6;
+  border: 1px solid #F59E0B;
+  color: #78350F;
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.14);
+}
+#v156-dup-vin-banner.open { display: block; }
+html.dark #v156-dup-vin-banner {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #FDE68A;
+}
+.v156-dup-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #92400E;
+  margin-bottom: 3px;
+}
+html.dark .v156-dup-head { color: #FCD34D; }
+.v156-dup-msg {
+  font-size: 12px;
+  line-height: 1.38;
+  margin-bottom: 9px;
+  color: #78350F;
+}
+html.dark .v156-dup-msg { color: #FEF3C7; }
+.v156-dup-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.v156-dup-open {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v156-dup-keep {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(146, 64, 14, 0.28);
+  background: rgba(255, 255, 255, 0.65);
+  color: #78350F;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+html.dark .v156-dup-keep {
+  border-color: rgba(253, 230, 138, 0.35);
+  background: rgba(15, 23, 42, 0.45);
+  color: #FDE68A;
+}
+#field-vin.v156-vin-warn {
+  border-color: #F59E0B !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22) !important;
+}
+
+/* Quick Theme Switcher Button & Popover */
+#v156-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+#v156-theme-dot {
+  width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  background: conic-gradient(#2563EB, #06B6D4, #10B981, #F59E0B, #EF4444, #8B5CF6, #2563EB);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 1px 4px rgba(15, 23, 42, 0.22);
+  display: block;
+}
+html.dark #v156-theme-dot {
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.9), 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+#v156-theme-pop {
+  position: fixed;
+  top: 62px;
+  right: 14px;
+  width: min(312px, calc(100vw - 28px));
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.20);
+  z-index: 99990;
+  display: none;
+  animation: v156PopIn 0.16s cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+#v156-theme-pop.open { display: block; }
+html.dark #v156-theme-pop {
+  background: rgba(20, 29, 47, 0.96);
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+}
+@keyframes v156PopIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.v156-tp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.v156-tp-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+}
+html.dark .v156-tp-title { color: #F8FAFC; }
+.v156-tp-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(148, 163, 184, 0.18);
+  color: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.v156-tp-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.16);
+  margin-bottom: 12px;
+}
+.v156-tp-mode {
+  height: 32px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+html.dark .v156-tp-mode { color: #94A3B8; }
+.v156-tp-mode.active {
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.10);
+}
+html.dark .v156-tp-mode.active {
+  background: #0F172A;
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.v156-tp-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.v156-tp-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 0;
+  padding: 2px 0;
+  cursor: pointer;
+  color: #475569;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+html.dark .v156-tp-swatch { color: #94A3B8; }
+.v156-tp-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+  border: 2px solid transparent;
+  transition: transform 0.12s ease;
+}
+.v156-tp-swatch:active .v156-tp-circle { transform: scale(0.92); }
+.v156-tp-swatch.active .v156-tp-circle {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 2px var(--accent), 0 3px 8px rgba(15, 23, 42, 0.22);
+}
+.v156-tp-swatch.active .v156-tp-circle::after {
+  content: '✓';
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 900;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+</style>
+<script id="v156-js">
+(function initV156() {
+  const BRAND_HEX = '#2563EB';
+  const SWATCHES = [
+    { id: 'brand', label: 'Brand', bg: BRAND_HEX },
+    { id: 'cyan', label: 'Cyan', bg: '#0891B2' },
+    { id: 'champagne', label: 'Gold', bg: '#B5893D' },
+    { id: 'emerald', label: 'Emerald', bg: '#059669' },
+    { id: 'crimson', label: 'Crimson', bg: '#DC2626' },
+    { id: 'indigo', label: 'Indigo', bg: '#4F46E5' },
+  ];
+
+  /* ===== 1) Duplicate VIN / Smart Warning ===== */
+  let dismissedVin = '';
+
+  function ensureDupBanner() {
+    let b = document.getElementById('v156-dup-vin-banner');
+    if (b) return b;
+    const vinInp = document.getElementById('field-vin');
+    if (!vinInp) return null;
+    const group = vinInp.closest('.vin-input-group') || vinInp.parentElement;
+    if (!group || !group.parentElement) return null;
+    b = document.createElement('div');
+    b.id = 'v156-dup-vin-banner';
+    b.innerHTML =
+      '<div class="v156-dup-head">' +
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' +
+        '<span>Duplicate VIN Found</span>' +
+      '</div>' +
+      '<div class="v156-dup-msg" id="v156-dup-msg"></div>' +
+      '<div class="v156-dup-actions">' +
+        '<button type="button" class="v156-dup-open" id="v156-dup-open">Open Existing</button>' +
+        '<button type="button" class="v156-dup-keep" id="v156-dup-keep">Keep Anyway</button>' +
+      '</div>';
+    group.insertAdjacentElement('afterend', b);
+    b.querySelector('#v156-dup-keep').addEventListener('click', () => {
+      dismissedVin = String(vinInp.value || '').trim().toUpperCase();
+      b.classList.remove('open');
+      vinInp.classList.remove('v156-vin-warn');
+    });
+    b.querySelector('#v156-dup-open').addEventListener('click', () => {
+      const targetId = b.getAttribute('data-dup-id');
+      if (!targetId) return;
+      b.classList.remove('open');
+      vinInp.classList.remove('v156-vin-warn');
+      if (typeof closeModal === 'function') {
+        try { closeModal(); } catch (e) {}
+      }
+      setTimeout(() => {
+        if (typeof openEditModal === 'function') {
+          try { openEditModal(targetId); return; } catch (e) {}
+        }
+        const card = document.querySelector('.vehicle-card[data-edit-id="' + targetId + '"]');
+        if (card) card.click();
+      }, 60);
+    });
+    return b;
+  }
+
+  function checkDupVin() {
+    const vinInp = document.getElementById('field-vin');
+    if (!vinInp) return;
+    const b = ensureDupBanner();
+    if (!b) return;
+    const vin = String(vinInp.value || '').trim().toUpperCase();
+    if (vin.length < 8 || vin === dismissedVin) {
+      b.classList.remove('open');
+      vinInp.classList.remove('v156-vin-warn');
+      return;
+    }
+    const curId = (document.getElementById('field-id')?.value || '').trim();
+    const vehs = (typeof state !== 'undefined' && Array.isArray(state.vehicles)) ? state.vehicles : [];
+    const match = vehs.find(v => v && v.id !== curId && String(v.vin || '').trim().toUpperCase() === vin);
+    if (!match) {
+      b.classList.remove('open');
+      vinInp.classList.remove('v156-vin-warn');
+      return;
+    }
+    const title = String(match.vehicle || [match.year, match.make, match.model].filter(Boolean).join(' ') || 'Vehicle').trim();
+    const status = Number(match.sell) > 0 ? 'Sold' : 'In Stock';
+    const stk = vin.length >= 8 ? ('#' + vin.slice(-8)) : '';
+    const msg = 'This VIN is already in your Inventory as ' + title + ' (' + [status, stk].filter(Boolean).join(' · ') + ').';
+    b.querySelector('#v156-dup-msg').textContent = msg;
+    b.setAttribute('data-dup-id', match.id || '');
+    b.classList.add('open');
+    vinInp.classList.add('v156-vin-warn');
+  }
+
+  function wireVinWatcher() {
+    const vinInp = document.getElementById('field-vin');
+    if (!vinInp || vinInp.dataset.v156Bound === '1') return;
+    vinInp.dataset.v156Bound = '1';
+    vinInp.addEventListener('input', () => {
+      const val = String(vinInp.value || '').trim().toUpperCase();
+      if (val !== dismissedVin) dismissedVin = '';
+      checkDupVin();
+    });
+    vinInp.addEventListener('change', checkDupVin);
+    vinInp.addEventListener('blur', checkDupVin);
+    const modal = document.getElementById('vehicle-modal') || document.getElementById('modal-backdrop');
+    if (modal) {
+      new MutationObserver(() => setTimeout(checkDupVin, 80)).observe(modal, { attributes: true, attributeFilter: ['class', 'style'] });
+    }
+  }
+
+  /* ===== 2) Quick Theme Switcher in Header ===== */
+  function getActivePalette() {
+    return document.documentElement.getAttribute('data-palette') || 'brand';
+  }
+
+  function syncThemePop() {
+    const pop = document.getElementById('v156-theme-pop');
+    if (!pop) return;
+    const isDark = document.documentElement.classList.contains('dark');
+    pop.querySelector('[data-mode="light"]')?.classList.toggle('active', !isDark);
+    pop.querySelector('[data-mode="dark"]')?.classList.toggle('active', isDark);
+    const pal = getActivePalette();
+    pop.querySelectorAll('.v156-tp-swatch').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-tp') === pal);
+    });
+  }
+
+  function setDarkMode(dark) {
+    if (typeof state !== 'undefined') state.dark = !!dark;
+    if (typeof saveTheme === 'function') saveTheme(!!dark);
+    if (typeof applyTheme === 'function') applyTheme();
+    else document.documentElement.classList.toggle('dark', !!dark);
+    syncThemePop();
+  }
+
+  function setPalette(pal) {
+    const realBtn = document.querySelector('.theme-swatch-btn[data-palette="' + pal + '"]');
+    if (realBtn) {
+      realBtn.click();
+    } else {
+      document.documentElement.setAttribute('data-palette', pal);
+    }
+    setTimeout(syncThemePop, 20);
+  }
+
+  function ensureThemePopover() {
+    let pop = document.getElementById('v156-theme-pop');
+    if (pop) return pop;
+    pop = document.createElement('div');
+    pop.id = 'v156-theme-pop';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', 'Quick Theme');
+    const swatchesHtml = SWATCHES.map(s =>
+      '<button type="button" class="v156-tp-swatch" data-tp="' + s.id + '">' +
+        '<span class="v156-tp-circle" style="background:' + s.bg + ';"></span>' +
+        '<span>' + s.label + '</span>' +
+      '</button>'
+    ).join('');
+    pop.innerHTML =
+      '<div class="v156-tp-head">' +
+        '<span class="v156-tp-title">Quick Theme</span>' +
+        '<button type="button" class="v156-tp-close" id="v156-tp-close" aria-label="Close">&times;</button>' +
+      '</div>' +
+      '<div class="v156-tp-seg">' +
+        '<button type="button" class="v156-tp-mode" data-mode="light">Light</button>' +
+        '<button type="button" class="v156-tp-mode" data-mode="dark">Dark</button>' +
+      '</div>' +
+      '<div class="v156-tp-swatches">' + swatchesHtml + '</div>';
+    document.body.appendChild(pop);
+
+    pop.querySelector('#v156-tp-close').addEventListener('click', () => pop.classList.remove('open'));
+    pop.querySelector('[data-mode="light"]').addEventListener('click', () => setDarkMode(false));
+    pop.querySelector('[data-mode="dark"]').addEventListener('click', () => setDarkMode(true));
+    pop.querySelectorAll('.v156-tp-swatch').forEach(btn => {
+      btn.addEventListener('click', () => setPalette(btn.getAttribute('data-tp')));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!pop.classList.contains('open')) return;
+      if (e.target.closest('#v156-theme-pop') || e.target.closest('#v156-theme-btn')) return;
+      pop.classList.remove('open');
+    });
+    return pop;
+  }
+
+  function injectThemeBtn() {
+    if (document.getElementById('v156-theme-btn')) return;
+    const privBtn = document.getElementById('btn-privacy-top');
+    if (!privBtn || !privBtn.parentElement) return;
+    const btn = document.createElement('button');
+    btn.id = 'v156-theme-btn';
+    btn.type = 'button';
+    btn.className = 'icon-btn tap';
+    btn.setAttribute('aria-label', 'Quick theme switcher');
+    btn.setAttribute('title', 'Quick Theme');
+    btn.innerHTML = '<span id="v156-theme-dot"></span>';
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const pop = ensureThemePopover();
+      syncThemePop();
+      pop.classList.toggle('open');
+    });
+    privBtn.parentElement.insertBefore(btn, privBtn);
+  }
+
+  function boot() {
+    wireVinWatcher();
+    injectThemeBtn();
+    setTimeout(() => { wireVinWatcher(); injectThemeBtn(); }, 250);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
