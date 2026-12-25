@@ -18380,7 +18380,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
             '<div class="v115-title">' + title + '</div>' +
             (specs ? '<div class="v115-specs">' + specs + '</div>' : '') +
             '<div class="v115-meta ' + ageCls + '">' +
-              (stk ? ('Stock: ' + stk + ' · ') : '') + lotTxt + missingHtml +
+              (stk ? ('Stock: ' + stk) : '') + missingHtml.replace(/^\s*·\s*/, stk ? ' · ' : '') +
             '</div>' +
             '<div class="v115-vin-row"><div class="v115-vin">' + vinHtml + '</div>' + (String(v.notes || '').trim() ? '<button type="button" class="v120-note-badge" aria-label="View note" data-note-preview="' + String(v.notes).trim().replace(/"/g, '&quot;') + '"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></button>' : '') + '</div>' +
             '<div class="v115-bar-track"><div class="v115-bar-fill ' + ageCls + '" style="width:' + barPct + '%;"></div></div>' +
@@ -24724,6 +24724,131 @@ html.dark[data-palette="graphite"] .v154-mark-sold-btn {
   color: #0F172A !important;
 }
 </style>
+
+
+<style id="v159-style">
+/* 1) Restore clean single-row footer (no extra row!) */
+#tab-inventory .vehicle-card.v115-rendered .v115-footer {
+  flex-wrap: nowrap !important;
+  row-gap: 0 !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v155-footer-actions {
+  display: inline-flex !important;
+  width: auto !important;
+  border-top: 0 !important;
+  padding-top: 0 !important;
+  margin-left: 0 !important;
+  gap: 5px !important;
+  flex-shrink: 0 !important;
+  align-items: center !important;
+}
+
+/* 2) Place progress bar + compact + Exp / Sold buttons on one clean inline row */
+.v159-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  width: 100%;
+  min-width: 0;
+}
+.v159-bar-row .v115-bar-track {
+  flex: 1 1 auto !important;
+  min-width: 36px !important;
+  margin-top: 0 !important;
+}
+.v159-bar-row .v155-quick-exp-btn,
+.v159-bar-row .v154-mark-sold-btn {
+  height: 23px !important;
+  padding: 0 7.5px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  border-radius: 999px !important;
+  gap: 3px !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+.v159-bar-row .v155-quick-exp-btn svg,
+.v159-bar-row .v154-mark-sold-btn svg {
+  width: 10.5px !important;
+  height: 10.5px !important;
+}
+</style>
+<script id="v159-js">
+(function initV159() {
+  const WRENCH_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>' +
+    '</svg>';
+
+  const TAG_CHECK_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/>' +
+      '<polyline points="7.5 11.5 9.8 13.8 14.5 9.1"/>' +
+    '</svg>';
+
+  function refineCards() {
+    document.querySelectorAll('#tab-inventory .vehicle-card.v115-rendered').forEach(card => {
+      // A) Remove "X days on lot" next to Stock# inside the card
+      const meta = card.querySelector('.v115-meta');
+      if (meta) {
+        meta.childNodes.forEach(node => {
+          if (node.nodeType === 3) {
+            let txt = node.nodeValue || '';
+            const cleaned = txt
+              .replace(/\s*·\s*\d+\s+day[s]?\s+on\s+lot/gi, '')
+              .replace(/\d+\s+day[s]?\s+on\s+lot\s*·\s*/gi, '')
+              .replace(/^\s*\d+\s+day[s]?\s+on\s+lot\s*$/gi, '')
+              .replace(/\s*·\s*$/, '');
+            if (cleaned !== txt) node.nodeValue = cleaned;
+          }
+        });
+      }
+
+      // B) Move action pills (+ Exp / Sold) inline beside the progress bar (zero extra row)
+      const body = card.querySelector('.v115-body');
+      const track = card.querySelector('.v115-bar-track');
+      if (!body || !track) return;
+
+      let barRow = card.querySelector('.v159-bar-row');
+      if (!barRow) {
+        barRow = document.createElement('div');
+        barRow.className = 'v159-bar-row';
+        track.parentElement.insertBefore(barRow, track);
+        barRow.appendChild(track);
+      }
+
+      const actionsWrap = card.querySelector('.v155-footer-actions');
+      if (actionsWrap && actionsWrap.parentElement !== barRow) {
+        barRow.appendChild(actionsWrap);
+      }
+
+      const expBtn = card.querySelector('.v155-quick-exp-btn');
+      if (expBtn && expBtn.dataset.v159Lbl !== '1') {
+        expBtn.dataset.v159Lbl = '1';
+        expBtn.innerHTML = WRENCH_SVG + '<span>+ Exp</span>';
+      }
+      const soldBtn = card.querySelector('.v154-mark-sold-btn');
+      if (soldBtn && soldBtn.dataset.v159Lbl !== '1') {
+        soldBtn.dataset.v159Lbl = '1';
+        soldBtn.innerHTML = TAG_CHECK_SVG + '<span>Sold</span>';
+      }
+    });
+  }
+
+  function boot() {
+    refineCards();
+    const list = document.getElementById('vehicle-list');
+    if (list) new MutationObserver(refineCards).observe(list, { childList: true, subtree: true });
+    setTimeout(refineCards, 120);
+    setTimeout(refineCards, 400);
+    setTimeout(refineCards, 900);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
 
 </body>
 </html>
