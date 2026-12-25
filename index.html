@@ -25251,26 +25251,22 @@ html.dark.v161-scrolled .header {
 }
 #v160-del-photo-btn:active { transform: scale(0.96) !important; }
 
-/* 2) Slightly bolder left status stripe reaching cleanly through the bottom footer corner */
-#tab-inventory .vehicle-card.v115-rendered,
-html.dark #tab-inventory .vehicle-card.v115-rendered {
-  border-left-width: 5.5px !important;
-  overflow: hidden !important;
+/* 2) Taller vehicle photo matching the card height down to the green/red progress bar */
+#tab-inventory .vehicle-card.v115-rendered .v115-top {
+  align-items: stretch !important;
 }
-#tab-inventory .vehicle-card.v115-rendered .v115-footer {
-  border-bottom-left-radius: 12px !important;
-  border-bottom-right-radius: 16px !important;
+#tab-inventory .vehicle-card.v115-rendered .v115-thumb {
+  width: 102px !important;
+  height: auto !important;
+  min-height: 108px !important;
+  align-self: stretch !important;
+  border-radius: 14px !important;
 }
-#tab-inventory .vehicle-card.v115-rendered .v115-prog,
-#tab-inventory .vehicle-card.v115-rendered .v115-progress-track {
-  height: 8px !important;
-  border-radius: 999px !important;
-}
-#tab-inventory .vehicle-card.v115-rendered .v115-prog > span,
-#tab-inventory .vehicle-card.v115-rendered .v115-prog-fill,
-#tab-inventory .vehicle-card.v115-rendered .v115-progress-fill {
+#tab-inventory .vehicle-card.v115-rendered .v115-thumb img {
+  width: 100% !important;
   height: 100% !important;
-  border-radius: 999px !important;
+  object-fit: cover !important;
+  display: block !important;
 }
 </style>
 <script id="v165-js">
@@ -25303,6 +25299,127 @@ html.dark #tab-inventory .vehicle-card.v115-rendered {
       setTimeout(arrangeLightboxButtons, 0);
     }
   }, true);
+})();
+</script>
+
+<style id="v167-style">
+/* 1) Option 4: Minimal square outlined icon-only buttons (32x32) beside the progress bar */
+.v159-bar-row {
+  gap: 8px !important;
+  align-items: center !important;
+}
+.v159-bar-row .v115-bar-track {
+  flex: 1 1 auto !important;
+  min-width: 60px !important;
+}
+.v159-bar-row .v155-footer-actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+.v159-bar-row .v155-quick-exp-btn,
+.v159-bar-row .v154-mark-sold-btn {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  gap: 0 !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1.25px solid color-mix(in srgb, var(--accent) 30%, rgba(148, 163, 184, 0.45)) !important;
+  color: var(--accent) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease !important;
+}
+html.dark .v159-bar-row .v155-quick-exp-btn,
+html.dark .v159-bar-row .v154-mark-sold-btn {
+  background: rgba(15, 23, 42, 0.55) !important;
+  border-color: color-mix(in srgb, var(--accent) 42%, rgba(148, 163, 184, 0.25)) !important;
+  color: var(--accent) !important;
+}
+.v159-bar-row .v155-quick-exp-btn:active,
+.v159-bar-row .v154-mark-sold-btn:active {
+  transform: scale(0.92) !important;
+  background: color-mix(in srgb, var(--accent) 12%, transparent) !important;
+}
+.v159-bar-row .v155-quick-exp-btn span,
+.v159-bar-row .v154-mark-sold-btn span {
+  display: none !important;
+}
+.v159-bar-row .v155-quick-exp-btn svg,
+.v159-bar-row .v154-mark-sold-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  display: block !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+/* 2) Theme-matched inline Note box (.v140-inline-note) across all 12 themes */
+.v140-inline-note {
+  background: color-mix(in srgb, var(--accent) 8%, #FFFFFF) !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent) !important;
+  border-left: 4px solid var(--accent) !important;
+}
+html.dark .v140-inline-note {
+  background: color-mix(in srgb, var(--accent) 14%, #0F172A) !important;
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent) !important;
+  border-left-color: var(--accent) !important;
+}
+.v140-note-hdr-left,
+html.dark .v140-note-hdr-left {
+  color: var(--accent) !important;
+}
+.v140-note-btn {
+  background: color-mix(in srgb, var(--accent) 14%, transparent) !important;
+  color: var(--accent) !important;
+}
+html.dark .v140-note-btn {
+  background: color-mix(in srgb, var(--accent) 22%, transparent) !important;
+  color: var(--accent) !important;
+}
+.v140-note-ta {
+  border-color: color-mix(in srgb, var(--accent) 24%, transparent) !important;
+  background: rgba(255, 255, 255, 0.90) !important;
+  color: #0F172A !important;
+}
+html.dark .v140-note-ta {
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent) !important;
+  background: rgba(15, 23, 42, 0.72) !important;
+  color: #F8FAFC !important;
+}
+</style>
+<script id="v167-js">
+(function initV167A11y() {
+  function labelIconButtons() {
+    document.querySelectorAll('.v155-quick-exp-btn').forEach(b => {
+      if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', 'Add Expense');
+      if (!b.getAttribute('title')) b.setAttribute('title', 'Add Expense');
+    });
+    document.querySelectorAll('.v154-mark-sold-btn').forEach(b => {
+      if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', 'Mark Sold');
+      if (!b.getAttribute('title')) b.setAttribute('title', 'Mark Sold');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', labelIconButtons);
+  else labelIconButtons();
+  const origRender = window.renderInventory;
+  if (typeof origRender === 'function' && !origRender._v167Wrapped) {
+    const wrapped = function() {
+      const r = origRender.apply(this, arguments);
+      setTimeout(labelIconButtons, 0);
+      return r;
+    };
+    wrapped._v167Wrapped = true;
+    window.renderInventory = wrapped;
+  }
+  setTimeout(labelIconButtons, 300);
 })();
 </script>
 </body>
