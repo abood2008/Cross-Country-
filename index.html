@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Cross Country" />
-  <meta name="theme-color" content="#E8EFFB" id="theme-color-meta" />
+  <meta name="theme-color" content="#DBE6FB" id="theme-color-meta" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
@@ -9369,7 +9369,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
 
     function applyTheme() {
       document.documentElement.classList.toggle('dark', state.dark);
-      document.getElementById('theme-color-meta').setAttribute('content', state.dark ? '#000000' : '#F2F2F7');
+      document.getElementById('theme-color-meta').setAttribute('content', state.dark ? '#0B1220' : '#DBE6FB');
       const sw = document.getElementById('theme-switch');
       sw.setAttribute('aria-checked', String(state.dark));
       sw.classList.toggle('on', state.dark);
@@ -9470,19 +9470,22 @@ html.dark .v115-footer .v115-sep { color: #334155; }
       const invested = v.price + v.cost;
       const amtColor = isSold ? (profit > 0 ? 'var(--green)' : profit < 0 ? 'var(--red)' : 'var(--text)') : 'var(--text)';
       const amtText = isSold ? ((profit > 0 ? '+' : '') + formatCompactUSD(profit)) : formatCompactUSD(invested);
-      const stk = getStockNumber(v.vin);
-      const copyBtn = v.vin
-        ? `<button type="button" class="v177-copy vin-copy-btn-inline" data-copy-vin="${escapeHtml(v.vin)}" aria-label="Copy VIN" title="Copy VIN">${COPY_ICON_SVG}</button>`
+      const eng = String(v.engine || '').trim();
+      const drv = String(v.drive || v.drivetrain || '').trim();
+      const specTxt = [eng, drv].filter(Boolean).join(' · ');
+      const fullVin = String(v.vin || '').trim().toUpperCase();
+      const copyBtn = fullVin
+        ? `<button type="button" class="v177-copy vin-copy-btn-inline" data-copy-vin="${escapeHtml(fullVin)}" aria-label="Copy VIN" title="Copy VIN">${COPY_ICON_SVG}</button>`
         : '';
 
       return `
         <div role="button" tabindex="0" data-edit-id="${escapeHtml(v.id)}" class="mini-row ${isSold ? 'sold-row' : ''}">
           <div class="mr-left">
             <div class="mr-info">
-              <p class="mr-name">${formatVehicleTitleHtml(v.vehicle)}</p>
+              <p class="mr-name">${formatVehicleTitleHtml(v.vehicle)}${specTxt ? `<span class="v180-spec">${escapeHtml(specTxt)}</span>` : ''}</p>
               <div class="mr-sub-row">
-                ${stk ? `<span class="v177-stk mono">#${escapeHtml(stk)}</span>${copyBtn}` : ''}
-                ${buildPinBadge(v)}${buildTitlePill(v)}
+                ${fullVin ? `<span class="v180-vin mono">${formatVinHighlighted(fullVin)}</span>${copyBtn}` : ''}
+                ${buildPinBadge(v)}
               </div>
             </div>
           </div>
@@ -9499,23 +9502,26 @@ html.dark .v115-footer .v115-sep { color: #334155; }
       const invested = v.price + v.cost;
       const amtColor = isSold ? (profit > 0 ? 'var(--green)' : profit < 0 ? 'var(--red)' : 'var(--text)') : 'var(--text)';
       const amtText = isSold ? ((profit > 0 ? '+' : '') + formatCompactUSD(profit)) : formatCompactUSD(invested);
-      const stk = getStockNumber(v.vin);
+      const eng = String(v.engine || '').trim();
+      const drv = String(v.drive || v.drivetrain || '').trim();
+      const specTxt = [eng, drv].filter(Boolean).join(' · ');
       const milesNum = parseFloat(String(v.mileage || '').replace(/[^0-9.]/g, '')) || 0;
       const milesTxt = milesNum > 0 ? (Math.round(milesNum).toLocaleString() + ' mi') : '';
-      const copyBtn = v.vin
-        ? `<button type="button" class="v177-copy vin-copy-btn" data-copy-vin="${escapeHtml(v.vin)}" aria-label="Copy VIN" title="Copy VIN">${COPY_ICON_SVG}</button>`
+      const fullVin = String(v.vin || '').trim().toUpperCase();
+      const copyBtn = fullVin
+        ? `<button type="button" class="v177-copy vin-copy-btn" data-copy-vin="${escapeHtml(fullVin)}" aria-label="Copy VIN" title="Copy VIN">${COPY_ICON_SVG}</button>`
         : '';
 
       return `
         <div role="button" tabindex="0" data-edit-id="${escapeHtml(v.id)}" class="list-item ${isSold ? 'sold-row' : ''}">
           <div class="li-left">
             <div>
-              <p class="li-name">${formatVehicleTitleHtml(v.vehicle)}</p>
+              <p class="li-name">${formatVehicleTitleHtml(v.vehicle)}${specTxt ? `<span class="v180-spec">${escapeHtml(specTxt)}</span>` : ''}</p>
               <div class="li-vin-row">
                 ${buildDaysBadge(v)}
-                ${stk ? `<span class="v177-stk mono">#${escapeHtml(stk)}</span>${copyBtn}` : ''}
+                ${fullVin ? `<span class="v180-vin mono">${formatVinHighlighted(fullVin)}</span>${copyBtn}` : ''}
                 ${milesTxt ? `<span class="v177-mi tabular">· ${escapeHtml(milesTxt)}</span>` : ''}
-                ${buildPinBadge(v)}${buildTitlePill(v)}
+                ${buildPinBadge(v)}
               </div>
             </div>
           </div>
@@ -26466,13 +26472,28 @@ html.dark #tab-inventory .ledger-card .mr-cost-sub {
 </style>
 
 
-<style id="v178-style">
-/* Edge-to-edge translucent top bar — header background flows seamlessly behind iOS clock/battery */
-html, body {
-  background-color: #E8EFFB;
+
+<style id="v179-style">
+/* Seamless top status-bar fill matching header atmospheric wash in both Light & Dark mode */
+html {
+  background-color: #DBE6FB !important;
 }
-html.dark, html.dark body {
-  background-color: #0B1220;
+html.dark {
+  background-color: #0B1220 !important;
+}
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  background: #DBE6FB;
+  z-index: 9998;
+  pointer-events: none;
+}
+html.dark body::before {
+  background: #0B1220;
 }
 header,
 .app-header {
@@ -26480,20 +26501,54 @@ header,
   margin-top: 0 !important;
 }
 </style>
-<script id="v178-js">
-(function initV178ThemeColorSync() {
+<script id="v179-js">
+(function initV179ThemeColorSync() {
   function syncMeta() {
     const meta = document.getElementById('theme-color-meta');
     if (!meta) return;
     const isDark = document.documentElement.classList.contains('dark');
-    meta.setAttribute('content', isDark ? '#0B1220' : '#E8EFFB');
+    meta.setAttribute('content', isDark ? '#0B1220' : '#DBE6FB');
   }
   syncMeta();
   if (typeof MutationObserver === 'function') {
     new MutationObserver(syncMeta).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-palette'] });
   }
+  setTimeout(syncMeta, 50);
+  setTimeout(syncMeta, 300);
 })();
 </script>
+
+
+<style id="v180-style">
+#tab-inventory .ledger-card .v180-spec {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: #64748B !important;
+  margin-left: 5px !important;
+  white-space: nowrap !important;
+}
+html.dark #tab-inventory .ledger-card .v180-spec {
+  color: #94A3B8 !important;
+}
+#tab-inventory .ledger-card .v180-vin {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: #64748B !important;
+  letter-spacing: 0.015em !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  min-width: 0 !important;
+}
+html.dark #tab-inventory .ledger-card .v180-vin {
+  color: #94A3B8 !important;
+}
+#tab-inventory .ledger-card .v180-vin .v115-vin-last8,
+#tab-inventory .ledger-card .v180-vin strong {
+  color: var(--accent) !important;
+  font-weight: 700 !important;
+}
+</style>
 
 </body>
 </html>
