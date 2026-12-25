@@ -25705,7 +25705,8 @@ html.dark #tab-inventory .vehicle-card.v115-rendered .v115-day-badge {
           }
         }
 
-        // Always keep inline progress-bar row + 32x32 square buttons intact after pull-to-refresh / sync
+        // v173: Skip old .v159-bar-row wrapping when compact v172 layout is active
+        if (card.querySelector('.v172-mini-actions')) return;
         const track = card.querySelector('.v115-bar-track');
         let barRow = card.querySelector('.v159-bar-row');
         if (track && !barRow) {
@@ -26015,7 +26016,7 @@ html.dark #tab-inventory .vehicle-card.v115-rendered .v172-mini-actions .v154-ma
       const dupBar = card.querySelector('.v159-bar-row');
       if (dupBar && card.querySelector('.v172-mini-actions')) {
         const track = dupBar.querySelector('.v115-bar-track');
-        if (track && !card.querySelector('.v172-full-bar')) {
+        if (track) {
           track.classList.add('v172-full-bar');
           dupBar.parentNode.insertBefore(track, dupBar);
         }
@@ -26049,5 +26050,47 @@ html.dark #tab-inventory .vehicle-card.v115-rendered .v172-mini-actions .v154-ma
   else boot();
 })();
 </script>
+
+<style id="v173-style">
+/* 1) Always display the full-width progress bar cleanly underneath the VIN row */
+#tab-inventory .vehicle-card.v115-rendered .v115-bar-track.v172-full-bar {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  height: 6px !important;
+  margin-top: 7px !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-bar-track.v172-full-bar .v115-bar-fill {
+  display: block !important;
+  height: 100% !important;
+  border-radius: 999px !important;
+}
+
+/* 2) Zero shadow / zero border / zero halo on age pill (● 10d / ● 35d) */
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge,
+html.dark #tab-inventory .vehicle-card.v115-rendered .v115-day-badge {
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  outline: none !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge.fresh,
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge.mid,
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge.old,
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge.sold {
+  background: #FFFFFF !important;
+}
+html.dark #tab-inventory .vehicle-card.v115-rendered .v115-day-badge.fresh,
+html.dark #tab-inventory .vehicle-card.v115-rendered .v115-day-badge.mid,
+html.dark #tab-inventory .vehicle-card.v115-rendered .v115-day-badge.old,
+html.dark #tab-inventory .vehicle-card.v115-rendered .v115-day-badge.sold {
+  background: #0F172A !important;
+}
+</style>
 </body>
 </html>
