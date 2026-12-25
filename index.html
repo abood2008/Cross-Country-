@@ -8807,8 +8807,8 @@ html.dark .v115-footer .v115-sep { color: #334155; }
         <div id="modal-photo-box" class="recall-box">
           <div class="vphoto-row">
             <div>
-              <p style="margin:0;font-size:14.5px;font-weight:700;">Photo / Title</p>
-              <p style="margin:1px 0 0;font-size:12px;color:var(--text-secondary);">Auto-compressed thumbnail</p>
+              <p style="margin:0;font-size:14.5px;font-weight:700;">Title Photo</p>
+              <p style="margin:1px 0 0;font-size:12px;color:var(--text-secondary);">Title document &amp; paperwork</p>
             </div>
             <label for="field-photo-input" class="btn-small-add tap" style="cursor:pointer;display:inline-flex;align-items:center;height:34px;padding:0 12px;white-space:nowrap;">+ Photo</label>
             <input id="field-photo-input" type="file" accept="image/*" class="hidden" />
@@ -24843,6 +24843,174 @@ html.dark[data-palette="graphite"] .v154-mark-sold-btn {
     setTimeout(refineCards, 120);
     setTimeout(refineCards, 400);
     setTimeout(refineCards, 900);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
+
+<style id="v160-style">
+/* 1) Permanently hide any duplicate + Exp / Mark Sold inside .v115-footer */
+#tab-inventory .vehicle-card.v115-rendered .v115-footer .v155-footer-actions,
+#tab-inventory .vehicle-card.v115-rendered .v115-footer .v155-quick-exp-btn,
+#tab-inventory .vehicle-card.v115-rendered .v115-footer .v154-mark-sold-btn {
+  display: none !important;
+}
+
+/* 2) Delete Photo pill inside #photo-lightbox */
+#v160-del-photo-btn {
+  position: fixed;
+  left: 50%;
+  bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(220, 38, 38, 0.94);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  z-index: 100005;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+#v160-del-photo-btn:active { transform: translateX(-50%) scale(0.96); }
+#v160-del-photo-btn svg { width: 15px; height: 15px; display: block; }
+</style>
+<script id="v160-js">
+(function initV160() {
+  let activePhotoVid = null;
+
+  function showMiniToast(msg) {
+    if (typeof showToast === 'function') { try { showToast(msg); return; } catch (e) {} }
+    let t = document.getElementById('v155-toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'v155-toast';
+      t.className = 'v155-toast';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // 1) Remove duplicate buttons that v154/v155 MutationObservers recreate inside .v115-footer
+  function dedupeFooterActions() {
+    document.querySelectorAll('#tab-inventory .vehicle-card.v115-rendered').forEach(card => {
+      const footer = card.querySelector('.v115-footer');
+      if (!footer) return;
+      const barRow = card.querySelector('.v159-bar-row');
+      footer.querySelectorAll('.v155-footer-actions, .v155-quick-exp-btn, .v154-mark-sold-btn').forEach(el => {
+        if (barRow && !barRow.querySelector('.v155-footer-actions') && el.classList.contains('v155-footer-actions')) {
+          barRow.appendChild(el);
+        } else {
+          el.remove();
+        }
+      });
+    });
+  }
+
+  // 2) Relabel #modal-photo-box clearly as "Title Photo" (distinct from Vehicle Picture)
+  function relabelTitlePhotoSection() {
+    const box = document.getElementById('modal-photo-box');
+    if (!box) return;
+    box.querySelectorAll('p').forEach(p => {
+      const t = (p.textContent || '').trim();
+      if (t === 'Photo / Title') p.textContent = 'Title Photo';
+      else if (t === 'Auto-compressed thumbnail') p.textContent = 'Title document & paperwork';
+    });
+    const addLbl = box.querySelector('label[for="field-photo-input"]');
+    if (addLbl && (addLbl.textContent || '').trim() === '+ Photo') {
+      addLbl.textContent = '+ Title';
+    }
+  }
+
+  // 3) Add Delete Photo button inside #photo-lightbox when viewing any vehicle picture
+  function ensureLightboxDeleteBtn() {
+    const lb = document.getElementById('photo-lightbox');
+    if (!lb) return null;
+    let btn = document.getElementById('v160-del-photo-btn');
+    if (btn) return btn;
+    btn = document.createElement('button');
+    btn.id = 'v160-del-photo-btn';
+    btn.type = 'button';
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<polyline points="3 6 5 6 21 6"/>' +
+        '<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>' +
+        '<path d="M10 11v6"/><path d="M14 11v6"/>' +
+        '<path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>' +
+      '</svg>' +
+      '<span>Delete Photo</span>';
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const targetId = activePhotoVid || (document.getElementById('field-id')?.value || '').trim();
+      const vehs = (typeof state !== 'undefined' && Array.isArray(state.vehicles)) ? state.vehicles : [];
+      const v = targetId ? vehs.find(x => x && x.id === targetId) : null;
+      if (v) {
+        v.photoDataUrl = '';
+        v.photo = '';
+        v.updatedAt = new Date().toISOString();
+      }
+      if (typeof modalPhotoDataUrl !== 'undefined') {
+        try { modalPhotoDataUrl = ''; } catch (err) {}
+      }
+      if (typeof updateModalPhotoUI === 'function') {
+        try { updateModalPhotoUI(); } catch (err) {}
+      }
+      if (typeof saveVehicles === 'function') saveVehicles();
+      if (typeof renderInventory === 'function') renderInventory();
+      lb.classList.add('hidden');
+      activePhotoVid = null;
+      showMiniToast('Photo deleted ✓');
+    });
+    lb.appendChild(btn);
+    return btn;
+  }
+
+  // Capture clicks on vehicle card photos to open lightbox with Delete option
+  document.addEventListener('click', (e) => {
+    const thumb = e.target.closest('#tab-inventory .v115-thumb');
+    if (!thumb) return;
+    const img = thumb.querySelector('img');
+    if (!img || !img.src) return;
+    const card = thumb.closest('.vehicle-card[data-edit-id]');
+    activePhotoVid = card ? card.getAttribute('data-edit-id') : null;
+    ensureLightboxDeleteBtn();
+    const lb = document.getElementById('photo-lightbox');
+    const lbImg = document.getElementById('photo-lightbox-img');
+    if (lb && lbImg) {
+      e.preventDefault();
+      e.stopPropagation();
+      lbImg.src = img.src;
+      lb.classList.remove('hidden');
+    }
+  }, true);
+
+  // Also ensure Delete button exists when opened from Edit Vehicle modal
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#modal-photo-img') || e.target.closest('#btn-view-photo')) {
+      activePhotoVid = (document.getElementById('field-id')?.value || '').trim() || null;
+      ensureLightboxDeleteBtn();
+    }
+  }, true);
+
+  function boot() {
+    dedupeFooterActions();
+    relabelTitlePhotoSection();
+    ensureLightboxDeleteBtn();
+    const list = document.getElementById('vehicle-list');
+    if (list) new MutationObserver(dedupeFooterActions).observe(list, { childList: true, subtree: true });
+    setTimeout(() => { dedupeFooterActions(); relabelTitlePhotoSection(); }, 150);
+    setTimeout(() => { dedupeFooterActions(); relabelTitlePhotoSection(); }, 500);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
