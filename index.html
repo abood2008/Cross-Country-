@@ -11239,6 +11239,8 @@ html.dark .v115-footer .v115-sep { color: #334155; }
           return;
         }
         if (isMetaRecord(rv)) return;
+        // Ignore empty / corrupt {} rows from Google Sheets so they never wipe a valid local vehicle
+        if (!String(rv.vehicle || '').trim() && !String(rv.vin || '').trim()) return;
         const rvClean = sanitizeVehicle(rv);
         rvClean.updatedAt = String(rv.updatedAt || '2026-01-01T00:00:00.000Z');
         const td = tombMap[rvClean.id] || '';
@@ -11370,8 +11372,17 @@ html.dark .v115-footer .v115-sep { color: #334155; }
       if (!silent || hadPendingAtStart) updateSyncUI('syncing');
       try {
         const snapshotVehicles = state.vehicles
-          .filter(v => v && v.id && !v._meta && !String(v.id).startsWith('__'))
-          .map(v => ({ ...v, updatedAt: v.updatedAt || '2026-01-01T00:00:00.000Z' }));
+          .filter(v => v && v.id && !v._meta && !String(v.id).startsWith('__') && (String(v.vehicle || '').trim() || String(v.vin || '').trim()))
+          .map(v => {
+            const copy = { ...v, updatedAt: v.updatedAt || '2026-01-01T00:00:00.000Z' };
+            try {
+              if (JSON.stringify(copy).length > 45000) {
+                copy.photoDataUrl = '';
+                if (typeof copy.photo === 'string' && copy.photo.startsWith('data:')) copy.photo = '';
+              }
+            } catch (e) {}
+            return copy;
+          });
         // Include team users & activity log as metadata records so Safari, Home Screen PWA, and all phones stay in sync
         if (typeof loadPinUsers === 'function' && typeof userMetaId === 'function') {
           loadPinUsers().forEach(u => {
