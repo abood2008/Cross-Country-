@@ -25184,5 +25184,126 @@ html.dark.v161-scrolled .header {
   });
 })();
 </script>
+
+<style id="v165-style">
+/* 1) Clean, centered, side-by-side lightbox buttons (Close + Delete Photo) */
+#photo-lightbox > div {
+  position: relative !important;
+  max-width: 94vw !important;
+  max-height: 88vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 16px !important;
+}
+#v165-lb-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  margin-top: 2px !important;
+}
+#photo-lightbox-close {
+  position: relative !important;
+  z-index: 100006 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  height: 44px !important;
+  min-width: 120px !important;
+  padding: 0 24px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #0F172A !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+#photo-lightbox-close:active { transform: scale(0.96) !important; }
+#v160-del-photo-btn {
+  position: relative !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  height: 44px !important;
+  min-width: 146px !important;
+  padding: 0 20px !important;
+  border-radius: 999px !important;
+  background: rgba(220, 38, 38, 0.96) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+#v160-del-photo-btn:active { transform: scale(0.96) !important; }
+
+/* 2) Slightly bolder left status stripe reaching cleanly through the bottom footer corner */
+#tab-inventory .vehicle-card.v115-rendered,
+html.dark #tab-inventory .vehicle-card.v115-rendered {
+  border-left-width: 5.5px !important;
+  overflow: hidden !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-footer {
+  border-bottom-left-radius: 12px !important;
+  border-bottom-right-radius: 16px !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-prog,
+#tab-inventory .vehicle-card.v115-rendered .v115-progress-track {
+  height: 8px !important;
+  border-radius: 999px !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-prog > span,
+#tab-inventory .vehicle-card.v115-rendered .v115-prog-fill,
+#tab-inventory .vehicle-card.v115-rendered .v115-progress-fill {
+  height: 100% !important;
+  border-radius: 999px !important;
+}
+</style>
+<script id="v165-js">
+(function initV165LightboxBar() {
+  function arrangeLightboxButtons() {
+    const lb = document.getElementById('photo-lightbox');
+    if (!lb) return;
+    const inner = lb.querySelector(':scope > div');
+    const closeBtn = document.getElementById('photo-lightbox-close');
+    const delBtn = document.getElementById('v160-del-photo-btn');
+    if (!inner || !closeBtn) return;
+    let bar = document.getElementById('v165-lb-actions');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'v165-lb-actions';
+      inner.appendChild(bar);
+    }
+    if (closeBtn.parentElement !== bar) bar.appendChild(closeBtn);
+    if (delBtn && delBtn.parentElement !== bar) bar.appendChild(delBtn);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', arrangeLightboxButtons);
+  } else {
+    arrangeLightboxButtons();
+  }
+  setTimeout(arrangeLightboxButtons, 200);
+  setTimeout(arrangeLightboxButtons, 700);
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.v115-thumb') || e.target.closest('#modal-photo-img') || e.target.closest('#btn-view-photo')) {
+      setTimeout(arrangeLightboxButtons, 0);
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
