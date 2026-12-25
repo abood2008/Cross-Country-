@@ -19329,9 +19329,7 @@ body.v119-kb-open .bottom-nav {
   }
   const listEl = document.getElementById('vehicle-list');
   if (listEl) {
-    new MutationObserver(() => {
-      setTimeout(decorateCards, 40);
-    }).observe(listEl, { childList: true, subtree: true });
+    /* v162: removed subtree observer */
   }
   setTimeout(decorateCards, 500);
   setTimeout(decorateCards, 1200);
@@ -19742,9 +19740,7 @@ html.dark .v120-note-badge {
   }
   const listEl = document.getElementById('vehicle-list');
   if (listEl) {
-    new MutationObserver(() => {
-      setTimeout(() => { decorateNoteBadges(); updateTotalsBadge(); }, 50);
-    }).observe(listEl, { childList: true, subtree: true });
+    /* v162: removed subtree observer */
   }
 
   injectNotesCard();
@@ -21847,7 +21843,7 @@ html.dark #tab-inventory::before {
     runAll();
     const list = document.getElementById('vehicle-list');
     if (list) {
-      new MutationObserver(syncCardStripes).observe(list, { childList: true, subtree: true });
+      new MutationObserver(syncCardStripes).observe(list, { childList: true });
     }
     const modal = document.getElementById('vehicle-modal');
     if (modal) {
@@ -22935,7 +22931,7 @@ body.privacy-blur .v153-sold-roi-pill {
     applySoldRoiPills();
     const list = document.getElementById('vehicle-list');
     if (list) {
-      new MutationObserver(applySoldRoiPills).observe(list, { childList: true, subtree: true });
+      new MutationObserver(applySoldRoiPills).observe(list, { childList: true });
     }
     setTimeout(applySoldRoiPills, 180);
     setTimeout(applySoldRoiPills, 550);
