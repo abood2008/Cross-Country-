@@ -11318,17 +11318,23 @@ html.dark .v115-footer .v115-sep { color: #334155; }
         }
       }
 
-      // Remove vehicles with newer tombstone
+      // Remove vehicles with newer tombstone (always back up to Recently Deleted so sync never silently loses a vehicle)
       const merged = [];
+      let removedBySyncCount = 0;
       Object.keys(localMap).forEach(id => {
         const v = localMap[id];
         const td = tombMap[id] || '';
         if (td && td >= String(v.updatedAt || '')) {
+          if (typeof addVehicleToTrash === 'function') addVehicleToTrash(v, td);
+          removedBySyncCount++;
           changed = true;
           return;
         }
         merged.push(v);
       });
+      if (removedBySyncCount > 0 && typeof showToast === 'function') {
+        showToast('Moved ' + removedBySyncCount + (removedBySyncCount === 1 ? ' vehicle' : ' vehicles') + ' to Recently Deleted (from sync)');
+      }
 
       const mergedTombs = Object.keys(tombMap).map(id => ({ id, deletedAt: tombMap[id] }));
       saveTombstones(mergedTombs);
@@ -25124,5 +25130,48 @@ html.dark.v161-scrolled .header {
 })();
 </script>
 
+
+<style id="v163-style">
+#photo-lightbox-close {
+  position: relative !important;
+  z-index: 100006 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  min-width: 112px;
+}
+#photo-lightbox {
+  pointer-events: auto !important;
+}
+#photo-lightbox > div {
+  pointer-events: auto !important;
+}
+</style>
+<script id="v163-js">
+(function initV163LightboxClose() {
+  function closePhotoLightbox() {
+    const lb = document.getElementById('photo-lightbox');
+    if (lb) lb.classList.add('hidden');
+  }
+  // Capture-phase listener so Close always works even though earlier inline script ran before DOM parsed #photo-lightbox
+  document.addEventListener('click', (e) => {
+    const lb = document.getElementById('photo-lightbox');
+    if (!lb || lb.classList.contains('hidden')) return;
+    if (e.target.closest('#photo-lightbox-close')) {
+      e.preventDefault();
+      e.stopPropagation();
+      closePhotoLightbox();
+      return;
+    }
+    if (e.target === lb) {
+      e.preventDefault();
+      e.stopPropagation();
+      closePhotoLightbox();
+    }
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePhotoLightbox();
+  });
+})();
+</script>
 </body>
 </html>
