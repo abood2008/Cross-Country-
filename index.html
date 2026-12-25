@@ -23573,7 +23573,7 @@ body.privacy-blur .v154-eb-val {
   function boot() {
     refreshAll();
     const list = document.getElementById('vehicle-list');
-    if (list) new MutationObserver(injectMarkSoldButtons).observe(list, { childList: true, subtree: true });
+    /* v161: stopped loop observer */
     setTimeout(refreshAll, 200);
     setTimeout(refreshAll, 600);
   }
@@ -24152,7 +24152,7 @@ html.dark .v155-exp-inp {
   function boot() {
     refreshAll();
     const list = document.getElementById('vehicle-list');
-    if (list) new MutationObserver(injectQuickExpButtons).observe(list, { childList: true, subtree: true });
+    /* v161: stopped loop observer */
     setTimeout(refreshAll, 200);
     setTimeout(refreshAll, 600);
   }
@@ -24643,7 +24643,7 @@ html.dark .v156-tp-swatch { color: #94A3B8; }
   function boot() {
     applyIcons();
     const list = document.getElementById('vehicle-list');
-    if (list) new MutationObserver(applyIcons).observe(list, { childList: true, subtree: true });
+    /* v161: stopped loop observer */
     setTimeout(applyIcons, 120);
     setTimeout(applyIcons, 450);
   }
@@ -24839,7 +24839,7 @@ html.dark[data-palette="graphite"] .v154-mark-sold-btn {
   function boot() {
     refineCards();
     const list = document.getElementById('vehicle-list');
-    if (list) new MutationObserver(refineCards).observe(list, { childList: true, subtree: true });
+    /* v161: stopped loop observer */
     setTimeout(refineCards, 120);
     setTimeout(refineCards, 400);
     setTimeout(refineCards, 900);
@@ -25008,13 +25008,123 @@ html.dark[data-palette="graphite"] .v154-mark-sold-btn {
     relabelTitlePhotoSection();
     ensureLightboxDeleteBtn();
     const list = document.getElementById('vehicle-list');
-    if (list) new MutationObserver(dedupeFooterActions).observe(list, { childList: true, subtree: true });
+    /* v161: stopped loop observer */
     setTimeout(() => { dedupeFooterActions(); relabelTitlePhotoSection(); }, 150);
     setTimeout(() => { dedupeFooterActions(); relabelTitlePhotoSection(); }, 500);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+</script>
+
+
+<style id="v161-style">
+/* 1) Scroll-only frosted header blur */
+.header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 90 !important;
+  transition: background-color 0.22s ease, backdrop-filter 0.22s ease, -webkit-backdrop-filter 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+html:not(.v161-scrolled) .header,
+html.dark:not(.v161-scrolled) .header {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+html.v161-scrolled .header {
+  background: rgba(248, 250, 252, 0.74) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+}
+html.dark.v161-scrolled .header {
+  background: rgba(11, 16, 32, 0.74) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32) !important;
+}
+</style>
+<script id="v161-js">
+(function initV161ScrollBlur() {
+  let ticking = false;
+  function updateScroll() {
+    ticking = false;
+    const y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+    document.documentElement.classList.toggle('v161-scrolled', y > 12);
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateScroll);
+    }
+  }, { passive: true });
+  updateScroll();
+})();
+</script>
+
+<script id="v161-card-sync">
+(function initV161CalmSync() {
+  let scheduled = false;
+  function runOnce() {
+    scheduled = false;
+    // Remove any duplicate action buttons inside .v115-footer
+    document.querySelectorAll('#tab-inventory .vehicle-card.v115-rendered').forEach(card => {
+      const footer = card.querySelector('.v115-footer');
+      const barRow = card.querySelector('.v159-bar-row');
+      if (footer) {
+        footer.querySelectorAll('.v155-footer-actions, .v155-quick-exp-btn, .v154-mark-sold-btn').forEach(el => {
+          if (barRow && !barRow.querySelector('.v155-footer-actions') && el.classList.contains('v155-footer-actions')) {
+            barRow.appendChild(el);
+          } else {
+            el.remove();
+          }
+        });
+      }
+      // Strip duplicate "days on lot" next to Stock#
+      const meta = card.querySelector('.v115-meta');
+      if (meta) {
+        meta.childNodes.forEach(node => {
+          if (node.nodeType === 3) {
+            const t = node.nodeValue || '';
+            const c = t.replace(/\s*·\s*\d+\s+day[s]?\s+on\s+lot/gi, '').replace(/\d+\s+day[s]?\s+on\s+lot\s*·\s*/gi, '').replace(/\s*·\s*$/, '');
+            if (c !== t) node.nodeValue = c;
+          }
+        });
+      }
+      // Ensure single inline bar row exists
+      const track = card.querySelector('.v115-bar-track');
+      if (track && !card.querySelector('.v159-bar-row')) {
+        const br = document.createElement('div');
+        br.className = 'v159-bar-row';
+        track.parentElement.insertBefore(br, track);
+        br.appendChild(track);
+      }
+    });
+  }
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    setTimeout(runOnce, 80);
+  }
+  if (typeof window.renderInventory === 'function' && !window.__v161CalmWrapped) {
+    window.__v161CalmWrapped = true;
+    const orig = window.renderInventory;
+    window.renderInventory = function() {
+      const r = orig.apply(this, arguments);
+      schedule();
+      return r;
+    };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
+  else schedule();
+  setTimeout(schedule, 350);
+  setTimeout(schedule, 1000);
 })();
 </script>
 
