@@ -25864,5 +25864,34 @@ html.dark #tab-inventory .vehicle-card.v115-rendered .v115-day-badge {
   }, true);
 })();
 </script>
+
+<style id="v171-style">
+/* Fix iOS Safari double-layer ring artifact on .v115-day-badge by removing backdrop-filter on the small pill */
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  padding: 2.5px 8px !important;
+  border-radius: 999px !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: none !important;
+}
+html.dark #tab-inventory .vehicle-card.v115-rendered .v115-day-badge {
+  background: rgba(15, 23, 42, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: none !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge::before,
+#tab-inventory .vehicle-card.v115-rendered .v115-day-badge::after {
+  content: none !important;
+  display: none !important;
+}
+</style>
 </body>
 </html>
