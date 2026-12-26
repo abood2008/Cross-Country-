@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Cross Country" />
   <meta name="theme-color" content="#DDE4F7" id="theme-color-meta" />
+  <meta name="color-scheme" content="light dark" id="color-scheme-meta" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
@@ -27096,10 +27097,12 @@ html.dark #tab-inventory .ledger-card .mr-cost-sub {
 <style id="v179-style">
 /* Option A: Seamless Light Wash top status-bar fill matching exact body gradient in Light & Dark mode */
 html {
+  color-scheme: light;
   background-color: color-mix(in srgb, var(--accent) 11%, #F5F7FB) !important;
   background-color: #DDE4F7;
 }
 html.dark {
+  color-scheme: dark;
   background-color: color-mix(in srgb, var(--accent) 18%, #0B1120) !important;
   background-color: #102045;
 }
@@ -27173,6 +27176,9 @@ header,
       : (mixToHex(accent, 0.11, '#F5F7FB') || '#DDE4F7');
     meta.setAttribute('content', computed);
     document.documentElement.style.backgroundColor = computed;
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    const csMeta = document.getElementById('color-scheme-meta');
+    if (csMeta) csMeta.setAttribute('content', isDark ? 'dark' : 'light');
   }
   syncMeta();
   if (typeof MutationObserver === 'function') {
