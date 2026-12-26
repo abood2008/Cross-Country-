@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Cross Country" />
-  <meta name="theme-color" content="#DDE4F7" id="theme-color-meta" />
+  <meta name="theme-color" content="#1D4ED8" id="theme-color-meta" />
   <meta name="color-scheme" content="light dark" id="color-scheme-meta" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -8535,6 +8535,103 @@ html.dark .v184-badge.review { color: #FCD34D; }
 .v188-mvr181 .m181-defs p { margin: 0 0 5px; font-size: 7.7px; line-height: 1.26; }
 </style>
 
+
+<style id="v191-fullbleed-header-style">
+/* v191: True edge-to-edge full-bleed header (Light brand / Dark deep navy) */
+html {
+  color-scheme: light;
+  background-color: #1D4ED8 !important;
+}
+html.dark {
+  color-scheme: dark;
+  background-color: #0B1426 !important;
+}
+html:not(.dark) body {
+  background: linear-gradient(180deg, #1D4ED8 0%, #2563EB 175px, #F5F7FB 175px, #F5F7FB 100%) no-repeat, #F5F7FB !important;
+}
+html.dark body {
+  background: linear-gradient(180deg, #0B1426 0%, #102045 220px, #0B1120 420px) no-repeat, #0B1120 !important;
+}
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  background: #1D4ED8 !important;
+  z-index: 9998;
+  pointer-events: none;
+}
+html.dark body::before {
+  background: #0B1426 !important;
+}
+html:not(.dark) .header,
+html:not(.dark) header,
+html:not(.dark) .app-header {
+  background: linear-gradient(180deg, #1D4ED8 0%, #2563EB 100%) !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+  color: #FFFFFF !important;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+  margin-top: 0 !important;
+}
+html.dark .header,
+html.dark header,
+html.dark .app-header {
+  background: #0B1426 !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+  margin-top: 0 !important;
+}
+/* Crisp white wordmark & frosted buttons on Light full-bleed brand header */
+html:not(.dark) .header .brand-title,
+html:not(.dark) .header .brand-name,
+html:not(.dark) .header h1,
+html:not(.dark) .header .logo-text,
+html:not(.dark) .header .brand-wordmark,
+html:not(.dark) .header span:not(.badge) {
+  color: #FFFFFF !important;
+}
+html:not(.dark) .header .brand-sub,
+html:not(.dark) .header .logo-sub {
+  color: rgba(255,255,255,0.88) !important;
+}
+html:not(.dark) .header .icon-btn,
+html:not(.dark) .header .header-icon-btn,
+html:not(.dark) .header button:not(.btn-primary):not(#btn-add) {
+  background: rgba(255,255,255,0.16) !important;
+  border-color: rgba(255,255,255,0.28) !important;
+  color: #FFFFFF !important;
+}
+html:not(.dark) .header .icon-btn svg,
+html:not(.dark) .header .header-icon-btn svg,
+html:not(.dark) .header button:not(.btn-primary):not(#btn-add) svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+html:not(.dark) .header #btn-add,
+html:not(.dark) .header .btn-add,
+html:not(.dark) .header .btn-primary {
+  background: #FFFFFF !important;
+  color: #1D4ED8 !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(15,23,42,0.18) !important;
+}
+html:not(.dark) .header #btn-add span,
+html:not(.dark) .header .btn-add span,
+html:not(.dark) .header .btn-primary span {
+  color: #1D4ED8 !important;
+}
+html:not(.dark) .header #btn-add svg,
+html:not(.dark) .header .btn-add svg,
+html:not(.dark) .header .btn-primary svg {
+  color: #1D4ED8 !important;
+  stroke: #1D4ED8 !important;
+}
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -9970,7 +10067,7 @@ html.dark .v184-badge.review { color: #FCD34D; }
 
     function applyTheme() {
       document.documentElement.classList.toggle('dark', state.dark);
-      document.getElementById('theme-color-meta').setAttribute('content', state.dark ? '#102045' : '#DDE4F7');
+      document.getElementById('theme-color-meta').setAttribute('content', state.dark ? '#0B1426' : '#1D4ED8');
       const sw = document.getElementById('theme-switch');
       sw.setAttribute('aria-checked', String(state.dark));
       sw.classList.toggle('on', state.dark);
@@ -27145,37 +27242,12 @@ header,
 </style>
 <script id="v179-js">
 (function initV179ThemeColorSync() {
-  function parseHex(c) {
-    if (!c) return null;
-    c = c.trim();
-    if (c.startsWith('#')) {
-      let h = c.slice(1);
-      if (h.length === 3) h = h.split('').map(x => x + x).join('');
-      if (h.length !== 6) return null;
-      return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
-    }
-    const m = c.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
-    if (m) return [+m[1], +m[2], +m[3]];
-    return null;
-  }
-  function mixToHex(accentStr, w1, baseHex) {
-    const a = parseHex(accentStr);
-    const b = parseHex(baseHex);
-    if (!a || !b) return null;
-    const w2 = 1 - w1;
-    const toH = n => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
-    return '#' + toH(a[0]*w1 + b[0]*w2) + toH(a[1]*w1 + b[1]*w2) + toH(a[2]*w1 + b[2]*w2);
-  }
   function syncMeta() {
     const meta = document.getElementById('theme-color-meta');
-    if (!meta) return;
     const isDark = document.documentElement.classList.contains('dark');
-    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-    const computed = isDark
-      ? (mixToHex(accent, 0.18, '#0B1120') || '#102045')
-      : (mixToHex(accent, 0.11, '#F5F7FB') || '#DDE4F7');
-    meta.setAttribute('content', computed);
-    document.documentElement.style.backgroundColor = computed;
+    const color = isDark ? '#0B1426' : '#1D4ED8';
+    if (meta) meta.setAttribute('content', color);
+    document.documentElement.style.backgroundColor = color;
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
     const csMeta = document.getElementById('color-scheme-meta');
     if (csMeta) csMeta.setAttribute('content', isDark ? 'dark' : 'light');
