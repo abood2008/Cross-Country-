@@ -29067,39 +29067,56 @@ html:not(.dark) .header button.btn-add svg path {
 })();
 </script>
 
-<style id="v198-header-designs-style">
-/* v198: Selectable Header Art Overlay (Clean, #20, #21, #22, #16, #27) */
+<style id="v199-header-designs-style">
+/* v199: Exact photorealistic Header Designs (Clean + #20, #21, #22, #16, #27, #55, #57, #59) */
 header.header {
   overflow: hidden !important;
 }
-#v198-header-art {
+#v199-header-art {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
   z-index: 0;
-  overflow: hidden;
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
   border-radius: inherit;
+  display: none;
 }
-#v198-header-art svg {
-  width: 100%;
-  height: 100%;
+#v199-header-art.has-art {
   display: block;
 }
-/* Picker Grid inside Color Theme / Settings modal */
-.v198-design-grid {
+/* Subtle vignette scrim so white logo text stays razor-sharp on every image */
+#v199-header-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.14) 55%, rgba(0, 0, 0, 0.08) 100%);
+  pointer-events: none;
+}
+/* Make top body background match dark artwork when an art header is active in Dark/Light */
+html[data-header-art="on"] .header .cc-logo-word,
+html[data-header-art="on"] .header .cc-logo-sub,
+html[data-header-art="on"] .header .header-title,
+html[data-header-art="on"] .header .header-title span {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+/* 3x3 Picker Grid inside Color Theme / Settings modal */
+.v199-design-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   margin-top: 8px;
 }
-.v198-design-card {
+.v199-design-card {
   appearance: none;
   border: 1.5px solid rgba(148, 163, 184, 0.28);
-  background: var(--card, rgba(255,255,255,0.06));
+  background: var(--card, rgba(255, 255, 255, 0.06));
   border-radius: 12px;
-  padding: 6px;
+  padding: 5px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -29109,31 +29126,29 @@ header.header {
   color: inherit;
   font-family: inherit;
 }
-.v198-design-card:active {
+.v199-design-card:active {
   transform: scale(0.97);
 }
-.v198-design-card.active {
+.v199-design-card.active {
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 32%, transparent);
 }
-.v198-design-thumb {
+.v199-design-thumb {
   width: 100%;
-  height: 44px;
+  height: 46px;
   border-radius: 8px;
   overflow: hidden;
   position: relative;
+  background-color: #0B1120;
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+.v199-design-thumb.clean-thumb {
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 85%, #070C16), var(--accent));
 }
-html.dark .v198-design-thumb {
-  background: linear-gradient(135deg, #070C16, color-mix(in srgb, var(--accent) 34%, #0B1120));
-}
-.v198-design-thumb svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.v198-design-label {
-  font-size: 11px;
+.v199-design-label {
+  font-size: 10.5px;
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
@@ -29144,141 +29159,19 @@ html.dark .v198-design-thumb {
 }
 </style>
 
-<script id="v198-header-designs-js">
+<script id="v199-header-designs-js">
 (function() {
   var STORAGE_KEY = 'cross_country_header_design_v1';
   var DESIGNS = [
-    {
-      id: 'clean',
-      label: 'Clean',
-      svg: ''
-    },
-    {
-      id: 'd20',
-      label: '#20 Headlight',
-      svg: '<svg viewBox="0 0 420 140" preserveAspectRatio="xMaxYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">'
-         + '<defs>'
-         + '<linearGradient id="v198g20bg" x1="0" y1="0" x2="1" y2="1">'
-         + '<stop offset="0%" stop-color="#05070B" stop-opacity="0.58"/>'
-         + '<stop offset="65%" stop-color="#05070B" stop-opacity="0.16"/>'
-         + '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>'
-         + '</linearGradient>'
-         + '<radialGradient id="v198g20glow" cx="76%" cy="76%" r="36%">'
-         + '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>'
-         + '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>'
-         + '</radialGradient>'
-         + '</defs>'
-         + '<rect width="420" height="140" fill="url(#v198g20bg)"/>'
-         + '<ellipse cx="322" cy="108" rx="110" ry="42" fill="url(#v198g20glow)"/>'
-         + '<path d="M238 118 Q242 84 268 72 L372 72 Q396 84 402 118" stroke="#FFFFFF" stroke-opacity="0.30" stroke-width="1.4" stroke-linecap="round"/>'
-         + '<path d="M254 98 L286 98 L296 108 L260 108 Z" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="1.9" fill="#FFFFFF" fill-opacity="0.12"/>'
-         + '<path d="M261 103 L288 103" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.1" stroke-linecap="round"/>'
-         + '<path d="M386 98 L354 98 L344 108 L380 108 Z" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="1.9" fill="#FFFFFF" fill-opacity="0.12"/>'
-         + '<path d="M379 103 L352 103" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.1" stroke-linecap="round"/>'
-         + '<path d="M300 101 Q320 97 340 101 L336 116 Q320 119 304 116 Z" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.4"/>'
-         + '<path d="M312 100 L312 117 M320 99 L320 118 M328 100 L328 117" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.1"/>'
-         + '<path d="M242 124 Q320 118 400 124" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2"/>'
-         + '</svg>'
-    },
-    {
-      id: 'd21',
-      label: '#21 Key & Wheel',
-      svg: '<svg viewBox="0 0 420 140" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">'
-         + '<defs>'
-         + '<linearGradient id="v198g21rib" x1="0" y1="0" x2="1" y2="0">'
-         + '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>'
-         + '<stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.18"/>'
-         + '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>'
-         + '</linearGradient>'
-         + '</defs>'
-         + '<path d="M0 106 L158 106 L194 74 L420 74" stroke="url(#v198g21rib)" stroke-width="32"/>'
-         + '<path d="M0 90 L152 90 L188 58 L420 58" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2"/>'
-         + '<path d="M0 122 L164 122 L200 90 L420 90" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>'
-         + '<g transform="translate(226 69) rotate(-32)" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="1.6" stroke-linecap="round">'
-         + '<rect x="0" y="0" width="24" height="14" rx="5"/>'
-         + '<circle cx="8" cy="7" r="2.2"/>'
-         + '<path d="M24 7 L40 7 M33 7 L33 11 M37 7 L37 11"/>'
-         + '</g>'
-         + '<g transform="translate(308 74)" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="1.6">'
-         + '<circle cx="0" cy="0" r="15"/>'
-         + '<circle cx="0" cy="0" r="4"/>'
-         + '<path d="M-14 -1 L-4 0 M4 0 L14 -1 M0 4 L0 15"/>'
-         + '</g>'
-         + '<g transform="translate(362 72)" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="1.5" stroke-linejoin="round">'
-         + '<path d="M-14 6 L-10 -3 Q0 -8 10 -3 L14 6 Z"/>'
-         + '<circle cx="-8" cy="6" r="2.4"/><circle cx="8" cy="6" r="2.4"/>'
-         + '</g>'
-         + '</svg>'
-    },
-    {
-      id: 'd22',
-      label: '#22 Spotlight',
-      svg: '<svg viewBox="0 0 420 140" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">'
-         + '<defs>'
-         + '<linearGradient id="v198g22cone" x1="0.5" y1="0" x2="0.5" y2="1">'
-         + '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>'
-         + '<stop offset="72%" stop-color="#FFFFFF" stop-opacity="0.10"/>'
-         + '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>'
-         + '</linearGradient>'
-         + '<radialGradient id="v198g22floor" cx="50%" cy="88%" r="34%">'
-         + '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>'
-         + '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>'
-         + '</radialGradient>'
-         + '</defs>'
-         + '<polygon points="248,0 296,0 364,132 180,132" fill="url(#v198g22cone)"/>'
-         + '<ellipse cx="272" cy="126" rx="92" ry="12" fill="url(#v198g22floor)"/>'
-         + '<g transform="translate(210 92)" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
-         + '<path d="M8 22 L12 14 Q28 4 54 3 Q78 2 96 12 L114 16 Q120 18 118 24 L8 24 Z" fill="#FFFFFF" fill-opacity="0.10"/>'
-         + '<circle cx="28" cy="24" r="7" fill="none"/>'
-         + '<circle cx="94" cy="24" r="7" fill="none"/>'
-         + '<path d="M36 12 L52 7 L78 7 L90 12" stroke-opacity="0.55" stroke-width="1.2"/>'
-         + '</g>'
-         + '</svg>'
-    },
-    {
-      id: 'd16',
-      label: '#16 Tachometer',
-      svg: '<svg viewBox="0 0 420 140" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">'
-         + '<defs>'
-         + '<radialGradient id="v198g16glow" cx="58%" cy="82%" r="34%">'
-         + '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"/>'
-         + '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>'
-         + '</radialGradient>'
-         + '</defs>'
-         + '<circle cx="244" cy="122" r="88" fill="url(#v198g16glow)"/>'
-         + '<path d="M166 122 A78 78 0 0 1 322 122" stroke="#FFFFFF" stroke-opacity="0.30" stroke-width="2.2" stroke-dasharray="4 6"/>'
-         + '<path d="M180 122 A64 64 0 0 1 308 122" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="1.8"/>'
-         + '<path d="M276 68 A64 64 0 0 1 308 122" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="3.2" stroke-linecap="round"/>'
-         + '<line x1="244" y1="122" x2="288" y2="82" stroke="#FFFFFF" stroke-opacity="0.68" stroke-width="1.8" stroke-linecap="round"/>'
-         + '<g transform="translate(200 94)" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="1.5" stroke-linejoin="round">'
-         + '<path d="M6 20 L10 12 Q24 4 46 3 Q66 2 78 12 L90 15 Q95 17 94 22 L6 22 Z" fill="#FFFFFF" fill-opacity="0.14"/>'
-         + '<circle cx="24" cy="22" r="5.5"/><circle cx="74" cy="22" r="5.5"/>'
-         + '</g>'
-         + '</svg>'
-    },
-    {
-      id: 'd27',
-      label: '#27 Twin Beams',
-      svg: '<svg viewBox="0 0 420 140" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">'
-         + '<defs>'
-         + '<linearGradient id="v198g27b1" x1="1" y1="0" x2="0" y2="1">'
-         + '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>'
-         + '<stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.10"/>'
-         + '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>'
-         + '</linearGradient>'
-         + '<linearGradient id="v198g27b2" x1="1" y1="0" x2="0" y2="1">'
-         + '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>'
-         + '<stop offset="70%" stop-color="#FFFFFF" stop-opacity="0.08"/>'
-         + '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>'
-         + '</linearGradient>'
-         + '</defs>'
-         + '<polygon points="272,62 126,140 206,140" fill="url(#v198g27b1)"/>'
-         + '<polygon points="354,68 214,140 296,140" fill="url(#v198g27b2)"/>'
-         + '<path d="M262 62 Q272 56 286 60 L282 68 Q272 70 264 67 Z" fill="#FFFFFF" fill-opacity="0.95"/>'
-         + '<path d="M342 68 Q354 62 368 66 L364 74 Q354 76 344 73 Z" fill="#FFFFFF" fill-opacity="0.95"/>'
-         + '<path d="M254 64 L374 70" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>'
-         + '</svg>'
-    }
+    { id: 'clean', label: 'Clean', img: '' },
+    { id: 'd20', label: '#20 Headlight', img: './headers/d20.jpg' },
+    { id: 'd21', label: '#21 Key & Wheel', img: './headers/d21.jpg' },
+    { id: 'd22', label: '#22 Spotlight', img: './headers/d22.jpg' },
+    { id: 'd16', label: '#16 Tachometer', img: './headers/d16.jpg' },
+    { id: 'd27', label: '#27 Twin Beams', img: './headers/d27.jpg' },
+    { id: 'd55', label: '#55 Half-Front', img: './headers/d55.jpg' },
+    { id: 'd57', label: '#57 Twin DRL', img: './headers/d57.jpg' },
+    { id: 'd59', label: '#59 DRL Blades', img: './headers/d59.jpg' }
   ];
 
   function getSavedDesign() {
@@ -29298,40 +29191,54 @@ html.dark .v198-design-thumb {
     var d = findDesign(id);
     var hdr = document.querySelector('header.header');
     if (hdr) {
-      var art = document.getElementById('v198-header-art');
+      var oldArt = document.getElementById('v198-header-art');
+      if (oldArt) oldArt.remove();
+      var art = document.getElementById('v199-header-art');
       if (!art) {
         art = document.createElement('div');
-        art.id = 'v198-header-art';
+        art.id = 'v199-header-art';
         art.setAttribute('aria-hidden', 'true');
         hdr.insertBefore(art, hdr.firstChild);
       }
-      art.innerHTML = d.svg || '';
+      if (d.img) {
+        art.style.backgroundImage = 'url("' + d.img + '")';
+        art.classList.add('has-art');
+        document.documentElement.setAttribute('data-header-art', 'on');
+      } else {
+        art.style.backgroundImage = '';
+        art.classList.remove('has-art');
+        document.documentElement.removeAttribute('data-header-art');
+      }
     }
-    document.querySelectorAll('.v198-design-card').forEach(function(btn) {
+    document.querySelectorAll('.v199-design-card').forEach(function(btn) {
       btn.classList.toggle('active', btn.getAttribute('data-design') === d.id);
     });
   }
 
   function mountPicker() {
-    if (document.getElementById('v198-header-design-sec')) return;
+    var oldSec = document.getElementById('v198-header-design-sec');
+    if (oldSec) oldSec.remove();
+    if (document.getElementById('v199-header-design-sec')) return;
     var paletteGrid = document.getElementById('settings-palette-grid');
     if (!paletteGrid || !paletteGrid.parentNode) return;
     var sec = document.createElement('div');
     sec.className = 'settings-sec';
-    sec.id = 'v198-header-design-sec';
+    sec.id = 'v199-header-design-sec';
     var cur = getSavedDesign();
-    var html = '<div class="settings-label">Header Design</div><div class="v198-design-grid">';
+    var html = '<div class="settings-label">Header Design</div><div class="v199-design-grid">';
     DESIGNS.forEach(function(d) {
-      html += '<button type="button" class="v198-design-card tap' + (d.id === cur ? ' active' : '') + '" data-design="' + d.id + '">'
-            + '<span class="v198-design-thumb">' + (d.svg || '') + '</span>'
-            + '<span class="v198-design-label">' + d.label + '</span>'
+      var thumbStyle = d.img ? ' style="background-image:url(' + "'" + d.img + "'" + ')"' : '';
+      var thumbCls = 'v199-design-thumb' + (d.img ? '' : ' clean-thumb');
+      html += '<button type="button" class="v199-design-card tap' + (d.id === cur ? ' active' : '') + '" data-design="' + d.id + '">'
+            + '<span class="' + thumbCls + '"' + thumbStyle + '></span>'
+            + '<span class="v199-design-label">' + d.label + '</span>'
             + '</button>';
     });
     html += '</div>';
     sec.innerHTML = html;
     paletteGrid.parentNode.insertAdjacentElement('afterend', sec);
     sec.addEventListener('click', function(e) {
-      var btn = e.target.closest('.v198-design-card');
+      var btn = e.target.closest('.v199-design-card');
       if (!btn) return;
       var id = btn.getAttribute('data-design');
       saveDesign(id);

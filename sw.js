@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cross-country-v198';
+const CACHE_NAME = 'cross-country-v199';
 const ZXING_URL = 'https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';
 const XLSX_URL = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
 const ASSETS = [
@@ -7,7 +7,15 @@ const ASSETS = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './headers/d20.jpg',
+  './headers/d21.jpg',
+  './headers/d22.jpg',
+  './headers/d16.jpg',
+  './headers/d27.jpg',
+  './headers/d55.jpg',
+  './headers/d57.jpg',
+  './headers/d59.jpg'
 ];
 
 self.addEventListener('install', event => {
