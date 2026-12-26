@@ -28918,8 +28918,8 @@ html.dark .v182-bos-ftr {
 
 </script>
 
-<style id="v195-header-crisp-fix">
-/* v195 (Option 2): Edge-to-edge full-bleed header + extra top safe-area spacer below iOS 26 blur band */
+<style id="v196-header-crisp-fix">
+/* v196 (Option A): Edge-to-edge full-bleed header + 38px top spacer clearing iOS 26 mist band */
 html:not(.dark) {
   color-scheme: light !important;
   background-color: #1D4ED8 !important;
@@ -28929,10 +28929,10 @@ html.dark {
   background-color: #0B1426 !important;
 }
 html:not(.dark) body {
-  background: linear-gradient(180deg, #1D4ED8 0%, #2563EB 176px, #F5F7FB 176px, #F5F7FB 100%) no-repeat, #F5F7FB !important;
+  background: linear-gradient(180deg, #1D4ED8 0%, #2563EB 188px, #F5F7FB 188px, #F5F7FB 100%) no-repeat, #F5F7FB !important;
 }
 html.dark body {
-  background: linear-gradient(180deg, #0B1426 0%, #102045 240px, #0B1120 440px) no-repeat, #0B1120 !important;
+  background: linear-gradient(180deg, #0B1426 0%, #102045 252px, #0B1120 452px) no-repeat, #0B1120 !important;
 }
 body::before,
 html.dark body::before {
@@ -28949,7 +28949,7 @@ html:not(.dark).v161-scrolled header.header {
   -webkit-backdrop-filter: none !important;
   border-bottom: none !important;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14) !important;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 26px) !important;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 38px) !important;
   padding-bottom: 10px !important;
   margin-top: 0 !important;
   position: sticky !important;
@@ -28966,7 +28966,7 @@ html.dark.v161-scrolled header.header {
   -webkit-backdrop-filter: none !important;
   border-bottom: none !important;
   box-shadow: none !important;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 26px) !important;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 38px) !important;
   padding-bottom: 10px !important;
   margin-top: 0 !important;
   position: sticky !important;
