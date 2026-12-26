@@ -28918,32 +28918,47 @@ html.dark .v182-bos-ftr {
 
 </script>
 
-<style id="v196-header-crisp-fix">
-/* v196 (Option A): Edge-to-edge full-bleed header + 38px top spacer clearing iOS 26 mist band */
+<style id="v197-header-theme-fix">
+/* v197 (Option A + Dynamic Theme Color): Edge-to-edge full-bleed header matching active --accent theme */
 html:not(.dark) {
   color-scheme: light !important;
-  background-color: #1D4ED8 !important;
+  background-color: color-mix(in srgb, var(--accent) 88%, #000000) !important;
 }
 html.dark {
   color-scheme: dark !important;
-  background-color: #0B1426 !important;
+  background-color: color-mix(in srgb, var(--accent) 22%, #070C16) !important;
 }
 html:not(.dark) body {
-  background: linear-gradient(180deg, #1D4ED8 0%, #2563EB 188px, #F5F7FB 188px, #F5F7FB 100%) no-repeat, #F5F7FB !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 88%, #000000) 0%,
+    var(--accent) 188px,
+    #F5F7FB 188px,
+    #F5F7FB 100%
+  ) no-repeat, #F5F7FB !important;
 }
 html.dark body {
-  background: linear-gradient(180deg, #0B1426 0%, #102045 252px, #0B1120 452px) no-repeat, #0B1120 !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 22%, #070C16) 0%,
+    color-mix(in srgb, var(--accent) 14%, #0B1120) 252px,
+    #0B1120 452px
+  ) no-repeat, #0B1120 !important;
 }
 body::before,
 html.dark body::before {
   display: none !important;
   content: none !important;
 }
-/* Sticky Light Mode header pushed cleanly below iOS 26 top blur band */
+/* Sticky Light Mode header dynamically matching active theme --accent */
 html:not(.dark) header.header,
 html:not(.dark):not(.v161-scrolled) header.header,
 html:not(.dark).v161-scrolled header.header {
-  background: linear-gradient(180deg, #1D4ED8 0%, #2563EB 100%) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 88%, #000000) 0%,
+    var(--accent) 100%
+  ) !important;
   filter: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -28956,11 +28971,11 @@ html:not(.dark).v161-scrolled header.header {
   top: 0 !important;
   z-index: 90 !important;
 }
-/* Sticky Dark Mode header pushed cleanly below iOS 26 top blur band */
+/* Sticky Dark Mode header dynamically tinted with active theme --accent */
 html.dark header.header,
 html.dark:not(.v161-scrolled) header.header,
 html.dark.v161-scrolled header.header {
-  background: #0B1426 !important;
+  background: color-mix(in srgb, var(--accent) 22%, #070C16) !important;
   filter: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -28981,6 +28996,7 @@ header.header .header-actions {
   position: relative !important;
   z-index: 2 !important;
 }
+/* Light Mode crisp white logo text */
 html:not(.dark) .header .cc-logo-word,
 html:not(.dark) .header .cc-logo-sub,
 html:not(.dark) .header .header-title,
@@ -28991,6 +29007,7 @@ html:not(.dark) .header .header-title span {
 html:not(.dark) .header .cc-logo-sub {
   opacity: 0.92 !important;
 }
+/* Light Mode frosted icon buttons */
 html:not(.dark) .header .icon-btn,
 html:not(.dark) .header button:not(#btn-add-top):not(.btn-add) {
   background: rgba(255, 255, 255, 0.20) !important;
@@ -29003,24 +29020,51 @@ html:not(.dark) .header button:not(#btn-add-top):not(.btn-add) svg {
   color: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }
+/* Light Mode #btn-add-top: crisp solid WHITE pill with active theme-colored text & + icon */
 html:not(.dark) .header #btn-add-top,
 html:not(.dark) .header button.btn-add {
   background: #FFFFFF !important;
-  color: #1D4ED8 !important;
+  color: var(--accent) !important;
   border: 1px solid #FFFFFF !important;
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18) !important;
 }
 html:not(.dark) .header #btn-add-top span,
 html:not(.dark) .header button.btn-add span {
-  color: #1D4ED8 !important;
+  color: var(--accent) !important;
 }
 html:not(.dark) .header #btn-add-top svg,
 html:not(.dark) .header button.btn-add svg,
 html:not(.dark) .header #btn-add-top svg path,
 html:not(.dark) .header button.btn-add svg path {
-  color: #1D4ED8 !important;
-  stroke: #1D4ED8 !important;
+  color: var(--accent) !important;
+  stroke: var(--accent) !important;
 }
 </style>
+<script id="v197-theme-sync-js">
+(function() {
+  function syncHeaderThemeMeta() {
+    try {
+      var meta = document.getElementById('theme-color-meta');
+      if (!meta) return;
+      var isDark = document.documentElement.classList.contains('dark');
+      var accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+      var hdr = document.querySelector('header.header');
+      var computedBg = hdr ? getComputedStyle(hdr).backgroundColor : '';
+      if (isDark && computedBg && computedBg !== 'rgba(0, 0, 0, 0)') {
+        meta.setAttribute('content', computedBg);
+      } else if (!isDark && accent) {
+        meta.setAttribute('content', accent);
+      }
+    } catch (e) {}
+  }
+  syncHeaderThemeMeta();
+  document.addEventListener('DOMContentLoaded', syncHeaderThemeMeta);
+  if (typeof MutationObserver !== 'undefined') {
+    var obs = new MutationObserver(function() { setTimeout(syncHeaderThemeMeta, 30); });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style'] });
+  }
+  document.addEventListener('click', function() { setTimeout(syncHeaderThemeMeta, 80); });
+})();
+</script>
 </body>
 </html>
