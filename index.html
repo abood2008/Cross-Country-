@@ -9470,29 +9470,17 @@ html.dark .v115-footer .v115-sep { color: #334155; }
       const invested = v.price + v.cost;
       const amtColor = isSold ? (profit > 0 ? 'var(--green)' : profit < 0 ? 'var(--red)' : 'var(--text)') : 'var(--text)';
       const amtText = isSold ? ((profit > 0 ? '+' : '') + formatCompactUSD(profit)) : formatCompactUSD(invested);
-      const eng = String(v.engine || '').trim();
-      const drv = String(v.drive || v.drivetrain || '').trim();
-      const specTxt = [eng, drv].filter(Boolean).join(' · ');
-      const fullVin = String(v.vin || '').trim().toUpperCase();
-      const copyBtn = fullVin
-        ? `<button type="button" class="v177-copy vin-copy-btn-inline" data-copy-vin="${escapeHtml(fullVin)}" aria-label="Copy VIN" title="Copy VIN">${COPY_ICON_SVG}</button>`
-        : '';
+      const milesNum = parseFloat(String(v.mileage || '').replace(/[^0-9.]/g, '')) || 0;
+      const milesShort = milesNum > 0
+        ? (milesNum >= 1000 ? (Math.round(milesNum / 100) / 10).toString().replace(/\.0$/, '') + 'k' : String(Math.round(milesNum)))
+        : '—';
 
       return `
-        <div role="button" tabindex="0" data-edit-id="${escapeHtml(v.id)}" class="mini-row ${isSold ? 'sold-row' : ''}">
-          <div class="mr-left">
-            <div class="mr-info">
-              <p class="mr-name">${formatVehicleTitleHtml(v.vehicle)}${specTxt ? `<span class="v180-spec">${escapeHtml(specTxt)}</span>` : ''}</p>
-              <div class="mr-sub-row">
-                ${fullVin ? `<span class="v180-vin mono">${formatVinHighlighted(fullVin)}</span>${copyBtn}` : ''}
-                ${buildPinBadge(v)}
-              </div>
-            </div>
-          </div>
-          <div class="v177-mini-right">
-            ${buildDaysBadge(v)}
-            <p class="mr-profit tabular" style="color:${amtColor};">${amtText}</p>
-          </div>
+        <div role="button" tabindex="0" data-edit-id="${escapeHtml(v.id)}" class="mini-row v181-trow ${isSold ? 'sold-row' : ''}">
+          <div class="v181-tcell-veh">${formatVehicleTitleHtml(v.vehicle)}</div>
+          <div class="v181-tcell-days">${buildDaysBadge(v)}</div>
+          <div class="v181-tcell-mi tabular">${escapeHtml(milesShort)}</div>
+          <div class="v181-tcell-cost tabular" style="color:${amtColor};">${amtText}</div>
         </div>`;
     }
 
@@ -9617,7 +9605,7 @@ html.dark .v115-footer .v115-sep { color: #334155; }
       </div>`;
     }
     function renderGroupBody(items) {
-      if (state.density === 'mini') return `<div class="ledger-card">${items.map(v => wrapSwipeRow(v, buildMiniRow(v), true)).join('')}</div>`;
+      if (state.density === 'mini') return `<div class="ledger-card v181-table-card"><div class="v181-thead"><span>Vehicle</span><span>Days</span><span>Miles</span><span>Cost</span></div>${items.map(v => wrapSwipeRow(v, buildMiniRow(v), true)).join('')}</div>`;
       if (state.density === 'list') return `<div class="ledger-card">${items.map(v => wrapSwipeRow(v, buildListRow(v), true)).join('')}</div>`;
       return `<div class="cards-stack">${items.map(v => wrapSwipeRow(v, buildCardRow(v), false)).join('')}</div>`;
     }
@@ -26549,6 +26537,668 @@ html.dark #tab-inventory .ledger-card .v180-vin {
   font-weight: 700 !important;
 }
 </style>
+
+
+<style id="v181-style">
+/* Option C: Clean Spec Table (replaces Mini view) */
+#tab-inventory .ledger-card.v181-table-card .v181-thead,
+#tab-inventory .ledger-card.v181-table-card .mini-row.v181-trow {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 46px 46px 66px !important;
+  align-items: center !important;
+  column-gap: 6px !important;
+}
+#tab-inventory .ledger-card.v181-table-card .v181-thead {
+  padding: 9px 14px 7px !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: #64748B !important;
+  background: rgba(241, 245, 249, 0.65) !important;
+}
+html.dark #tab-inventory .ledger-card.v181-table-card .v181-thead {
+  color: #94A3B8 !important;
+  background: rgba(30, 41, 59, 0.55) !important;
+  border-bottom-color: rgba(148, 163, 184, 0.16) !important;
+}
+#tab-inventory .ledger-card.v181-table-card .v181-thead span:nth-child(2),
+#tab-inventory .ledger-card.v181-table-card .v181-thead span:nth-child(3) {
+  text-align: center !important;
+}
+#tab-inventory .ledger-card.v181-table-card .v181-thead span:nth-child(4) {
+  text-align: right !important;
+}
+#tab-inventory .ledger-card.v181-table-card .mini-row.v181-trow {
+  padding: 11px 14px !important;
+  justify-content: stretch !important;
+}
+#tab-inventory .ledger-card.v181-table-card .v181-tcell-veh {
+  min-width: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: var(--accent) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#tab-inventory .ledger-card.v181-table-card .v181-tcell-days {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#tab-inventory .ledger-card.v181-table-card .v181-tcell-mi {
+  text-align: center !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+  white-space: nowrap !important;
+}
+html.dark #tab-inventory .ledger-card.v181-table-card .v181-tcell-mi {
+  color: #94A3B8 !important;
+}
+#tab-inventory .ledger-card.v181-table-card .v181-tcell-cost {
+  text-align: right !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+}
+</style>
+
+
+<style id="v182-bos-style">
+#v182-open-bos-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  margin: 8px 0 10px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, #FFFFFF);
+  color: var(--accent);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  order: 28 !important;
+}
+html.dark #v182-open-bos-btn {
+  background: color-mix(in srgb, var(--accent) 16%, #0F172A);
+  border-color: color-mix(in srgb, var(--accent) 36%, transparent);
+}
+#vehicle-modal:not(.v90-is-edit) #v182-open-bos-btn {
+  display: none !important;
+}
+#v182-open-bos-btn svg {
+  width: 17px;
+  height: 17px;
+}
+#v182-bos-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+#v182-bos-modal.open {
+  display: flex;
+}
+.v182-bos-sheet {
+  width: 100%;
+  max-width: 620px;
+  max-height: 92vh;
+  background: #F8FAFC;
+  color: #0F172A;
+  border-radius: 22px 22px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.22);
+}
+html.dark .v182-bos-sheet {
+  background: #0B1220;
+  color: #F1F5F9;
+}
+.v182-bos-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
+}
+html.dark .v182-bos-hdr {
+  background: #0F172A;
+  border-bottom-color: rgba(148, 163, 184, 0.16);
+}
+.v182-bos-hdr h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.v182-bos-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(148, 163, 184, 0.18);
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.v182-bos-body {
+  padding: 14px 16px 20px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.v182-bos-sec {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 12px;
+}
+html.dark .v182-bos-sec {
+  background: #0F172A;
+  border-color: rgba(148, 163, 184, 0.16);
+}
+.v182-bos-sec-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748B;
+  margin: 0 0 8px;
+}
+html.dark .v182-bos-sec-title {
+  color: #94A3B8;
+}
+.v182-bos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.v182-bos-grid .full {
+  grid-column: 1 / -1;
+}
+.v182-bos-field label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748B;
+  margin-bottom: 3px;
+}
+html.dark .v182-bos-field label {
+  color: #94A3B8;
+}
+.v182-bos-field input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #F8FAFC;
+  color: #0F172A;
+  padding: 0 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+html.dark .v182-bos-field input {
+  background: #1E293B;
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #F8FAFC;
+}
+.v182-bos-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.v182-bos-checks label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.v182-bos-ftr {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+  padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 12px);
+  background: #FFFFFF;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
+}
+html.dark .v182-bos-ftr {
+  background: #0F172A;
+  border-top-color: rgba(148, 163, 184, 0.16);
+}
+.v182-bos-btn {
+  height: 44px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
+.v182-bos-btn.secondary {
+  background: rgba(148, 163, 184, 0.2);
+  color: inherit;
+}
+.v182-bos-btn.primary {
+  background: var(--accent, #1D4ED8);
+  color: #FFFFFF;
+}
+</style>
+
+<div id="v182-bos-modal" role="dialog" aria-modal="true" aria-label="Bill of Sale">
+  <div class="v182-bos-sheet">
+    <div class="v182-bos-hdr">
+      <h3>Bill of Sale</h3>
+      <button type="button" class="v182-bos-close" id="v182-bos-close-btn" aria-label="Close">×</button>
+    </div>
+    <div class="v182-bos-body">
+      <div class="v182-bos-sec">
+        <p class="v182-bos-sec-title">Sale Info</p>
+        <div class="v182-bos-grid">
+          <div class="v182-bos-field"><label>Date of Sale</label><input id="bos-date" type="date" /></div>
+          <div class="v182-bos-field"><label>Stock / Doc No.</label><input id="bos-stock" type="text" placeholder="Optional" /></div>
+          <div class="v182-bos-field full"><label>Sale Price ($)</label><input id="bos-price" type="text" inputmode="decimal" placeholder="0" /></div>
+        </div>
+      </div>
+
+      <div class="v182-bos-sec">
+        <p class="v182-bos-sec-title">Seller (Saved for Next Time)</p>
+        <div class="v182-bos-grid">
+          <div class="v182-bos-field full"><label>Legal Dealership Name</label><input id="bos-s-name" type="text" /></div>
+          <div class="v182-bos-field full"><label>Street Address</label><input id="bos-s-addr" type="text" /></div>
+          <div class="v182-bos-field full"><label>City, State, ZIP</label><input id="bos-s-city" type="text" /></div>
+          <div class="v182-bos-field"><label>Phone</label><input id="bos-s-phone" type="tel" /></div>
+          <div class="v182-bos-field"><label>Dealer License #</label><input id="bos-s-lic" type="text" /></div>
+          <div class="v182-bos-field full"><label>Authorized Representative</label><input id="bos-s-rep" type="text" /></div>
+        </div>
+      </div>
+
+      <div class="v182-bos-sec">
+        <p class="v182-bos-sec-title">Buyer (Purchasing Dealer)</p>
+        <div class="v182-bos-grid">
+          <div class="v182-bos-field full"><label>Legal Dealership Name</label><input id="bos-b-name" type="text" /></div>
+          <div class="v182-bos-field full"><label>Street Address</label><input id="bos-b-addr" type="text" /></div>
+          <div class="v182-bos-field full"><label>City, State, ZIP</label><input id="bos-b-city" type="text" /></div>
+          <div class="v182-bos-field"><label>Phone</label><input id="bos-b-phone" type="tel" /></div>
+          <div class="v182-bos-field"><label>Dealer License #</label><input id="bos-b-lic" type="text" /></div>
+          <div class="v182-bos-field full"><label>Authorized Representative</label><input id="bos-b-rep" type="text" /></div>
+        </div>
+      </div>
+
+      <div class="v182-bos-sec">
+        <p class="v182-bos-sec-title">Vehicle Description (Auto-Filled)</p>
+        <div class="v182-bos-grid">
+          <div class="v182-bos-field"><label>Year</label><input id="bos-v-year" type="text" /></div>
+          <div class="v182-bos-field"><label>Make</label><input id="bos-v-make" type="text" /></div>
+          <div class="v182-bos-field"><label>Model</label><input id="bos-v-model" type="text" /></div>
+          <div class="v182-bos-field"><label>Trim</label><input id="bos-v-trim" type="text" /></div>
+          <div class="v182-bos-field"><label>Body Style</label><input id="bos-v-body" type="text" /></div>
+          <div class="v182-bos-field"><label>Exterior Color</label><input id="bos-v-ext" type="text" /></div>
+          <div class="v182-bos-field"><label>Interior</label><input id="bos-v-int" type="text" /></div>
+          <div class="v182-bos-field"><label>Title State / No.</label><input id="bos-v-title" type="text" /></div>
+          <div class="v182-bos-field full"><label>17-Digit VIN</label><input id="bos-v-vin" type="text" style="text-transform:uppercase;" /></div>
+          <div class="v182-bos-field full"><label>Odometer Reading (no tenths)</label><input id="bos-v-odo" type="text" inputmode="numeric" /></div>
+        </div>
+      </div>
+
+      <div class="v182-bos-sec">
+        <p class="v182-bos-sec-title">Odometer Disclosure</p>
+        <div class="v182-bos-checks">
+          <label><input type="radio" name="bos-odo-type" value="actual" checked /> Actual Mileage</label>
+          <label><input type="radio" name="bos-odo-type" value="exceeds" /> Exceeds Mechanical Limits</label>
+          <label><input type="radio" name="bos-odo-type" value="not_actual" /> Not Actual Mileage (Warning: Odometer Discrepancy)</label>
+        </div>
+      </div>
+    </div>
+    <div class="v182-bos-ftr">
+      <button type="button" class="v182-bos-btn secondary" id="v182-bos-save-btn">Save Info</button>
+      <button type="button" class="v182-bos-btn primary" id="v182-bos-print-btn">Print / Save PDF</button>
+    </div>
+  </div>
+</div>
+
+<script id="v182-bos-js">
+(function initV182BillOfSale() {
+  const SELLER_KEY = 'cross_country_bos_seller_v1';
+  let activeVid = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function val(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function setVal(id, v) { const el = document.getElementById(id); if (el) el.value = v == null ? '' : String(v); }
+
+  function parseTitle(str) {
+    const parts = String(str || '').trim().split(/\s+/).filter(Boolean);
+    const year = parts[0] && /^\d{4}$/.test(parts[0]) ? parts.shift() : '';
+    const make = parts.shift() || '';
+    const model = parts.shift() || '';
+    const trim = parts.join(' ');
+    return { year, make, model, trim };
+  }
+
+  function getActiveVehicle() {
+    const vehs = (typeof state !== 'undefined' && Array.isArray(state.vehicles)) ? state.vehicles : [];
+    const idEl = document.getElementById('field-id') || document.getElementById('edit-id');
+    const vid = activeVid || (idEl ? idEl.value : '') || (typeof editingId !== 'undefined' ? editingId : '');
+    return vid ? vehs.find(x => x && x.id === vid) : null;
+  }
+
+  function loadSeller() {
+    try { return JSON.parse(localStorage.getItem(SELLER_KEY) || '{}') || {}; } catch(e) { return {}; }
+  }
+  function saveSeller(s) {
+    try { localStorage.setItem(SELLER_KEY, JSON.stringify(s)); } catch(e) {}
+  }
+
+  function injectButton() {
+    if (document.getElementById('v182-open-bos-btn')) return;
+    const delBtn = document.getElementById('modal-delete');
+    if (!delBtn || !delBtn.parentNode) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'v182-open-bos-btn';
+    btn.className = 'tap';
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>' +
+        '<polyline points="14 2 14 8 20 8"/>' +
+        '<line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>' +
+      '</svg>' +
+      '<span>Bill of Sale</span>';
+    btn.addEventListener('click', openBos);
+    delBtn.parentNode.insertBefore(btn, delBtn);
+  }
+
+  function openBos() {
+    const v = getActiveVehicle();
+    if (!v) return;
+    activeVid = v.id;
+    const seller = loadSeller();
+    const saved = v.bos || {};
+    const parsed = parseTitle(v.vehicle);
+    const today = new Date().toISOString().slice(0, 10);
+    const vin = String(v.vin || '').trim().toUpperCase();
+    const autoStk = vin.length >= 8 ? vin.slice(-8) : '';
+    const milesNum = parseFloat(String(v.mileage || '').replace(/[^0-9.]/g, '')) || 0;
+    const odoStr = milesNum > 0 ? String(Math.round(milesNum)) : '';
+
+    setVal('bos-date', saved.date || v.soldDate || today);
+    setVal('bos-stock', saved.stock != null ? saved.stock : autoStk);
+    setVal('bos-price', saved.price != null ? saved.price : (Number(v.sell) > 0 ? String(v.sell) : ''));
+
+    setVal('bos-s-name', seller.name || '');
+    setVal('bos-s-addr', seller.addr || '');
+    setVal('bos-s-city', seller.city || '');
+    setVal('bos-s-phone', seller.phone || '');
+    setVal('bos-s-lic', seller.lic || '');
+    setVal('bos-s-rep', seller.rep || '');
+
+    setVal('bos-b-name', saved.bName || '');
+    setVal('bos-b-addr', saved.bAddr || '');
+    setVal('bos-b-city', saved.bCity || '');
+    setVal('bos-b-phone', saved.bPhone || '');
+    setVal('bos-b-lic', saved.bLic || '');
+    setVal('bos-b-rep', saved.bRep || '');
+
+    setVal('bos-v-year', saved.year != null ? saved.year : (v.year || parsed.year));
+    setVal('bos-v-make', saved.make != null ? saved.make : (v.make || parsed.make));
+    setVal('bos-v-model', saved.model != null ? saved.model : (v.model || parsed.model));
+    setVal('bos-v-trim', saved.trim != null ? saved.trim : (v.trim || parsed.trim));
+    setVal('bos-v-body', saved.body != null ? saved.body : (v.body || v.bodyStyle || ''));
+    setVal('bos-v-ext', saved.ext != null ? saved.ext : (v.color || ''));
+    setVal('bos-v-int', saved.int != null ? saved.int : (v.interior || ''));
+    setVal('bos-v-title', saved.titleNo != null ? saved.titleNo : (v.titleNo || ''));
+    setVal('bos-v-vin', saved.vin != null ? saved.vin : vin);
+    setVal('bos-v-odo', saved.odo != null ? saved.odo : odoStr);
+
+    const odoType = saved.odoType || 'actual';
+    document.querySelectorAll('input[name="bos-odo-type"]').forEach(r => { r.checked = (r.value === odoType); });
+
+    document.getElementById('v182-bos-modal').classList.add('open');
+  }
+
+  function collectData() {
+    const seller = {
+      name: val('bos-s-name'),
+      addr: val('bos-s-addr'),
+      city: val('bos-s-city'),
+      phone: val('bos-s-phone'),
+      lic: val('bos-s-lic'),
+      rep: val('bos-s-rep')
+    };
+    const r = document.querySelector('input[name="bos-odo-type"]:checked');
+    const data = {
+      date: val('bos-date'),
+      stock: val('bos-stock'),
+      price: val('bos-price'),
+      bName: val('bos-b-name'),
+      bAddr: val('bos-b-addr'),
+      bCity: val('bos-b-city'),
+      bPhone: val('bos-b-phone'),
+      bLic: val('bos-b-lic'),
+      bRep: val('bos-b-rep'),
+      year: val('bos-v-year'),
+      make: val('bos-v-make'),
+      model: val('bos-v-model'),
+      trim: val('bos-v-trim'),
+      body: val('bos-v-body'),
+      ext: val('bos-v-ext'),
+      int: val('bos-v-int'),
+      titleNo: val('bos-v-title'),
+      vin: val('bos-v-vin').toUpperCase(),
+      odo: val('bos-v-odo'),
+      odoType: r ? r.value : 'actual'
+    };
+    return { seller, data };
+  }
+
+  function saveBos(silent) {
+    const { seller, data } = collectData();
+    saveSeller(seller);
+    const v = getActiveVehicle();
+    if (v) {
+      v.bos = data;
+      v.updatedAt = new Date().toISOString();
+      if (typeof saveState === 'function') saveState();
+      else if (typeof persist === 'function') persist();
+    }
+    if (!silent && typeof showToast === 'function') showToast('Bill of Sale saved ✓');
+    return { seller, data };
+  }
+
+  function fmtDate(d) {
+    if (!d) return '____ / ____ / 20____';
+    const p = d.split('-');
+    return p.length === 3 ? (p[1] + ' / ' + p[2] + ' / ' + p[0]) : d;
+  }
+
+  function printBos() {
+    const { seller, data } = saveBos(true);
+    const chk = (k) => data.odoType === k ? '&#9745;' : '&#9744;';
+    const odoFmt = data.odo ? Number(String(data.odo).replace(/[^0-9]/g, '') || 0).toLocaleString() : '____________';
+    const priceFmt = data.price ? Number(String(data.price).replace(/[^0-9.]/g, '') || 0).toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:2}) : '';
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bill of Sale</title>
+<style>
+  @page { size: letter; margin: 0.45in; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif; }
+  body { margin: 0; color: #0F172A; background: #fff; font-size: 11px; line-height: 1.35; }
+  .topbar { height: 7px; background: #1D4ED8; margin-bottom: 18px; }
+  h1 { text-align: center; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; margin: 0 0 12px; }
+  .meta-row { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+  .meta-box { border: 1px solid #CBD5E1; width: 220px; }
+  .meta-box div { padding: 4px 8px; border-bottom: 1px solid #CBD5E1; font-weight: 700; font-size: 10.5px; }
+  .meta-box div:last-child { border-bottom: none; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .box { border: 1px solid #CBD5E1; margin-bottom: 12px; }
+  .cols .box { margin-bottom: 0; }
+  .bh { background: #F1F5F9; padding: 5px 8px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 1px solid #CBD5E1; }
+  .bb { padding: 8px; }
+  .line { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; font-size: 10.5px; }
+  .line:last-child { margin-bottom: 0; }
+  .line span.v { flex: 1; border-bottom: 1px solid #94A3B8; min-height: 13px; font-weight: 700; padding-left: 3px; }
+  .grid4 { display: grid; grid-template-columns: 0.8fr 1.1fr 1.2fr 1fr; border-bottom: 1px solid #CBD5E1; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid #CBD5E1; }
+  .grid3-last { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; }
+  .cell { padding: 5px 8px; border-right: 1px solid #CBD5E1; font-size: 10px; }
+  .cell:last-child { border-right: none; }
+  .cell strong { display: block; font-size: 8.5px; color: #475569; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px; }
+  .cell .val { font-size: 11px; font-weight: 700; min-height: 13px; }
+  .vinrow { padding: 5px 8px; border-bottom: 1px solid #CBD5E1; font-size: 10.5px; }
+  .vinrow b { letter-spacing: 0.14em; font-family: ui-monospace, monospace; font-size: 12px; margin-left: 8px; }
+  .chks { display: flex; gap: 18px; margin-top: 8px; font-size: 10.5px; font-weight: 600; flex-wrap: wrap; }
+  .price-in { border: 1px solid #94A3B8; background: #F8FAFC; padding: 8px 12px; font-size: 15px; font-weight: 800; }
+  .ack { font-size: 9.8px; color: #334155; margin: 12px 0; }
+  .ack b { display: block; color: #0F172A; text-transform: uppercase; font-size: 10px; margin-bottom: 2px; }
+  .sig-col { padding: 8px; }
+  .sig-col:first-child { border-right: 1px solid #CBD5E1; }
+  .sig-line { border-bottom: 1px solid #64748B; height: 22px; margin: 4px 0 6px; }
+  .ftr { text-align: center; font-size: 8.5px; color: #64748B; letter-spacing: 0.04em; margin-top: 14px; font-weight: 600; }
+  @media print { .noprint { display: none; } }
+</style></head><body>
+  <div class="topbar"></div>
+  <h1>BILL OF SALE</h1>
+  <div class="meta-row">
+    <div class="meta-box">
+      <div>DATE OF SALE: &nbsp; ${esc(fmtDate(data.date))}</div>
+      <div>STOCK / DOC NO: &nbsp; ${esc(data.stock)}</div>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="box">
+      <div class="bh">Seller (Selling Dealer)</div>
+      <div class="bb">
+        <div class="line">Legal Dealership Name:<span class="v">${esc(seller.name)}</span></div>
+        <div class="line">Street Address:<span class="v">${esc(seller.addr)}</span></div>
+        <div class="line">City, State, ZIP:<span class="v">${esc(seller.city)}</span></div>
+        <div class="line">Phone:<span class="v">${esc(seller.phone)}</span>Dealer Lic #:<span class="v">${esc(seller.lic)}</span></div>
+        <div class="line">Authorized Representative:<span class="v">${esc(seller.rep)}</span></div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="bh">Buyer (Purchasing Dealer)</div>
+      <div class="bb">
+        <div class="line">Legal Dealership Name:<span class="v">${esc(data.bName)}</span></div>
+        <div class="line">Street Address:<span class="v">${esc(data.bAddr)}</span></div>
+        <div class="line">City, State, ZIP:<span class="v">${esc(data.bCity)}</span></div>
+        <div class="line">Phone:<span class="v">${esc(data.bPhone)}</span>Dealer Lic #:<span class="v">${esc(data.bLic)}</span></div>
+        <div class="line">Authorized Representative:<span class="v">${esc(data.bRep)}</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="box">
+    <div class="bh">Vehicle Description</div>
+    <div class="grid4">
+      <div class="cell"><strong>Year</strong><div class="val">${esc(data.year)}</div></div>
+      <div class="cell"><strong>Make</strong><div class="val">${esc(data.make)}</div></div>
+      <div class="cell"><strong>Model</strong><div class="val">${esc(data.model)}</div></div>
+      <div class="cell"><strong>Trim</strong><div class="val">${esc(data.trim)}</div></div>
+    </div>
+    <div class="grid3">
+      <div class="cell"><strong>Body Style</strong><div class="val">${esc(data.body)}</div></div>
+      <div class="cell"><strong>Exterior Color</strong><div class="val">${esc(data.ext)}</div></div>
+      <div class="cell"><strong>Interior</strong><div class="val">${esc(data.int)}</div></div>
+    </div>
+    <div class="vinrow"><strong>17-DIGIT VIN:</strong><b>${esc(data.vin)}</b></div>
+    <div class="grid3-last">
+      <div class="cell"><strong>Odometer Reading (no tenths)</strong><div class="val">${esc(odoFmt)}</div></div>
+      <div class="cell"><strong>Title State / No.</strong><div class="val">${esc(data.titleNo)}</div></div>
+      <div class="cell"><strong>Stock #</strong><div class="val">${esc(data.stock)}</div></div>
+    </div>
+  </div>
+  <div class="box">
+    <div class="bh">Odometer Disclosure Statement</div>
+    <div class="bb">
+      <div style="font-size:9.2px;color:#475569;margin-bottom:6px;">Federal and State law requires that you state the mileage upon transfer of ownership. Failure to complete or providing a false statement may result in fines and/or imprisonment.</div>
+      <div>I certify that the odometer now reads <strong>${esc(odoFmt)}</strong> miles (no tenths) and to the best of my knowledge reflects the actual mileage of the vehicle unless one of the following is checked:</div>
+      <div class="chks">
+        <span>${chk('actual')} Actual Mileage</span>
+        <span>${chk('exceeds')} Exceeds Mechanical Limits</span>
+        <span>${chk('not_actual')} Not Actual Mileage (Warning: Odometer Discrepancy)</span>
+      </div>
+    </div>
+  </div>
+  <div class="box">
+    <div class="bh">Sale Price</div>
+    <div class="bb"><div class="price-in">Sale Price: &nbsp; $ ${esc(priceFmt)}</div></div>
+  </div>
+  <div class="ack">
+    <b>AS-IS / RESALE ACKNOWLEDGMENT</b>
+    This vehicle is sold strictly AS-IS, WHERE-IS, without any warranty, express or implied, including any warranty of merchantability or fitness for a particular purpose. The purchasing dealer acknowledges inspection and acceptance.
+  </div>
+  <div class="box">
+    <div class="bh">Authorized Signatures &amp; Acknowledgment</div>
+    <div class="cols" style="margin:0;gap:0;">
+      <div class="sig-col">
+        <strong style="font-size:9.5px;">SELLER (SELLING DEALER) AUTHORIZED SIGNATURE</strong>
+        <div class="sig-line"></div>
+        <div class="line">Printed Name:<span class="v">${esc(seller.rep)}</span></div>
+        <div class="line">Title:<span class="v"></span>Date:<span class="v">${esc(fmtDate(data.date))}</span></div>
+      </div>
+      <div class="sig-col">
+        <strong style="font-size:9.5px;">BUYER (PURCHASING DEALER) AUTHORIZED SIGNATURE</strong>
+        <div class="sig-line"></div>
+        <div class="line">Printed Name:<span class="v">${esc(data.bRep)}</span></div>
+        <div class="line">Title:<span class="v"></span>Date:<span class="v">${esc(fmtDate(data.date))}</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ftr">FOR LICENSED MOTOR VEHICLE DEALER USE ONLY &bull; NOT FOR RETAIL SALE &bull; COPY 1: SELLER / COPY 2: BUYER / COPY 3: FILE</div>
+  <script>window.onload = function() { setTimeout(function() { window.print(); }, 180); };<\/script>
+</body></html>`;
+    const w = window.open('', '_blank');
+    if (w) {
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
+    } else {
+      if (typeof showToast === 'function') showToast('Allow pop-ups to print PDF');
+    }
+  }
+
+  function closeBos() {
+    document.getElementById('v182-bos-modal').classList.remove('open');
+  }
+
+  function boot() {
+    injectButton();
+    document.getElementById('v182-bos-close-btn').addEventListener('click', closeBos);
+    document.getElementById('v182-bos-save-btn').addEventListener('click', () => { saveBos(false); closeBos(); });
+    document.getElementById('v182-bos-print-btn').addEventListener('click', printBos);
+    document.getElementById('v182-bos-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'v182-bos-modal') closeBos();
+    });
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('.vehicle-card[data-edit-id], .mini-row[data-edit-id], .list-item[data-edit-id]');
+      if (card) activeVid = card.getAttribute('data-edit-id');
+      setTimeout(injectButton, 40);
+    }, true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
 
 </body>
 </html>
