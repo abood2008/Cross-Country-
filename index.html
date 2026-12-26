@@ -27848,6 +27848,17 @@ html.dark .v182-bos-ftr {
     if (typeof window.__v186OpenPdfPreview === 'function') {
       const _bm = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
       const _bi = (_bm ? _bm[1] : html).replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<div[^>]*class=["'][^"']*noprint[^"']*["'][^>]*>[\s\S]*?<\/div>/i, '');
+      const _bosOdoFmt = data.odo ? Number(String(data.odo).replace(/[^0-9]/g,'')||0).toLocaleString() : '____________';
+      const _bosPriceFmt = data.price ? Number(String(data.price).replace(/[^0-9.]/g,'')||0).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2}) : '____________';
+      window.__v189ActivePdfCtx = { mode: 'bos', brandHex: '#1D4ED8', filename: 'Bill-of-Sale-' + (data.stock || 'Vehicle') + '.pdf', data: {
+        date: data.date||'', stock: data.stock||'', priceFmt: _bosPriceFmt,
+        year: data.year||'', make: data.make||'', model: data.model||'', trim: data.trim||'',
+        body: data.body||'', ext: data.ext||'', interior: data.interior||'', titleNo: data.titleNo||'',
+        vin: (data.vin||'').toUpperCase(), odoFmt: _bosOdoFmt, odoType: data.odoType||'actual',
+        sName: seller.name||'', sAddr: seller.addr||'', sCity: seller.city||'', sPhone: seller.phone||'', sLic: seller.lic||'', sRep: seller.rep||'',
+        bName: data.bName||'', bAddr: data.bAddr||'', bCity: data.bCity||'', bPhone: data.bPhone||'', bLic: data.bLic||'', bRep: data.bRep||'',
+        dmg: {}
+      }};
       window.__v186OpenPdfPreview('Bill of Sale', '<div class="page">' + _bi + '</div>');
       return;
     }
@@ -28305,18 +28316,18 @@ html.dark .v182-bos-ftr {
     document.getElementById('v184-pw-print-odo').addEventListener('click', () => {
       const v = saveDmg();
       if (!v) return;
-      openPrintWindow('MVR-180 Odometer Disclosure', mvr180Page(getData(v)));
+      const _d180 = getData(v); window.__v189ActivePdfCtx = { mode: 'mvr180', data: _d180, brandHex: BRAND_HEX, filename: 'MVR-180-' + (_d180.stock || 'Odometer') + '.pdf' }; openPrintWindow('MVR-180 Odometer Disclosure', mvr180Page(_d180));
     });
     document.getElementById('v184-pw-print-dmg').addEventListener('click', () => {
       const v = saveDmg();
       if (!v) return;
-      openPrintWindow('MVR-181 Damage Disclosure', mvr181Page(getData(v)));
+      const _d181 = getData(v); window.__v189ActivePdfCtx = { mode: 'mvr181', data: _d181, brandHex: BRAND_HEX, filename: 'MVR-181-' + (_d181.stock || 'Damage') + '.pdf' }; openPrintWindow('MVR-181 Damage Disclosure', mvr181Page(_d181));
     });
     document.getElementById('v184-pw-print-all-btn').addEventListener('click', () => {
       const v = saveDmg();
       if (!v) return;
       const d = getData(v);
-      openPrintWindow('Wholesale Paperwork Bundle', bosPage(d) + mvr180Page(d) + mvr181Page(d));
+      window.__v189ActivePdfCtx = { mode: 'all', data: d, brandHex: BRAND_HEX, filename: 'Paperwork-Bundle-' + (d.stock || 'Vehicle') + '.pdf' }; openPrintWindow('Wholesale Paperwork Bundle', bosPage(d) + mvr180Page(d) + mvr181Page(d));
     });
     document.addEventListener('click', (e) => {
       const card = e.target.closest('.vehicle-card[data-edit-id], .mini-row[data-edit-id], .list-item[data-edit-id]');
@@ -28368,7 +28379,17 @@ html.dark .v182-bos-ftr {
     const back = document.getElementById('v186-pdf-back-btn');
     const prt = document.getElementById('v186-pdf-print-btn');
     if (back) back.addEventListener('click', closePreview);
-    if (prt) prt.addEventListener('click', function() {
+    if (prt) prt.addEventListener('click', async function() {
+      const ctx = window.__v189ActivePdfCtx;
+      if (ctx && typeof window.__v189ShareOrDownloadPdf === 'function') {
+        const origTxt = prt.textContent;
+        prt.textContent = 'Creating PDF...';
+        prt.disabled = true;
+        const ok = await window.__v189ShareOrDownloadPdf(ctx.mode, ctx.data, ctx.brandHex, ctx.filename);
+        prt.textContent = origTxt;
+        prt.disabled = false;
+        if (ok) return;
+      }
       document.documentElement.classList.add('v186-printing');
       setTimeout(function() { window.print(); }, 60);
     });
@@ -28378,5 +28399,543 @@ html.dark .v182-bos-ftr {
 })();
 </script>
 
+
+<script id="v189-pdf-export-js">
+/* v189: Zero-dependency pure-JS Vector PDF-1.4 Generator (100% offline, works in iOS PWA!) */
+(function initV189PdfExporter() {
+  function pdfEsc(str) {
+    return String(str == null ? '' : str)
+      .replace(/[^\x20-\x7E]/g, ' ')
+      .replace(/\\/g, '\\\\')
+      .replace(/\(/g, '\\(')
+      .replace(/\)/g, '\\)');
+  }
+
+  function wrapLines(text, maxChars) {
+    const words = String(text || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+    if (!words.length) return [];
+    const lines = [];
+    let cur = '';
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      if (!cur) cur = w;
+      else if (cur.length + 1 + w.length <= maxChars) cur += ' ' + w;
+      else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function hexToRgb(hex) {
+    const h = String(hex || '#1D4ED8').replace('#', '');
+    if (h.length !== 6) return [0.11, 0.31, 0.85];
+    return [
+      parseInt(h.slice(0, 2), 16) / 255,
+      parseInt(h.slice(2, 4), 16) / 255,
+      parseInt(h.slice(4, 6), 16) / 255,
+    ];
+  }
+
+  // US Letter Portrait: 612 x 792 pt. Helper converts top-down y to PDF bottom-up y.
+  function createPage(brandHex) {
+    const W = 612, H = 792;
+    const ops = [];
+    const rgb = hexToRgb(brandHex);
+    const fmt = n => Number(n).toFixed(2);
+    return {
+      W, H,
+      rgb,
+      ops,
+      rect(x, yTop, w, h, fillRgb, strokeRgb, lw) {
+        const y = H - yTop - h;
+        if (fillRgb) ops.push(`${fmt(fillRgb[0])} ${fmt(fillRgb[1])} ${fmt(fillRgb[2])} rg`);
+        if (strokeRgb) {
+          ops.push(`${fmt(lw || 0.7)} w`);
+          ops.push(`${fmt(strokeRgb[0])} ${fmt(strokeRgb[1])} ${fmt(strokeRgb[2])} RG`);
+        }
+        ops.push(`${fmt(x)} ${fmt(y)} ${fmt(w)} ${fmt(h)} ${fillRgb && strokeRgb ? 'B' : (fillRgb ? 'f' : 'S')}`);
+      },
+      line(x1, y1Top, x2, y2Top, lw, strokeRgb) {
+        const c = strokeRgb || [0, 0, 0];
+        ops.push(`${fmt(lw || 0.7)} w ${fmt(c[0])} ${fmt(c[1])} ${fmt(c[2])} RG ${fmt(x1)} ${fmt(H - y1Top)} m ${fmt(x2)} ${fmt(H - y2Top)} l S`);
+      },
+      text(str, x, yTop, size, fontKey, colorRgb) {
+        const c = colorRgb || [0, 0, 0];
+        const fk = fontKey || 'F1';
+        ops.push(`BT /${fk} ${fmt(size || 9)} Tf ${fmt(c[0])} ${fmt(c[1])} ${fmt(c[2])} rg 1 0 0 1 ${fmt(x)} ${fmt(H - yTop)} Tm (${pdfEsc(str)}) Tj ET`);
+      },
+      centerText(str, yTop, size, fontKey, colorRgb) {
+        const s = String(str || '');
+        const avg = (fontKey === 'F2' || fontKey === 'F4') ? 0.54 : 0.50;
+        const estW = s.length * (size || 9) * avg;
+        this.text(s, (W - estW) / 2, yTop, size, fontKey, colorRgb);
+      },
+      checkbox(x, yTop, sz, checked) {
+        this.rect(x, yTop, sz, sz, null, [0, 0, 0], 0.9);
+        if (checked) {
+          this.line(x + 1.8, yTop + sz * 0.52, x + sz * 0.42, yTop + sz - 1.8, 1.2, [0, 0, 0]);
+          this.line(x + sz * 0.42, yTop + sz - 1.8, x + sz - 1.5, yTop + 1.8, 1.2, [0, 0, 0]);
+        }
+      },
+      buildStream() { return ops.join('\n'); }
+    };
+  }
+
+  function buildPdfBytes(pages) {
+    // Fonts: F1=Helvetica, F2=Helvetica-Bold, F3=Times-Roman, F4=Times-Bold, F5=Times-Italic, F6=Times-BoldItalic
+    const objs = [];
+    const addObj = s => { objs.push(s); return objs.length; };
+
+    const f1 = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+    const f2 = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
+    const f3 = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>');
+    const f4 = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>');
+    const f5 = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic >>');
+    const f6 = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Times-BoldItalic >>');
+
+    const pageIds = [];
+    const pagesPlaceholderIdx = objs.length;
+    addObj(''); // placeholder for /Pages
+
+    for (let i = 0; i < pages.length; i++) {
+      const stream = pages[i].buildStream();
+      const cId = addObj(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
+      const pId = addObj(
+        `<< /Type /Page /Parent ${pagesPlaceholderIdx + 1} 0 R /MediaBox [0 0 612 792] ` +
+        `/Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R /F3 ${f3} 0 R /F4 ${f4} 0 R /F5 ${f5} 0 R /F6 ${f6} 0 R >> >> ` +
+        `/Contents ${cId} 0 R >>`
+      );
+      pageIds.push(pId);
+    }
+
+    objs[pagesPlaceholderIdx] = `<< /Type /Pages /Kids [${pageIds.map(id => id + ' 0 R').join(' ')}] /Count ${pageIds.length} >>`;
+    const catalogId = addObj(`<< /Type /Catalog /Pages ${pagesPlaceholderIdx + 1} 0 R >>`);
+
+    let out = '%PDF-1.4\n';
+    const offsets = [0];
+    for (let i = 0; i < objs.length; i++) {
+      offsets.push(out.length);
+      out += `${i + 1} 0 obj\n${objs[i]}\nendobj\n`;
+    }
+    const xrefPos = out.length;
+    out += `xref\n0 ${objs.length + 1}\n`;
+    out += '0000000000 65535 f \n';
+    for (let i = 1; i < offsets.length; i++) {
+      out += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+    }
+    out += `trailer\n<< /Size ${objs.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`;
+
+    const bytes = new Uint8Array(out.length);
+    for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 0xFF;
+    return bytes;
+  }
+
+  function splitCSZ(str) {
+    const s = String(str || '').trim();
+    if (!s) return { city: '', state: '', zip: '' };
+    const m = s.match(/^([^,]+),\s*([A-Za-z]{2})\s*(\d{5}(?:-\d{4})?)?$/);
+    if (m) return { city: m[1].trim(), state: m[2].toUpperCase(), zip: (m[3] || '').trim() };
+    return { city: s, state: '', zip: '' };
+  }
+
+  function renderBosPage(d, brandHex) {
+    const p = createPage(brandHex);
+    const M = 32, CW = 612 - M * 2;
+    const GRAY = [0.945, 0.96, 0.976];
+    const BD = [0.79, 0.83, 0.88];
+    const MUTED = [0.39, 0.45, 0.55];
+
+    p.rect(M, 24, CW, 6, p.rgb, null);
+    p.centerText('BILL OF SALE', 50, 19, 'F2', [0.06, 0.09, 0.16]);
+
+    // Date / Stock box right-aligned
+    const mbW = 190, mbX = M + CW - mbW;
+    p.rect(mbX, 60, mbW, 34, null, BD, 0.8);
+    p.line(mbX, 77, mbX + mbW, 77, 0.7, BD);
+    p.text('DATE OF SALE:  ' + (d.date || ''), mbX + 7, 72, 8.5, 'F2', [0.06, 0.09, 0.16]);
+    p.text('STOCK / DOC NO:  ' + (d.stock || ''), mbX + 7, 89, 8.5, 'F2', [0.06, 0.09, 0.16]);
+
+    // Seller & Buyer side-by-side
+    const colW = (CW - 12) / 2;
+    function drawParty(x, title, name, addr, city, phone, lic, rep) {
+      const y = 104, h = 112;
+      p.rect(x, y, colW, h, null, BD, 0.8);
+      p.rect(x, y, colW, 18, GRAY, BD, 0.8);
+      p.text(title, x + 7, y + 12.5, 8.2, 'F2', [0.06, 0.09, 0.16]);
+      const rows = [
+        ['Dealership Name:', name],
+        ['Street Address:', addr],
+        ['City, State, ZIP:', city],
+        ['Phone:', [phone, lic ? ('Lic#: ' + lic) : ''].filter(Boolean).join('   ')],
+        ['Authorized Rep:', rep],
+      ];
+      let ry = y + 34;
+      for (const [lbl, val] of rows) {
+        p.text(lbl, x + 7, ry, 7.8, 'F1', MUTED);
+        p.line(x + 76, ry + 2, x + colW - 7, ry + 2, 0.5, [0.58, 0.64, 0.72]);
+        if (val) p.text(String(val).slice(0, 34), x + 78, ry, 8.2, 'F2', [0.06, 0.09, 0.16]);
+        ry += 17;
+      }
+    }
+    drawParty(M, 'SELLER (SELLING DEALER)', d.sName, d.sAddr, d.sCity, d.sPhone, d.sLic, d.sRep);
+    drawParty(M + colW + 12, 'BUYER (PURCHASING DEALER)', d.bName, d.bAddr, d.bCity, d.bPhone, d.bLic, d.bRep);
+
+    // Vehicle Description
+    let y = 228;
+    p.rect(M, y, CW, 128, null, BD, 0.8);
+    p.rect(M, y, CW, 18, GRAY, BD, 0.8);
+    p.text('VEHICLE DESCRIPTION', M + 7, y + 12.5, 8.2, 'F2', [0.06, 0.09, 0.16]);
+
+    // Row 1: Year / Make / Model / Trim
+    const r1y = y + 18, rh = 27;
+    const c1 = [0.16, 0.28, 0.30, 0.26];
+    let cx = M;
+    [['YEAR', d.year], ['MAKE', d.make], ['MODEL', d.model], ['TRIM', d.trim]].forEach(([lbl, val], idx) => {
+      const w = CW * c1[idx];
+      if (idx > 0) p.line(cx, r1y, cx, r1y + rh, 0.6, BD);
+      p.text(lbl, cx + 6, r1y + 9.5, 6.8, 'F2', MUTED);
+      p.text(String(val || '').slice(0, 22), cx + 6, r1y + 21, 9.2, 'F2', [0.06, 0.09, 0.16]);
+      cx += w;
+    });
+    p.line(M, r1y + rh, M + CW, r1y + rh, 0.6, BD);
+
+    // Row 2: Body / Exterior / Interior
+    const r2y = r1y + rh;
+    cx = M;
+    [['BODY STYLE', d.body], ['EXTERIOR COLOR', d.ext], ['INTERIOR', d.interior]].forEach(([lbl, val], idx) => {
+      const w = CW / 3;
+      if (idx > 0) p.line(cx, r2y, cx, r2y + rh, 0.6, BD);
+      p.text(lbl, cx + 6, r2y + 9.5, 6.8, 'F2', MUTED);
+      p.text(String(val || '').slice(0, 24), cx + 6, r2y + 21, 9.2, 'F1', [0.06, 0.09, 0.16]);
+      cx += w;
+    });
+    p.line(M, r2y + rh, M + CW, r2y + rh, 0.6, BD);
+
+    // Row 3: 17-digit VIN
+    const r3y = r2y + rh;
+    p.text('17-DIGIT VIN (VEHICLE IDENTIFICATION NUMBER):', M + 6, r3y + 16, 7.6, 'F2', MUTED);
+    p.text(String(d.vin || ''), M + 205, r3y + 16.5, 11.2, 'F2', [0.06, 0.09, 0.16]);
+    p.line(M, r3y + rh, M + CW, r3y + rh, 0.6, BD);
+
+    // Row 4: Odometer / Title / Stock
+    const r4y = r3y + rh;
+    cx = M;
+    [['ODOMETER (NO TENTHS)', d.odoFmt === '____________' ? '' : d.odoFmt], ['TITLE STATE / NO.', d.titleNo], ['STOCK #', d.stock]].forEach(([lbl, val], idx) => {
+      const w = CW / 3;
+      if (idx > 0) p.line(cx, r4y, cx, r4y + rh, 0.6, BD);
+      p.text(lbl, cx + 6, r4y + 9.5, 6.8, 'F2', MUTED);
+      p.text(String(val || ''), cx + 6, r4y + 21, 9.2, 'F2', [0.06, 0.09, 0.16]);
+      cx += w;
+    });
+
+    // Odometer Disclosure Statement box
+    y = 370;
+    p.rect(M, y, CW, 76, null, BD, 0.8);
+    p.rect(M, y, CW, 18, GRAY, BD, 0.8);
+    p.text('ODOMETER DISCLOSURE STATEMENT', M + 7, y + 12.5, 8.2, 'F2', [0.06, 0.09, 0.16]);
+    const odoText = 'Federal and State law requires that you state the mileage upon transfer of ownership. I certify that the odometer now reads ' + (d.odoFmt || '____________') + ' miles (no tenths) and to the best of my knowledge reflects the actual mileage unless one of the following is checked:';
+    const oLines = wrapLines(odoText, 104);
+    oLines.forEach((ln, idx) => p.text(ln, M + 7, y + 32 + idx * 11, 8.2, 'F1', [0.15, 0.2, 0.28]));
+    p.checkbox(M + 8, y + 56, 8.5, d.odoType === 'actual');
+    p.text('Actual Mileage', M + 21, y + 63.5, 8.4, 'F2', [0.06, 0.09, 0.16]);
+    p.checkbox(M + 115, y + 56, 8.5, d.odoType === 'exceeds');
+    p.text('Exceeds Mechanical Limits', M + 128, y + 63.5, 8.4, 'F2', [0.06, 0.09, 0.16]);
+    p.checkbox(M + 275, y + 56, 8.5, d.odoType === 'not_actual');
+    p.text('Not Actual Mileage (Odometer Discrepancy)', M + 288, y + 63.5, 8.4, 'F2', [0.06, 0.09, 0.16]);
+
+    // Sale Price box
+    y = 460;
+    p.rect(M, y, CW, 52, null, BD, 0.8);
+    p.rect(M, y, CW, 18, GRAY, BD, 0.8);
+    p.text('SALE PRICE', M + 7, y + 12.5, 8.2, 'F2', [0.06, 0.09, 0.16]);
+    p.rect(M + 10, y + 24, 240, 21, [0.97, 0.98, 0.99], [0.58, 0.64, 0.72], 0.8);
+    p.text('Sale Price:   $' + (d.priceFmt === '____________' ? '' : (d.priceFmt || '')), M + 18, y + 38.5, 11.2, 'F2', [0.06, 0.09, 0.16]);
+
+    // As-Is
+    y = 528;
+    p.text('AS-IS / RESALE ACKNOWLEDGMENT', M, y, 7.8, 'F2', [0.06, 0.09, 0.16]);
+    wrapLines('This vehicle is sold strictly AS-IS, WHERE-IS, without any warranty, express or implied, including any warranty of merchantability or fitness for a particular purpose. The buyer acknowledges inspection and acceptance.', 108)
+      .forEach((ln, idx) => p.text(ln, M, y + 11 + idx * 10, 7.8, 'F1', [0.22, 0.27, 0.35]));
+
+    // Signatures box
+    y = 570;
+    p.rect(M, y, CW, 108, null, BD, 0.8);
+    p.rect(M, y, CW, 18, GRAY, BD, 0.8);
+    p.text('AUTHORIZED SIGNATURES & ACKNOWLEDGMENT', M + 7, y + 12.5, 8.2, 'F2', [0.06, 0.09, 0.16]);
+    const drawSig = (x, label, rep) => {
+      p.text(label, x, y + 32, 7.6, 'F2', [0.06, 0.09, 0.16]);
+      p.line(x, y + 60, x + colW - 14, y + 60, 0.8, [0, 0, 0]);
+      p.text('Printed Name:  ' + (rep || ''), x, y + 75, 7.8, 'F1', [0.22, 0.27, 0.35]);
+      p.line(x + 56, y + 77, x + colW - 14, y + 77, 0.5, [0.58, 0.64, 0.72]);
+      p.text('Title:', x, y + 93, 7.8, 'F1', [0.22, 0.27, 0.35]);
+      p.line(x + 22, y + 95, x + 132, y + 95, 0.5, [0.58, 0.64, 0.72]);
+      p.text('Date:  ' + (d.date || ''), x + 144, y + 93, 7.8, 'F2', [0.06, 0.09, 0.16]);
+    };
+    drawSig(M + 8, 'SELLER (SELLING DEALER) AUTHORIZED SIGNATURE', d.sRep);
+    drawSig(M + colW + 18, 'BUYER (PURCHASING DEALER) AUTHORIZED SIGNATURE', d.bRep);
+
+    p.centerText('FOR LICENSED MOTOR VEHICLE DEALER USE ONLY  |  COPY 1: SELLER  /  COPY 2: BUYER  /  COPY 3: FILE', 706, 7.0, 'F2', MUTED);
+    return p;
+  }
+
+  function renderMvr180Page(d, brandHex) {
+    const p = createPage(brandHex);
+    const M = 40, CW = 612 - M * 2;
+    const sCSZ = splitCSZ(d.sCity);
+    const bCSZ = splitCSZ(d.bCity);
+
+    p.text('MVR-180', M, 34, 8.5, 'F1');
+    p.text('(Rev. 04/26)', M, 44, 8.0, 'F1');
+    p.centerText('North Carolina Division of Motor Vehicles', 60, 14, 'F3');
+    p.centerText('ODOMETER DISCLOSURE STATEMENT', 78, 12.5, 'F4');
+
+    const top = 92;
+    p.rect(M, top, CW, 492, null, [0, 0, 0], 1.6);
+    p.centerText('ALTERATIONS OR ERASURES VOID THIS FORM', top + 14, 10, 'F6');
+    p.centerText('Federal and State laws require that you state the mileage upon transfer of ownership.', top + 28, 9.2, 'F4');
+    p.centerText('Failure to complete or providing a false statement may result in fines and/or imprisonment.', top + 39, 9.2, 'F4');
+
+    // VEHICLE SECTION
+    let y = top + 46;
+    p.line(M, y, M + CW, y, 1.4);
+    p.centerText('VEHICLE SECTION', y + 12, 9.5, 'F6');
+    y += 16;
+    p.line(M, y, M + CW, y, 1.0);
+    const vCols = [0.12, 0.16, 0.16, 0.18, 0.38];
+    const vData = [['YEAR', d.year], ['MAKE', d.make], ['BODY STYLE', d.body], ['SERIES MODEL', [d.model, d.trim].filter(Boolean).join(' ')], ['VEHICLE IDENTIFICATION NUMBER', d.vin]];
+    let cx = M;
+    vData.forEach(([lbl, val], i) => {
+      const w = CW * vCols[i];
+      if (i > 0) p.line(cx, y, cx, y + 34, 0.9);
+      p.text(lbl, cx + 4, y + 9, 6.8, 'F2');
+      p.text(String(val || ''), cx + 5, y + 25, i === 4 ? 10.2 : 9.4, 'F2');
+      cx += w;
+    });
+    y += 34;
+
+    // DISCLOSURE SECTION
+    p.line(M, y, M + CW, y, 1.4);
+    p.centerText('DISCLOSURE SECTION', y + 12, 9.5, 'F6');
+    y += 16;
+    p.line(M, y, M + CW, y, 1.0);
+    p.text("I, (seller's printed name)", M + 8, y + 18, 9.2, 'F5');
+    p.line(M + 114, y + 20, M + 465, y + 20, 0.7);
+    p.text(String(d.sRep || d.sName || ''), M + 122, y + 18, 9.4, 'F2');
+    p.text('state that', M + 470, y + 18, 9.2, 'F3');
+
+    p.text('the odometer now reads (miles, no tenths)', M + 8, y + 35, 9.2, 'F3');
+    p.line(M + 182, y + 37, M + 328, y + 37, 0.7);
+    p.text(d.odoFmt === '____________' ? '' : String(d.odoFmt || ''), M + 200, y + 35, 9.6, 'F2');
+    p.text('miles and to the best of my knowledge that it', M + 334, y + 35, 9.2, 'F3');
+    p.text('reflects the actual mileage of the vehicle described above, unless one of the following statements is checked.', M + 8, y + 51, 9.2, 'F3');
+
+    p.checkbox(M + 12, y + 65, 9, d.odoType === 'exceeds');
+    p.text('(1) I hereby certify that the odometer reading reflects the amount of mileage in excess of its mechanical limits.', M + 28, y + 73, 9.0, 'F3');
+    p.checkbox(M + 12, y + 86, 9, d.odoType === 'not_actual');
+    p.text('(2) I hereby certify that the odometer reading is not the actual mileage. WARNING - ODOMETER DISCREPANCY.', M + 28, y + 94, 9.0, 'F4');
+    y += 112;
+
+    // SELLER & BUYER SECTIONS
+    function drawSection(secTitle, sigLabel, nameLabel, addrLabel, repName, fullName, addr, csz, dateStr) {
+      p.line(M, y, M + CW, y, 1.4);
+      p.centerText(secTitle, y + 12, 9.5, 'F6');
+      y += 16;
+      p.line(M, y, M + CW, y, 1.0);
+      // Sig + Printed name
+      p.line(M + CW * 0.55, y, M + CW * 0.55, y + 38, 0.9);
+      p.text(sigLabel, M + 5, y + 9, 6.6, 'F2');
+      p.text(nameLabel, M + CW * 0.55 + 5, y + 9, 6.6, 'F2');
+      p.text(String(repName || ''), M + CW * 0.55 + 6, y + 26, 9.4, 'F2');
+      y += 38;
+      // Address
+      p.line(M, y, M + CW, y, 0.9);
+      p.text(addrLabel, M + 5, y + 9, 6.6, 'F2');
+      p.text([fullName, addr].filter(Boolean).join(' - '), M + 5, y + 24, 9.0, 'F2');
+      y += 32;
+      // City / State / Zip
+      p.line(M, y, M + CW, y, 0.9);
+      const x1 = M + CW * 0.48, x2 = M + CW * 0.80;
+      p.line(x1, y, x1, y + 30, 0.9);
+      p.line(x2, y, x2, y + 30, 0.9);
+      p.text('CITY', M + 5, y + 9, 6.6, 'F2');
+      p.text('STATE', x1 + 5, y + 9, 6.6, 'F2');
+      p.text('ZIP CODE', x2 + 5, y + 9, 6.6, 'F2');
+      p.text(csz.city, M + 5, y + 23, 9.0, 'F2');
+      p.text(csz.state, x1 + 5, y + 23, 9.0, 'F2');
+      p.text(csz.zip, x2 + 5, y + 23, 9.0, 'F2');
+      y += 30;
+      // Date of Certification
+      p.line(M, y, M + CW, y, 0.9);
+      p.line(M + 95, y, M + 95, y + 26, 0.9);
+      p.text('DATE OF', M + 8, y + 11, 6.8, 'F2');
+      p.text('CERTIFICATION', M + 8, y + 20, 6.8, 'F2');
+      p.text(String(dateStr || ''), M + 104, y + 17, 9.4, 'F2');
+      y += 26;
+    }
+
+    drawSection('SELLER SECTION', "SELLER'S SIGNATURE CERTIFYING ODOMETER READING", "SELLER'S PRINTED NAME", "SELLER'S ADDRESS", d.sRep || d.sName, d.sName, d.sAddr, sCSZ, d.date);
+    drawSection('BUYER SECTION', "BUYER'S SIGNATURE ACKNOWLEDGING ODOMETER READING AS CERTIFIED", "BUYER'S PRINTED NAME", "BUYER'S ADDRESS", d.bRep || d.bName, d.bName, d.bAddr, bCSZ, d.date);
+
+    // Exemptions footer
+    let fy = 602;
+    p.text('The provisions of this disclosure statement section shall not apply to the following transfers:', M + 28, fy, 8.6, 'F4');
+    const ex = [
+      '(1) A vehicle having a gross vehicle weight rating of more than 16,000 pounds.',
+      '(2) A vehicle that is not self-propelled.',
+      '     (a) A vehicle that is 20 years old or older. Vehicle models 2010 or older are exempt at 10 years of age',
+      '          and vehicle models 10 years or newer are exempt at 20 years of age.',
+      '(3) A new vehicle prior to its first transfer for purposes other than resale.',
+      '(4) A new vehicle sold directly by the manufacturer to any agency of the United States in conformity',
+      '     with contractual specifications.',
+    ];
+    ex.forEach((ln, idx) => p.text(ln, M + 36, fy + 13 + idx * 11, 8.2, 'F3'));
+    return p;
+  }
+
+  function renderMvr181Page(d, brandHex) {
+    const p = createPage(brandHex);
+    const M = 34, CW = 612 - M * 2;
+    const g = d.dmg || {};
+
+    p.text('MVR-181', M, 32, 8.0, 'F1');
+    p.text('(Rev. 04/2026)', M, 41, 7.6, 'F1');
+    p.centerText('North Carolina Division of Motor Vehicles', 48, 9.5, 'F2');
+    p.centerText('DAMAGE DISCLOSURE STATEMENT', 63, 13.5, 'F2');
+    p.centerText('Questions 1 & 4 apply only to five (5) model years old and newer.', 75, 8.6, 'F2');
+    p.centerText('Alterations or erasures void this form.', 85, 7.8, 'F5');
+
+    p.centerText('NOTICE TO SELLER:', 101, 8.4, 'F2');
+    p.centerText('STATE LAW REQUIRES THAT EVERY SELLER DISCLOSE TO THE BUYER IF HE/SHE KNOWS THE INFORMATION LISTED BELOW.', 111, 7.4, 'F6');
+    p.centerText('FAILURE TO DO SO MAY RESULT IN CIVIL AND/OR CRIMINAL LIABILITY.', 120, 7.4, 'F6');
+
+    p.centerText('NOTICE TO BUYER:', 136, 8.4, 'F2');
+    p.centerText('RETAIN THIS INFORMATION.', 145, 7.6, 'F2');
+    p.centerText('STATE LAW REQUIRES YOU TO DISCLOSE SIMILAR DAMAGE INFORMATION WHEN YOU SELL OR TRANSFER TITLE TO THIS VEHICLE.', 154, 7.4, 'F6');
+
+    const top = 166;
+    p.rect(M, top, CW, 586, null, [0, 0, 0], 1.3);
+
+    // Framed vehicle boxes
+    const boxes = [
+      ['Year', d.year, 66],
+      ['Make', d.make, 102],
+      ['Body Style', d.body, 98],
+      ['Vehicle Identification Number', d.vin, CW - 28 - 66 - 102 - 98 - 24],
+    ];
+    let bx = M + 14;
+    boxes.forEach(([lbl, val, bw]) => {
+      p.rect(bx, top + 10, bw, 22, null, [0, 0, 0], 1.0);
+      p.text(String(val || ''), bx + 6, top + 24.5, 9.0, 'F2');
+      p.text(lbl, bx + (bw - lbl.length * 4.4) / 2, top + 41, 7.8, 'F2');
+      bx += bw + 8;
+    });
+
+    // Questions 1-5
+    const drawQ = (qy, num, text, isYes, subLbl, subVal) => {
+      const lines = wrapLines(num + '  ' + text, 92);
+      lines.forEach((ln, idx) => p.text(ln, M + 14, qy + idx * 10.5, 8.2, 'F1'));
+      p.text('Yes', M + CW - 76, qy, 8.2, 'F2');
+      p.checkbox(M + CW - 58, qy - 7, 8.5, !!isYes);
+      p.text('No', M + CW - 44, qy, 8.2, 'F2');
+      p.checkbox(M + CW - 30, qy - 7, 8.5, !isYes);
+      let nextY = qy + lines.length * 10.5 + 3;
+      if (subLbl) {
+        p.text(subLbl, M + 28, nextY, 7.8, 'F2');
+        p.line(M + 178, nextY + 2, M + CW - 92, nextY + 2, 0.6);
+        if (subVal) p.text(String(subVal).slice(0, 56), M + 182, nextY, 7.8, 'F2');
+        nextY += 15;
+      }
+      return nextY + 5;
+    };
+
+    let qy = top + 62;
+    qy = drawQ(qy, '1.', 'Has this vehicle been damaged by collision or other occurrence to the extent that damages exceed 25% of its value at the time of the collision or other occurrence? (Applies to 5 Model Years Old or Newer)', !!g.over25, 'If yes, list parts that were damaged.', g.over25 ? g.note : '');
+    qy = drawQ(qy, '2.', 'Was this vehicle a salvage motor vehicle? (Applies to All Model Years)', !!g.salvage, 'If yes, in which state was it titled?', g.salvage ? (d.titleNo || '') : '');
+    qy = drawQ(qy, '3.', 'Is this vehicle a flood vehicle? (Applies to All Model Years)', !!g.flood, '', '');
+    qy = drawQ(qy, '4.', 'Is this vehicle a recovered theft vehicle? (Applies to 5 Model Years Old or Newer)', false, 'If yes, list parts that were damaged.', '');
+    qy = drawQ(qy, '5.', 'Has this vehicle been reconstructed? (Applies to All Model Years)', !!g.recon, '', '');
+
+    qy += 8;
+    p.centerText('As the Seller, I declare that the above information is true to the best of my knowledge.', qy, 9.0, 'F2');
+    qy += 24;
+    p.text("SELLER'S SIGNATURE:", M + 14, qy, 7.8, 'F2');
+    p.line(M + 114, qy + 2, M + 372, qy + 2, 0.8);
+    p.text('DATE:', M + 382, qy, 7.8, 'F2');
+    p.line(M + 412, qy + 2, M + CW - 14, qy + 2, 0.8);
+    p.text(String(d.date || ''), M + 422, qy, 8.0, 'F2');
+
+    qy += 22;
+    p.text("SELLER'S ADDRESS:", M + 14, qy, 7.8, 'F2');
+    p.line(M + 108, qy + 2, M + CW - 14, qy + 2, 0.8);
+    p.text([d.sName, d.sAddr, d.sCity].filter(Boolean).join(', ').slice(0, 82), M + 114, qy, 8.0, 'F1');
+
+    qy += 22;
+    p.text("BUYER'S ACKNOWLEDGEMENT AND SIGNATURE:", M + 14, qy, 7.8, 'F2');
+    p.line(M + 206, qy + 2, M + CW - 14, qy + 2, 0.8);
+
+    // Definitions
+    qy += 24;
+    p.centerText('Damage Disclosure Definitions', qy, 10.5, 'F2');
+    qy += 14;
+    const defs = [
+      'Five (5) Model Years - The term "five model years" shall be calculated by counting the model year of the vehicle\'s manufacture as the first model year and the current calendar year as the final model year.',
+      'Flood Vehicle - A motor vehicle that has been submerged or partially submerged in water to the extent that damage to the body, engine, transmission, or differential has occurred.',
+      'Non-U.S.A. Vehicle - A motor vehicle manufactured outside of the United States and not intended by the manufacturer for sale in the United States.',
+      'Reconstructed Vehicle - A motor vehicle of a type required to be registered hereunder that has been materially altered from original construction due to removal, addition or substitution of new or used essential parts; and includes glider kits and custom assembled vehicles.',
+      'Salvage Motor Vehicle - Any motor vehicle damaged by collision or other occurrence to the extent that the cost of repairs to the vehicle and rendering the vehicle safe for use on the public streets and highways would exceed seventy-five percent (75%) of its fair retail market value, whether or not the motor vehicle has been declared a total loss by an insurer. Repairs shall include the cost of parts and labor; or a vehicle for which an insurance company has paid a claim that exceeds 75% of the fair market retail value. Fair market retail values shall be as found in the NADA Pricing Guidebook or other publications approved by the Commissioner.',
+      'Salvage Rebuilt Vehicle - A salvage vehicle that has been rebuilt for title and registration.',
+      'Junk Vehicle - A motor vehicle which is incapable of operation or use upon the highways and has no resale value except as a source of parts or scrap and shall not be titled or registered.',
+    ];
+    defs.forEach(def => {
+      wrapLines(def, 118).forEach(ln => {
+        if (qy < 744) {
+          p.text(ln, M + 14, qy, 7.1, 'F1', [0.1, 0.1, 0.1]);
+          qy += 9.0;
+        }
+      });
+      qy += 4;
+    });
+
+    return p;
+  }
+
+  window.__v189GeneratePdfBlob = function(mode, data, brandHex) {
+    const pages = [];
+    if (mode === 'bos' || mode === 'all') pages.push(renderBosPage(data, brandHex));
+    if (mode === 'mvr180' || mode === 'all') pages.push(renderMvr180Page(data, brandHex));
+    if (mode === 'mvr181' || mode === 'all') pages.push(renderMvr181Page(data, brandHex));
+    const bytes = buildPdfBytes(pages);
+    return new Blob([bytes], { type: 'application/pdf' });
+  };
+
+  window.__v189ShareOrDownloadPdf = async function(mode, data, brandHex, filename) {
+    try {
+      const blob = window.__v189GeneratePdfBlob(mode, data, brandHex);
+      const fname = filename || (mode + '.pdf');
+      if (typeof File === 'function' && navigator.share) {
+        const file = new File([blob], fname, { type: 'application/pdf' });
+        if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: fname });
+          return true;
+        }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      return true;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return false;
+      console.error('PDF export error:', err);
+      return false;
+    }
+  };
+})();
+
+</script>
 </body>
 </html>
