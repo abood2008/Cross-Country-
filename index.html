@@ -8358,6 +8358,182 @@ html.dark .v184-badge.review { color: #FCD34D; }
 }
 </style>
 
+
+<style id="v187-pdf-onepage-style">
+/* v187: Complete Bill of Sale CSS inside in-app preview + strict 1-page Portrait print */
+.v186-pdf-body .meta-row { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.v186-pdf-body .meta-box { border: 1px solid #CBD5E1; width: 220px; border-radius: 3px; }
+.v186-pdf-body .meta-box div { padding: 3px 7px; border-bottom: 1px solid #CBD5E1; font-weight: 700; font-size: 9.5px; }
+.v186-pdf-body .meta-box div:last-child { border-bottom: none; }
+.v186-pdf-body .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.v186-pdf-body .cols .box { margin-bottom: 0; }
+.v186-pdf-body .bb { padding: 6px 8px; }
+.v186-pdf-body .line { display: flex; align-items: baseline; gap: 5px; margin-bottom: 4px; font-size: 9.5px; }
+.v186-pdf-body .line:last-child { margin-bottom: 0; }
+.v186-pdf-body .line span.v { flex: 1; border-bottom: 1px solid #94A3B8; min-height: 12px; font-weight: 700; padding-left: 3px; }
+.v186-pdf-body .grid3-last { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; }
+.v186-pdf-body .cell { padding: 4px 7px; border-right: 1px solid #CBD5E1; font-size: 9.5px; }
+.v186-pdf-body .cell:last-child { border-right: none; }
+.v186-pdf-body .cell strong { display: block; font-size: 8.5px; color: #64748B; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 1px; }
+.v186-pdf-body .odo-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 5px; font-size: 9.5px; font-weight: 600; }
+.v186-pdf-body .price-bar { border: 1px solid #94A3B8; background: #F8FAFC; padding: 6px 10px; font-size: 12px; font-weight: 800; margin: 6px 0; }
+.v186-pdf-body .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 10px; }
+.v186-pdf-body .sig-line { border-top: 1px solid #0F172A; margin-top: 24px; padding-top: 3px; font-size: 9.5px; font-weight: 700; }
+.v186-pdf-body .foot { text-align: center; font-size: 8px; color: #64748B; margin-top: 8px; letter-spacing: 0.04em; }
+
+/* Tighten screen preview too */
+.v186-pdf-body .page {
+  min-height: auto !important;
+  padding: 0.28in 0.3in !important;
+  font-size: 9.8px !important;
+  line-height: 1.3 !important;
+}
+.v186-pdf-body .topbar { height: 6px !important; margin: 0 0 10px !important; background: #1D4ED8 !important; }
+.v186-pdf-body h1 { font-size: 19px !important; margin: 0 0 3px !important; }
+.v186-pdf-body .sub { font-size: 9.8px !important; margin-bottom: 8px !important; }
+.v186-pdf-body .box { margin-bottom: 7px !important; padding: 6px 8px !important; break-inside: avoid; page-break-inside: avoid; }
+.v186-pdf-body .bh { font-size: 9.2px !important; padding: 3.5px 8px !important; margin: -6px -8px 6px !important; }
+.v186-pdf-body .sigs { margin-top: 14px !important; }
+.v186-pdf-body .sigline { margin-top: 22px !important; }
+
+@page {
+  size: letter portrait;
+  margin: 0.26in;
+}
+@media print {
+  html.v186-printing, html.v186-printing body {
+    background: #FFFFFF !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  html.v186-printing .v186-pdf-body .page {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0.05in 0.06in !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-size: 9.4px !important;
+    line-height: 1.28 !important;
+    max-height: 10.25in !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  html.v186-printing .v186-pdf-body .page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  html.v186-printing .v186-pdf-body .topbar { height: 5px !important; margin: 0 0 8px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html.v186-printing .v186-pdf-body .bh { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html.v186-printing .v186-pdf-body h1 { font-size: 18px !important; margin: 0 0 2px !important; }
+  html.v186-printing .v186-pdf-body .box { margin-bottom: 6px !important; padding: 5px 7px !important; }
+  html.v186-printing .v186-pdf-body .bh { margin: -5px -7px 5px !important; padding: 3px 7px !important; font-size: 9px !important; }
+  html.v186-printing .v186-pdf-body .line { margin-bottom: 3px !important; font-size: 9.2px !important; }
+  html.v186-printing .v186-pdf-body .sig-line,
+  html.v186-printing .v186-pdf-body .sigline { margin-top: 20px !important; }
+  html.v186-printing .v186-pdf-body .foot { margin-top: 6px !important; }
+}
+</style>
+
+
+<style id="v188-official-ncdmv-style">
+/* v188: Zero browser print margin removes URL / date / page footer in Safari & Chrome */
+@page {
+  size: letter portrait;
+  margin: 0 !important;
+}
+@media print {
+  html.v186-printing, html.v186-printing body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+  }
+  html.v186-printing .v186-pdf-body .page {
+    width: 8.5in !important;
+    max-width: 8.5in !important;
+    min-height: 0 !important;
+    max-height: 10.9in !important;
+    padding: 0.34in 0.38in !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  html.v186-printing .v186-pdf-body .page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+}
+
+/* Official MVR-180 (Rev. 04/26) styling */
+.v188-mvr180 {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  color: #000000;
+  font-size: 9.5px;
+  line-height: 1.25;
+}
+.v188-mvr180 .mvr-rev { font-family: Arial, sans-serif; font-size: 8.5px; line-height: 1.2; margin-bottom: 4px; }
+.v188-mvr180 .mvr-hd-sub { text-align: center; font-size: 14px; font-weight: normal; margin: 2px 0 2px; }
+.v188-mvr180 .mvr-hd-title { text-align: center; font-size: 13px; font-weight: bold; letter-spacing: 0.02em; margin: 0 0 8px; }
+.v188-mvr180 .mvr-outer { border: 2px solid #000; }
+.v188-mvr180 .mvr-void { text-align: center; font-weight: bold; font-style: italic; font-size: 10.5px; padding: 3px 6px; }
+.v188-mvr180 .mvr-warn { text-align: center; font-weight: bold; font-size: 10px; padding: 2px 10px 6px; }
+.v188-mvr180 .mvr-sec { border-top: 2px solid #000; border-bottom: 1.5px solid #000; text-align: center; font-weight: bold; font-style: italic; font-size: 10px; padding: 2px 0; background: #fff; }
+.v188-mvr180 .mvr-row { display: flex; width: 100%; border-bottom: 1px solid #000; }
+.v188-mvr180 .mvr-row:last-child { border-bottom: none; }
+.v188-mvr180 .mvr-cell { border-right: 1px solid #000; padding: 2px 5px 4px; min-height: 30px; box-sizing: border-box; }
+.v188-mvr180 .mvr-cell:last-child { border-right: none; }
+.v188-mvr180 .mvr-lbl { font-size: 7px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.01em; display: block; margin-bottom: 2px; }
+.v188-mvr180 .mvr-val { font-family: Arial, sans-serif; font-size: 10px; font-weight: bold; min-height: 13px; }
+.v188-mvr180 .mvr-disc { padding: 10px 10px 12px; font-size: 10px; line-height: 1.45; }
+.v188-mvr180 .mvr-ul { display: inline-block; border-bottom: 1px solid #000; min-width: 120px; text-align: center; font-family: Arial, sans-serif; font-weight: bold; font-size: 9.8px; padding: 0 4px; }
+.v188-mvr180 .mvr-chk-item { display: flex; align-items: flex-start; gap: 7px; margin-top: 9px; font-size: 9.8px; }
+.v188-mvr180 .mvr-sq { display: inline-block; width: 10px; height: 10px; border: 1.2px solid #000; text-align: center; line-height: 9px; font-size: 9px; font-family: Arial, sans-serif; flex: 0 0 10px; margin-top: 2px; }
+.v188-mvr180 .mvr-exempt { margin-top: 8px; padding: 0 26px; font-size: 9.2px; line-height: 1.32; }
+.v188-mvr180 .mvr-exempt ol { margin: 3px 0 0; padding-left: 18px; }
+.v188-mvr180 .mvr-exempt li { margin-bottom: 2px; }
+
+/* Official MVR-181 (Rev. 04/2026) styling */
+.v188-mvr181 {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000000;
+  font-size: 8.6px;
+  line-height: 1.28;
+}
+.v188-mvr181 .m181-rev { font-size: 8px; line-height: 1.15; margin-bottom: 2px; }
+.v188-mvr181 .m181-top { text-align: center; margin-bottom: 7px; }
+.v188-mvr181 .m181-top .t1 { font-size: 9.5px; font-weight: bold; }
+.v188-mvr181 .m181-top .t2 { font-size: 13.5px; font-weight: bold; letter-spacing: 0.02em; margin: 1px 0; }
+.v188-mvr181 .m181-top .t3 { font-size: 9px; font-weight: bold; }
+.v188-mvr181 .m181-top .t4 { font-size: 8px; font-style: italic; font-weight: bold; margin-top: 1px; }
+.v188-mvr181 .m181-notice { text-align: center; font-size: 8px; margin: 6px 0; line-height: 1.3; }
+.v188-mvr181 .m181-notice b { font-size: 8.6px; display: block; }
+.v188-mvr181 .m181-notice i { font-weight: bold; }
+.v188-mvr181 .m181-box { border: 1.5px solid #000; padding: 9px 11px 10px; }
+.v188-mvr181 .m181-vgrid { display: grid; grid-template-columns: 0.7fr 1.05fr 1fr 1.95fr; gap: 10px; margin-bottom: 9px; text-align: center; }
+.v188-mvr181 .m181-vf { border: 1.2px solid #000; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: bold; }
+.v188-mvr181 .m181-vl { font-size: 8.5px; font-weight: bold; margin-top: 2px; }
+.v188-mvr181 .m181-q { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 7px; font-size: 8.8px; }
+.v188-mvr181 .m181-qtxt { flex: 1; }
+.v188-mvr181 .m181-yn { white-space: nowrap; font-weight: bold; font-size: 9px; flex: 0 0 auto; padding-top: 1px; }
+.v188-mvr181 .m181-sq { display: inline-block; width: 9px; height: 9px; border: 1.2px solid #000; text-align: center; line-height: 8px; font-size: 8px; vertical-align: middle; margin: 0 2px 0 3px; }
+.v188-mvr181 .m181-subline { border-bottom: 0.8px solid #000; min-height: 12px; display: inline-block; min-width: 240px; padding: 0 4px; font-weight: bold; }
+.v188-mvr181 .m181-decl { text-align: center; font-weight: bold; font-size: 9.5px; margin: 9px 0 11px; }
+.v188-mvr181 .m181-sigrow { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 9px; font-size: 8.2px; font-weight: bold; }
+.v188-mvr181 .m181-sigln { flex: 1; border-bottom: 0.9px solid #000; min-height: 14px; font-weight: normal; padding-left: 4px; }
+.v188-mvr181 .m181-defs-hd { text-align: center; font-size: 11px; font-weight: bold; margin: 10px 0 6px; }
+.v188-mvr181 .m181-defs p { margin: 0 0 5px; font-size: 7.7px; line-height: 1.26; }
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -27543,17 +27719,17 @@ html.dark .v182-bos-ftr {
     const priceFmt = data.price ? Number(String(data.price).replace(/[^0-9.]/g, '') || 0).toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:2}) : '';
     const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bill of Sale</title>
 <style>
-  @page { size: letter; margin: 0.45in; }
+  @page { size: letter portrait; margin: 0.26in; }
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif; }
-  body { margin: 0; color: #0F172A; background: #fff; font-size: 11px; line-height: 1.35; }
-  .topbar { height: 7px; background: #1D4ED8; margin-bottom: 18px; }
-  h1 { text-align: center; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; margin: 0 0 12px; }
-  .meta-row { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+  body { margin: 0; color: #0F172A; background: #fff; font-size: 9.4px; line-height: 1.28; }
+  .topbar { height: 5px; background: #1D4ED8; margin-bottom: 8px; }
+  h1 { text-align: center; font-size: 18px; font-weight: 800; letter-spacing: 0.04em; margin: 0 0 4px; }
+  .meta-row { display: flex; justify-content: flex-end; margin-bottom: 7px; }
   .meta-box { border: 1px solid #CBD5E1; width: 220px; }
   .meta-box div { padding: 4px 8px; border-bottom: 1px solid #CBD5E1; font-weight: 700; font-size: 10.5px; }
   .meta-box div:last-child { border-bottom: none; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-  .box { border: 1px solid #CBD5E1; margin-bottom: 12px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 7px; }
+  .box { border: 1px solid #CBD5E1; margin-bottom: 7px; page-break-inside: avoid; break-inside: avoid; }
   .cols .box { margin-bottom: 0; }
   .bh { background: #F1F5F9; padding: 5px 8px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 1px solid #CBD5E1; }
   .bb { padding: 8px; }
@@ -27671,7 +27847,7 @@ html.dark .v182-bos-ftr {
 </body></html>`;
     if (typeof window.__v186OpenPdfPreview === 'function') {
       const _bm = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
-      const _bi = (_bm ? _bm[1] : html).replace(/<div[^>]*class=["'][^"']*noprint[^"']*["'][^>]*>[\s\S]*?<\/div>/i, '');
+      const _bi = (_bm ? _bm[1] : html).replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<div[^>]*class=["'][^"']*noprint[^"']*["'][^>]*>[\s\S]*?<\/div>/i, '');
       window.__v186OpenPdfPreview('Bill of Sale', '<div class="page">' + _bi + '</div>');
       return;
     }
@@ -27945,68 +28121,128 @@ html.dark .v182-bos-ftr {
     '</div>';
   }
 
+
+  function splitCSZ(str) {
+    const s = String(str || '').trim();
+    if (!s) return { city: '', state: '', zip: '' };
+    const m = s.match(/^([^,]+),\s*([A-Za-z]{2})\s*(\d{5}(?:-\d{4})?)?$/);
+    if (m) return { city: m[1].trim(), state: m[2].toUpperCase(), zip: (m[3] || '').trim() };
+    return { city: s, state: '', zip: '' };
+  }
+
   function mvr180Page(d) {
-    const chk = k => d.odoType === k ? '&#9745;' : '&#9744;';
-    return '<div class="page">' +
-      sheetHeader('ODOMETER DISCLOSURE STATEMENT', 'Worksheet matching NC MVR-180 fields  |  Retain copy for 5 years') +
-      '<div class="box"><div class="bh">VEHICLE INFORMATION</div>' +
-        '<div class="grid4"><div><span>YEAR</span><b>' + esc(d.year) + '</b></div><div><span>MAKE</span><b>' + esc(d.make) + '</b></div><div><span>MODEL</span><b>' + esc(d.model) + '</b></div><div><span>BODY STYLE</span>' + esc(d.body) + '</div></div>' +
-        '<div class="ln" style="font-size:12px;"><span>17-DIGIT VIN:</span><b style="letter-spacing:1.2px;">' + esc(d.vin) + '</b></div>' +
-      '</div>' +
-      '<div class="box"><div class="bh">FEDERAL &amp; STATE MILEAGE CERTIFICATION</div>' +
-        '<p class="sm">Federal and North Carolina law require that you state the mileage in connection with the transfer of ownership. Failure to complete or providing a false statement may result in fines and/or imprisonment. <b>Do not alter or use correction fluid.</b></p>' +
-        '<p style="font-size:12px;margin:10px 0;">I, <b>' + esc(d.sName || '____________________________') + '</b>, state that the odometer now reads <b>' + esc(d.odoFmt) + '</b> miles (no tenths) and to the best of my knowledge reflects the actual mileage of the vehicle described above, unless one of the following statements is checked:</p>' +
-        '<div style="line-height:1.9;font-size:11.5px;">' +
-          '<div>' + chk('actual') + ' <b>Actual Mileage</b> to the best of my knowledge.</div>' +
-          '<div>' + chk('exceeds') + ' Mileage stated is <b>in excess of its mechanical limits</b>.</div>' +
-          '<div>' + chk('not_actual') + ' Odometer reading is <b>NOT the actual mileage. WARNING: ODOMETER DISCREPANCY.</b></div>' +
+    const sCSZ = splitCSZ(d.sCity);
+    const bCSZ = splitCSZ(d.bCity);
+    const sq = cond => '<span class="mvr-sq">' + (cond ? '&#10003;' : '&nbsp;') + '</span>';
+    return '<div class="page v188-mvr180">' +
+      '<div class="mvr-rev">MVR-180<br>(Rev. 04/26)</div>' +
+      '<div class="mvr-hd-sub">North Carolina Division of Motor Vehicles</div>' +
+      '<div class="mvr-hd-title">ODOMETER DISCLOSURE STATEMENT</div>' +
+      '<div class="mvr-outer">' +
+        '<div class="mvr-void">ALTERATIONS OR ERASURES VOID THIS FORM</div>' +
+        '<div class="mvr-warn">Federal and State laws require that you state the mileage upon transfer of ownership.<br>Failure to complete or providing a false statement may result in fines and/or imprisonment.</div>' +
+        '<div class="mvr-sec">VEHICLE SECTION</div>' +
+        '<div class="mvr-row">' +
+          '<div class="mvr-cell" style="width:12%;"><span class="mvr-lbl">YEAR</span><div class="mvr-val">' + esc(d.year) + '</div></div>' +
+          '<div class="mvr-cell" style="width:16%;"><span class="mvr-lbl">MAKE</span><div class="mvr-val">' + esc(d.make) + '</div></div>' +
+          '<div class="mvr-cell" style="width:16%;"><span class="mvr-lbl">BODY STYLE</span><div class="mvr-val">' + esc(d.body) + '</div></div>' +
+          '<div class="mvr-cell" style="width:18%;"><span class="mvr-lbl">SERIES MODEL</span><div class="mvr-val">' + esc([d.model, d.trim].filter(Boolean).join(' ')) + '</div></div>' +
+          '<div class="mvr-cell" style="width:38%;"><span class="mvr-lbl">VEHICLE IDENTIFICATION NUMBER</span><div class="mvr-val" style="letter-spacing:0.6px;">' + esc(d.vin) + '</div></div>' +
+        '</div>' +
+        '<div class="mvr-sec">DISCLOSURE SECTION</div>' +
+        '<div class="mvr-disc">' +
+          'I, <i>(seller&#39;s printed name)</i> <span class="mvr-ul" style="min-width:290px;">' + esc(d.sRep || d.sName) + '</span> state that the odometer now reads <i>(miles, no tenths)</i> <span class="mvr-ul" style="min-width:130px;">' + esc(d.odoFmt === '____________' ? '' : d.odoFmt) + '</span> miles and to the best of my knowledge that it reflects the actual mileage of the vehicle described above, unless one of the following statements is checked.' +
+          '<div class="mvr-chk-item">' + sq(d.odoType === 'exceeds') + '<div>(1) I hereby certify that the odometer reading reflects the amount of mileage in excess of its mechanical limits.</div></div>' +
+          '<div class="mvr-chk-item">' + sq(d.odoType === 'not_actual') + '<div>(2) I hereby certify that the odometer reading is <i><b>not</b></i> the actual mileage. <b>WARNING &ndash; ODOMETER DISCREPANCY.</b></div></div>' +
+        '</div>' +
+        '<div class="mvr-sec">SELLER SECTION</div>' +
+        '<div class="mvr-row">' +
+          '<div class="mvr-cell" style="width:55%;min-height:36px;"><span class="mvr-lbl">SELLER&#39;S SIGNATURE <u>CERTIFYING ODOMETER READING</u></span><div class="mvr-val"></div></div>' +
+          '<div class="mvr-cell" style="width:45%;min-height:36px;"><span class="mvr-lbl">SELLER&#39;S PRINTED NAME</span><div class="mvr-val">' + esc(d.sRep || d.sName) + '</div></div>' +
+        '</div>' +
+        '<div class="mvr-row">' +
+          '<div class="mvr-cell" style="width:100%;min-height:30px;"><span class="mvr-lbl">SELLER&#39;S ADDRESS</span><div class="mvr-val">' + esc([d.sName, d.sAddr].filter(Boolean).join(' — ')) + '</div></div>' +
+        '</div>' +
+        '<div class="mvr-row">' +
+          '<div class="mvr-cell" style="width:48%;"><span class="mvr-lbl">CITY</span><div class="mvr-val">' + esc(sCSZ.city) + '</div></div>' +
+          '<div class="mvr-cell" style="width:32%;"><span class="mvr-lbl">STATE</span><div class="mvr-val">' + esc(sCSZ.state) + '</div></div>' +
+          '<div class="mvr-cell" style="width:20%;"><span class="mvr-lbl">ZIP CODE</span><div class="mvr-val">' + esc(sCSZ.zip) + '</div></div>' +
+        '</div>' +
+        '<div class="mvr-row">' +
+          '<div class="mvr-cell" style="width:18%;font-weight:bold;font-size:7.5px;display:flex;align-items:center;">DATE OF<br>CERTIFICATION</div>' +
+          '<div class="mvr-cell" style="width:82%;display:flex;align-items:center;"><div class="mvr-val">' + esc(d.date) + '</div></div>' +
+        '</div>' +
+        '<div class="mvr-sec">BUYER SECTION</div>' +
+        '<div class="mvr-row">' +
+          '<div class="mvr-cell" style="width:55%;min-height:36px;"><span class="mvr-lbl">BUYER&#39;S SIGNATURE <u>ACKNOWLEDGING ODOMETER READING AS CERTIFIED</u></span><div class="mvr-val"></div></div>' +
+          '<div class="mvr-cell" style="width:45%;min-height:36px;"><span class="mvr-lbl">BUYER&#39;S PRINTED NAME</span><div class="mvr-val">' + esc(d.bRep || d.bName) + '</div></div>' +
+        '</div>' +
+        '<div class="mvr-row">' +
+          '<div class="mvr-cell" style="width:100%;min-height:30px;"><span class="mvr-lbl">BUYER&#39;S ADDRESS</span><div class="mvr-val">' + esc([d.bName, d.bAddr].filter(Boolean).join(' — ')) + '</div></div>' +
+        '</div>' +
+        '<div class="mvr-row">' +
+          '<div class="mvr-cell" style="width:48%;"><span class="mvr-lbl">CITY</span><div class="mvr-val">' + esc(bCSZ.city) + '</div></div>' +
+          '<div class="mvr-cell" style="width:32%;"><span class="mvr-lbl">STATE</span><div class="mvr-val">' + esc(bCSZ.state) + '</div></div>' +
+          '<div class="mvr-cell" style="width:20%;"><span class="mvr-lbl">ZIP CODE</span><div class="mvr-val">' + esc(bCSZ.zip) + '</div></div>' +
+        '</div>' +
+        '<div class="mvr-row">' +
+          '<div class="mvr-cell" style="width:18%;font-weight:bold;font-size:7.5px;display:flex;align-items:center;">DATE OF<br>CERTIFICATION</div>' +
+          '<div class="mvr-cell" style="width:82%;display:flex;align-items:center;"><div class="mvr-val">' + esc(d.date) + '</div></div>' +
         '</div>' +
       '</div>' +
-      '<div class="two">' +
-        '<div class="box"><div class="bh">TRANSFEROR (SELLER)</div>' +
-          '<div class="ln"><span>Dealership:</span><b>' + esc(d.sName) + '</b></div>' +
-          '<div class="ln"><span>Address:</span>' + esc([d.sAddr, d.sCity].filter(Boolean).join(', ')) + '</div>' +
-          '<div class="ln"><span>Dealer Lic #:</span>' + esc(d.sLic) + '</div>' +
-          '<div class="sigline" style="margin-top:28px;">Transferor Signature &amp; Printed Name: ' + esc(d.sRep) + '</div>' +
-          '<div class="sigmeta">Date of Statement: ' + esc(d.date) + '</div>' +
-        '</div>' +
-        '<div class="box"><div class="bh">TRANSFEREE (BUYER)</div>' +
-          '<div class="ln"><span>Dealership:</span><b>' + esc(d.bName) + '</b></div>' +
-          '<div class="ln"><span>Address:</span>' + esc([d.bAddr, d.bCity].filter(Boolean).join(', ')) + '</div>' +
-          '<div class="ln"><span>Dealer Lic #:</span>' + esc(d.bLic) + '</div>' +
-          '<div class="sigline" style="margin-top:28px;">Transferee Signature &amp; Printed Name: ' + esc(d.bRep) + '</div>' +
-          '<div class="sigmeta">Date of Receipt: ' + esc(d.date) + '</div>' +
-        '</div>' +
+      '<div class="mvr-exempt">' +
+        '<b>The provisions of this disclosure statement section shall not apply to the following transfers:</b>' +
+        '<ol>' +
+          '<li>A vehicle having a gross vehicle weight rating of more than 16,000 pounds.</li>' +
+          '<li>A vehicle that is not self-propelled.<br>(a) A vehicle that is 20 years old or older. Vehicle models 2010 or older are exempt at 10 years of age and vehicle models 10 years or newer are exempt at 20 years of age.</li>' +
+          '<li>A new vehicle prior to its first transfer for purposes other than resale.</li>' +
+          '<li>A new vehicle sold directly by the manufacturer to any agency of the United States in conformity with contractual specifications.</li>' +
+        '</ol>' +
       '</div>' +
-      '<p class="sm" style="margin-top:10px;opacity:0.75;">Reference worksheet generated by ' + esc('Cross Country') + '. Verify final signatures on official NCDMV MVR-180 / secure title assignment where required.</p>' +
     '</div>';
   }
 
   function mvr181Page(d) {
     const g = d.dmg;
-    const any = g.over25 || g.flood || g.recon || g.salvage;
-    const box = v => v ? '&#9745;' : '&#9744;';
-    return '<div class="page">' +
-      sheetHeader('DAMAGE DISCLOSURE STATEMENT', 'Worksheet matching NC MVR-181 fields  |  NCGS 20-71.4') +
-      '<div class="box"><div class="bh">VEHICLE IDENTIFICATION</div>' +
-        '<div class="grid4"><div><span>YEAR</span><b>' + esc(d.year) + '</b></div><div><span>MAKE</span><b>' + esc(d.make) + '</b></div><div><span>MODEL</span><b>' + esc(d.model) + '</b></div><div><span>DATE</span><b>' + esc(d.date) + '</b></div></div>' +
-        '<div class="ln" style="font-size:12px;"><span>17-DIGIT VIN:</span><b style="letter-spacing:1.2px;">' + esc(d.vin) + '</b></div>' +
+    const yn = isYes => '<div class="m181-yn">Yes<span class="m181-sq">' + (isYes ? '&#10003;' : '&nbsp;') + '</span> No<span class="m181-sq">' + (!isYes ? '&#10003;' : '&nbsp;') + '</span></div>';
+    const sellerAddr = [d.sName, d.sAddr, d.sCity].filter(Boolean).join(', ');
+    return '<div class="page v188-mvr181">' +
+      '<div class="m181-rev">MVR-181<br>(Rev. 04/2026)</div>' +
+      '<div class="m181-top">' +
+        '<div class="t1">North Carolina Division of Motor Vehicles</div>' +
+        '<div class="t2">DAMAGE DISCLOSURE STATEMENT</div>' +
+        '<div class="t3">Questions 1 &amp; 4 apply only to five (5) model years old and newer.</div>' +
+        '<div class="t4">Alterations or erasures void this form.</div>' +
       '</div>' +
-      '<div class="box"><div class="bh">DISCLOSURE QUESTIONS</div>' +
-        '<div style="line-height:2;font-size:11.5px;">' +
-          '<div>' + box(!any) + ' <b>NO</b> — To the best of my knowledge, this vehicle has NOT been damaged to the extent of 25% or more of fair market value, and is NOT a flood, reconstructed, or salvage vehicle.</div>' +
-          '<div>' + box(g.over25) + ' <b>YES</b> — Vehicle damaged by collision or other occurrence to the extent that repair cost exceeds <b>25% of fair market value</b>.</div>' +
-          '<div>' + box(g.flood) + ' <b>YES</b> — Vehicle is or was a <b>Flood / Water Damaged</b> vehicle.</div>' +
-          '<div>' + box(g.recon) + ' <b>YES</b> — Vehicle is or was a <b>Reconstructed</b> vehicle.</div>' +
-          '<div>' + box(g.salvage) + ' <b>YES</b> — Vehicle is or was a <b>Salvage / Rebuilt</b> vehicle.</div>' +
+      '<div class="m181-notice"><b>NOTICE TO SELLER:</b><i>STATE LAW REQUIRES THAT EVERY SELLER DISCLOSE TO THE BUYER IF HE/SHE KNOWS THE INFORMATION LISTED BELOW.<br>FAILURE TO DO SO MAY RESULT IN CIVIL AND/OR CRIMINAL LIABILITY.</i></div>' +
+      '<div class="m181-notice"><b>NOTICE TO BUYER:</b><b>RETAIN THIS INFORMATION.</b><i>STATE LAW REQUIRES YOU TO DISCLOSE SIMILAR DAMAGE INFORMATION WHEN YOU SELL OR TRANSFER TITLE TO THIS VEHICLE.</i></div>' +
+      '<div class="m181-box">' +
+        '<div class="m181-vgrid">' +
+          '<div><div class="m181-vf">' + esc(d.year) + '</div><div class="m181-vl">Year</div></div>' +
+          '<div><div class="m181-vf">' + esc(d.make) + '</div><div class="m181-vl">Make</div></div>' +
+          '<div><div class="m181-vf">' + esc(d.body) + '</div><div class="m181-vl">Body Style</div></div>' +
+          '<div><div class="m181-vf" style="letter-spacing:0.6px;">' + esc(d.vin) + '</div><div class="m181-vl">Vehicle Identification Number</div></div>' +
         '</div>' +
-        '<div class="ln" style="margin-top:8px;"><span>Description / Notes:</span>' + esc(g.note || (any ? '' : 'None disclosed')) + '</div>' +
+        '<div class="m181-q"><div class="m181-qtxt">1. &nbsp;Has this vehicle been <b><u>damaged by collision or other occurrence to the extent that damages exceed 25% of its value at the time of the collision or other occurrence</u></b>? (Applies to 5 Model Years Old or Newer)<br><b>If yes, list parts that were damaged.</b> <span class="m181-subline">' + esc(g.over25 ? g.note : '') + '</span></div>' + yn(g.over25) + '</div>' +
+        '<div class="m181-q"><div class="m181-qtxt">2. &nbsp;Was this vehicle a <b><u>salvage motor vehicle</u></b>? (Applies to All Model Years)<br><b>If yes, in which state was it titled?</b> <span class="m181-subline">' + esc(g.salvage ? (d.titleNo || '') : '') + '</span></div>' + yn(g.salvage) + '</div>' +
+        '<div class="m181-q"><div class="m181-qtxt">3. &nbsp;Is this vehicle a <b><u>flood vehicle</u></b>? (Applies to All Model Years)</div>' + yn(g.flood) + '</div>' +
+        '<div class="m181-q"><div class="m181-qtxt">4. &nbsp;Is this vehicle a <b><u>recovered theft vehicle</u></b>? (Applies to 5 Model Years Old or Newer)<br><b>If yes, list parts that were damaged.</b> <span class="m181-subline"></span></div>' + yn(false) + '</div>' +
+        '<div class="m181-q"><div class="m181-qtxt">5. &nbsp;Has this vehicle been <b><u>reconstructed</u></b>? (Applies to All Model Years)</div>' + yn(g.recon) + '</div>' +
+        '<div class="m181-decl">As the Seller, I declare that the above information is true to the best of my knowledge.</div>' +
+        '<div class="m181-sigrow"><span>SELLER&#39;S SIGNATURE:</span><span class="m181-sigln" style="flex:1.5;"></span><span>DATE:</span><span class="m181-sigln" style="flex:0.7;">' + esc(d.date) + '</span></div>' +
+        '<div class="m181-sigrow"><span>SELLER&#39;S ADDRESS:</span><span class="m181-sigln">' + esc(sellerAddr) + '</span></div>' +
+        '<div class="m181-sigrow"><span>BUYER&#39;S ACKNOWLEDGEMENT AND SIGNATURE:</span><span class="m181-sigln"></span></div>' +
+        '<div class="m181-defs-hd">Damage Disclosure Definitions</div>' +
+        '<div class="m181-defs">' +
+          '<p><b>Five (5) Model Years</b> - The term &ldquo;five model years&rdquo; shall be calculated by counting the model year of the vehicle&#39;s manufacture as the first model year and the current calendar year as the final model year.</p>' +
+          '<p><b>Flood Vehicle</b> - A motor vehicle that has been submerged or partially submerged in water to the extent that damage to the body, engine, transmission, or differential has occurred.</p>' +
+          '<p><b>Non-U.S.A. Vehicle</b> - A motor vehicle manufactured outside of the United States and not intended by the manufacturer for sale in the United States.</p>' +
+          '<p><b>Reconstructed Vehicle</b> - A motor vehicle of a type required to be registered hereunder that has been materially altered from original construction due to removal, addition or substitution of new or used essential parts; and includes glider kits and custom assembled vehicles.</p>' +
+          '<p><b>Salvage Motor Vehicle</b> - Any motor vehicle damaged by collision or other occurrence to the extent that the cost of repairs to the vehicle and rendering the vehicle safe for use on the public streets and highways would exceed seventy-five percent (75%) of its fair retail market value, whether or not the motor vehicle has been declared a total loss by an insurer. Repairs shall include the cost of parts and labor; or a vehicle for which an insurance company has paid a claim that exceeds 75% of the fair market retail value. Fair market retail values shall be as found in the NADA Pricing Guidebook or other publications approved by the Commissioner.</p>' +
+          '<p><b>Salvage Rebuilt Vehicle</b> - A salvage vehicle that has been rebuilt for title and registration.</p>' +
+          '<p><b>Junk Vehicle</b> - A motor vehicle which is incapable of operation or use upon the highways and has no resale value except as a source of parts or scrap and shall not be titled or registered.</p>' +
+        '</div>' +
       '</div>' +
-      '<div class="sigs" style="margin-top:30px;">' +
-        '<div><div class="sigline">Seller / Transferor Signature</div><div class="sigmeta">' + esc([d.sName, d.sRep].filter(Boolean).join(' — ')) + ' &nbsp;&nbsp; Date: ' + esc(d.date) + '</div></div>' +
-        '<div><div class="sigline">Buyer / Transferee Signature</div><div class="sigmeta">' + esc([d.bName, d.bRep].filter(Boolean).join(' — ')) + ' &nbsp;&nbsp; Date: ' + esc(d.date) + '</div></div>' +
-      '</div>' +
-      '<p class="sm" style="margin-top:14px;opacity:0.75;">Reference worksheet generated by ' + esc('Cross Country') + '. Transferor must disclose known damage per North Carolina law; confirm against the official NCDMV MVR-181 when filing.</p>' +
     '</div>';
   }
 
