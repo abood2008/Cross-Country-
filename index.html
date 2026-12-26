@@ -8536,99 +8536,113 @@ html.dark .v184-badge.review { color: #FCD34D; }
 </style>
 
 
-<style id="v191-fullbleed-header-style">
-/* v191: True edge-to-edge full-bleed header (Light brand / Dark deep navy) */
-html {
-  color-scheme: light;
+
+<style id="v192-light-header-fix">
+/* v192: High-specificity Light Mode full-bleed brand header + Dark Mode unchanged */
+html:not(.dark) {
+  color-scheme: light !important;
   background-color: #1D4ED8 !important;
 }
 html.dark {
-  color-scheme: dark;
+  color-scheme: dark !important;
   background-color: #0B1426 !important;
 }
 html:not(.dark) body {
-  background: linear-gradient(180deg, #1D4ED8 0%, #2563EB 175px, #F5F7FB 175px, #F5F7FB 100%) no-repeat, #F5F7FB !important;
+  background: linear-gradient(180deg, #1D4ED8 0%, #2563EB 150px, #F5F7FB 150px, #F5F7FB 100%) no-repeat, #F5F7FB !important;
 }
 html.dark body {
   background: linear-gradient(180deg, #0B1426 0%, #102045 220px, #0B1120 420px) no-repeat, #0B1120 !important;
 }
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: env(safe-area-inset-top, 0px);
+html:not(.dark) body::before {
+  content: '' !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: env(safe-area-inset-top, 0px) !important;
   background: #1D4ED8 !important;
-  z-index: 9998;
-  pointer-events: none;
+  z-index: 9998 !important;
+  pointer-events: none !important;
 }
 html.dark body::before {
+  content: '' !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: env(safe-area-inset-top, 0px) !important;
   background: #0B1426 !important;
+  z-index: 9998 !important;
+  pointer-events: none !important;
 }
+/* Beat html:not(.v161-scrolled) .header & html.v161-scrolled .header in BOTH states */
+html:not(.dark) header.header,
+html:not(.dark):not(.v161-scrolled) header.header,
+html:not(.dark).v161-scrolled header.header,
 html:not(.dark) .header,
-html:not(.dark) header,
-html:not(.dark) .app-header {
+html:not(.dark):not(.v161-scrolled) .header,
+html:not(.dark).v161-scrolled .header {
   background: linear-gradient(180deg, #1D4ED8 0%, #2563EB 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: none !important;
   border-bottom-color: transparent !important;
-  box-shadow: none !important;
-  color: #FFFFFF !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12) !important;
   padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
   margin-top: 0 !important;
 }
-html.dark .header,
-html.dark header,
-html.dark .app-header {
-  background: #0B1426 !important;
-  border-bottom-color: transparent !important;
-  box-shadow: none !important;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
-  margin-top: 0 !important;
-}
-/* Crisp white wordmark & frosted buttons on Light full-bleed brand header */
-html:not(.dark) .header .brand-title,
-html:not(.dark) .header .brand-name,
-html:not(.dark) .header h1,
-html:not(.dark) .header .logo-text,
-html:not(.dark) .header .brand-wordmark,
-html:not(.dark) .header span:not(.badge) {
+/* Wordmark crisp white on Light full-bleed header */
+html:not(.dark) .header .cc-logo-word,
+html:not(.dark) .header .cc-logo-sub,
+html:not(.dark) .header .header-title,
+html:not(.dark) .header .header-title span {
   color: #FFFFFF !important;
 }
-html:not(.dark) .header .brand-sub,
-html:not(.dark) .header .logo-sub {
-  color: rgba(255,255,255,0.88) !important;
+html:not(.dark) .header .cc-logo-sub {
+  opacity: 0.9 !important;
 }
+/* Crest icon background subtle frosted white outline on Cobalt/Cyan/Gold */
+html:not(.dark) .header .cc-crest-svg {
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.18));
+}
+/* Frosted icon buttons */
 html:not(.dark) .header .icon-btn,
 html:not(.dark) .header .header-icon-btn,
-html:not(.dark) .header button:not(.btn-primary):not(#btn-add) {
-  background: rgba(255,255,255,0.16) !important;
-  border-color: rgba(255,255,255,0.28) !important;
+html:not(.dark) .header button:not(#btn-add):not(.btn-add):not(.btn-primary) {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
   color: #FFFFFF !important;
 }
 html:not(.dark) .header .icon-btn svg,
 html:not(.dark) .header .header-icon-btn svg,
-html:not(.dark) .header button:not(.btn-primary):not(#btn-add) svg {
+html:not(.dark) .header button:not(#btn-add):not(.btn-add):not(.btn-primary) svg {
   color: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }
+/* Crisp white + Add pill with brand-colored text AND + icon */
 html:not(.dark) .header #btn-add,
 html:not(.dark) .header .btn-add,
 html:not(.dark) .header .btn-primary {
   background: #FFFFFF !important;
   color: #1D4ED8 !important;
-  border-color: #FFFFFF !important;
-  box-shadow: 0 4px 12px rgba(15,23,42,0.18) !important;
+  border: 1px solid #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18) !important;
 }
-html:not(.dark) .header #btn-add span,
-html:not(.dark) .header .btn-add span,
-html:not(.dark) .header .btn-primary span {
-  color: #1D4ED8 !important;
-}
-html:not(.dark) .header #btn-add svg,
-html:not(.dark) .header .btn-add svg,
-html:not(.dark) .header .btn-primary svg {
+html:not(.dark) .header #btn-add *,
+html:not(.dark) .header .btn-add *,
+html:not(.dark) .header .btn-primary * {
   color: #1D4ED8 !important;
   stroke: #1D4ED8 !important;
+}
+/* Dark Mode header stays clean deep navy */
+html.dark header.header,
+html.dark:not(.v161-scrolled) header.header,
+html.dark.v161-scrolled header.header {
+  background: #0B1426 !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+  margin-top: 0 !important;
 }
 </style>
 
