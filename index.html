@@ -28918,8 +28918,8 @@ html.dark .v182-bos-ftr {
 
 </script>
 
-<style id="v194-header-crisp-fix">
-/* v194: Sticky razor-sharp full-bleed header (placed LAST in DOM so v179/v161/v152/v146 cannot override it) */
+<style id="v195-header-crisp-fix">
+/* v195 (Option 2): Edge-to-edge full-bleed header + extra top safe-area spacer below iOS 26 blur band */
 html:not(.dark) {
   color-scheme: light !important;
   background-color: #1D4ED8 !important;
@@ -28929,18 +28929,17 @@ html.dark {
   background-color: #0B1426 !important;
 }
 html:not(.dark) body {
-  background: linear-gradient(180deg, #1D4ED8 0%, #2563EB 152px, #F5F7FB 152px, #F5F7FB 100%) no-repeat, #F5F7FB !important;
+  background: linear-gradient(180deg, #1D4ED8 0%, #2563EB 176px, #F5F7FB 176px, #F5F7FB 100%) no-repeat, #F5F7FB !important;
 }
 html.dark body {
-  background: linear-gradient(180deg, #0B1426 0%, #102045 220px, #0B1120 420px) no-repeat, #0B1120 !important;
+  background: linear-gradient(180deg, #0B1426 0%, #102045 240px, #0B1120 440px) no-repeat, #0B1120 !important;
 }
-/* Hide fixed body::before scrim completely so it NEVER blurs or covers the header */
 body::before,
 html.dark body::before {
   display: none !important;
   content: none !important;
 }
-/* Sticky razor-sharp Light Mode header */
+/* Sticky Light Mode header pushed cleanly below iOS 26 top blur band */
 html:not(.dark) header.header,
 html:not(.dark):not(.v161-scrolled) header.header,
 html:not(.dark).v161-scrolled header.header {
@@ -28950,13 +28949,14 @@ html:not(.dark).v161-scrolled header.header {
   -webkit-backdrop-filter: none !important;
   border-bottom: none !important;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14) !important;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 26px) !important;
+  padding-bottom: 10px !important;
   margin-top: 0 !important;
   position: sticky !important;
   top: 0 !important;
   z-index: 90 !important;
 }
-/* Sticky razor-sharp Dark Mode header */
+/* Sticky Dark Mode header pushed cleanly below iOS 26 top blur band */
 html.dark header.header,
 html.dark:not(.v161-scrolled) header.header,
 html.dark.v161-scrolled header.header {
@@ -28966,7 +28966,8 @@ html.dark.v161-scrolled header.header {
   -webkit-backdrop-filter: none !important;
   border-bottom: none !important;
   box-shadow: none !important;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 26px) !important;
+  padding-bottom: 10px !important;
   margin-top: 0 !important;
   position: sticky !important;
   top: 0 !important;
@@ -28980,7 +28981,6 @@ header.header .header-actions {
   position: relative !important;
   z-index: 2 !important;
 }
-/* Light Mode crisp white logo text */
 html:not(.dark) .header .cc-logo-word,
 html:not(.dark) .header .cc-logo-sub,
 html:not(.dark) .header .header-title,
@@ -28991,7 +28991,6 @@ html:not(.dark) .header .header-title span {
 html:not(.dark) .header .cc-logo-sub {
   opacity: 0.92 !important;
 }
-/* Light Mode icon buttons */
 html:not(.dark) .header .icon-btn,
 html:not(.dark) .header button:not(#btn-add-top):not(.btn-add) {
   background: rgba(255, 255, 255, 0.20) !important;
@@ -29004,7 +29003,6 @@ html:not(.dark) .header button:not(#btn-add-top):not(.btn-add) svg {
   color: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }
-/* Light Mode #btn-add-top: crisp solid WHITE pill */
 html:not(.dark) .header #btn-add-top,
 html:not(.dark) .header button.btn-add {
   background: #FFFFFF !important;
