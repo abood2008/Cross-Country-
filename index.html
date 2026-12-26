@@ -8204,6 +8204,160 @@ html.dark .v184-badge.review { color: #FCD34D; }
 }
 </style>
 
+
+<style id="v186-pdf-style">
+/* v186: In-app Portrait PDF Preview (fixes iOS PWA stuck screen + broken print) */
+#v186-pdf-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #E2E8F0;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+#v186-pdf-overlay.open {
+  display: flex;
+}
+.v186-pdf-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #CBD5E1;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.06);
+  z-index: 2;
+}
+.v186-pdf-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v186-pdf-title {
+  flex: 1;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v186-pdf-print {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #1D4ED8;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.v186-pdf-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 10px calc(28px + env(safe-area-inset-bottom, 0px));
+}
+.v186-pdf-body {
+  max-width: 720px;
+  margin: 0 auto;
+}
+/* Portrait US Letter sheet styling both on screen & in print */
+.v186-pdf-body .page {
+  background: #FFFFFF;
+  color: #0F172A;
+  width: 100%;
+  min-height: 9.2in;
+  margin: 0 auto 18px;
+  padding: 0.42in 0.44in;
+  border-radius: 6px;
+  box-shadow: 0 4px 18px rgba(15,23,42,0.12);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.4;
+  box-sizing: border-box;
+  page-break-after: always;
+  break-after: page;
+}
+.v186-pdf-body .page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+  margin-bottom: 0;
+}
+.v186-pdf-body .topbar { height: 7px; background: #1D4ED8; margin: -0.1in -0.1in 18px; border-radius: 2px; }
+.v186-pdf-body h1 { text-align: center; font-size: 21px; letter-spacing: 0.05em; margin: 0 0 4px; color: #0F172A; }
+.v186-pdf-body .sub { text-align: center; font-size: 11px; color: #475569; margin-bottom: 16px; }
+.v186-pdf-body .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.v186-pdf-body .box { border: 1px solid #CBD5E1; border-radius: 4px; margin-bottom: 12px; padding: 8px 10px; }
+.v186-pdf-body .bh { font-size: 10px; font-weight: 800; letter-spacing: 0.06em; color: #0F172A; background: #F1F5F9; margin: -8px -10px 8px; padding: 5px 10px; border-bottom: 1px solid #CBD5E1; }
+.v186-pdf-body .ln { border-bottom: 1px solid #E2E8F0; padding: 4px 0; display: flex; gap: 8px; min-height: 22px; }
+.v186-pdf-body .ln span { color: #475569; font-size: 10px; min-width: 92px; }
+.v186-pdf-body .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 6px; }
+.v186-pdf-body .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 6px; }
+.v186-pdf-body .grid4 > div, .v186-pdf-body .grid3 > div { border-bottom: 1px solid #E2E8F0; padding: 3px 0; }
+.v186-pdf-body .grid4 span, .v186-pdf-body .grid3 span { display: block; font-size: 9px; color: #64748B; font-weight: 700; }
+.v186-pdf-body .sm { font-size: 10px; color: #334155; margin: 6px 0; }
+.v186-pdf-body .chkrow { font-size: 11px; padding: 6px 0; font-weight: 600; }
+.v186-pdf-body .sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 26px; }
+.v186-pdf-body .sigline { border-top: 1px solid #0F172A; padding-top: 4px; font-weight: 700; font-size: 10.5px; margin-top: 34px; }
+.v186-pdf-body .sigmeta { font-size: 9.5px; color: #475569; margin-top: 3px; }
+/* Print rules: Portrait US Letter, ONLY show #v186-pdf-overlay content */
+@page {
+  size: letter portrait;
+  margin: 0.35in;
+}
+@media print {
+  html.v186-printing, html.v186-printing body {
+    background: #FFFFFF !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  html.v186-printing body > *:not(#v186-pdf-overlay) {
+    display: none !important;
+  }
+  html.v186-printing #v186-pdf-overlay {
+    position: static !important;
+    display: block !important;
+    background: #FFFFFF !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  html.v186-printing .v186-pdf-bar {
+    display: none !important;
+  }
+  html.v186-printing .v186-pdf-scroll {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  html.v186-printing .v186-pdf-body {
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  html.v186-printing .v186-pdf-body .page {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0.1in 0.1in !important;
+    min-height: 0 !important;
+  }
+}
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -27515,6 +27669,12 @@ html.dark .v182-bos-ftr {
   <div class="ftr">FOR LICENSED MOTOR VEHICLE DEALER USE ONLY &bull; NOT FOR RETAIL SALE &bull; COPY 1: SELLER / COPY 2: BUYER / COPY 3: FILE</div>
   <script>window.onload = function() { setTimeout(function() { window.print(); }, 180); };<\/script>
 </body></html>`;
+    if (typeof window.__v186OpenPdfPreview === 'function') {
+      const _bm = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+      const _bi = (_bm ? _bm[1] : html).replace(/<div[^>]*class=["'][^"']*noprint[^"']*["'][^>]*>[\s\S]*?<\/div>/i, '');
+      window.__v186OpenPdfPreview('Bill of Sale', '<div class="page">' + _bi + '</div>');
+      return;
+    }
     const w = window.open('', '_blank');
     if (w) {
       w.document.open();
@@ -27851,6 +28011,10 @@ html.dark .v182-bos-ftr {
   }
 
   function openPrintWindow(title, bodyHtml) {
+    if (typeof window.__v186OpenPdfPreview === 'function') {
+      window.__v186OpenPdfPreview(title, bodyHtml);
+      return;
+    }
     const w = window.open('', '_blank');
     if (!w) { alert('Please allow pop-ups to print or save PDF.'); return; }
     const doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title>' +
@@ -27923,6 +28087,55 @@ html.dark .v182-bos-ftr {
       if (card) activeVid = card.getAttribute('data-edit-id');
       setTimeout(injectBundleBtn, 55);
     }, true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
+
+
+<div id="v186-pdf-overlay" role="dialog" aria-modal="true" aria-label="PDF Print Preview">
+  <div class="v186-pdf-bar">
+    <button type="button" class="v186-pdf-back" id="v186-pdf-back-btn">&larr; Back</button>
+    <div class="v186-pdf-title" id="v186-pdf-title">Document Preview</div>
+    <button type="button" class="v186-pdf-print" id="v186-pdf-print-btn">Print / Save PDF</button>
+  </div>
+  <div class="v186-pdf-scroll">
+    <div class="v186-pdf-body" id="v186-pdf-body"></div>
+  </div>
+</div>
+
+
+<script id="v186-pdf-js">
+(function initV186PdfPreview() {
+  function closePreview() {
+    const ov = document.getElementById('v186-pdf-overlay');
+    if (ov) ov.classList.remove('open');
+    document.documentElement.classList.remove('v186-printing');
+  }
+  function openPreview(title, bodyHtml) {
+    const ov = document.getElementById('v186-pdf-overlay');
+    const t = document.getElementById('v186-pdf-title');
+    const b = document.getElementById('v186-pdf-body');
+    if (!ov || !b) return;
+    if (t) t.textContent = title || 'PDF Preview';
+    b.innerHTML = bodyHtml || '';
+    document.documentElement.classList.add('v186-printing');
+    ov.classList.add('open');
+    const sc = ov.querySelector('.v186-pdf-scroll');
+    if (sc) sc.scrollTop = 0;
+  }
+  window.__v186OpenPdfPreview = openPreview;
+  window.__v186ClosePdfPreview = closePreview;
+  function boot() {
+    const back = document.getElementById('v186-pdf-back-btn');
+    const prt = document.getElementById('v186-pdf-print-btn');
+    if (back) back.addEventListener('click', closePreview);
+    if (prt) prt.addEventListener('click', function() {
+      document.documentElement.classList.add('v186-printing');
+      setTimeout(function() { window.print(); }, 60);
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
