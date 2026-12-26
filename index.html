@@ -7934,6 +7934,276 @@ html.dark .v115-footer .v115-sep { color: #334155; }
   min-height: 36px;
 }
 </style>
+
+<style id="v184-scanner-style">
+/* v184: Upgraded VIN Scanner visual chrome (leaves barcode engine untouched) */
+#vin-scanner-modal.fs-scanner {
+  background: #050914 !important;
+}
+#vin-scanner-modal .fs-mask-left,
+#vin-scanner-modal .fs-mask-right {
+  background: rgba(5, 9, 20, 0.62) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+#vin-scanner-modal .fs-guide-line {
+  display: none !important;
+}
+#vin-scanner-modal .fs-focus-box {
+  border-radius: 18px !important;
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,0.18), 0 0 36px color-mix(in srgb, var(--accent, #1D4ED8) 38%, transparent) !important;
+  overflow: hidden !important;
+}
+#vin-scanner-modal .fs-focus-box::after {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  top: 16%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--accent, #1D4ED8) 20%, #fff 50%, var(--accent, #1D4ED8) 80%, transparent);
+  box-shadow: 0 0 12px var(--accent, #1D4ED8);
+  animation: v184ScanSweep 2.1s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes v184ScanSweep {
+  0%, 100% { top: 14%; opacity: 0.72; }
+  50% { top: 84%; opacity: 1; }
+}
+#vin-scanner-modal .fs-corner {
+  width: 24px !important;
+  height: 24px !important;
+  border-width: 3.5px !important;
+  border-color: var(--accent, #1D4ED8) !important;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent, #1D4ED8) 65%, transparent));
+}
+#vin-scanner-modal .fs-corner.tl { border-top-left-radius: 10px !important; }
+#vin-scanner-modal .fs-corner.tr { border-top-right-radius: 10px !important; }
+#vin-scanner-modal .fs-corner.bl { border-bottom-left-radius: 10px !important; }
+#vin-scanner-modal .fs-corner.br { border-bottom-right-radius: 10px !important; }
+#vin-scanner-modal .fs-align-label {
+  background: rgba(15, 23, 42, 0.72) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  border: 1px solid rgba(255,255,255,0.16) !important;
+}
+#vin-scanner-modal .fs-circle-btn {
+  background: rgba(15, 23, 42, 0.68) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255,255,255,0.2) !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35) !important;
+}
+#vin-scanner-modal #scanner-status {
+  background: rgba(15, 23, 42, 0.78) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255,255,255,0.16) !important;
+  border-radius: 16px !important;
+  padding: 8px 14px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.38) !important;
+}
+
+/* v184: Paperwork Bundle button & modal */
+#v184-open-paperwork-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent, #1D4ED8) 28%, transparent);
+  background: color-mix(in srgb, var(--accent, #1D4ED8) 8%, var(--surface, #fff));
+  color: var(--text, #0F172A);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#v184-open-paperwork-btn .v184-pw-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#v184-open-paperwork-btn .v184-pw-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent, #1D4ED8) 16%, transparent);
+  color: var(--accent, #1D4ED8);
+}
+#v184-paperwork-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+#v184-paperwork-modal.open { display: flex; }
+.v184-pw-sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--surface, #FFFFFF);
+  color: var(--text, #0F172A);
+  border-radius: 24px 24px 0 0;
+  padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.28);
+}
+html.dark .v184-pw-sheet {
+  background: #0F172A;
+  color: #F8FAFC;
+  border: 1px solid rgba(148,163,184,0.18);
+}
+.v184-pw-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.v184-pw-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+.v184-pw-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(148,163,184,0.18);
+  color: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+.v184-pw-veh {
+  font-size: 12.5px;
+  opacity: 0.78;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(148,163,184,0.12);
+}
+.v184-pw-card {
+  border: 1px solid rgba(148,163,184,0.24);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.v184-pw-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+.v184-pw-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+.v184-pw-sub {
+  font-size: 11.5px;
+  opacity: 0.72;
+  margin-top: 2px;
+}
+.v184-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.v184-badge.ready { background: rgba(16,185,129,0.16); color: #047857; }
+.v184-badge.auto { background: rgba(37,99,235,0.15); color: #1D4ED8; }
+.v184-badge.review { background: rgba(245,158,11,0.18); color: #B45309; }
+html.dark .v184-badge.ready { color: #6EE7B7; }
+html.dark .v184-badge.auto { color: #93C5FD; }
+html.dark .v184-badge.review { color: #FCD34D; }
+.v184-dmg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+.v184-dmg-chk {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: rgba(148,163,184,0.10);
+  cursor: pointer;
+}
+.v184-dmg-note {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(148,163,184,0.32);
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 54px;
+  box-sizing: border-box;
+}
+.v184-pw-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 14px;
+}
+.v184-btn-primary {
+  flex: 1;
+  padding: 13px 14px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent, #1D4ED8);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.v184-btn-ghost {
+  padding: 13px 14px;
+  border: 1px solid rgba(148,163,184,0.35);
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+</style>
+
+
+<style id="v185-quick-exp-style">
+.v185-exp-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#v155-exp-pay {
+  appearance: auto;
+  -webkit-appearance: menulist;
+}
+</style>
+
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -23424,7 +23694,7 @@ body.privacy-blur .v154-eb-val {
     m.querySelector('#v154-sell-price').value = (Number(v.sell) > 0) ? String(v.sell) : '';
     m.querySelector('#v154-sell-date').value = v.soldDate || todayIso();
     updateSellPreview();
-    m.classList.add('open');
+    const payR = m.querySelector('#v155-exp-pay'); if (payR) payR.value = ''; const refR = m.querySelector('#v155-exp-ref'); if (refR) { refR.value = ''; refR.placeholder = 'Optional'; } const lblR = m.querySelector('#v155-exp-ref-lbl'); if (lblR) lblR.textContent = 'Check # / Ref'; m.classList.add('open');
     setTimeout(() => { try { m.querySelector('#v154-sell-price').focus(); } catch (e) {} }, 120);
   }
 
@@ -24016,8 +24286,26 @@ html.dark .v155-exp-inp {
         '<div class="v155-cat-grid" id="v155-cat-grid">' + pills + '</div>' +
         '<label class="v155-exp-lbl" for="v155-exp-amt">Amount ($)</label>' +
         '<input id="v155-exp-amt" class="v155-exp-inp" type="number" inputmode="decimal" step="0.01" min="0" placeholder="150">' +
-        '<label class="v155-exp-lbl" for="v155-exp-note">Note (optional)</label>' +
-        '<input id="v155-exp-note" class="v155-exp-inp" type="text" maxlength="80" placeholder="e.g. Tow from auction">' +
+        '<label class="v155-exp-lbl" for="v155-exp-note">Custom Description / Notes (optional)</label>' +
+        '<input id="v155-exp-note" class="v155-exp-inp" type="text" maxlength="80" placeholder="e.g. Josh, Front brakes, Midas...">' +
+        '<div class="v185-exp-grid2">' +
+          '<div>' +
+            '<label class="v155-exp-lbl" for="v155-exp-pay">Payment Method</label>' +
+            '<select id="v155-exp-pay" class="v155-exp-inp">' +
+              '<option value="">None</option>' +
+              '<option value="Cash">Cash</option>' +
+              '<option value="Check">Check</option>' +
+              '<option value="Card">Card</option>' +
+              '<option value="Zelle">Zelle</option>' +
+              '<option value="Transfer">Transfer</option>' +
+              '<option value="Other">Other</option>' +
+            '</select>' +
+          '</div>' +
+          '<div>' +
+            '<label class="v155-exp-lbl" id="v155-exp-ref-lbl" for="v155-exp-ref">Check # / Ref</label>' +
+            '<input id="v155-exp-ref" class="v155-exp-inp" type="text" maxlength="40" placeholder="Optional">' +
+          '</div>' +
+        '</div>' +
         '<button type="button" class="v155-exp-save" id="v155-exp-save">Add Expense</button>' +
       '</div>';
 
@@ -24037,6 +24325,14 @@ html.dark .v155-exp-inp {
     amtInp.addEventListener('input', updateSaveLabel);
     amtInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveQuickExpense(); });
     m.querySelector('#v155-exp-note').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveQuickExpense(); });
+    m.querySelector('#v155-exp-ref').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveQuickExpense(); });
+    m.querySelector('#v155-exp-pay').addEventListener('change', (e) => {
+      const isChk = e.target.value === 'Check';
+      const lbl = m.querySelector('#v155-exp-ref-lbl');
+      const ref = m.querySelector('#v155-exp-ref');
+      if (lbl) lbl.textContent = isChk ? 'Check #' : 'Check # / Ref';
+      if (ref) ref.placeholder = isChk ? 'e.g. 1042' : 'Optional';
+    });
     m.querySelector('#v155-exp-save').addEventListener('click', saveQuickExpense);
     return m;
   }
@@ -24094,11 +24390,17 @@ html.dark .v155-exp-inp {
     const note = (noteInp && noteInp.value ? noteInp.value : '').trim();
     const label = note ? (selectedCat + ' — ' + note) : selectedCat;
     if (!Array.isArray(v.costs)) v.costs = [];
+    const payEl = document.getElementById('v155-exp-pay');
+    const refEl = document.getElementById('v155-exp-ref');
+    const paymentMethod = payEl ? payEl.value : '';
+    const checkNumber = refEl ? refEl.value.trim() : '';
     v.costs.push({
       id: 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       label: label,
       category: selectedCat,
       note: note,
+      paymentMethod: paymentMethod,
+      checkNumber: checkNumber,
       amount: Math.round(amt * 100) / 100,
       date: todayIso()
     });
@@ -27239,6 +27541,387 @@ html.dark .v182-bos-ftr {
       const card = e.target.closest('.vehicle-card[data-edit-id], .mini-row[data-edit-id], .list-item[data-edit-id]');
       if (card) activeVid = card.getAttribute('data-edit-id');
       setTimeout(injectButton, 40);
+    }, true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
+
+
+<div id="v184-paperwork-modal" role="dialog" aria-modal="true" aria-label="Paperwork Bundle">
+  <div class="v184-pw-sheet">
+    <div class="v184-pw-head">
+      <h3>Paperwork Bundle</h3>
+      <button type="button" class="v184-pw-close" id="v184-pw-close-btn" aria-label="Close">&times;</button>
+    </div>
+    <div class="v184-pw-veh" id="v184-pw-veh-summary">Select a vehicle</div>
+
+    <div class="v184-pw-card">
+      <div class="v184-pw-row" id="v184-pw-open-bos">
+        <div>
+          <div class="v184-pw-title">Bill of Sale</div>
+          <div class="v184-pw-sub">Edit Seller, Buyer, Price &amp; Odometer</div>
+        </div>
+        <span class="v184-badge ready">Ready &rsaquo;</span>
+      </div>
+    </div>
+
+    <div class="v184-pw-card">
+      <div class="v184-pw-row" id="v184-pw-print-odo">
+        <div>
+          <div class="v184-pw-title">MVR-180 Odometer Disclosure</div>
+          <div class="v184-pw-sub">Auto-filled from Bill of Sale &middot; Tap to print</div>
+        </div>
+        <span class="v184-badge auto">Auto-Filled &rsaquo;</span>
+      </div>
+    </div>
+
+    <div class="v184-pw-card">
+      <div class="v184-pw-row" id="v184-pw-toggle-dmg">
+        <div>
+          <div class="v184-pw-title">MVR-181 Damage Disclosure</div>
+          <div class="v184-pw-sub">NC damage &amp; brand disclosure checklist</div>
+        </div>
+        <span class="v184-badge review" id="v184-dmg-badge">Review</span>
+      </div>
+      <div id="v184-dmg-fields">
+        <div class="v184-dmg-grid">
+          <label class="v184-dmg-chk"><input type="checkbox" id="v184-dmg-over25" /> Damage &gt;25% FMV</label>
+          <label class="v184-dmg-chk"><input type="checkbox" id="v184-dmg-flood" /> Flood / Water</label>
+          <label class="v184-dmg-chk"><input type="checkbox" id="v184-dmg-recon" /> Reconstructed</label>
+          <label class="v184-dmg-chk"><input type="checkbox" id="v184-dmg-salvage" /> Salvage / Rebuilt</label>
+        </div>
+        <textarea id="v184-dmg-note" class="v184-dmg-note" placeholder="Optional damage notes (leave blank for No Known Damage / None)"></textarea>
+        <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+          <button type="button" class="v184-btn-ghost" id="v184-pw-print-dmg" style="padding:7px 12px;font-size:12px;">Print MVR-181 Only</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="v184-pw-actions">
+      <button type="button" class="v184-btn-ghost" id="v184-pw-save-btn">Save</button>
+      <button type="button" class="v184-btn-primary" id="v184-pw-print-all-btn">Print All (3 PDFs)</button>
+    </div>
+  </div>
+</div>
+
+
+<script id="v184-paperwork-js">
+(function initV184PaperworkBundle() {
+  const SELLER_KEY = 'cross_country_bos_seller_v1';
+  const BRAND_HEX = '#1D4ED8';
+  let activeVid = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function loadSeller() {
+    try { return JSON.parse(localStorage.getItem(SELLER_KEY) || '{}') || {}; } catch(e) { return {}; }
+  }
+  function getActiveVehicle() {
+    const list = (typeof state !== 'undefined' && Array.isArray(state.vehicles)) ? state.vehicles : [];
+    const editId = (typeof editingId !== 'undefined' && editingId) ? editingId : activeVid;
+    return list.find(x => String(x.id) === String(editId)) || null;
+  }
+  function persistAll() {
+    if (typeof saveState === 'function') saveState();
+    else if (typeof persist === 'function') persist();
+  }
+  function parseTitle(str) {
+    const parts = String(str || '').trim().split(/\s+/).filter(Boolean);
+    const year = parts[0] && /^\d{4}$/.test(parts[0]) ? parts[0] : '';
+    const make = year ? (parts[1] || '') : (parts[0] || '');
+    const model = year ? (parts[2] || '') : (parts[1] || '');
+    const trim = parts.slice(year ? 3 : 2).join(' ');
+    return { year, make, model, trim };
+  }
+  function getData(v) {
+    const seller = loadSeller();
+    const bos = v.bos || {};
+    const dmg = v.damageDisclosure || {};
+    const p = parseTitle(v.vehicle);
+    const milesNum = parseFloat(String(v.mileage || '').replace(/[^0-9.]/g, '')) || 0;
+    const odoRaw = bos.odo != null ? String(bos.odo) : (milesNum > 0 ? String(Math.round(milesNum)) : '');
+    const odoFmt = odoRaw ? Number(odoRaw.replace(/[^0-9]/g, '') || 0).toLocaleString() : '____________';
+    const priceRaw = bos.price != null ? String(bos.price) : (Number(v.sell) > 0 ? String(v.sell) : '');
+    const priceFmt = priceRaw ? Number(priceRaw.replace(/[^0-9.]/g, '') || 0).toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:2}) : '____________';
+    return {
+      date: bos.date || v.soldDate || new Date().toISOString().slice(0,10),
+      stock: bos.stock || (String(v.vin||'').length >= 8 ? String(v.vin).slice(-8).toUpperCase() : ''),
+      priceFmt,
+      year: bos.year || v.year || p.year || '',
+      make: bos.make || v.make || p.make || '',
+      model: bos.model || v.model || p.model || '',
+      trim: bos.trim || v.trim || p.trim || '',
+      body: bos.body || v.body || v.bodyStyle || '',
+      ext: bos.ext || v.color || '',
+      interior: bos.interior || '',
+      titleNo: bos.titleNo || v.titleNo || '',
+      vin: (bos.vin || v.vin || '').toUpperCase(),
+      odoFmt,
+      odoType: bos.odoType || 'actual',
+      sName: seller.name || '', sAddr: seller.addr || '', sCity: seller.city || '', sPhone: seller.phone || '', sLic: seller.lic || '', sRep: seller.rep || '',
+      bName: bos.bName || '', bAddr: bos.bAddr || '', bCity: bos.bCity || '', bPhone: bos.bPhone || '', bLic: bos.bLic || '', bRep: bos.bRep || '',
+      dmg: {
+        over25: !!dmg.over25,
+        flood: !!dmg.flood,
+        recon: !!dmg.recon,
+        salvage: !!dmg.salvage,
+        note: dmg.note || '',
+        reviewed: !!dmg.reviewed,
+      }
+    };
+  }
+
+  function injectBundleBtn() {
+    if (document.getElementById('v184-open-paperwork-btn')) return;
+    const bosBtn = document.getElementById('v182-open-bos-btn');
+    const anchor = bosBtn || document.getElementById('modal-delete');
+    if (!anchor || !anchor.parentNode) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'v184-open-paperwork-btn';
+    btn.className = 'tap';
+    btn.innerHTML =
+      '<span class="v184-pw-left">' +
+        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>' +
+        '<span>Paperwork Bundle</span>' +
+      '</span>' +
+      '<span class="v184-pw-pill">3 PDFs &rsaquo;</span>';
+    btn.addEventListener('click', openBundle);
+    anchor.parentNode.insertBefore(btn, anchor);
+  }
+
+  function syncDmgBadge(v) {
+    const badge = document.getElementById('v184-dmg-badge');
+    if (!badge) return;
+    if (v && v.damageDisclosure && v.damageDisclosure.reviewed) {
+      badge.className = 'v184-badge ready';
+      badge.textContent = 'Done';
+    } else {
+      badge.className = 'v184-badge review';
+      badge.textContent = 'Review';
+    }
+  }
+
+  function openBundle() {
+    const v = getActiveVehicle();
+    if (!v) return;
+    activeVid = v.id;
+    const p = parseTitle(v.vehicle);
+    const title = [v.year || p.year, v.make || p.make, v.model || p.model, v.trim || p.trim].filter(Boolean).join(' ') || (v.vehicle || 'Vehicle');
+    const sum = document.getElementById('v184-pw-veh-summary');
+    if (sum) sum.innerHTML = '<strong>' + esc(title) + '</strong>' + (v.vin ? ' &middot; VIN ' + esc(String(v.vin).toUpperCase()) : '');
+    const d = v.damageDisclosure || {};
+    document.getElementById('v184-dmg-over25').checked = !!d.over25;
+    document.getElementById('v184-dmg-flood').checked = !!d.flood;
+    document.getElementById('v184-dmg-recon').checked = !!d.recon;
+    document.getElementById('v184-dmg-salvage').checked = !!d.salvage;
+    document.getElementById('v184-dmg-note').value = d.note || '';
+    syncDmgBadge(v);
+    document.getElementById('v184-paperwork-modal').classList.add('open');
+  }
+
+  function closeBundle() {
+    document.getElementById('v184-paperwork-modal').classList.remove('open');
+  }
+
+  function saveDmg() {
+    const v = getActiveVehicle();
+    if (!v) return null;
+    v.damageDisclosure = {
+      over25: document.getElementById('v184-dmg-over25').checked,
+      flood: document.getElementById('v184-dmg-flood').checked,
+      recon: document.getElementById('v184-dmg-recon').checked,
+      salvage: document.getElementById('v184-dmg-salvage').checked,
+      note: document.getElementById('v184-dmg-note').value.trim(),
+      reviewed: true,
+    };
+    persistAll();
+    syncDmgBadge(v);
+    return v;
+  }
+
+  function sheetHeader(title, subtitle) {
+    return '<div class="topbar"></div><h1>' + esc(title) + '</h1>' + (subtitle ? '<div class="sub">' + esc(subtitle) + '</div>' : '');
+  }
+  function bosPage(d) {
+    const chk = k => d.odoType === k ? '&#9745;' : '&#9744;';
+    return '<div class="page">' +
+      sheetHeader('BILL OF SALE', 'Date: ' + d.date + (d.stock ? '   |   Stock/Doc #: ' + d.stock : '')) +
+      '<div class="two">' +
+        '<div class="box"><div class="bh">SELLER (SELLING DEALER)</div>' +
+          '<div class="ln"><span>Name:</span><b>' + esc(d.sName) + '</b></div>' +
+          '<div class="ln"><span>Address:</span>' + esc(d.sAddr) + '</div>' +
+          '<div class="ln"><span>City/State/ZIP:</span>' + esc(d.sCity) + '</div>' +
+          '<div class="ln"><span>Phone / Lic #:</span>' + esc([d.sPhone, d.sLic].filter(Boolean).join('  |  ')) + '</div>' +
+          '<div class="ln"><span>Auth. Rep:</span>' + esc(d.sRep) + '</div>' +
+        '</div>' +
+        '<div class="box"><div class="bh">BUYER (PURCHASING DEALER)</div>' +
+          '<div class="ln"><span>Name:</span><b>' + esc(d.bName) + '</b></div>' +
+          '<div class="ln"><span>Address:</span>' + esc(d.bAddr) + '</div>' +
+          '<div class="ln"><span>City/State/ZIP:</span>' + esc(d.bCity) + '</div>' +
+          '<div class="ln"><span>Phone / Lic #:</span>' + esc([d.bPhone, d.bLic].filter(Boolean).join('  |  ')) + '</div>' +
+          '<div class="ln"><span>Auth. Rep:</span>' + esc(d.bRep) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="box"><div class="bh">VEHICLE DESCRIPTION</div>' +
+        '<div class="grid4"><div><span>YEAR</span><b>' + esc(d.year) + '</b></div><div><span>MAKE</span><b>' + esc(d.make) + '</b></div><div><span>MODEL</span><b>' + esc(d.model) + '</b></div><div><span>TRIM</span><b>' + esc(d.trim) + '</b></div></div>' +
+        '<div class="grid3"><div><span>BODY STYLE</span>' + esc(d.body) + '</div><div><span>EXTERIOR COLOR</span>' + esc(d.ext) + '</div><div><span>INTERIOR</span>' + esc(d.interior) + '</div></div>' +
+        '<div class="ln" style="font-size:12px;"><span>17-DIGIT VIN:</span><b style="letter-spacing:1.2px;">' + esc(d.vin) + '</b></div>' +
+        '<div class="grid3"><div><span>ODOMETER (NO TENTHS)</span><b>' + esc(d.odoFmt) + '</b></div><div><span>TITLE STATE / NO.</span>' + esc(d.titleNo) + '</div><div><span>SALE PRICE</span><b>$' + esc(d.priceFmt) + '</b></div></div>' +
+      '</div>' +
+      '<div class="box"><div class="bh">ODOMETER DISCLOSURE STATEMENT</div>' +
+        '<p class="sm">Federal and State law requires that you state the mileage upon transfer of ownership. I certify that the odometer now reads <b>' + esc(d.odoFmt) + '</b> miles (no tenths) and to the best of my knowledge reflects the actual mileage unless checked below:</p>' +
+        '<div class="chkrow">' + chk('actual') + ' Actual Mileage &nbsp;&nbsp;&nbsp; ' + chk('exceeds') + ' Exceeds Mechanical Limits &nbsp;&nbsp;&nbsp; ' + chk('not_actual') + ' Not Actual Mileage (Discrepancy)</div>' +
+      '</div>' +
+      '<p class="sm"><b>AS-IS ACKNOWLEDGMENT:</b> Vehicle sold strictly AS-IS, WHERE-IS, without warranty express or implied, including merchantability or fitness for a particular purpose.</p>' +
+      '<div class="sigs">' +
+        '<div><div class="sigline">Seller Authorized Signature</div><div class="sigmeta">Printed: ' + esc(d.sRep) + ' &nbsp;&nbsp; Date: ' + esc(d.date) + '</div></div>' +
+        '<div><div class="sigline">Buyer Authorized Signature</div><div class="sigmeta">Printed: ' + esc(d.bRep) + ' &nbsp;&nbsp; Date: ' + esc(d.date) + '</div></div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function mvr180Page(d) {
+    const chk = k => d.odoType === k ? '&#9745;' : '&#9744;';
+    return '<div class="page">' +
+      sheetHeader('ODOMETER DISCLOSURE STATEMENT', 'Worksheet matching NC MVR-180 fields  |  Retain copy for 5 years') +
+      '<div class="box"><div class="bh">VEHICLE INFORMATION</div>' +
+        '<div class="grid4"><div><span>YEAR</span><b>' + esc(d.year) + '</b></div><div><span>MAKE</span><b>' + esc(d.make) + '</b></div><div><span>MODEL</span><b>' + esc(d.model) + '</b></div><div><span>BODY STYLE</span>' + esc(d.body) + '</div></div>' +
+        '<div class="ln" style="font-size:12px;"><span>17-DIGIT VIN:</span><b style="letter-spacing:1.2px;">' + esc(d.vin) + '</b></div>' +
+      '</div>' +
+      '<div class="box"><div class="bh">FEDERAL &amp; STATE MILEAGE CERTIFICATION</div>' +
+        '<p class="sm">Federal and North Carolina law require that you state the mileage in connection with the transfer of ownership. Failure to complete or providing a false statement may result in fines and/or imprisonment. <b>Do not alter or use correction fluid.</b></p>' +
+        '<p style="font-size:12px;margin:10px 0;">I, <b>' + esc(d.sName || '____________________________') + '</b>, state that the odometer now reads <b>' + esc(d.odoFmt) + '</b> miles (no tenths) and to the best of my knowledge reflects the actual mileage of the vehicle described above, unless one of the following statements is checked:</p>' +
+        '<div style="line-height:1.9;font-size:11.5px;">' +
+          '<div>' + chk('actual') + ' <b>Actual Mileage</b> to the best of my knowledge.</div>' +
+          '<div>' + chk('exceeds') + ' Mileage stated is <b>in excess of its mechanical limits</b>.</div>' +
+          '<div>' + chk('not_actual') + ' Odometer reading is <b>NOT the actual mileage. WARNING: ODOMETER DISCREPANCY.</b></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="two">' +
+        '<div class="box"><div class="bh">TRANSFEROR (SELLER)</div>' +
+          '<div class="ln"><span>Dealership:</span><b>' + esc(d.sName) + '</b></div>' +
+          '<div class="ln"><span>Address:</span>' + esc([d.sAddr, d.sCity].filter(Boolean).join(', ')) + '</div>' +
+          '<div class="ln"><span>Dealer Lic #:</span>' + esc(d.sLic) + '</div>' +
+          '<div class="sigline" style="margin-top:28px;">Transferor Signature &amp; Printed Name: ' + esc(d.sRep) + '</div>' +
+          '<div class="sigmeta">Date of Statement: ' + esc(d.date) + '</div>' +
+        '</div>' +
+        '<div class="box"><div class="bh">TRANSFEREE (BUYER)</div>' +
+          '<div class="ln"><span>Dealership:</span><b>' + esc(d.bName) + '</b></div>' +
+          '<div class="ln"><span>Address:</span>' + esc([d.bAddr, d.bCity].filter(Boolean).join(', ')) + '</div>' +
+          '<div class="ln"><span>Dealer Lic #:</span>' + esc(d.bLic) + '</div>' +
+          '<div class="sigline" style="margin-top:28px;">Transferee Signature &amp; Printed Name: ' + esc(d.bRep) + '</div>' +
+          '<div class="sigmeta">Date of Receipt: ' + esc(d.date) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="sm" style="margin-top:10px;opacity:0.75;">Reference worksheet generated by ' + esc('Cross Country') + '. Verify final signatures on official NCDMV MVR-180 / secure title assignment where required.</p>' +
+    '</div>';
+  }
+
+  function mvr181Page(d) {
+    const g = d.dmg;
+    const any = g.over25 || g.flood || g.recon || g.salvage;
+    const box = v => v ? '&#9745;' : '&#9744;';
+    return '<div class="page">' +
+      sheetHeader('DAMAGE DISCLOSURE STATEMENT', 'Worksheet matching NC MVR-181 fields  |  NCGS 20-71.4') +
+      '<div class="box"><div class="bh">VEHICLE IDENTIFICATION</div>' +
+        '<div class="grid4"><div><span>YEAR</span><b>' + esc(d.year) + '</b></div><div><span>MAKE</span><b>' + esc(d.make) + '</b></div><div><span>MODEL</span><b>' + esc(d.model) + '</b></div><div><span>DATE</span><b>' + esc(d.date) + '</b></div></div>' +
+        '<div class="ln" style="font-size:12px;"><span>17-DIGIT VIN:</span><b style="letter-spacing:1.2px;">' + esc(d.vin) + '</b></div>' +
+      '</div>' +
+      '<div class="box"><div class="bh">DISCLOSURE QUESTIONS</div>' +
+        '<div style="line-height:2;font-size:11.5px;">' +
+          '<div>' + box(!any) + ' <b>NO</b> — To the best of my knowledge, this vehicle has NOT been damaged to the extent of 25% or more of fair market value, and is NOT a flood, reconstructed, or salvage vehicle.</div>' +
+          '<div>' + box(g.over25) + ' <b>YES</b> — Vehicle damaged by collision or other occurrence to the extent that repair cost exceeds <b>25% of fair market value</b>.</div>' +
+          '<div>' + box(g.flood) + ' <b>YES</b> — Vehicle is or was a <b>Flood / Water Damaged</b> vehicle.</div>' +
+          '<div>' + box(g.recon) + ' <b>YES</b> — Vehicle is or was a <b>Reconstructed</b> vehicle.</div>' +
+          '<div>' + box(g.salvage) + ' <b>YES</b> — Vehicle is or was a <b>Salvage / Rebuilt</b> vehicle.</div>' +
+        '</div>' +
+        '<div class="ln" style="margin-top:8px;"><span>Description / Notes:</span>' + esc(g.note || (any ? '' : 'None disclosed')) + '</div>' +
+      '</div>' +
+      '<div class="sigs" style="margin-top:30px;">' +
+        '<div><div class="sigline">Seller / Transferor Signature</div><div class="sigmeta">' + esc([d.sName, d.sRep].filter(Boolean).join(' — ')) + ' &nbsp;&nbsp; Date: ' + esc(d.date) + '</div></div>' +
+        '<div><div class="sigline">Buyer / Transferee Signature</div><div class="sigmeta">' + esc([d.bName, d.bRep].filter(Boolean).join(' — ')) + ' &nbsp;&nbsp; Date: ' + esc(d.date) + '</div></div>' +
+      '</div>' +
+      '<p class="sm" style="margin-top:14px;opacity:0.75;">Reference worksheet generated by ' + esc('Cross Country') + '. Transferor must disclose known damage per North Carolina law; confirm against the official NCDMV MVR-181 when filing.</p>' +
+    '</div>';
+  }
+
+  function openPrintWindow(title, bodyHtml) {
+    const w = window.open('', '_blank');
+    if (!w) { alert('Please allow pop-ups to print or save PDF.'); return; }
+    const doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title>' +
+      '<style>' +
+      '@page{size:letter;margin:0.45in;}' +
+      '*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Arial,sans-serif;}' +
+      'body{margin:0;color:#0F172A;background:#fff;font-size:11px;line-height:1.38;}' +
+      '.page{page-break-after:always;padding-bottom:6px;}' +
+      '.page:last-child{page-break-after:auto;}' +
+      '.topbar{height:7px;background:' + BRAND_HEX + ';margin-bottom:16px;}' +
+      'h1{text-align:center;font-size:22px;letter-spacing:0.05em;margin:0 0 4px;}' +
+      '.sub{text-align:center;font-size:11px;color:#475569;margin-bottom:14px;}' +
+      '.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}' +
+      '.box{border:1px solid #CBD5E1;border-radius:4px;margin-bottom:10px;padding:8px 10px;}' +
+      '.bh{font-size:10px;font-weight:800;letter-spacing:0.06em;color:#0F172A;background:#F1F5F9;margin:-8px -10px 8px;padding:5px 10px;border-bottom:1px solid #CBD5E1;}' +
+      '.ln{border-bottom:1px solid #E2E8F0;padding:4px 0;display:flex;gap:8px;min-height:22px;}' +
+      '.ln span{color:#475569;font-size:10px;min-width:96px;}' +
+      '.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px;}' +
+      '.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px;}' +
+      '.grid4>div,.grid3>div{border-bottom:1px solid #E2E8F0;padding:3px 0;}' +
+      '.grid4 span,.grid3 span{display:block;font-size:9px;color:#64748B;font-weight:700;}' +
+      '.sm{font-size:10px;color:#334155;margin:6px 0;}' +
+      '.chkrow{font-size:11px;padding:6px 0;font-weight:600;}' +
+      '.sigs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px;}' +
+      '.sigline{border-top:1px solid #0F172A;padding-top:4px;font-weight:700;font-size:10.5px;margin-top:34px;}' +
+      '.sigmeta{font-size:9.5px;color:#475569;margin-top:3px;}' +
+      '@media print{.noprint{display:none!important;}}' +
+      '.noprint{position:sticky;top:0;background:#F8FAFC;border-bottom:1px solid #CBD5E1;padding:10px 14px;display:flex;gap:10px;justify-content:flex-end;}' +
+      '.noprint button{background:' + BRAND_HEX + ';color:#fff;border:none;border-radius:8px;padding:8px 16px;font-weight:700;font-size:13px;cursor:pointer;}' +
+      '</style></head><body>' +
+      '<div class="noprint"><button onclick="window.print()">Print / Save PDF</button></div>' +
+      bodyHtml + '</body></html>';
+    w.document.open();
+    w.document.write(doc);
+    w.document.close();
+  }
+
+  function boot() {
+    injectBundleBtn();
+    const closeBtn = document.getElementById('v184-pw-close-btn');
+    if (closeBtn) closeBtn.addEventListener('click', closeBundle);
+    document.getElementById('v184-paperwork-modal').addEventListener('click', e => {
+      if (e.target.id === 'v184-paperwork-modal') closeBundle();
+    });
+    document.getElementById('v184-pw-save-btn').addEventListener('click', () => { saveDmg(); closeBundle(); });
+    document.getElementById('v184-pw-open-bos').addEventListener('click', () => {
+      saveDmg();
+      closeBundle();
+      const b = document.getElementById('v182-open-bos-btn');
+      if (b) b.click();
+    });
+    document.getElementById('v184-pw-print-odo').addEventListener('click', () => {
+      const v = saveDmg();
+      if (!v) return;
+      openPrintWindow('MVR-180 Odometer Disclosure', mvr180Page(getData(v)));
+    });
+    document.getElementById('v184-pw-print-dmg').addEventListener('click', () => {
+      const v = saveDmg();
+      if (!v) return;
+      openPrintWindow('MVR-181 Damage Disclosure', mvr181Page(getData(v)));
+    });
+    document.getElementById('v184-pw-print-all-btn').addEventListener('click', () => {
+      const v = saveDmg();
+      if (!v) return;
+      const d = getData(v);
+      openPrintWindow('Wholesale Paperwork Bundle', bosPage(d) + mvr180Page(d) + mvr181Page(d));
+    });
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('.vehicle-card[data-edit-id], .mini-row[data-edit-id], .list-item[data-edit-id]');
+      if (card) activeVid = card.getAttribute('data-edit-id');
+      setTimeout(injectBundleBtn, 55);
     }, true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
