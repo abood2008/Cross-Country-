@@ -31364,5 +31364,35 @@ html[data-header-art="on"] #v210-header-tint {
   }
 })();
 </script>
+
+<style id="v225-dock-position-style">
+/* v225: Match Shine Auto model screenshot (clean gap above iPhone home indicator bar) */
+html nav.bottom-nav,
+html:not(.dark) nav.bottom-nav,
+html.dark nav.bottom-nav,
+html.dark.amoled nav.bottom-nav {
+  position: fixed !important;
+  left: 14px !important;
+  right: 14px !important;
+  bottom: max(22px, calc(env(safe-area-inset-bottom, 0px) - 10px)) !important;
+  margin-bottom: 0 !important;
+  padding: 6px 8px !important;
+  border-radius: 999px !important;
+  z-index: 95 !important;
+}
+html nav.bottom-nav .tab-btn,
+html.dark nav.bottom-nav .tab-btn {
+  padding: 6px 5px !important;
+  margin: 0 2px !important;
+  border-radius: 999px !important;
+}
+#v217-back-top,
+html.v224-inv-locked #v217-back-top {
+  bottom: calc(92px + max(0px, env(safe-area-inset-bottom, 0px) - 10px)) !important;
+}
+html.v224-inv-locked #vehicle-list {
+  padding-bottom: 112px !important;
+}
+</style>
 </body>
 </html>
