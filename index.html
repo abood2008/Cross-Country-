@@ -29067,8 +29067,8 @@ html:not(.dark) .header button.btn-add svg path {
 })();
 </script>
 
-<style id="v204-header-designs-style">
-/* v204: TRUE transparent PNG line-art + REAL per-line neon glow (ZERO black box!) */
+<style id="v205-header-designs-style">
+/* v205: TRUE transparent PNG line-art + REAL per-line neon glow (ZERO black box!) */
 html:not(.dark) header.header,
 html:not(.dark):not(.v161-scrolled) header.header,
 html:not(.dark).v161-scrolled header.header,
@@ -29085,8 +29085,8 @@ html[data-header-art="on"]:not(.dark).v161-scrolled header.header {
   filter: none !important;
   border-bottom: none !important;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16) !important;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 2px) !important;
-  padding-bottom: 6px !important;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 38px) !important;
+  padding-bottom: 10px !important;
   position: relative !important;
   z-index: 20 !important;
   overflow: hidden !important;
@@ -29107,8 +29107,8 @@ html.dark[data-header-art="on"].v161-scrolled header.header {
   filter: none !important;
   border-bottom: none !important;
   box-shadow: none !important;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 2px) !important;
-  padding-bottom: 6px !important;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 38px) !important;
+  padding-bottom: 10px !important;
   position: relative !important;
   z-index: 20 !important;
   overflow: hidden !important;
@@ -29123,7 +29123,7 @@ header.header .kpi-ticker {
   -webkit-backdrop-filter: none !important;
 }
 /* Artwork sits cleanly BELOW the logo & + Add row on pure transparent background */
-#v204-header-art-strip {
+#v205-header-art-strip {
   position: relative;
   width: calc(100% + 28px);
   margin: 4px -14px -10px -14px;
@@ -29134,10 +29134,10 @@ header.header .kpi-ticker {
   pointer-events: none;
   background: transparent !important;
 }
-#v204-header-art-strip.active {
+#v205-header-art-strip.active {
   display: block;
 }
-#v204-header-art-img {
+#v205-header-art-img {
   position: absolute;
   right: 6px;
   bottom: 0;
@@ -29151,14 +29151,14 @@ header.header .kpi-ticker {
   opacity: 0.88;
 }
 /* REAL per-line neon glow outline for #22, #59, #21, #16 — dynamically matches EVERY theme color! */
-#v204-header-art-img.neon-glow {
+#v205-header-art-img.neon-glow {
   opacity: 1;
   filter:
     drop-shadow(0 0 2px #FFFFFF)
     drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, #FFFFFF))
     drop-shadow(0 0 12px var(--accent));
 }
-html.dark #v204-header-art-img.neon-glow {
+html.dark #v205-header-art-img.neon-glow {
   opacity: 1;
   filter:
     drop-shadow(0 0 2px #FFFFFF)
@@ -29170,8 +29170,8 @@ html:not(.dark) body {
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--accent) 88%, #000000) 0%,
-    var(--accent) 188px,
-    #F5F7FB 188px,
+    var(--accent) 226px,
+    #F5F7FB 226px,
     #F5F7FB 100%
   ) no-repeat, #F5F7FB !important;
 }
@@ -29179,8 +29179,8 @@ html.dark body {
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--accent) 26%, #070C16) 0%,
-    color-mix(in srgb, var(--accent) 14%, #0B1120) 238px,
-    #0B1120 438px
+    color-mix(in srgb, var(--accent) 14%, #0B1120) 276px,
+    #0B1120 476px
   ) no-repeat, #0B1120 !important;
 }
 html[data-header-art="on"] .header .cc-logo-word,
@@ -29191,13 +29191,13 @@ html[data-header-art="on"] .header .header-title span {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 /* 3x3 Picker Grid */
-.v204-design-grid {
+.v205-design-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   margin-top: 8px;
 }
-.v204-design-card {
+.v205-design-card {
   appearance: none;
   border: 1.5px solid rgba(148, 163, 184, 0.28);
   background: var(--card, rgba(255, 255, 255, 0.06));
@@ -29212,14 +29212,14 @@ html[data-header-art="on"] .header .header-title span {
   color: inherit;
   font-family: inherit;
 }
-.v204-design-card:active {
+.v205-design-card:active {
   transform: scale(0.97);
 }
-.v204-design-card.active {
+.v205-design-card.active {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 32%, transparent);
 }
-.v204-design-thumb {
+.v205-design-thumb {
   width: 100%;
   height: 46px;
   border-radius: 8px;
@@ -29227,10 +29227,10 @@ html[data-header-art="on"] .header .header-title span {
   position: relative;
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 88%, #070C16), var(--accent));
 }
-html.dark .v204-design-thumb {
+html.dark .v205-design-thumb {
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 30%, #070C16), color-mix(in srgb, var(--accent) 16%, #0B1120));
 }
-.v204-design-thumb img {
+.v205-design-thumb img {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -29240,10 +29240,10 @@ html.dark .v204-design-thumb {
   object-fit: contain;
   pointer-events: none;
 }
-.v204-design-thumb img.neon-glow {
+.v205-design-thumb img.neon-glow {
   filter: drop-shadow(0 0 1.5px #FFFFFF) drop-shadow(0 0 4px var(--accent));
 }
-.v204-design-label {
+.v205-design-label {
   font-size: 10.5px;
   font-weight: 600;
   line-height: 1.15;
@@ -29253,7 +29253,7 @@ html.dark .v204-design-thumb {
   text-overflow: ellipsis;
   width: 100%;
 }
-.v204-neon-badge {
+.v205-neon-badge {
   position: absolute;
   top: 3px;
   left: 3px;
@@ -29270,7 +29270,7 @@ html.dark .v204-design-thumb {
 }
 </style>
 
-<script id="v204-header-designs-js">
+<script id="v205-header-designs-js">
 (function() {
   var STORAGE_KEY = 'cross_country_header_design_v1';
   var DESIGNS = [
@@ -29301,13 +29301,13 @@ html.dark .v204-design-thumb {
   function ensureStrip() {
     var hdr = document.querySelector('header.header');
     if (!hdr) return null;
-    var strip = document.getElementById('v204-header-art-strip');
+    var strip = document.getElementById('v205-header-art-strip');
     if (!strip) {
       strip = document.createElement('div');
-      strip.id = 'v204-header-art-strip';
+      strip.id = 'v205-header-art-strip';
       strip.setAttribute('aria-hidden', 'true');
       var img = document.createElement('img');
-      img.id = 'v204-header-art-img';
+      img.id = 'v205-header-art-img';
       img.alt = '';
       strip.appendChild(img);
       hdr.appendChild(strip);
@@ -29317,12 +29317,12 @@ html.dark .v204-design-thumb {
 
   function applyHeaderDesign(id) {
     var d = findDesign(id);
-    ['v198-header-art', 'v199-header-art', 'v200-header-art', 'v201-hero-backdrop', 'v202-header-art-strip', 'v203-header-art-strip'].forEach(function(oid) {
+    ['v198-header-art', 'v199-header-art', 'v200-header-art', 'v201-hero-backdrop', 'v202-header-art-strip', 'v203-header-art-strip', 'v204-header-art-strip'].forEach(function(oid) {
       var el = document.getElementById(oid);
       if (el) el.remove();
     });
     var strip = ensureStrip();
-    var img = document.getElementById('v204-header-art-img');
+    var img = document.getElementById('v205-header-art-img');
     if (strip && img) {
       if (d.img) {
         img.src = d.img;
@@ -29336,38 +29336,38 @@ html.dark .v204-design-thumb {
         document.documentElement.removeAttribute('data-header-art');
       }
     }
-    document.querySelectorAll('.v204-design-card').forEach(function(btn) {
+    document.querySelectorAll('.v205-design-card').forEach(function(btn) {
       btn.classList.toggle('active', btn.getAttribute('data-design') === d.id);
     });
   }
 
   function mountPicker() {
-    ['v198-header-design-sec', 'v199-header-design-sec', 'v200-header-design-sec', 'v201-header-design-sec', 'v202-header-design-sec', 'v203-header-design-sec'].forEach(function(oid) {
+    ['v198-header-design-sec', 'v199-header-design-sec', 'v200-header-design-sec', 'v201-header-design-sec', 'v202-header-design-sec', 'v203-header-design-sec', 'v204-header-design-sec'].forEach(function(oid) {
       var el = document.getElementById(oid);
       if (el) el.remove();
     });
-    if (document.getElementById('v204-header-design-sec')) return;
+    if (document.getElementById('v205-header-design-sec')) return;
     var paletteGrid = document.getElementById('settings-palette-grid');
     if (!paletteGrid || !paletteGrid.parentNode) return;
     var sec = document.createElement('div');
     sec.className = 'settings-sec';
-    sec.id = 'v204-header-design-sec';
+    sec.id = 'v205-header-design-sec';
     var cur = getSavedDesign();
-    var html = '<div class="settings-label">Header Design</div><div class="v204-design-grid">';
+    var html = '<div class="settings-label">Header Design</div><div class="v205-design-grid">';
     DESIGNS.forEach(function(d) {
       var imgCls = d.neon ? ' class="neon-glow"' : '';
       var inner = d.img ? '<img src="' + d.img + '"' + imgCls + ' alt="">' : '';
-      var badge = d.neon ? '<span class="v204-neon-badge">NEON</span>' : '';
-      html += '<button type="button" class="v204-design-card tap' + (d.id === cur ? ' active' : '') + '" data-design="' + d.id + '">'
-            + '<span class="v204-design-thumb">' + inner + badge + '</span>'
-            + '<span class="v204-design-label">' + d.label + '</span>'
+      var badge = d.neon ? '<span class="v205-neon-badge">NEON</span>' : '';
+      html += '<button type="button" class="v205-design-card tap' + (d.id === cur ? ' active' : '') + '" data-design="' + d.id + '">'
+            + '<span class="v205-design-thumb">' + inner + badge + '</span>'
+            + '<span class="v205-design-label">' + d.label + '</span>'
             + '</button>';
     });
     html += '</div>';
     sec.innerHTML = html;
     paletteGrid.parentNode.insertAdjacentElement('afterend', sec);
     sec.addEventListener('click', function(e) {
-      var btn = e.target.closest('.v204-design-card');
+      var btn = e.target.closest('.v205-design-card');
       if (!btn) return;
       var id = btn.getAttribute('data-design');
       saveDesign(id);
