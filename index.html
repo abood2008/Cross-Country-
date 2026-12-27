@@ -29469,5 +29469,187 @@ html.dark body {
   obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
 })();
 </script>
+<style id="v212-ui-polish-style">
+/* v212: 1) Scroll Collapse bar, 2) Glass Pills & Nav, 3) Upgraded Car Cards, 4) Generic Branded Empty State */
+#v212-scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--accent) 88%, #070C16);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  transform: translateY(-110%);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+html.dark #v212-scroll-bar {
+  background: color-mix(in srgb, var(--accent) 24%, rgba(11, 17, 32, 0.90));
+}
+#v212-scroll-bar.show {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.v212-sb-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+.v212-sb-add {
+  appearance: none;
+  border: none;
+  background: #FFFFFF;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+html.dark .v212-sb-add {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+/* 2) Glass Pills & Search Focus Glow + Floating Nav */
+#tab-inventory .search-input:focus {
+  outline: none !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent) !important;
+}
+.filter-pill.active,
+#tab-inventory [data-filter].active,
+#tab-inventory .status-pill.active {
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 32%, transparent) !important;
+}
+.bottom-nav {
+  backdrop-filter: blur(20px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(155%) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14) !important;
+}
+html.dark .bottom-nav {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.44) !important;
+}
+.bottom-nav .tab-btn.active {
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+/* 3) Upgraded Car Cards */
+#tab-inventory .vehicle-card {
+  border-radius: 18px !important;
+  transition: transform 0.14s ease, box-shadow 0.16s ease !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+}
+html.dark #tab-inventory .vehicle-card {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
+}
+#tab-inventory .vehicle-card:active {
+  transform: scale(0.985) !important;
+}
+#tab-inventory .vehicle-card img {
+  border-radius: 14px !important;
+}
+/* 4) Branded Generic Empty State Icon */
+.v212-empty-car-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px !important;
+  height: 54px !important;
+  border-radius: 14px !important;
+  background: color-mix(in srgb, var(--accent) 10%, transparent) !important;
+  margin-bottom: 6px;
+}
+.v212-empty-car-wrap svg {
+  width: 82px;
+  height: 40px;
+  stroke: var(--accent);
+  fill: none;
+  opacity: 0.85;
+}
+</style>
+
+<script id="v212-ui-polish-js">
+(function() {
+  function ensureScrollBar() {
+    if (document.getElementById('v212-scroll-bar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'v212-scroll-bar';
+    bar.innerHTML = '<span class="v212-sb-title">CROSS COUNTRY</span>'
+                  + '<button type="button" class="v212-sb-add tap">+ Add</button>';
+    document.body.appendChild(bar);
+    bar.querySelector('.v212-sb-title').addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    bar.querySelector('.v212-sb-add').addEventListener('click', function() {
+      var origAdd = document.getElementById('btn-add-top') || document.querySelector('header.header button[id*="add"]');
+      if (origAdd) origAdd.click();
+    });
+  }
+
+  function isInvTab() {
+    var b = document.querySelector('.tab-btn[data-tab="inventory"]');
+    return b ? b.classList.contains('active') : true;
+  }
+
+  function updateScrollBar() {
+    var bar = document.getElementById('v212-scroll-bar');
+    if (!bar) return;
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    bar.classList.toggle('show', y > 165 && isInvTab());
+  }
+
+  function upgradeEmptyState() {
+    var inv = document.getElementById('tab-inventory');
+    if (!inv) return;
+    var els = inv.querySelectorAll('h3, h4, div, p');
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].textContent.trim() === 'No matching vehicles') {
+        var card = els[i].parentElement;
+        if (!card || card.getAttribute('data-v212-empty')) continue;
+        var iconBox = els[i].previousElementSibling;
+        if (iconBox && iconBox.querySelector('svg')) {
+          iconBox.classList.add('v212-empty-car-wrap');
+          iconBox.innerHTML = '<svg viewBox="0 0 120 48" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
+            + '<path d="M12 32 L18 24 L36 16 C48 11 68 11 82 17 L98 22 C106 24 110 28 110 32 L110 36 L102 36"/>'
+            + '<path d="M38 36 L82 36"/>'
+            + '<path d="M12 32 L12 36 L20 36"/>'
+            + '<circle cx="29" cy="36" r="8"/>'
+            + '<circle cx="92" cy="36" r="8"/>'
+            + '<path d="M38 22 L76 22" opacity="0.45"/>'
+            + '</svg>';
+          card.setAttribute('data-v212-empty', '1');
+        }
+      }
+    }
+  }
+
+  function boot() {
+    ensureScrollBar();
+    upgradeEmptyState();
+    updateScrollBar();
+  }
+
+  window.addEventListener('scroll', updateScrollBar, { passive: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(boot, 80); });
+  } else {
+    setTimeout(boot, 80);
+  }
+  var obs = new MutationObserver(function() {
+    upgradeEmptyState();
+    updateScrollBar();
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
