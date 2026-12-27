@@ -30307,7 +30307,7 @@ html.dark .bottom-nav .tab-btn span {
 
   function onScroll() {
     var y = window.scrollY || document.documentElement.scrollTop || 0;
-    document.documentElement.classList.toggle('v217-scrolled', y > 36);
+    document.documentElement.classList.toggle('v217-scrolled', y > 170);
     var btn = ensureBackTop();
     btn.classList.toggle('visible', y > 360);
   }
@@ -31031,5 +31031,195 @@ html.dark .v220-hd-tabs {
   box-shadow: 0 0 0 1px var(--accent, #2563EB) inset, 0 2px 8px color-mix(in srgb, var(--accent, #2563EB) 24%, transparent) !important;
 }
 </style>
+
+<style id="v222-glass-dock-style">
+/* 1) Extra-transparent smoked glass on Inventory Summary card ONLY (all dark modes & hero art) */
+html.dark #tab-inventory #v86-inv-summary.v145-summary-card,
+html.dark[data-header-art="on"] #tab-inventory #v86-inv-summary.v145-summary-card,
+html.dark[data-header-art="on"][data-palette] #tab-inventory #v86-inv-summary.v145-summary-card,
+html[data-header-art="on"] #tab-inventory #v86-inv-summary.v145-summary-card {
+  background: rgba(24, 32, 46, 0.28) !important;
+  backdrop-filter: blur(16px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(135%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+}
+html.dark #tab-inventory #v86-inv-summary.v145-summary-card *,
+html[data-header-art="on"] #tab-inventory #v86-inv-summary.v145-summary-card .v145-title,
+html[data-header-art="on"] #tab-inventory #v86-inv-summary.v145-summary-card .v145-big,
+html[data-header-art="on"] #tab-inventory #v86-inv-summary.v145-summary-card .v145-meta {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+/* 2) AMOLED Black Mode: Vehicle cards use Smoked Cobalt Glass neutral charcoal look */
+html.dark.amoled #tab-inventory .vehicle-card,
+html.dark.amoled #tab-inventory .vehicle-card.v86-card,
+html.dark.amoled[data-palette] #tab-inventory .vehicle-card {
+  background: rgba(28, 34, 44, 0.54) !important;
+  backdrop-filter: blur(14px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(125%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.13) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.13) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+html.dark.amoled #tab-inventory .vehicle-card .v86-card-footer,
+html.dark.amoled #tab-inventory .vehicle-card .card-footer,
+html.dark.amoled #tab-inventory .vehicle-card .vc-footer {
+  background: transparent !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+/* 3) Pic 1: Lower floating bottom pill dock tighter to the bottom edge */
+html .bottom-nav,
+html:not(.dark) .bottom-nav,
+html.dark .bottom-nav {
+  bottom: max(10px, calc(env(safe-area-inset-bottom, 0px) - 18px)) !important;
+}
+#v217-back-top {
+  bottom: calc(82px + max(0px, env(safe-area-inset-bottom, 0px) - 18px)) !important;
+}
+
+/* 4) Ensure ALL Header Designs (including d69-d75) are fully visible and scrollable in Settings */
+#settings-overlay .settings-sheet {
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)) !important;
+}
+#v210-header-design-sec,
+#v210-header-design-sec .v210-design-grid {
+  max-height: none !important;
+  overflow: visible !important;
+}
+</style>
+<script id="v222-glass-dock-js">
+(function() {
+  /* Move the 7 newest designs (d69-d75) right after 'clean' so they show immediately without scrolling */
+  var NEW_ORDER = ['d69', 'd70', 'd71', 'd72', 'd73', 'd74', 'd75'];
+  function promoteNewestDesigns() {
+    var grid = document.querySelector('#v210-header-design-sec .v210-design-grid');
+    if (!grid || grid.getAttribute('data-v222-sorted')) return;
+    var clean = grid.querySelector('.v210-design-card[data-design="clean"]');
+    var anchor = clean;
+    var moved = 0;
+    NEW_ORDER.forEach(function(id) {
+      var card = grid.querySelector('.v210-design-card[data-design="' + id + '"]');
+      if (card) {
+        card.classList.remove('v220-hidden');
+        if (anchor && anchor.nextSibling) {
+          grid.insertBefore(card, anchor.nextSibling);
+        } else if (anchor) {
+          grid.appendChild(card);
+        } else {
+          grid.insertBefore(card, grid.firstChild);
+        }
+        anchor = card;
+        moved++;
+      }
+    });
+    if (moved > 0) grid.setAttribute('data-v222-sorted', '1');
+  }
+
+  function boot() {
+    promoteNewestDesigns();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(boot, 120); });
+  } else {
+    setTimeout(boot, 120);
+  }
+  var obs = new MutationObserver(function() {
+    promoteNewestDesigns();
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+
+<style id="v223-search-scroll-style">
+/* v223: Vehicles scroll smoothly BEHIND the pinned search bar with frosted glass fade */
+#tab-inventory .inv-sticky-bar {
+  position: sticky !important;
+  top: 56px !important;
+  z-index: 80 !important;
+  transition: background 0.2s ease, backdrop-filter 0.2s ease, border-color 0.2s ease !important;
+}
+#tab-inventory .inv-sticky-bar::after {
+  content: "";
+  position: absolute;
+  left: -16px;
+  right: -16px;
+  bottom: -22px;
+  height: 22px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* Transparent before scrolling past search bar */
+html:not(.v223-inv-scrolled) #tab-inventory .inv-sticky-bar {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* Frosted glass fade-under once scrolling starts passing under the search bar */
+html.v223-inv-scrolled:not(.dark) #tab-inventory .inv-sticky-bar {
+  background: rgba(245, 247, 251, 0.72) !important;
+  backdrop-filter: blur(22px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(170%) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+}
+html.v223-inv-scrolled:not(.dark) #tab-inventory .inv-sticky-bar::after {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(245, 247, 251, 0.56) 0%, rgba(245, 247, 251, 0) 100%);
+}
+
+html.v223-inv-scrolled.dark:not(.amoled) #tab-inventory .inv-sticky-bar {
+  background: rgba(11, 17, 32, 0.68) !important;
+  backdrop-filter: blur(22px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(170%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+html.v223-inv-scrolled.dark:not(.amoled) #tab-inventory .inv-sticky-bar::after {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(11, 17, 32, 0.58) 0%, rgba(11, 17, 32, 0) 100%);
+}
+
+html.v223-inv-scrolled.dark.amoled #tab-inventory .inv-sticky-bar {
+  background: rgba(4, 6, 10, 0.74) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+html.v223-inv-scrolled.dark.amoled #tab-inventory .inv-sticky-bar::after {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(4, 6, 10, 0.62) 0%, rgba(4, 6, 10, 0) 100%);
+}
+
+/* Keep vehicles & IN STOCK heading smoothly behind the sticky search bar */
+#tab-inventory .vehicle-card,
+#tab-inventory .section-head,
+#tab-inventory .group-head {
+  position: relative;
+  z-index: 10;
+}
+</style>
+<script id="v223-search-scroll-js">
+(function() {
+  function syncSearchBarScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    var active = y > 170;
+    document.documentElement.classList.toggle('v223-inv-scrolled', active);
+    document.documentElement.classList.toggle('v217-scrolled', active);
+  }
+  window.addEventListener('scroll', syncSearchBarScroll, { passive: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(syncSearchBarScroll, 60); });
+  } else {
+    setTimeout(syncSearchBarScroll, 60);
+  }
+})();
+</script>
 </body>
 </html>
