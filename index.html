@@ -29067,8 +29067,8 @@ html:not(.dark) .header button.btn-add svg path {
 })();
 </script>
 
-<style id="v208-header-designs-style">
-/* v208: Fixed Inventory Summary stacking/dark-glass capsule + LIVE theme-color tinting on all 8 hero header designs */
+<style id="v209-header-designs-style">
+/* v209: No glare overlay + Inventory-tab-only hero header + smoky slate-glass capsule matching Picture 2 + pulled slightly up */
 body::before,
 html.dark body::before {
   display: none !important;
@@ -29112,7 +29112,7 @@ html.dark.v161-scrolled header.header {
   z-index: 5 !important;
   overflow: hidden !important;
 }
-/* Hero header mode: full-bleed dark studio banner with LIVE --accent color tint */
+/* Hero header mode: ONLY active on the Inventory tab when a design is selected */
 html[data-header-art="on"]:not(.dark) header.header,
 html[data-header-art="on"]:not(.dark):not(.v161-scrolled) header.header,
 html[data-header-art="on"]:not(.dark).v161-scrolled header.header,
@@ -29121,14 +29121,14 @@ html.dark[data-header-art="on"]:not(.v161-scrolled) header.header,
 html.dark[data-header-art="on"].v161-scrolled header.header {
   background: #070A10 !important;
   padding-top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
-  padding-bottom: 126px !important;
-  min-height: 224px !important;
+  padding-bottom: 118px !important;
+  min-height: 214px !important;
   position: relative !important;
   z-index: 1 !important;
   overflow: hidden !important;
   box-shadow: none !important;
 }
-#v208-header-bg {
+#v209-header-bg {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -29141,7 +29141,7 @@ html.dark[data-header-art="on"].v161-scrolled header.header {
   opacity: 1 !important;
   filter: none !important;
 }
-#v208-header-tint {
+#v209-header-tint {
   position: absolute !important;
   inset: 0 !important;
   z-index: 1 !important;
@@ -29151,37 +29151,22 @@ html.dark[data-header-art="on"].v161-scrolled header.header {
   mix-blend-mode: color !important;
   opacity: 0.96 !important;
 }
-#v208-header-glow {
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 2 !important;
-  pointer-events: none !important;
-  display: none;
-  background: radial-gradient(
-    ellipse at 50% 78%,
-    color-mix(in srgb, var(--accent) 46%, transparent) 0%,
-    transparent 70%
-  ) !important;
-  mix-blend-mode: screen !important;
-  opacity: 0.85 !important;
-}
-html[data-header-art="on"] #v208-header-bg,
-html[data-header-art="on"] #v208-header-tint,
-html[data-header-art="on"] #v208-header-glow {
+html[data-header-art="on"] #v209-header-bg,
+html[data-header-art="on"] #v209-header-tint {
   display: block !important;
 }
-/* Subtle dark top-edge scrim inside header so white logo & icons stay razor sharp */
+/* NO glare overlay! Just a clean subtle top dark scrim so white logo stays crisp */
 html[data-header-art="on"] header.header::after {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(6, 9, 16, 0.56) 0%,
-    rgba(6, 9, 16, 0.06) 44%,
-    rgba(6, 9, 16, 0.28) 100%
+    rgba(6, 9, 16, 0.50) 0%,
+    rgba(6, 9, 16, 0.0) 40%,
+    rgba(6, 9, 16, 0.22) 100%
   );
-  z-index: 3;
+  z-index: 2;
   pointer-events: none;
 }
 header.header .header-top,
@@ -29201,15 +29186,16 @@ html[data-header-art="on"] .header .cc-logo-sub,
 html[data-header-art="on"] .header .header-title,
 html[data-header-art="on"] .header .header-title span {
   color: #FFFFFF !important;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
 }
-/* Hide legacy strips & art elements */
+/* Hide legacy strips, glow & art elements */
 #v198-header-art, #v199-header-art, #v200-header-art, #v201-hero-backdrop,
 #v202-header-art-strip, #v203-header-art-strip, #v204-header-art-strip,
-#v205-header-art-strip, #v206-capsule-art-img, #v207-header-bg {
+#v205-header-art-strip, #v206-capsule-art-img, #v207-header-bg,
+#v208-header-bg, #v208-header-tint, #v208-header-glow {
   display: none !important;
 }
-/* FIX BUG: Keep main & Inventory Summary card ABOVE header.header so it is NEVER clipped! */
+/* Keep main & Inventory Summary card ABOVE header.header so it is NEVER clipped */
 html[data-header-art="on"] main,
 html[data-header-art="on"] .main-content,
 html[data-header-art="on"] #tab-inventory {
@@ -29217,24 +29203,21 @@ html[data-header-art="on"] #tab-inventory {
   z-index: 20 !important;
   overflow: visible !important;
 }
+/* Picture 2 smoky slate-glass capsule pulled slightly UP (-72px) over bottom of car */
 html[data-header-art="on"] #tab-inventory #v86-inv-summary.v145-summary-card,
 html[data-header-art="on"]:not(.dark) #tab-inventory #v86-inv-summary.v145-summary-card,
 html[data-header-art="on"]:not(.dark)[data-palette] #tab-inventory #v86-inv-summary.v145-summary-card,
 html.dark[data-header-art="on"] #tab-inventory #v86-inv-summary.v145-summary-card,
 html.dark[data-header-art="on"][data-palette] #tab-inventory #v86-inv-summary.v145-summary-card {
-  margin-top: -54px !important;
+  margin-top: -72px !important;
   position: relative !important;
   z-index: 30 !important;
-  background: rgba(18, 24, 36, 0.80) !important;
-  background-image: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--accent) 16%, rgba(20, 26, 38, 0.82)) 0%,
-    rgba(15, 20, 30, 0.86) 100%
-  ) !important;
-  backdrop-filter: blur(20px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.20) !important;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34) !important;
+  background: rgba(44, 54, 62, 0.56) !important;
+  background-image: none !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
   color: #FFFFFF !important;
 }
 html[data-header-art="on"] #tab-inventory #v86-inv-summary.v145-summary-card *,
@@ -29245,9 +29228,8 @@ html.dark[data-header-art="on"][data-palette] #tab-inventory #v86-inv-summary.v1
 html[data-header-art="on"] #tab-inventory #v86-inv-summary.v145-summary-card .v145-sum-sub,
 html[data-header-art="on"]:not(.dark)[data-palette] #tab-inventory #v86-inv-summary.v145-summary-card .v145-sum-sub,
 html.dark[data-header-art="on"][data-palette] #tab-inventory #v86-inv-summary.v145-summary-card .v145-sum-sub {
-  color: rgba(226, 232, 240, 0.84) !important;
+  color: rgba(226, 232, 240, 0.88) !important;
 }
-/* Keep status dots crisp inside dark-glass capsule */
 html[data-header-art="on"] #tab-inventory #v86-inv-summary.v145-summary-card .v145-dot {
   opacity: 1 !important;
 }
@@ -29257,14 +29239,14 @@ html:not(.dark) body {
 html.dark body {
   background: #0B1120 !important;
 }
-/* 3x3 Picker Grid with LIVE theme-color tinting on every thumbnail! */
-.v208-design-grid {
+/* 3x3 Picker Grid with LIVE theme-color tinting on every thumbnail */
+.v209-design-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   margin-top: 8px;
 }
-.v208-design-card {
+.v209-design-card {
   appearance: none;
   border: 1.5px solid rgba(148, 163, 184, 0.28);
   background: var(--card, rgba(255, 255, 255, 0.06));
@@ -29279,14 +29261,14 @@ html.dark body {
   color: inherit;
   font-family: inherit;
 }
-.v208-design-card:active {
+.v209-design-card:active {
   transform: scale(0.97);
 }
-.v208-design-card.active {
+.v209-design-card.active {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 36%, transparent);
 }
-.v208-design-thumb {
+.v209-design-thumb {
   width: 100%;
   height: 50px;
   border-radius: 8px;
@@ -29294,7 +29276,7 @@ html.dark body {
   position: relative;
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 88%, #070C16), var(--accent));
 }
-.v208-design-thumb img {
+.v209-design-thumb img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -29304,7 +29286,7 @@ html.dark body {
   pointer-events: none;
   opacity: 1 !important;
 }
-.v208-thumb-tint {
+.v209-thumb-tint {
   position: absolute;
   inset: 0;
   background: var(--accent);
@@ -29313,7 +29295,7 @@ html.dark body {
   pointer-events: none;
   z-index: 1;
 }
-.v208-design-label {
+.v209-design-label {
   font-size: 10.5px;
   font-weight: 600;
   line-height: 1.15;
@@ -29323,7 +29305,7 @@ html.dark body {
   text-overflow: ellipsis;
   width: 100%;
 }
-.v208-neon-badge {
+.v209-neon-badge {
   position: absolute;
   top: 3px;
   left: 3px;
@@ -29339,7 +29321,7 @@ html.dark body {
 }
 </style>
 
-<script id="v208-header-designs-js">
+<script id="v209-header-designs-js">
 (function() {
   var STORAGE_KEY = 'cross_country_header_design_v1';
   var DESIGNS = [
@@ -29366,80 +29348,81 @@ html.dark body {
     }
     return DESIGNS[0];
   }
+  function isInventoryTabActive() {
+    var invBtn = document.querySelector('.tab-btn[data-tab="inventory"]');
+    if (invBtn) return invBtn.classList.contains('active');
+    var invSec = document.getElementById('tab-inventory');
+    if (invSec) return invSec.style.display !== 'none' && !invSec.classList.contains('hidden');
+    return true;
+  }
 
   function ensureHeaderLayers() {
     var hdr = document.querySelector('header.header');
     if (!hdr) return null;
-    var bg = document.getElementById('v208-header-bg');
+    var bg = document.getElementById('v209-header-bg');
     if (!bg) {
       bg = document.createElement('img');
-      bg.id = 'v208-header-bg';
+      bg.id = 'v209-header-bg';
       bg.alt = '';
       bg.setAttribute('aria-hidden', 'true');
       hdr.insertBefore(bg, hdr.firstChild);
     }
-    var tint = document.getElementById('v208-header-tint');
+    var tint = document.getElementById('v209-header-tint');
     if (!tint) {
       tint = document.createElement('div');
-      tint.id = 'v208-header-tint';
+      tint.id = 'v209-header-tint';
       tint.setAttribute('aria-hidden', 'true');
       bg.insertAdjacentElement('afterend', tint);
-    }
-    var glow = document.getElementById('v208-header-glow');
-    if (!glow) {
-      glow = document.createElement('div');
-      glow.id = 'v208-header-glow';
-      glow.setAttribute('aria-hidden', 'true');
-      tint.insertAdjacentElement('afterend', glow);
     }
     return bg;
   }
 
   function applyHeaderDesign(id) {
     var d = getDesign(id);
-    ['v198-header-art', 'v199-header-art', 'v200-header-art', 'v201-hero-backdrop', 'v202-header-art-strip', 'v203-header-art-strip', 'v204-header-art-strip', 'v205-header-art-strip', 'v206-capsule-art-img', 'v207-header-bg'].forEach(function(oid) {
+    ['v198-header-art', 'v199-header-art', 'v200-header-art', 'v201-hero-backdrop', 'v202-header-art-strip', 'v203-header-art-strip', 'v204-header-art-strip', 'v205-header-art-strip', 'v206-capsule-art-img', 'v207-header-bg', 'v208-header-bg', 'v208-header-tint', 'v208-header-glow'].forEach(function(oid) {
       var el = document.getElementById(oid);
       if (el) el.remove();
     });
     var bg = ensureHeaderLayers();
-    if (d.img) {
+    var showOnHeader = !!(d.img && isInventoryTabActive());
+    if (showOnHeader) {
       if (bg) bg.src = d.img;
       document.documentElement.setAttribute('data-header-art', 'on');
     } else {
       if (bg) bg.removeAttribute('src');
       document.documentElement.removeAttribute('data-header-art');
     }
-    document.querySelectorAll('.v208-design-card').forEach(function(btn) {
+    document.querySelectorAll('.v209-design-card').forEach(function(btn) {
       btn.classList.toggle('active', btn.getAttribute('data-design') === d.id);
     });
   }
 
   function mountPicker() {
-    ['v198-header-design-sec', 'v199-header-design-sec', 'v200-header-design-sec', 'v201-header-design-sec', 'v202-header-design-sec', 'v203-header-design-sec', 'v204-header-design-sec', 'v205-header-design-sec', 'v206-header-design-sec', 'v207-header-design-sec'].forEach(function(oid) {
+    ['v198-header-design-sec', 'v199-header-design-sec', 'v200-header-design-sec', 'v201-header-design-sec', 'v202-header-design-sec', 'v203-header-design-sec', 'v204-header-design-sec', 'v205-header-design-sec', 'v206-header-design-sec', 'v207-header-design-sec', 'v208-header-design-sec'].forEach(function(oid) {
       var el = document.getElementById(oid);
       if (el) el.remove();
     });
-    if (document.getElementById('v208-header-design-sec')) return;
+    if (document.getElementById('v209-header-design-sec')) return;
     var paletteGrid = document.getElementById('settings-palette-grid');
     if (!paletteGrid || !paletteGrid.parentNode) return;
     var sec = document.createElement('div');
     sec.className = 'settings-sec';
-    sec.id = 'v208-header-design-sec';
+    sec.id = 'v209-header-design-sec';
     var cur = getSavedDesign();
-    var html = '<div class="settings-label">Header Design</div><div class="v208-design-grid">';
+    var html = '<div class="settings-label">Header Design</div><div class="v209-design-grid">';
     DESIGNS.forEach(function(d) {
-      var inner = d.img ? '<img src="' + d.img + '" alt=""><span class="v208-thumb-tint"></span>' : '';
-      var badge = d.neon ? '<span class="v208-neon-badge">NEON</span>' : '';
-      html += '<button type="button" class="v208-design-card tap' + (d.id === cur ? ' active' : '') + '" data-design="' + d.id + '">'
-            + '<span class="v208-design-thumb">' + inner + badge + '</span>'
-            + '<span class="v208-design-label">' + d.label + '</span>'
+      var inner = d.img ? '<img src="' + d.img + '" alt=""><span class="v209-thumb-tint"></span>' : '';
+      var badge = d.neon ? '<span class="v209-neon-badge">NEON</span>' : '';
+      html += '<button type="button" class="v209-design-card tap' + (d.id === cur ? ' active' : '') + '" data-design="' + d.id + '">'
+            + '<span class="v209-design-thumb">' + inner + badge + '</span>'
+            + '<span class="v209-design-label">' + d.label + '</span>'
             + '</button>';
     });
     html += '</div>';
     sec.innerHTML = html;
     paletteGrid.parentNode.insertAdjacentElement('afterend', sec);
     sec.addEventListener('click', function(e) {
-      var btn = e.target.closest('.v208-design-card');
+      var btn = e.target.closest('.v209-design-card');
       if (!btn) return;
       var id = btn.getAttribute('data-design');
       saveDesign(id);
@@ -29447,8 +29430,19 @@ html.dark body {
     });
   }
 
+  function bindTabClicks() {
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      if (btn.getAttribute('data-v209-bound')) return;
+      btn.setAttribute('data-v209-bound', '1');
+      btn.addEventListener('click', function() {
+        setTimeout(function() { applyHeaderDesign(getSavedDesign()); }, 15);
+      });
+    });
+  }
+
   function boot() {
     mountPicker();
+    bindTabClicks();
     applyHeaderDesign(getSavedDesign());
   }
 
@@ -29458,15 +29452,17 @@ html.dark body {
     setTimeout(boot, 60);
   }
   var obs = new MutationObserver(function() {
-    if (!document.getElementById('v208-header-design-sec') && document.getElementById('settings-palette-grid')) {
+    if (!document.getElementById('v209-header-design-sec') && document.getElementById('settings-palette-grid')) {
       mountPicker();
     }
-    var hdr = document.querySelector('header.header');
-    if (hdr && !document.getElementById('v208-header-bg')) {
+    bindTabClicks();
+    var wantOn = !!(getDesign(getSavedDesign()).img && isInventoryTabActive());
+    var isOn = document.documentElement.getAttribute('data-header-art') === 'on';
+    if (wantOn !== isOn) {
       applyHeaderDesign(getSavedDesign());
     }
   });
-  obs.observe(document.body, { childList: true, subtree: true });
+  obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
 })();
 </script>
 </body>
