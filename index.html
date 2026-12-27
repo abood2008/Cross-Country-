@@ -27824,6 +27824,150 @@ html.dark .v182-bos-ftr {
   </div>
   <div class="ftr">FOR LICENSED MOTOR VEHICLE DEALER USE ONLY &bull; NOT FOR RETAIL SALE &bull; COPY 1: SELLER / COPY 2: BUYER / COPY 3: FILE</div>
   <script>window.onload = function() { setTimeout(function() { window.print(); }, 180); };<\/script>
+<style id="v215-header-fade-pct-style">
+/* v215: Seamless atmospheric fading header (matching Shine Auto reference) & hide % trend pill on Inventory Summary */
+
+/* 1. Permanently hide legacy % trend pill & hidden summary spans inside Inventory Summary */
+#v86-inv-summary #v86-sum-roi,
+#v86-inv-summary #v86-sum-count,
+#v86-inv-summary #v86-sum-inv,
+#v86-inv-summary #v86-sum-prof,
+#v86-sum-roi {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* 2. Clean Light Mode — smooth seamless fade into #F5F7FB behind capsule, no hard bottom edge */
+html:not(.dark):not([data-header-art="on"]) header.header,
+html:not(.dark):not([data-header-art="on"]):not(.v161-scrolled) header.header,
+html:not(.dark):not([data-header-art="on"]).v161-scrolled header.header {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 44%, #1A2230) 0%,
+    color-mix(in srgb, var(--accent) 30%, #2C3644) 36%,
+    color-mix(in srgb, var(--accent) 16%, #CBD5E1) 68%,
+    rgba(245, 247, 251, 0) 100%
+  ) !important;
+  padding-top: 12px !important;
+  padding-bottom: 84px !important;
+  min-height: 150px !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+  z-index: 1 !important;
+}
+
+/* 3. Clean Dark Mode — rich warm/brand atmospheric wash fading into #0B1120 */
+html.dark:not([data-header-art="on"]) header.header,
+html.dark:not([data-header-art="on"]):not(.v161-scrolled) header.header,
+html.dark:not([data-header-art="on"]).v161-scrolled header.header {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 34%, #0E131D) 0%,
+    color-mix(in srgb, var(--accent) 24%, #0D121B) 42%,
+    color-mix(in srgb, var(--accent) 10%, #0B1120) 74%,
+    rgba(11, 17, 32, 0) 100%
+  ) !important;
+  padding-top: 12px !important;
+  padding-bottom: 84px !important;
+  min-height: 150px !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+  z-index: 1 !important;
+}
+
+/* 4. Hero Artwork Mode — centered art dissolving seamlessly with no sharp bottom cut line */
+html[data-header-art="on"]:not(.dark) header.header,
+html[data-header-art="on"]:not(.dark):not(.v161-scrolled) header.header,
+html[data-header-art="on"]:not(.dark).v161-scrolled header.header {
+  background: linear-gradient(
+    180deg,
+    #070A10 0%,
+    #0B1018 52%,
+    rgba(245, 247, 251, 0) 100%
+  ) !important;
+  padding-top: 12px !important;
+  padding-bottom: 92px !important;
+  min-height: 162px !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+  z-index: 1 !important;
+}
+html.dark[data-header-art="on"] header.header,
+html.dark[data-header-art="on"]:not(.v161-scrolled) header.header,
+html.dark[data-header-art="on"].v161-scrolled header.header {
+  background: linear-gradient(
+    180deg,
+    #070A10 0%,
+    #0A0F18 52%,
+    rgba(11, 17, 32, 0) 100%
+  ) !important;
+  padding-top: 12px !important;
+  padding-bottom: 92px !important;
+  min-height: 162px !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+  z-index: 1 !important;
+}
+
+/* Soft centered artwork fade-out so image merges organically behind the capsule */
+#v210-header-bg {
+  object-position: center 56% !important;
+  opacity: 0.78 !important;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0,0,0,0.96) 0%,
+    rgba(0,0,0,0.90) 48%,
+    rgba(0,0,0,0.38) 76%,
+    rgba(0,0,0,0) 100%
+  ) !important;
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0,0,0,0.96) 0%,
+    rgba(0,0,0,0.90) 48%,
+    rgba(0,0,0,0.38) 76%,
+    rgba(0,0,0,0) 100%
+  ) !important;
+}
+#v210-header-tint {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0,0,0,0.95) 0%,
+    rgba(0,0,0,0.88) 48%,
+    rgba(0,0,0,0.34) 76%,
+    rgba(0,0,0,0) 100%
+  ) !important;
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0,0,0,0.95) 0%,
+    rgba(0,0,0,0.88) 48%,
+    rgba(0,0,0,0.34) 76%,
+    rgba(0,0,0,0) 100%
+  ) !important;
+}
+
+/* 5. Refined smoky frosted Inventory Summary capsule sitting high inside the fading wash */
+#tab-inventory #v86-inv-summary.v145-summary-card,
+html:not(.dark) #tab-inventory #v86-inv-summary.v145-summary-card,
+html:not(.dark)[data-palette] #tab-inventory #v86-inv-summary.v145-summary-card,
+html.dark #tab-inventory #v86-inv-summary.v145-summary-card,
+html.dark[data-palette] #tab-inventory #v86-inv-summary.v145-summary-card {
+  margin-top: -72px !important;
+  position: relative !important;
+  z-index: 30 !important;
+  background: rgba(30, 38, 52, 0.62) !important;
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(15,23,42,0.18) 100%) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.20) !important;
+  color: #FFFFFF !important;
+}
+html[data-header-art="on"] #tab-inventory #v86-inv-summary.v145-summary-card,
+html[data-header-art="on"]:not(.dark)[data-palette] #tab-inventory #v86-inv-summary.v145-summary-card,
+html.dark[data-header-art="on"][data-palette] #tab-inventory #v86-inv-summary.v145-summary-card {
+  margin-top: -80px !important;
+}
+</style>
 </body></html>`;
     if (typeof window.__v186OpenPdfPreview === 'function') {
       const _bm = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
@@ -29134,7 +29278,7 @@ html.dark[data-header-art="on"].v161-scrolled header.header {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
-  object-position: center bottom !important;
+  object-position: center 56% !important;
   z-index: 0 !important;
   pointer-events: none !important;
   display: none;
@@ -29544,7 +29688,6 @@ html.dark .bottom-nav {
 }
 /* 3) Upgraded Car Cards */
 #tab-inventory .vehicle-card {
-  border-radius: 18px !important;
   transition: transform 0.14s ease, box-shadow 0.16s ease !important;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
 }
@@ -29746,10 +29889,7 @@ html:not(.dark)[data-palette] #tab-inventory #v86-inv-summary.v145-summary-card 
 html.dark[data-palette] #tab-inventory #v86-inv-summary.v145-summary-card .v145-sum-sub {
   color: rgba(226, 232, 240, 0.88) !important;
 }
-/* Lift bottom nav slightly so full rounded bar is always visible */
-.bottom-nav {
-  bottom: 14px !important;
-}
+/* v214: Restored original floating bottom nav position */
 </style>
 </body>
 </html>
