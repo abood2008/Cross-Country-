@@ -31466,8 +31466,8 @@ html.v224-inv-locked #empty-state:not(.hidden) {
   function syncEmptyState() {
     var empty = document.getElementById('empty-state');
     var list = document.getElementById('vehicle-list');
-    var hasCards = !!(list && list.querySelector('.vehicle-card'));
-    var showEmpty = !!(empty && !empty.classList.contains('hidden')) || !hasCards;
+    var hasCards = !!(list && list.children.length > 0 && list.textContent.trim().length > 0);
+    var showEmpty = !hasCards && !!(empty && !empty.classList.contains('hidden'));
     document.documentElement.classList.toggle('v226-empty', showEmpty && !hasCards);
     if (!showEmpty && list && document.documentElement.classList.contains('v224-inv-locked')) {
       var rect = list.getBoundingClientRect();
@@ -31488,6 +31488,143 @@ html.v224-inv-locked #empty-state:not(.hidden) {
   }
   var obs = new MutationObserver(syncEmptyState);
   obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+
+<style id="v227-views-toast-ptr-style">
+/* 1) Float all toasts (Mini view, List view, Card view, Saved) cleanly ABOVE the raised bottom dock */
+.toast,
+#toast,
+.v155-toast {
+  bottom: calc(110px + max(0px, env(safe-area-inset-bottom, 0px) - 32px)) !important;
+  z-index: 260 !important;
+}
+
+/* 2) Never hide #vehicle-list unless genuinely empty (fixes Mini & List views!) */
+html.v224-inv-locked:not(.v226-empty) #vehicle-list {
+  display: block !important;
+}
+
+/* 3) Clean Pull-to-Refresh indicator styling inside locked Inventory */
+#ptr-indicator.v227-active {
+  transition: height 0.16s ease, opacity 0.16s ease;
+  color: var(--accent, #2563EB);
+}
+</style>
+<script id="v227-views-toast-ptr-js">
+(function() {
+  var VIEW_KEY = 'cross_country_density_mem_v1';
+
+  /* Persist Mini / List / Card view choice reliably across reloads */
+  function readCurrentLabel() {
+    var lbl = document.getElementById('view-label');
+    return lbl ? lbl.textContent.trim().toLowerCase() : '';
+  }
+  function saveViewChoice() {
+    setTimeout(function() {
+      var cur = readCurrentLabel();
+      if (cur === 'mini' || cur === 'list' || cur === 'card' || cur === 'cards' || cur === 'full' || cur === 'compact') {
+        try { localStorage.setItem(VIEW_KEY, cur); } catch (e) {}
+      }
+    }, 80);
+  }
+  function restoreViewChoice() {
+    var saved = '';
+    try { saved = localStorage.getItem(VIEW_KEY) || ''; } catch (e) {}
+    if (!saved) return;
+    var btn = document.getElementById('btn-cycle-view');
+    if (!btn) return;
+    var tries = 0;
+    while (readCurrentLabel() && readCurrentLabel() !== saved && tries < 4) {
+      btn.click();
+      tries++;
+    }
+  }
+
+  /* Pull-to-Refresh inside locked #vehicle-list scroll box */
+  function bindListPTR() {
+    var list = document.getElementById('vehicle-list');
+    var ind = document.getElementById('ptr-indicator');
+    var txt = document.getElementById('ptr-text');
+    if (!list || list.getAttribute('data-v227-ptr')) return;
+    list.setAttribute('data-v227-ptr', '1');
+
+    var startY = 0;
+    var pulling = false;
+    var dist = 0;
+
+    list.addEventListener('touchstart', function(e) {
+      if (list.scrollTop <= 0 && e.touches.length === 1) {
+        startY = e.touches[0].clientY;
+        pulling = true;
+        dist = 0;
+      } else {
+        pulling = false;
+      }
+    }, { passive: true });
+
+    list.addEventListener('touchmove', function(e) {
+      if (!pulling || list.scrollTop > 0) { pulling = false; return; }
+      var d = e.touches[0].clientY - startY;
+      if (d > 8) {
+        dist = Math.min(84, d * 0.55);
+        if (ind) {
+          ind.classList.add('v227-active');
+          ind.style.height = dist + 'px';
+          ind.style.opacity = Math.min(1, dist / 46).toFixed(2);
+        }
+        if (txt) txt.textContent = dist >= 48 ? 'Release to refresh' : 'Pull to refresh';
+      }
+    }, { passive: true });
+
+    function finishPull() {
+      if (!pulling) return;
+      pulling = false;
+      if (dist >= 48) {
+        if (txt) txt.textContent = 'Refreshing...';
+        if (ind) { ind.style.height = '40px'; ind.style.opacity = '1'; }
+        setTimeout(function() {
+          var syncBtn = document.getElementById('btn-sync-now') || document.getElementById('cloud-sync-btn');
+          if (typeof window.syncFromCloud === 'function') {
+            try { window.syncFromCloud(); } catch (err) {}
+          } else if (syncBtn) {
+            try { syncBtn.click(); } catch (err) {}
+          } else if (typeof window.render === 'function') {
+            try { window.render(); } catch (err) {}
+          }
+          if (typeof window.showToast === 'function') {
+            try { window.showToast('Refreshed'); } catch (err) {}
+          }
+          setTimeout(function() {
+            if (ind) { ind.style.height = '0px'; ind.style.opacity = '0'; }
+          }, 450);
+        }, 200);
+      } else if (ind) {
+        ind.style.height = '0px';
+        ind.style.opacity = '0';
+      }
+      dist = 0;
+    }
+
+    list.addEventListener('touchend', finishPull, { passive: true });
+    list.addEventListener('touchcancel', finishPull, { passive: true });
+  }
+
+  function boot() {
+    var btn = document.getElementById('btn-cycle-view');
+    if (btn && !btn.getAttribute('data-v227-mem')) {
+      btn.setAttribute('data-v227-mem', '1');
+      btn.addEventListener('click', saveViewChoice);
+    }
+    bindListPTR();
+    restoreViewChoice();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(boot, 220); });
+  } else {
+    setTimeout(boot, 220);
+  }
 })();
 </script>
 </body>
