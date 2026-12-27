@@ -31627,5 +31627,234 @@ html.v224-inv-locked:not(.v226-empty) #vehicle-list {
   }
 })();
 </script>
+
+<style id="v228-modal-swipe-style">
+/* 1) Modals & Settings always sit cleanly ABOVE floating bottom dock (fixes Save button covered!) */
+.modal-wrap,
+#vehicle-modal,
+#settings-overlay,
+#export-modal,
+#confirm-modal {
+  z-index: 320 !important;
+}
+body.v228-modal-open nav.bottom-nav {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(130%) !important;
+  transition: transform 0.18s ease, opacity 0.14s ease !important;
+}
+
+/* 2) Make Add / Edit Vehicle & Settings sheets reliably scrollable with Save button visible */
+#vehicle-modal .sheet {
+  max-height: 92dvh !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-y: contain !important;
+  padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important;
+  touch-action: pan-y !important;
+}
+#vehicle-modal .sheet .hero-save-btn,
+#v86-add-shell .v86-save-btn,
+#vehicle-modal button[type="submit"] {
+  margin-bottom: 12px !important;
+}
+#settings-overlay .settings-sheet {
+  max-height: 90dvh !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-y: contain !important;
+}
+
+/* 3) Silky GPU-accelerated card swipe left/right with crisp snap back */
+.swipe-row .swipe-content,
+.v107-swipe-wrap > .vehicle-card {
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+  will-change: transform !important;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.swipe-row.swiping .swipe-content,
+.v107-swipe-wrap.swiping > .vehicle-card {
+  transition: none !important;
+}
+</style>
+<script id="v228-modal-swipe-js">
+(function() {
+  /* 1) Hide bottom dock whenever Add/Edit Vehicle or Settings sheet is open */
+  function syncModalBodyClass() {
+    var vm = document.getElementById('vehicle-modal');
+    var so = document.getElementById('settings-overlay');
+    var vmOpen = !!(vm && !vm.classList.contains('hidden'));
+    var soOpen = !!(so && so.classList.contains('open'));
+    document.body.classList.toggle('v228-modal-open', vmOpen || soOpen);
+  }
+
+  /* 2) Rock-solid drag-to-dismiss on Add Vehicle, Edit Vehicle, & Settings */
+  var activeDrag = null;
+
+  function findDraggableSheet(target) {
+    if (!target) return null;
+    if (target.closest('button, input, select, textarea, a, label, [role="button"]')) return null;
+    var vmSheet = target.closest('#vehicle-modal .sheet');
+    if (vmSheet) {
+      var rect = vmSheet.getBoundingClientRect();
+      var inTopZone = (window._v228StartY - rect.top) <= 78 || !!target.closest('.grabber, .sheet-head');
+      if (inTopZone || vmSheet.scrollTop <= 0) {
+        return {
+          sheet: vmSheet,
+          inTopZone: inTopZone,
+          close: function() {
+            var cancel = document.getElementById('modal-cancel');
+            if (cancel) cancel.click();
+            else {
+              var m = document.getElementById('vehicle-modal');
+              if (m) m.classList.add('hidden');
+            }
+            syncModalBodyClass();
+          }
+        };
+      }
+    }
+    var stSheet = target.closest('#settings-overlay .settings-sheet');
+    if (stSheet) {
+      var srect = stSheet.getBoundingClientRect();
+      var sTop = (window._v228StartY - srect.top) <= 78 || !!target.closest('.settings-handle, .settings-head');
+      if (sTop || stSheet.scrollTop <= 0) {
+        return {
+          sheet: stSheet,
+          inTopZone: sTop,
+          close: function() {
+            var btn = document.getElementById('settings-close-btn');
+            if (btn) btn.click();
+            else {
+              var ov = document.getElementById('settings-overlay');
+              if (ov) { ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true'); }
+            }
+            syncModalBodyClass();
+          }
+        };
+      }
+    }
+    return null;
+  }
+
+  document.addEventListener('touchstart', function(e) {
+    if (e.touches.length !== 1) return;
+    window._v228StartY = e.touches[0].clientY;
+    var info = findDraggableSheet(e.target);
+    if (!info) { activeDrag = null; return; }
+    activeDrag = {
+      sheet: info.sheet,
+      close: info.close,
+      inTopZone: info.inTopZone,
+      startY: e.touches[0].clientY,
+      startX: e.touches[0].clientX,
+      startTime: Date.now(),
+      dy: 0,
+      engaged: false
+    };
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function(e) {
+    if (!activeDrag || e.touches.length !== 1) return;
+    var y = e.touches[0].clientY;
+    var x = e.touches[0].clientX;
+    var rawDy = y - activeDrag.startY;
+    var rawDx = x - activeDrag.startX;
+
+    if (!activeDrag.engaged) {
+      if (rawDy > 10 && Math.abs(rawDy) > Math.abs(rawDx) && (activeDrag.inTopZone || activeDrag.sheet.scrollTop <= 0)) {
+        activeDrag.engaged = true;
+        activeDrag.sheet.style.transition = 'none';
+      } else if (rawDy < -6 || Math.abs(rawDx) > 12) {
+        activeDrag = null;
+        return;
+      } else {
+        return;
+      }
+    }
+
+    activeDrag.dy = Math.max(0, rawDy);
+    if (e.cancelable) e.preventDefault();
+    activeDrag.sheet.style.transform = 'translate3d(0,' + activeDrag.dy + 'px,0)';
+  }, { passive: false });
+
+  function endDrag() {
+    if (!activeDrag) return;
+    var d = activeDrag;
+    activeDrag = null;
+    if (!d.engaged) return;
+
+    var dt = Math.max(1, Date.now() - d.startTime);
+    var vy = d.dy / dt;
+    d.sheet.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+
+    if (d.dy > 75 || (d.dy > 40 && vy > 0.42)) {
+      d.sheet.style.transform = 'translate3d(0,105%,0)';
+      setTimeout(function() {
+        try { d.close(); } catch (err) {}
+        setTimeout(function() {
+          d.sheet.style.transition = '';
+          d.sheet.style.transform = '';
+        }, 200);
+      }, 150);
+    } else {
+      d.sheet.style.transform = 'translate3d(0,0,0)';
+      setTimeout(function() {
+        d.sheet.style.transition = '';
+        d.sheet.style.transform = '';
+      }, 240);
+    }
+  }
+
+  document.addEventListener('touchend', endDrag, { passive: true });
+  document.addEventListener('touchcancel', endDrag, { passive: true });
+
+  /* 3) Easy close for any open swiped card on tap or vertical scroll */
+  function closeAllSwipedCards() {
+    document.querySelectorAll('.swipe-row.open').forEach(function(r) {
+      r.classList.remove('open', 'swiping');
+      var c = r.querySelector('.swipe-content');
+      if (c) c.style.transform = 'translate3d(0,0,0)';
+    });
+    document.querySelectorAll('.v107-swipe-wrap').forEach(function(w) {
+      w.classList.remove('open', 'swiping');
+      var card = w.querySelector('.vehicle-card');
+      if (card) card.style.transform = 'translate3d(0,0,0)';
+    });
+  }
+
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest('.swipe-actions, .v107-sw-btn')) return;
+    var openRow = document.querySelector('.swipe-row.open, .v107-swipe-wrap.open');
+    if (openRow && e.target && !e.target.closest('.swipe-row.open, .v107-swipe-wrap.open')) {
+      closeAllSwipedCards();
+    }
+  }, true);
+
+  function bindListCloseSwipe() {
+    var list = document.getElementById('vehicle-list');
+    if (list && !list.getAttribute('data-v228-sw')) {
+      list.setAttribute('data-v228-sw', '1');
+      list.addEventListener('scroll', closeAllSwipedCards, { passive: true });
+    }
+  }
+
+  function boot() {
+    syncModalBodyClass();
+    bindListCloseSwipe();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+  var obs = new MutationObserver(function() {
+    syncModalBodyClass();
+    bindListCloseSwipe();
+  });
+  obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
+})();
+</script>
 </body>
 </html>
