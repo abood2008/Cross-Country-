@@ -27968,6 +27968,535 @@ html.dark[data-header-art="on"][data-palette] #tab-inventory #v86-inv-summary.v1
   margin-top: -80px !important;
 }
 </style>
+<style id="v216-old-shine-plain-style">
+/* v216: Restore classic Shine Auto plain header wash, Inventory Summary diagonal theme card, and sleek bottom tab bar spacing */
+
+/* 1. Plain/Clean mode — seamless full-bleed atmospheric wash (no harsh solid band) */
+html:not(.dark):not([data-header-art="on"]) body {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 11%, #F5F7FB) 0%,
+    color-mix(in srgb, var(--accent) 4%, #F8FAFC) 260px,
+    #F8FAFC 420px
+  ) no-repeat, #F8FAFC !important;
+}
+html.dark:not([data-header-art="on"]) body {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 20%, #0B1120) 0%,
+    color-mix(in srgb, var(--accent) 6%, #0B1120) 260px,
+    #0B1120 420px
+  ) no-repeat, #0B1120 !important;
+}
+
+/* 2. Plain/Clean header — airy transparent wash with crisp high-contrast logo & buttons */
+html:not(.dark):not([data-header-art="on"]) header.header,
+html:not(.dark):not([data-header-art="on"]):not(.v161-scrolled) header.header,
+html:not(.dark):not([data-header-art="on"]).v161-scrolled header.header {
+  background: rgba(248, 250, 252, 0.65) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  min-height: 0 !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+html.dark:not([data-header-art="on"]) header.header,
+html.dark:not([data-header-art="on"]):not(.v161-scrolled) header.header,
+html.dark:not([data-header-art="on"]).v161-scrolled header.header {
+  background: rgba(11, 17, 32, 0.62) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  min-height: 0 !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* Clean Light Mode header text & icon buttons (readable on soft light wash) */
+html:not(.dark):not([data-header-art="on"]) header.header .brand-title,
+html:not(.dark):not([data-header-art="on"]) header.header .logo-text,
+html:not(.dark):not([data-header-art="on"]) header.header h1,
+html:not(.dark):not([data-header-art="on"]) header.header span:not(.btn-add *):not(#btn-add-top *) {
+  color: #0F172A !important;
+}
+html:not(.dark):not([data-header-art="on"]) header.header button:not(#btn-add-top):not(.btn-add) {
+  background: rgba(15, 23, 42, 0.06) !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  color: #334155 !important;
+}
+html:not(.dark):not([data-header-art="on"]) header.header button:not(#btn-add-top):not(.btn-add) svg {
+  color: #334155 !important;
+  stroke: #334155 !important;
+}
+html:not(.dark):not([data-header-art="on"]) header.header #btn-add-top,
+html:not(.dark):not([data-header-art="on"]) header.header .btn-add {
+  background: var(--accent) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 32%, transparent) !important;
+}
+html:not(.dark):not([data-header-art="on"]) header.header #btn-add-top *,
+html:not(.dark):not([data-header-art="on"]) header.header .btn-add * {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+/* Clean Dark Mode header buttons — subtle dark glass + solid accent + Add */
+html.dark:not([data-header-art="on"]) header.header button:not(#btn-add-top):not(.btn-add) {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #E2E8F0 !important;
+}
+html.dark:not([data-header-art="on"]) header.header #btn-add-top,
+html.dark:not([data-header-art="on"]) header.header .btn-add {
+  background: var(--accent) !important;
+  border: none !important;
+}
+
+/* 3. Plain/Clean Inventory Summary card — exact classic Shine Auto soft diagonal gradient */
+html:not(.dark):not([data-header-art="on"]) #tab-inventory #v86-inv-summary.v145-summary-card,
+html:not(.dark):not([data-header-art="on"])[data-palette] #tab-inventory #v86-inv-summary.v145-summary-card {
+  margin-top: 6px !important;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 15%, #FFFFFF) 0%,
+    color-mix(in srgb, var(--accent) 5%, #FFFFFF) 58%,
+    #FFFFFF 100%
+  ) !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent) !important;
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--accent) 10%, rgba(15, 23, 42, 0.05)), 0 1px 2px rgba(15, 23, 42, 0.025) !important;
+  color: #0F172A !important;
+}
+html:not(.dark):not([data-header-art="on"]) #tab-inventory #v86-inv-summary.v145-summary-card *,
+html:not(.dark):not([data-header-art="on"])[data-palette] #tab-inventory #v86-inv-summary.v145-summary-card * {
+  color: #0F172A !important;
+}
+html:not(.dark):not([data-header-art="on"]) #tab-inventory #v86-inv-summary.v145-summary-card .v145-sum-sub,
+html:not(.dark):not([data-header-art="on"])[data-palette] #tab-inventory #v86-inv-summary.v145-summary-card .v145-sum-sub {
+  color: #64748B !important;
+}
+html:not(.dark):not([data-header-art="on"]) #tab-inventory #v86-inv-summary.v145-summary-card .v145-dot.in-stock {
+  background: #10B981 !important;
+}
+html:not(.dark):not([data-header-art="on"]) #tab-inventory #v86-inv-summary.v145-summary-card .v145-dot.sold {
+  background: #94A3B8 !important;
+}
+
+html.dark:not([data-header-art="on"]) #tab-inventory #v86-inv-summary.v145-summary-card,
+html.dark:not([data-header-art="on"])[data-palette] #tab-inventory #v86-inv-summary.v145-summary-card {
+  margin-top: 6px !important;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 26%, #111A2E) 0%,
+    color-mix(in srgb, var(--accent) 9%, #111A2E) 60%,
+    #111A2E 100%
+  ) !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  color: #FFFFFF !important;
+}
+html.dark:not([data-header-art="on"]) #tab-inventory #v86-inv-summary.v145-summary-card *,
+html.dark:not([data-header-art="on"])[data-palette] #tab-inventory #v86-inv-summary.v145-summary-card * {
+  color: #FFFFFF !important;
+}
+html.dark:not([data-header-art="on"]) #tab-inventory #v86-inv-summary.v145-summary-card .v145-sum-sub,
+html.dark:not([data-header-art="on"])[data-palette] #tab-inventory #v86-inv-summary.v145-summary-card .v145-sum-sub {
+  color: rgba(203, 213, 225, 0.85) !important;
+}
+
+/* 4. Bottom Navigation Bar — classic Shine Auto spacing & soft active tab pill */
+html .bottom-nav,
+html:not(.dark) .bottom-nav {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
+  padding: 6px 10px max(22px, env(safe-area-inset-bottom)) !important;
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.06) !important;
+}
+html.dark .bottom-nav {
+  background: rgba(16, 20, 28, 0.88) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 6px 10px max(22px, env(safe-area-inset-bottom)) !important;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.42) !important;
+}
+html .bottom-nav .tab-btn,
+html.dark .bottom-nav .tab-btn {
+  border-radius: 14px !important;
+  margin: 2px 3px !important;
+  padding: 7px 4px !important;
+}
+html nav.bottom-nav .tab-btn.active,
+html.dark nav.bottom-nav .tab-btn.active,
+html[data-palette] nav.bottom-nav .tab-btn.active,
+html.dark[data-palette] nav.bottom-nav .tab-btn.active {
+  background: color-mix(in srgb, var(--accent) 16%, transparent) !important;
+  box-shadow: none !important;
+}
+html nav.bottom-nav .tab-btn.active *,
+html.dark nav.bottom-nav .tab-btn.active *,
+html .bottom-nav .tab-btn.active svg,
+html.dark .bottom-nav .tab-btn.active svg,
+html .bottom-nav .tab-btn.active span,
+html.dark .bottom-nav .tab-btn.active span,
+html.dark[data-palette] nav.bottom-nav .tab-btn.active *,
+html[data-palette] nav.bottom-nav .tab-btn.active * {
+  color: var(--accent) !important;
+  stroke: var(--accent) !important;
+}
+
+/* Keep legacy % badge hidden */
+#v86-inv-summary #v86-sum-roi,
+#v86-sum-roi {
+  display: none !important;
+  visibility: hidden !important;
+}
+</style>
+<style id="v217-bundle-style">
+/* v217: 1) Frosted Glass Fade-Under Header on scroll  2) Dark/Light Auto-Switch  3) Backup Reminder Dot  4) Back to Top Pill  5) Per-tab Scroll Memory */
+
+/* 1. Frosted Glass Fade-Under Header (#1) */
+header.header {
+  position: sticky !important;
+  top: 0 !important;
+  transition: background 0.22s ease, padding 0.22s ease, box-shadow 0.22s ease !important;
+}
+html.v217-scrolled header.header {
+  z-index: 45 !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+}
+html:not(.dark).v217-scrolled:not([data-header-art="on"]) header.header {
+  background: rgba(248, 250, 252, 0.76) !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+  min-height: 0 !important;
+}
+html.dark.v217-scrolled:not([data-header-art="on"]) header.header {
+  background: rgba(11, 17, 32, 0.74) !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+  min-height: 0 !important;
+}
+html.v217-scrolled[data-header-art="on"] header.header {
+  background: rgba(9, 13, 22, 0.72) !important;
+  padding-top: 10px !important;
+  padding-bottom: 12px !important;
+  min-height: 0 !important;
+}
+html.v217-scrolled[data-header-art="on"] #v210-header-bg {
+  opacity: 0.42 !important;
+  filter: blur(6px) !important;
+}
+/* Soft feather fade strip underneath scrolled header so cards bleed & dissolve gently */
+header.header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -18px;
+  height: 18px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+html:not(.dark).v217-scrolled:not([data-header-art="on"]) header.header::after {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.65) 0%, rgba(248, 250, 252, 0) 100%);
+}
+html.dark.v217-scrolled:not([data-header-art="on"]) header.header::after {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(11, 17, 32, 0.68) 0%, rgba(11, 17, 32, 0) 100%);
+}
+html.v217-scrolled[data-header-art="on"] header.header::after {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(9, 13, 22, 0.56) 0%, rgba(9, 13, 22, 0) 100%);
+}
+
+/* 2. Dark/Light Auto-Switch segmented control */
+#v217-theme-auto-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  margin: 6px 0 8px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+html.dark #v217-theme-auto-wrap {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+#v217-theme-auto-wrap .v217-ta-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: inherit;
+  white-space: nowrap;
+}
+.v217-ta-seg {
+  display: inline-flex;
+  background: rgba(15, 23, 42, 0.07);
+  border-radius: 10px;
+  padding: 2px;
+  gap: 2px;
+}
+html.dark .v217-ta-seg {
+  background: rgba(255, 255, 255, 0.08);
+}
+.v217-ta-btn {
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.72;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+}
+.v217-ta-btn.active {
+  background: var(--accent) !important;
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+/* 3. Backup Reminder amber dot on Data tab */
+#v217-backup-dot {
+  position: absolute;
+  top: 7px;
+  right: calc(50% - 14px);
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #F59E0B;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+  z-index: 5;
+}
+html.dark #v217-backup-dot {
+  box-shadow: 0 0 0 2px rgba(16, 20, 28, 0.92);
+}
+#v217-backup-dot.hidden {
+  display: none !important;
+}
+
+/* 4. Floating "Back to Top" glass pill */
+#v217-back-top {
+  position: fixed;
+  right: 16px;
+  bottom: 94px;
+  z-index: 42;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px) scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+html.dark #v217-back-top {
+  background: rgba(22, 29, 44, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+}
+#v217-back-top.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+#v217-back-top:active {
+  transform: scale(0.94);
+}
+</style>
+<script id="v217-bundle-js">
+(function() {
+  var PREFIX = 'cross_country';
+  var THEME_KEY = PREFIX + '_theme_mode_v1';
+  var BACKUP_KEY = PREFIX + '_last_backup_ts_v1';
+  var SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
+  /* 1 & 4. Frosted Glass Scroll Header + Floating Back-to-Top Pill */
+  var backBtn = null;
+  function ensureBackTop() {
+    if (backBtn) return backBtn;
+    backBtn = document.createElement('button');
+    backBtn.id = 'v217-back-top';
+    backBtn.type = 'button';
+    backBtn.setAttribute('aria-label', 'Back to top');
+    backBtn.innerHTML = '&#8593; Top';
+    backBtn.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.body.appendChild(backBtn);
+    return backBtn;
+  }
+
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    document.documentElement.classList.toggle('v217-scrolled', y > 36);
+    var btn = ensureBackTop();
+    btn.classList.toggle('visible', y > 360);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* 5. Per-Tab Scroll-Position Memory */
+  var activeTab = 'inventory';
+  var tabScroll = { inventory: 0, labor: 0, parts: 0, totals: 0, data: 0 };
+
+  function initScrollMemory() {
+    var cur = document.querySelector('.tab-btn.active[data-tab]');
+    if (cur) activeTab = cur.getAttribute('data-tab') || 'inventory';
+    document.addEventListener('click', function(e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.tab-btn[data-tab]') : null;
+      if (!btn) return;
+      var nextTab = btn.getAttribute('data-tab');
+      if (!nextTab || nextTab === activeTab) return;
+      tabScroll[activeTab] = window.scrollY || document.documentElement.scrollTop || 0;
+      activeTab = nextTab;
+      var targetY = tabScroll[nextTab] || 0;
+      requestAnimationFrame(function() {
+        setTimeout(function() {
+          window.scrollTo({ top: targetY, behavior: 'instant' });
+          onScroll();
+        }, 30);
+      });
+    }, true);
+  }
+
+  /* 2. Dark/Light Auto-Switch (Manual / System / Auto 7am-7pm) */
+  function getThemeMode() {
+    try { return localStorage.getItem(THEME_KEY) || 'manual'; } catch (e) { return 'manual'; }
+  }
+  function setThemeMode(mode) {
+    try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+    applyAutoTheme();
+    updateThemeButtons();
+  }
+  function shouldBeDark(mode) {
+    if (mode === 'system') {
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    if (mode === 'schedule') {
+      var h = new Date().getHours();
+      return (h >= 19 || h < 7);
+    }
+    return null;
+  }
+  function applyAutoTheme() {
+    var mode = getThemeMode();
+    var target = shouldBeDark(mode);
+    if (target === null) return;
+    if (typeof state !== 'undefined') state.dark = !!target;
+    document.documentElement.classList.toggle('dark', !!target);
+    if (typeof applyTheme === 'function') {
+      try { applyTheme(); } catch (e) {}
+    }
+  }
+  function updateThemeButtons() {
+    var mode = getThemeMode();
+    document.querySelectorAll('.v217-ta-btn').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+    });
+  }
+  function injectThemeAutoUI() {
+    if (document.getElementById('v217-theme-auto-wrap')) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'v217-theme-auto-wrap';
+    wrap.innerHTML =
+      '<span class="v217-ta-label">Appearance</span>' +
+      '<div class="v217-ta-seg">' +
+        '<button type="button" class="v217-ta-btn" data-mode="manual">Manual</button>' +
+        '<button type="button" class="v217-ta-btn" data-mode="system">System</button>' +
+        '<button type="button" class="v217-ta-btn" data-mode="schedule">Auto 7–7</button>' +
+      '</div>';
+    wrap.querySelectorAll('.v217-ta-btn').forEach(function(b) {
+      b.addEventListener('click', function() {
+        setThemeMode(b.getAttribute('data-mode'));
+      });
+    });
+    var sw = document.getElementById('theme-switch');
+    if (sw && sw.parentElement && sw.parentElement.parentElement) {
+      sw.parentElement.insertAdjacentElement('afterend', wrap);
+    } else {
+      var dataTab = document.getElementById('tab-data');
+      if (dataTab) dataTab.insertBefore(wrap, dataTab.firstChild);
+    }
+    updateThemeButtons();
+  }
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onMq = function() { if (getThemeMode() === 'system') applyAutoTheme(); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+    else if (mq.addListener) mq.addListener(onMq);
+  }
+  setInterval(function() {
+    if (getThemeMode() === 'schedule') applyAutoTheme();
+  }, 60000);
+
+  /* 3. Backup / Restore Reminder Badge on Data tab */
+  function markBackupDone() {
+    try { localStorage.setItem(BACKUP_KEY, String(Date.now())); } catch (e) {}
+    syncBackupDot();
+  }
+  function syncBackupDot() {
+    var dataBtn = document.querySelector('.tab-btn[data-tab="data"]');
+    if (!dataBtn) return;
+    var dot = document.getElementById('v217-backup-dot');
+    if (!dot) {
+      dot = document.createElement('span');
+      dot.id = 'v217-backup-dot';
+      dot.title = 'Backup or sync recommended';
+      dataBtn.style.position = 'relative';
+      dataBtn.appendChild(dot);
+    }
+    var last = 0;
+    try { last = Number(localStorage.getItem(BACKUP_KEY) || 0); } catch (e) {}
+    var overdue = !last || (Date.now() - last > SEVEN_DAYS_MS);
+    dot.classList.toggle('hidden', !overdue);
+  }
+  function bindBackupTrackers() {
+    document.addEventListener('click', function(e) {
+      var el = e.target && e.target.closest ? e.target.closest('#btn-sync-now, #btn-export-xlsx, #btn-export-csv, #btn-export-share, #btn-export-download') : null;
+      if (el) markBackupDone();
+    }, true);
+  }
+
+  function boot() {
+    ensureBackTop();
+    initScrollMemory();
+    injectThemeAutoUI();
+    applyAutoTheme();
+    bindBackupTrackers();
+    syncBackupDot();
+    onScroll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(boot, 80); });
+  } else {
+    setTimeout(boot, 80);
+  }
+})();
+</script>
 </body></html>`;
     if (typeof window.__v186OpenPdfPreview === 'function') {
       const _bm = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
