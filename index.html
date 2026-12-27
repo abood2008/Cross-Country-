@@ -31394,5 +31394,101 @@ html.v224-inv-locked #vehicle-list {
   padding-bottom: 112px !important;
 }
 </style>
+
+<style id="v226-four-fixes-style">
+/* 1) Bottom floating pill dock: generous gap above iPhone home indicator bar */
+html nav.bottom-nav,
+html:not(.dark) nav.bottom-nav,
+html.dark nav.bottom-nav,
+html.dark.amoled nav.bottom-nav {
+  bottom: max(32px, env(safe-area-inset-bottom, 0px)) !important;
+  padding: 6px 8px !important;
+}
+#v217-back-top,
+html.v224-inv-locked #v217-back-top {
+  bottom: calc(102px + max(0px, env(safe-area-inset-bottom, 0px) - 32px)) !important;
+}
+html.v224-inv-locked #vehicle-list {
+  padding-bottom: 126px !important;
+}
+
+/* 2) Pic 1: Push header car artwork slightly UP so headlights/body clear Inventory Summary */
+html[data-header-art="on"] #v210-header-bg {
+  object-position: center 78% !important;
+  transform: translateY(-10px) scale(1.06) !important;
+  transform-origin: center center !important;
+}
+
+/* 3) Pic 2: Permanently kill stuck top milky glare/fade on artwork headers in Light & Dark modes */
+html[data-header-art="on"] header.header {
+  background: #070C14 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: hidden !important;
+}
+html[data-header-art="on"] header.header::before,
+html[data-header-art="on"] header.header::after,
+html:not(.dark)[data-header-art="on"] header.header::before,
+html:not(.dark)[data-header-art="on"] header.header::after,
+html.v217-scrolled[data-header-art="on"] header.header::after {
+  display: none !important;
+  content: none !important;
+  opacity: 0 !important;
+  background: none !important;
+}
+html[data-header-art="on"] #v210-header-bg {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  opacity: 0.96 !important;
+}
+
+/* 4) Empty state visibility when 0 vehicles (don't push #empty-state below 100dvh) */
+html.v224-inv-locked.v226-empty #vehicle-list {
+  height: 0px !important;
+  max-height: 0px !important;
+  min-height: 0px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  display: none !important;
+}
+html.v224-inv-locked #empty-state:not(.hidden) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 28px 0 0 !important;
+  text-align: center !important;
+}
+</style>
+<script id="v226-four-fixes-js">
+(function() {
+  function syncEmptyState() {
+    var empty = document.getElementById('empty-state');
+    var list = document.getElementById('vehicle-list');
+    var hasCards = !!(list && list.querySelector('.vehicle-card'));
+    var showEmpty = !!(empty && !empty.classList.contains('hidden')) || !hasCards;
+    document.documentElement.classList.toggle('v226-empty', showEmpty && !hasCards);
+    if (!showEmpty && list && document.documentElement.classList.contains('v224-inv-locked')) {
+      var rect = list.getBoundingClientRect();
+      var avail = Math.max(220, window.innerHeight - Math.max(0, Math.round(rect.top)));
+      list.style.height = avail + 'px';
+      list.style.maxHeight = avail + 'px';
+    }
+  }
+  function boot() {
+    syncEmptyState();
+    setTimeout(syncEmptyState, 200);
+    setTimeout(syncEmptyState, 600);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+  var obs = new MutationObserver(syncEmptyState);
+  obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+})();
+</script>
 </body>
 </html>
