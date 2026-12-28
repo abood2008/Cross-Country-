@@ -33645,30 +33645,7 @@ html:not(.dark) .to-top-btn {
   }
 
   /* ═══ #2: Smooth Tab Cross-Fade on bottom nav switches ═══ */
-  function hookTabFade() {
-    if (typeof window.switchTab !== "function" || window.switchTab._v236Fade) return;
-    var orig = window.switchTab;
-    var wrapped = function(tab) {
-      var res = orig.apply(this, arguments);
-      var map = {
-        inventory: "tab-inventory",
-        parts: "tab-parts",
-        totals: "tab-totals",
-        data: "tab-data",
-        labor: "tab-labor"
-      };
-      var el = document.getElementById(map[tab] || ("tab-" + tab));
-      if (el) {
-        el.classList.remove("v236-tab-anim");
-        void el.offsetWidth;
-        el.classList.add("v236-tab-anim");
-        setTimeout(function() { el.classList.remove("v236-tab-anim"); }, 220);
-      }
-      return res;
-    };
-    wrapped._v236Fade = true;
-    window.switchTab = wrapped;
-  }
+  function hookTabFade() {}
 
   /* ═══ #4: Haptic tap on swipe open + shake pulse on invalid VIN decode ═══ */
   document.addEventListener("touchend", function() {
@@ -33747,6 +33724,129 @@ html:not(.dark) .to-top-btn {
   var obs = new MutationObserver(function() {
     ensureMxSeg();
     bindTopPill();
+  });
+  obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+})();
+</script>
+<style id="v237-noflick-top-style">
+/* ═══ 1) Eliminate ALL tab-switch flicker (no opacity:0 flash!) ═══ */
+.section.v236-tab-anim {
+  animation: none !important;
+  -webkit-animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ═══ 2) Real floating frosted ↑ Top pill (#v217-back-top) ═══ */
+#v217-back-top {
+  position: fixed !important;
+  right: 16px !important;
+  bottom: 108px !important;
+  z-index: 92 !important;
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
+  background: rgba(11, 18, 32, 0.80) !important;
+  border: 1px solid var(--accent, #38BDF8) !important;
+  color: #FFFFFF !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34) !important;
+  transition: opacity 0.20s ease, transform 0.20s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html:not(.dark) #v217-back-top {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #0F172A !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14) !important;
+}
+
+/* Subtle build badge at bottom of Settings */
+#v237-build-badge {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.45;
+  padding: 14px 0 6px 0;
+  letter-spacing: 0.04em;
+}
+</style>
+<script id="v237-noflick-top-js">
+(function() {
+  var BUILD_VER = "v237";
+
+  /* 1) Disable v236 tab animation hook completely so switching tabs never flickers */
+  function stripTabFlicker() {
+    document.querySelectorAll(".v236-tab-anim").forEach(function(el) {
+      el.classList.remove("v236-tab-anim");
+    });
+  }
+
+  /* 2) Real #v217-back-top pill auto-fade + smooth #vehicle-list scroll-to-top */
+  function syncRealTopBtn() {
+    var btn = document.getElementById("v217-back-top");
+    var list = document.getElementById("vehicle-list");
+    var inv = document.getElementById("tab-inventory");
+    if (!btn) return;
+    var onInv = inv && !inv.classList.contains("hidden");
+    var y = list ? list.scrollTop : 0;
+    var show = onInv && y > 220;
+    btn.style.opacity = show ? "1" : "0";
+    btn.style.pointerEvents = show ? "auto" : "none";
+    btn.style.transform = show ? "translateY(0) scale(1)" : "translateY(10px) scale(0.92)";
+  }
+
+  function bindRealTopBtn() {
+    var list = document.getElementById("vehicle-list");
+    if (list && !list.getAttribute("data-v237-top")) {
+      list.setAttribute("data-v237-top", "1");
+      list.addEventListener("scroll", syncRealTopBtn, { passive: true });
+    }
+    var btn = document.getElementById("v217-back-top");
+    if (btn && !btn.getAttribute("data-v237-click")) {
+      btn.setAttribute("data-v237-click", "1");
+      btn.addEventListener("click", function(e) {
+        var l = document.getElementById("vehicle-list");
+        if (l) {
+          e.preventDefault();
+          e.stopPropagation();
+          l.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        try {
+          Object.keys(sessionStorage).forEach(function(k) {
+            if (k.indexOf("inv_scroll_y") !== -1) sessionStorage.setItem(k, "0");
+          });
+        } catch (err) {}
+      }, true);
+    }
+    syncRealTopBtn();
+  }
+
+  /* 3) Tiny build version indicator inside Settings */
+  function ensureBuildBadge() {
+    var sheet = document.querySelector("#settings-overlay .settings-sheet");
+    if (!sheet || document.getElementById("v237-build-badge")) return;
+    var b = document.createElement("div");
+    b.id = "v237-build-badge";
+    b.textContent = "Build " + BUILD_VER;
+    sheet.appendChild(b);
+  }
+
+  function boot() {
+    stripTabFlicker();
+    bindRealTopBtn();
+    ensureBuildBadge();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+  var obs = new MutationObserver(function() {
+    stripTabFlicker();
+    bindRealTopBtn();
+    ensureBuildBadge();
   });
   obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
 })();
