@@ -32253,5 +32253,286 @@ html[data-theme="light"] .v229-skel-pill {
   obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
 })();
 </script>
+<style id="v230-fixes-style">
+/* ═══ 1) Fixed clean Save & Cancel bar inside Add & Edit Vehicle (Light + Dark) ═══ */
+#v86-save-btn {
+  display: none !important;
+}
+#vehicle-modal .sheet {
+  padding-bottom: 0 !important;
+  overflow-x: hidden !important;
+}
+#v229-sticky-save-bar {
+  position: sticky !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 40 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 10px 0 0 0 !important;
+  padding: 10px 14px max(22px, env(safe-area-inset-bottom, 0px)) 14px !important;
+  border-radius: 0 !important;
+  background: rgba(11, 18, 32, 0.90) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.34) !important;
+}
+html:not(.dark) #v229-sticky-save-bar {
+  background: rgba(255, 255, 255, 0.93) !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.09) !important;
+  box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.07) !important;
+}
+#v229-sticky-cancel-btn {
+  flex: 0 0 92px !important;
+  width: 92px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+html:not(.dark) #v229-sticky-cancel-btn {
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  background: rgba(15, 23, 42, 0.05) !important;
+  color: #1E293B !important;
+}
+#v229-sticky-save-btn {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  padding: 0 16px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border: none !important;
+  border-radius: 12px !important;
+  background: var(--primary, var(--accent, #2563EB)) !important;
+  color: #FFFFFF !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+}
+
+/* ═══ 2) Make top drag zones reliably claim touch on iOS Safari ═══ */
+#vehicle-modal .grabber,
+#vehicle-modal .sheet-head,
+#vehicle-modal #v86-add-head,
+#settings-overlay .settings-handle,
+#settings-overlay .settings-head {
+  touch-action: none !important;
+}
+#vehicle-modal .sheet-head button,
+#vehicle-modal #v86-add-head button,
+#settings-overlay .settings-head button {
+  touch-action: manipulation !important;
+}
+
+/* ═══ 3) Restore 4px colored left status stripe in Light Mode + tighter cards ═══ */
+html:not(.dark) #tab-inventory .vehicle-card.v115-rendered {
+  border-left-width: 4px !important;
+  border-left-style: solid !important;
+  border-left-color: #10B981 !important;
+}
+html:not(.dark) #tab-inventory .vehicle-card.v115-rendered[data-v144-status="fresh"] {
+  border-left-color: #10B981 !important;
+}
+html:not(.dark) #tab-inventory .vehicle-card.v115-rendered[data-v144-status="mid"] {
+  border-left-color: #F59E0B !important;
+}
+html:not(.dark) #tab-inventory .vehicle-card.v115-rendered[data-v144-status="old"] {
+  border-left-color: #EF4444 !important;
+}
+html:not(.dark) #tab-inventory .vehicle-card.v115-rendered[data-v144-status="sold"] {
+  border-left-color: var(--accent, #2563EB) !important;
+}
+
+/* Slightly tighter cards across both Light & Dark modes */
+#tab-inventory .vehicle-card.v115-rendered {
+  padding: 10px 12px 0 12px !important;
+  margin-bottom: 8px !important;
+  border-radius: 14px !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-footer {
+  margin-left: -12px !important;
+  margin-right: -12px !important;
+  margin-top: 8px !important;
+  padding: 6px 12px !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-body {
+  gap: 10px !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v115-thumb,
+#tab-inventory .vehicle-card.v115-rendered .photo-box {
+  min-height: 76px !important;
+}
+</style>
+<script id="v230-fixes-js">
+(function() {
+  /* Bulletproof iOS drag-to-dismiss for Add Vehicle, Edit Vehicle, & Settings */
+  var drag = null;
+
+  function getSheetInfo(target, startY) {
+    if (!target) return null;
+    if (target.closest('button, input, select, textarea, a, label, [role="button"]')) return null;
+
+    var vmSheet = target.closest('#vehicle-modal .sheet');
+    if (vmSheet) {
+      var rect = vmSheet.getBoundingClientRect();
+      var inHeader = (startY - rect.top) <= 88 || !!target.closest('.grabber, .sheet-head, #v86-add-head');
+      if (inHeader || vmSheet.scrollTop <= 0) {
+        return {
+          sheet: vmSheet,
+          backdrop: document.querySelector('#vehicle-modal .backdrop'),
+          inHeader: inHeader,
+          close: function() {
+            var c = document.getElementById('modal-cancel');
+            if (c) c.click();
+            else {
+              var m = document.getElementById('vehicle-modal');
+              if (m) m.classList.add('hidden');
+            }
+          }
+        };
+      }
+    }
+
+    var stSheet = target.closest('#settings-overlay .settings-sheet');
+    if (stSheet) {
+      var srect = stSheet.getBoundingClientRect();
+      var sHeader = (startY - srect.top) <= 88 || !!target.closest('.settings-handle, .settings-head');
+      if (sHeader || stSheet.scrollTop <= 0) {
+        return {
+          sheet: stSheet,
+          backdrop: document.querySelector('#settings-overlay .settings-backdrop'),
+          inHeader: sHeader,
+          close: function() {
+            var b = document.getElementById('settings-close-btn');
+            if (b) b.click();
+            else {
+              var ov = document.getElementById('settings-overlay');
+              if (ov) { ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true'); }
+            }
+          }
+        };
+      }
+    }
+    return null;
+  }
+
+  document.addEventListener('touchstart', function(e) {
+    if (e.touches.length !== 1) return;
+    var y = e.touches[0].clientY;
+    var x = e.touches[0].clientX;
+    var info = getSheetInfo(e.target, y);
+    if (!info) { drag = null; return; }
+    drag = {
+      sheet: info.sheet,
+      backdrop: info.backdrop,
+      close: info.close,
+      inHeader: info.inHeader,
+      startY: y,
+      startX: x,
+      startTime: Date.now(),
+      dy: 0,
+      engaged: false
+    };
+  }, { passive: true, capture: true });
+
+  document.addEventListener('touchmove', function(e) {
+    if (!drag || e.touches.length !== 1) return;
+    var y = e.touches[0].clientY;
+    var x = e.touches[0].clientX;
+    var rawDy = y - drag.startY;
+    var rawDx = x - drag.startX;
+
+    if (!drag.engaged) {
+      if (drag.inHeader && rawDy > 4 && Math.abs(rawDy) >= Math.abs(rawDx)) {
+        drag.engaged = true;
+      } else if (drag.sheet.scrollTop <= 0 && rawDy > 10 && Math.abs(rawDy) > Math.abs(rawDx)) {
+        drag.engaged = true;
+      } else if (rawDy < -6 || Math.abs(rawDx) > 14) {
+        drag = null;
+        return;
+      } else {
+        return;
+      }
+      drag.sheet.style.setProperty('transition', 'none', 'important');
+      drag.sheet.classList.add('v229-dragging');
+    }
+
+    drag.dy = Math.max(0, rawDy);
+    if (e.cancelable) e.preventDefault();
+    drag.sheet.style.setProperty('transform', 'translate3d(0,' + drag.dy + 'px,0)', 'important');
+    if (drag.backdrop) {
+      drag.backdrop.style.opacity = Math.max(0.15, 1 - drag.dy / 320).toFixed(2);
+    }
+  }, { passive: false, capture: true });
+
+  function finishDrag() {
+    if (!drag) return;
+    var d = drag;
+    drag = null;
+    if (!d.engaged) return;
+
+    var dt = Math.max(1, Date.now() - d.startTime);
+    var vy = d.dy / dt;
+    d.sheet.classList.remove('v229-dragging');
+    d.sheet.style.setProperty('transition', 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)', 'important');
+
+    if (d.dy > 68 || (d.dy > 36 && vy > 0.36)) {
+      d.sheet.style.setProperty('transform', 'translate3d(0,106%,0)', 'important');
+      if (d.backdrop) d.backdrop.style.opacity = '0';
+      setTimeout(function() {
+        try { d.close(); } catch (err) {}
+        setTimeout(function() {
+          d.sheet.style.removeProperty('transition');
+          d.sheet.style.removeProperty('transform');
+          if (d.backdrop) d.backdrop.style.opacity = '';
+        }, 160);
+      }, 155);
+    } else {
+      d.sheet.style.setProperty('transform', 'translate3d(0,0,0)', 'important');
+      if (d.backdrop) d.backdrop.style.opacity = '';
+      setTimeout(function() {
+        d.sheet.style.removeProperty('transition');
+        d.sheet.style.removeProperty('transform');
+      }, 240);
+    }
+  }
+
+  document.addEventListener('touchend', finishDrag, { passive: true, capture: true });
+  document.addEventListener('touchcancel', finishDrag, { passive: true, capture: true });
+
+  /* Double-ensure sticky Save bar stays crisp with no duplicate button */
+  function syncStickyLabel() {
+    var bar = document.getElementById('v229-sticky-save-bar');
+    var saveBtn = document.getElementById('v229-sticky-save-btn');
+    var titleEl = document.getElementById('modal-title');
+    if (bar && saveBtn && titleEl) {
+      saveBtn.textContent = /edit/i.test(titleEl.textContent || '') ? 'Save Changes' : 'Save Vehicle';
+    }
+  }
+  var obs = new MutationObserver(syncStickyLabel);
+  if (document.body) obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
+})();
+</script>
 </body>
 </html>
