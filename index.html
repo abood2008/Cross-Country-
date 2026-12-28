@@ -33774,7 +33774,7 @@ html:not(.dark) #v217-back-top {
 </style>
 <script id="v237-noflick-top-js">
 (function() {
-  var BUILD_VER = "v249";
+  var BUILD_VER = "v250";
 
   /* 1) Disable v236 tab animation hook completely so switching tabs never flickers */
   function stripTabFlicker() {
@@ -33893,7 +33893,7 @@ html:not(.dark) #v217-back-top {
 <script id="v238-real-touches-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v249";
+  var BUILD_VER = "v250";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
 
@@ -34252,7 +34252,7 @@ nav.bottom-nav [class*="badge"] {
 </style>
 <script id="v239-ios-liquid-dock-js">
 (function() {
-  var BUILD_VER = "v249";
+  var BUILD_VER = "v250";
 
   function updateBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34494,7 +34494,7 @@ html.dark.amoled #v241-filter-pill {
 </style>
 <script id="v241-bundle-js">
 (function() {
-  var BUILD_VER = "v249";
+  var BUILD_VER = "v250";
 
   function setBuildBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34754,7 +34754,7 @@ html.dark.amoled .inv-sticky-bar.v241-search-focus #search-input {
 </style>
 <script id="v243-visibility-fixes-js">
 (function() {
-  var BUILD_VER = "v249";
+  var BUILD_VER = "v250";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35029,7 +35029,7 @@ header.header #v210-header-bg {
 </style>
 <script id="v244-dock-search-parallax-js">
 (function() {
-  var BUILD_VER = "v249";
+  var BUILD_VER = "v250";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35230,7 +35230,7 @@ html.dark.amoled nav.bottom-nav #v239-liquid-pill {
 </style>
 <script id="v245-icon-stroke-liquid-js">
 (function() {
-  var BUILD_VER = "v249";
+  var BUILD_VER = "v250";
   var settleTimer = null;
 
   function syncBadge() {
@@ -35334,7 +35334,7 @@ html.dark.amoled nav.bottom-nav.v246-scrubbing #v239-liquid-pill {
 </style>
 <script id="v246-cascade-scrub-js">
 (function() {
-  var BUILD_VER = "v249";
+  var BUILD_VER = "v250";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35554,7 +35554,7 @@ html nav.bottom-nav.v247-dragging #v239-liquid-pill {
 <script id="v247-matrix-liquid-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v249";
+  var BUILD_VER = "v250";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -35876,7 +35876,7 @@ html nav.bottom-nav.v248-lens-on .tab-btn.v248-zoom {
 <script id="v248-auto-matrix-lens-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v249";
+  var BUILD_VER = "v250";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -36232,7 +36232,7 @@ html.v233-matrix-on:not(.dark)[data-v236-mx="bold"]   #v249-calm-matrix-canvas.v
 <script id="v249-calm-matrix-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v249";
+  var BUILD_VER = "v250";
   var MX_ON_KEY    = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY   = PREFIX + "v236_matrix_level";
   var MX_STYLE_KEY = PREFIX + "v249_matrix_style";
@@ -36459,6 +36459,141 @@ html.v233-matrix-on:not(.dark)[data-v236-mx="bold"]   #v249-calm-matrix-canvas.v
       syncBadge();
       injectStylePicker();
     }, 320);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+<style id="v250-signature-touches-style">
+/* ═══ 1) Razor-thin ambient scroll-progress hairline (top edge) ═══ */
+#v250-scroll-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  z-index: 420;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--accent, #2563EB), color-mix(in srgb, var(--accent, #2563EB) 60%, #FFFFFF));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent, #2563EB) 45%, transparent);
+  opacity: 0;
+  transition: opacity 0.20s ease, width 0.08s linear;
+}
+#v250-scroll-line.active {
+  opacity: 0.92;
+}
+
+/* ═══ 2) Subtle KPI Summary micro-lift (zero opacity flash) ═══ */
+@keyframes v250-kpi-lift {
+  0%   { transform: translate3d(0, 5px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.v250-kpi-pop {
+  animation: v250-kpi-lift 0.28s cubic-bezier(0.22, 1.08, 0.36, 1) both;
+}
+
+/* ═══ 3) Match floating ↑ Top pill to iOS 26 Liquid Glass dock ═══ */
+html:not(.dark) #v217-back-top {
+  background: rgba(255, 255, 255, 0.88) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  color: #0B0F17 !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+html.dark #v217-back-top,
+html.dark.amoled #v217-back-top {
+  background: rgba(28, 30, 34, 0.86) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(170%) !important;
+  backdrop-filter: blur(24px) saturate(170%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+#vehicle-list,
+.sheet-body,
+.modal-body {
+  -webkit-overflow-scrolling: touch;
+}
+</style>
+<script id="v250-signature-touches-js">
+(function() {
+  var BUILD_VER = "v250";
+
+  function syncBadge() {
+    var b = document.getElementById("v237-build-badge");
+    if (b) b.textContent = "Build " + BUILD_VER;
+  }
+
+  function ensureLine() {
+    var l = document.getElementById("v250-scroll-line");
+    if (!l) {
+      l = document.createElement("div");
+      l.id = "v250-scroll-line";
+      l.setAttribute("aria-hidden", "true");
+      document.body.appendChild(l);
+    }
+    return l;
+  }
+
+  function updateScrollLine() {
+    var inv = document.getElementById("tab-inventory");
+    var l = ensureLine();
+    if (!inv || inv.classList.contains("hidden") || getComputedStyle(inv).display === "none") {
+      l.classList.remove("active");
+      l.style.width = "0%";
+      return;
+    }
+    var list = document.getElementById("vehicle-list");
+    var maxList = list ? Math.max(0, list.scrollHeight - list.clientHeight) : 0;
+    var maxWin = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var pct = 0;
+    if (maxList > 40 && list && list.scrollTop > 0) {
+      pct = Math.min(100, (list.scrollTop / maxList) * 100);
+    } else if (maxWin > 40) {
+      pct = Math.min(100, ((window.scrollY || 0) / maxWin) * 100);
+    }
+    l.style.width = pct.toFixed(1) + "%";
+    l.classList.toggle("active", pct > 1.5);
+  }
+
+  function popSummary() {
+    var sum = document.querySelector("#tab-inventory .summary-card, #tab-inventory .kpi-card, #tab-inventory .inv-summary");
+    if (!sum) return;
+    sum.classList.remove("v250-kpi-pop");
+    void sum.offsetWidth;
+    sum.classList.add("v250-kpi-pop");
+    setTimeout(function() { sum.classList.remove("v250-kpi-pop"); }, 340);
+  }
+
+  function bindAll() {
+    ensureLine();
+    window.addEventListener("scroll", updateScrollLine, { passive: true });
+    var list = document.getElementById("vehicle-list");
+    if (list && !list.getAttribute("data-v250-sc")) {
+      list.setAttribute("data-v250-sc", "1");
+      list.addEventListener("scroll", updateScrollLine, { passive: true });
+    }
+  }
+
+  document.addEventListener("click", function(e) {
+    if (!e.target) return;
+    if (e.target.closest("#quick-pills button, nav.bottom-nav .tab-btn[data-tab='inventory']")) {
+      setTimeout(popSummary, 35);
+      setTimeout(updateScrollLine, 120);
+    } else if (e.target.closest("nav.bottom-nav .tab-btn")) {
+      setTimeout(updateScrollLine, 40);
+    }
+  }, true);
+
+  function boot() {
+    syncBadge();
+    bindAll();
+    updateScrollLine();
+    setTimeout(syncBadge, 300);
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
