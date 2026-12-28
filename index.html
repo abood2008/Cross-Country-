@@ -34089,25 +34089,7 @@ html:not(.dark) #v217-back-top {
   }, true);
 
   /* ═══ #2: Smooth zero-flicker tab glide ═══ */
-  function hookTabGlide() {
-    if (typeof window.switchTab !== "function" || window.switchTab._v238Glide) return;
-    var orig = window.switchTab;
-    var wrapped = function(tab) {
-      var res = orig.apply(this, arguments);
-      var el = document.getElementById("tab-" + tab);
-      if (el) {
-        el.classList.remove("v238-tab-glide");
-        requestAnimationFrame(function() {
-          el.classList.add("v238-tab-glide");
-          setTimeout(function() { el.classList.remove("v238-tab-glide"); }, 220);
-        });
-      }
-      setTimeout(ensureLiveCanvas, 40);
-      return res;
-    };
-    wrapped._v238Glide = true;
-    window.switchTab = wrapped;
-  }
+  function hookTabGlide() {}
 
   /* ═══ #6: Standalone emerald ✓ Copied pill (works even if card re-renders!) ═══ */
   document.addEventListener("click", function(e) {
@@ -34355,6 +34337,358 @@ nav.bottom-nav [class*="badge"] {
     setBadge();
   }
   setTimeout(setBadge, 300);
+})();
+</script>
+<style id="v241-bundle-style">
+/* ═══ BUG FIX 4: Kill ALL tab-switch flicker/animations completely ═══ */
+.section,
+.section.v236-tab-anim,
+.section.v238-tab-glide {
+  animation: none !important;
+  -webkit-animation: none !important;
+  transition: none !important;
+}
+
+/* ═══ BUG FIX 3: Exact iOS 26 Liquid Glass Bottom Dock (Light + Dark) ═══ */
+html:not(.dark) nav.bottom-nav {
+  background: rgba(255, 255, 255, 0.88) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+  backdrop-filter: blur(26px) saturate(185%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.11), inset 0 1px 0 rgba(255,255,255,0.95) !important;
+  padding: 5px !important;
+  border-radius: 999px !important;
+}
+html.dark nav.bottom-nav,
+html.dark.amoled nav.bottom-nav {
+  background: rgba(26, 28, 32, 0.84) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(165%) !important;
+  backdrop-filter: blur(28px) saturate(165%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255,255,255,0.10) !important;
+  padding: 5px !important;
+  border-radius: 999px !important;
+}
+html nav.bottom-nav .tab-btn,
+html.dark nav.bottom-nav .tab-btn,
+html.dark.amoled nav.bottom-nav .tab-btn {
+  position: relative !important;
+  z-index: 1 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+}
+html:not(.dark) nav.bottom-nav .tab-btn:not(.active),
+html:not(.dark) nav.bottom-nav .tab-btn:not(.active) span {
+  color: #0B0F17 !important;
+}
+html:not(.dark) nav.bottom-nav .tab-btn:not(.active) svg {
+  color: #0B0F17 !important;
+  stroke: #0B0F17 !important;
+}
+html.dark nav.bottom-nav .tab-btn:not(.active),
+html.dark nav.bottom-nav .tab-btn:not(.active) span,
+html.dark.amoled nav.bottom-nav .tab-btn:not(.active),
+html.dark.amoled nav.bottom-nav .tab-btn:not(.active) span {
+  color: #FFFFFF !important;
+}
+html.dark nav.bottom-nav .tab-btn:not(.active) svg,
+html.dark.amoled nav.bottom-nav .tab-btn:not(.active) svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+html nav.bottom-nav .tab-btn.active,
+html nav.bottom-nav .tab-btn.active span,
+html:not(.dark) nav.bottom-nav .tab-btn.active,
+html.dark nav.bottom-nav .tab-btn.active,
+html.dark.amoled nav.bottom-nav .tab-btn.active {
+  color: var(--accent, #007AFF) !important;
+}
+html nav.bottom-nav .tab-btn.active svg {
+  color: var(--accent, #007AFF) !important;
+  stroke: var(--accent, #007AFF) !important;
+}
+/* Crisp fallback active bubble even if JS hasn't moved pill yet */
+#v239-liquid-pill {
+  position: absolute !important;
+  top: 5px !important;
+  bottom: 5px !important;
+  border-radius: 999px !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+html:not(.dark) #v239-liquid-pill {
+  background: rgba(15, 23, 42, 0.08) !important;
+}
+html.dark #v239-liquid-pill,
+html.dark.amoled #v239-liquid-pill {
+  background: rgba(0, 0, 0, 0.68) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ═══ #2: Sliding Liquid Glass Filter Tabs (#quick-pills.status-seg) ═══ */
+#quick-pills.status-seg {
+  position: relative !important;
+  padding: 4px !important;
+  border-radius: 999px !important;
+}
+#v241-filter-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.26s cubic-bezier(0.22, 1.12, 0.36, 1), width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, width;
+}
+html:not(.dark) #v241-filter-pill {
+  background: rgba(15, 23, 42, 0.09);
+}
+html.dark #v241-filter-pill,
+html.dark.amoled #v241-filter-pill {
+  background: rgba(0, 0, 0, 0.60);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+#quick-pills.status-seg button {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* ═══ #4: Subtle zero-flash Card Entry Cascade (transform only, no blank opacity!) ═══ */
+@keyframes v241-card-settle {
+  from { transform: translate3d(0, 10px, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+.v241-cascade-1 { animation: v241-card-settle 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0ms both; }
+.v241-cascade-2 { animation: v241-card-settle 0.22s cubic-bezier(0.22, 1, 0.36, 1) 40ms both; }
+.v241-cascade-3 { animation: v241-card-settle 0.22s cubic-bezier(0.22, 1, 0.36, 1) 80ms both; }
+.v241-cascade-4 { animation: v241-card-settle 0.22s cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+
+/* ═══ #6: Liquid Glass Spotlight Search Expand ═══ */
+.inv-sticky-bar .search-wrap {
+  transition: transform 0.20s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.20s ease !important;
+}
+.inv-sticky-bar.v241-search-focus .search-wrap {
+  transform: scale(1.015);
+}
+.inv-sticky-bar.v241-search-focus #search-input {
+  border-color: var(--accent, #38BDF8) !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), 0 8px 22px rgba(0, 0, 0, 0.20) !important;
+}
+.inv-sticky-bar.v241-search-focus #quick-pills {
+  opacity: 0.62;
+  transition: opacity 0.20s ease;
+}
+
+/* ═══ BUG FIX 2: Floating emerald ✓ Copied pill toast (never wiped by re-render!) ═══ */
+#v241-copied-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 112px;
+  z-index: 380;
+  transform: translate3d(-50%, 14px, 0) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #10B981;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.44);
+  transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#v241-copied-toast.show {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+</style>
+<script id="v241-bundle-js">
+(function() {
+  var BUILD_VER = "v241";
+
+  function setBuildBadge() {
+    var b = document.getElementById("v237-build-badge");
+    if (b) b.textContent = "Build " + BUILD_VER;
+  }
+
+  /* ═══ BUG FIX 1: Delegated ↑ Top button click (ALWAYS works!) ═══ */
+  document.addEventListener("click", function(e) {
+    var btn = e.target && e.target.closest("#v217-back-top, #v212-scroll-top, .scroll-top-btn, .to-top-btn");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var list = document.getElementById("vehicle-list");
+    if (list) list.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    try {
+      Object.keys(sessionStorage).forEach(function(k) {
+        if (k.indexOf("inv_scroll_y") !== -1) sessionStorage.setItem(k, "0");
+      });
+    } catch (err) {}
+  }, true);
+
+  /* ═══ BUG FIX 2: Guaranteed ✓ Copied feedback (survives card re-renders!) ═══ */
+  var copiedTimer = null;
+  function showCopiedToast(label) {
+    var t = document.getElementById("v241-copied-toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "v241-copied-toast";
+      document.body.appendChild(t);
+    }
+    t.innerHTML = "&#10003; " + (label || "VIN Copied");
+    t.classList.add("show");
+    if (copiedTimer) clearTimeout(copiedTimer);
+    copiedTimer = setTimeout(function() { t.classList.remove("show"); }, 1350);
+  }
+  document.addEventListener("click", function(e) {
+    var el = e.target && e.target.closest(".v119-copy-vin-btn, [data-copy-vin], .copy-vin-btn, button[aria-label*='Copy' i], button[title*='Copy' i]");
+    if (!el) return;
+    showCopiedToast("VIN Copied");
+  }, true);
+
+  /* ═══ BUG FIX 3: Move iOS 26 Liquid Glass dock bubble directly on click/tab switch ═══ */
+  function moveDockPill(instant) {
+    var nav = document.querySelector("nav.bottom-nav");
+    if (!nav) return;
+    var pill = document.getElementById("v239-liquid-pill");
+    if (!pill) {
+      pill = document.createElement("div");
+      pill.id = "v239-liquid-pill";
+      pill.setAttribute("aria-hidden", "true");
+      nav.insertBefore(pill, nav.firstChild);
+    }
+    var active = nav.querySelector(".tab-btn.active, button.active");
+    if (!active) return;
+    var nr = nav.getBoundingClientRect();
+    var br = active.getBoundingClientRect();
+    if (br.width <= 0) return;
+    pill.style.transition = instant ? "none" : "transform 0.28s cubic-bezier(0.22, 1.16, 0.36, 1), width 0.26s cubic-bezier(0.22, 1, 0.36, 1)";
+    pill.style.width = br.width.toFixed(1) + "px";
+    pill.style.transform = "translate3d(" + (br.left - nr.left).toFixed(1) + "px,0,0)";
+    pill.style.opacity = "1";
+  }
+
+  /* ═══ #2: Sliding Liquid Glass bubble on Filter Tabs (#quick-pills) ═══ */
+  function moveFilterPill(instant) {
+    var bar = document.getElementById("quick-pills");
+    if (!bar) return;
+    var active = bar.querySelector("button.active, [aria-selected='true']");
+    if (!active) return;
+    var pill = document.getElementById("v241-filter-pill");
+    if (!pill) {
+      pill = document.createElement("div");
+      pill.id = "v241-filter-pill";
+      pill.setAttribute("aria-hidden", "true");
+      bar.insertBefore(pill, bar.firstChild);
+    }
+    var br = bar.getBoundingClientRect();
+    var ar = active.getBoundingClientRect();
+    if (ar.width <= 0) return;
+    pill.style.transition = instant ? "none" : "transform 0.26s cubic-bezier(0.22, 1.12, 0.36, 1), width 0.24s cubic-bezier(0.22, 1, 0.36, 1)";
+    pill.style.width = ar.width.toFixed(1) + "px";
+    pill.style.transform = "translate3d(" + (ar.left - br.left).toFixed(1) + "px,0,0)";
+  }
+
+  /* ═══ #3: Parallax Scroll Header (smooth 3D drift + darken on scroll) ═══ */
+  function updateParallax() {
+    var list = document.getElementById("vehicle-list");
+    var bg = document.getElementById("v210-header-bg");
+    var topBtn = document.getElementById("v217-back-top");
+    if (!list) return;
+    var y = Math.min(200, Math.max(0, list.scrollTop));
+    if (bg && document.documentElement.getAttribute("data-header-art") === "on") {
+      var shift = -10 - (y * 0.18);
+      var bright = Math.max(0.55, 0.96 - (y / 200) * 0.40);
+      bg.style.transform = "translate3d(0," + shift.toFixed(1) + "px,0) scale(1.08)";
+      bg.style.filter = "brightness(" + bright.toFixed(2) + ") contrast(1.05)";
+    }
+    if (topBtn) {
+      var inv = document.getElementById("tab-inventory");
+      var show = inv && !inv.classList.contains("hidden") && list.scrollTop > 180;
+      topBtn.style.opacity = show ? "1" : "0";
+      topBtn.style.pointerEvents = show ? "auto" : "none";
+      topBtn.style.transform = show ? "translate3d(0,0,0) scale(1)" : "translate3d(0,10px,0) scale(0.92)";
+    }
+  }
+
+  /* ═══ #4: Subtle zero-flash Card Entry Cascade ═══ */
+  function runCardCascade() {
+    var list = document.getElementById("vehicle-list");
+    if (!list) return;
+    var items = list.querySelectorAll(":scope > .swipe-row, :scope > .v107-swipe-wrap, :scope > .vehicle-card");
+    for (var i = 0; i < Math.min(4, items.length); i++) {
+      (function(el, idx) {
+        var cls = "v241-cascade-" + (idx + 1);
+        el.classList.remove("v241-cascade-1", "v241-cascade-2", "v241-cascade-3", "v241-cascade-4");
+        requestAnimationFrame(function() {
+          el.classList.add(cls);
+          setTimeout(function() { el.classList.remove(cls); }, 420);
+        });
+      })(items[i], i);
+    }
+  }
+
+  /* ═══ #6: Liquid Glass Spotlight Search Focus ═══ */
+  document.addEventListener("focusin", function(e) {
+    if (e.target && e.target.id === "search-input") {
+      var bar = document.querySelector(".inv-sticky-bar");
+      if (bar) bar.classList.add("v241-search-focus");
+    }
+  }, true);
+  document.addEventListener("focusout", function(e) {
+    if (e.target && e.target.id === "search-input") {
+      var bar = document.querySelector(".inv-sticky-bar");
+      if (bar) bar.classList.remove("v241-search-focus");
+    }
+  }, true);
+
+  document.addEventListener("click", function(e) {
+    if (!e.target) return;
+    if (e.target.closest("nav.bottom-nav .tab-btn, nav.bottom-nav button")) {
+      setTimeout(function() { moveDockPill(false); }, 10);
+      setTimeout(function() { moveDockPill(false); }, 80);
+    }
+    if (e.target.closest("#quick-pills button")) {
+      setTimeout(function() { moveFilterPill(false); }, 15);
+      setTimeout(function() { moveFilterPill(false); runCardCascade(); }, 90);
+    }
+  }, true);
+
+  function bindScroll() {
+    var list = document.getElementById("vehicle-list");
+    if (list && !list.getAttribute("data-v241-sc")) {
+      list.setAttribute("data-v241-sc", "1");
+      list.addEventListener("scroll", updateParallax, { passive: true });
+    }
+  }
+
+  function boot() {
+    setBuildBadge();
+    bindScroll();
+    moveDockPill(true);
+    moveFilterPill(true);
+    updateParallax();
+    setTimeout(function() {
+      moveDockPill(true);
+      moveFilterPill(true);
+      updateParallax();
+    }, 220);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+  window.addEventListener("resize", function() {
+    moveDockPill(true);
+    moveFilterPill(true);
+  }, { passive: true });
 })();
 </script>
 </body>
