@@ -33774,7 +33774,7 @@ html:not(.dark) #v217-back-top {
 </style>
 <script id="v237-noflick-top-js">
 (function() {
-  var BUILD_VER = "v247";
+  var BUILD_VER = "v248";
 
   /* 1) Disable v236 tab animation hook completely so switching tabs never flickers */
   function stripTabFlicker() {
@@ -33893,7 +33893,7 @@ html:not(.dark) #v217-back-top {
 <script id="v238-real-touches-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v247";
+  var BUILD_VER = "v248";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
 
@@ -34252,7 +34252,7 @@ nav.bottom-nav [class*="badge"] {
 </style>
 <script id="v239-ios-liquid-dock-js">
 (function() {
-  var BUILD_VER = "v247";
+  var BUILD_VER = "v248";
 
   function updateBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34494,7 +34494,7 @@ html.dark.amoled #v241-filter-pill {
 </style>
 <script id="v241-bundle-js">
 (function() {
-  var BUILD_VER = "v247";
+  var BUILD_VER = "v248";
 
   function setBuildBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34754,7 +34754,7 @@ html.dark.amoled .inv-sticky-bar.v241-search-focus #search-input {
 </style>
 <script id="v243-visibility-fixes-js">
 (function() {
-  var BUILD_VER = "v247";
+  var BUILD_VER = "v248";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35029,7 +35029,7 @@ header.header #v210-header-bg {
 </style>
 <script id="v244-dock-search-parallax-js">
 (function() {
-  var BUILD_VER = "v247";
+  var BUILD_VER = "v248";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35230,7 +35230,7 @@ html.dark.amoled nav.bottom-nav #v239-liquid-pill {
 </style>
 <script id="v245-icon-stroke-liquid-js">
 (function() {
-  var BUILD_VER = "v247";
+  var BUILD_VER = "v248";
   var settleTimer = null;
 
   function syncBadge() {
@@ -35334,7 +35334,7 @@ html.dark.amoled nav.bottom-nav.v246-scrubbing #v239-liquid-pill {
 </style>
 <script id="v246-cascade-scrub-js">
 (function() {
-  var BUILD_VER = "v247";
+  var BUILD_VER = "v248";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35554,7 +35554,7 @@ html nav.bottom-nav.v247-dragging #v239-liquid-pill {
 <script id="v247-matrix-liquid-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v247";
+  var BUILD_VER = "v248";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -35780,6 +35780,377 @@ html nav.bottom-nav.v247-dragging #v239-liquid-pill {
     syncBadge();
     startLoop();
     initRealThumbDock();
+    setTimeout(syncBadge, 300);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+<style id="v248-auto-matrix-lens-style">
+/* ═══ Hide v247 generic katakana canvas in favor of v248 Automotive Matrix Rain ═══ */
+#v247-matrix-canvas {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+#v248-auto-matrix-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 340px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 55%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 55%, rgba(0,0,0,0) 100%);
+}
+html.v233-matrix-on #v248-auto-matrix-canvas.v248-on { opacity: 0.80; }
+html.v233-matrix-on:not(.dark) #v248-auto-matrix-canvas.v248-on { opacity: 0.50; }
+html.v233-matrix-on[data-v236-mx="subtle"] #v248-auto-matrix-canvas.v248-on { opacity: 0.40 !important; }
+html.v233-matrix-on[data-v236-mx="normal"] #v248-auto-matrix-canvas.v248-on { opacity: 0.80 !important; }
+html.v233-matrix-on[data-v236-mx="bold"]   #v248-auto-matrix-canvas.v248-on { opacity: 0.98 !important; }
+html.v233-matrix-on:not(.dark)[data-v236-mx="subtle"] #v248-auto-matrix-canvas.v248-on { opacity: 0.28 !important; }
+html.v233-matrix-on:not(.dark)[data-v236-mx="normal"] #v248-auto-matrix-canvas.v248-on { opacity: 0.50 !important; }
+html.v233-matrix-on:not(.dark)[data-v236-mx="bold"]   #v248-auto-matrix-canvas.v248-on { opacity: 0.74 !important; }
+
+/* ═══ Exact iOS 26 Dock Press-Zoom Magnifier Lens (Pic 1 pressed vs Pic 2 resting) ═══ */
+html nav.bottom-nav,
+html.dark nav.bottom-nav,
+html.dark.amoled nav.bottom-nav {
+  overflow: visible !important;
+}
+
+/* Resting state (Picture 2) */
+html:not(.dark) nav.bottom-nav #v239-liquid-pill {
+  background: rgba(15, 23, 42, 0.08) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  z-index: 0 !important;
+}
+html.dark nav.bottom-nav #v239-liquid-pill,
+html.dark.amoled nav.bottom-nav #v239-liquid-pill {
+  background: rgba(0, 0, 0, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+  z-index: 0 !important;
+}
+
+/* PRESSED / DRAGGING state (Picture 1 — expands OUTSIDE bar bounds like a glass lens!) */
+html:not(.dark) nav.bottom-nav.v248-lens-on #v239-liquid-pill {
+  background: rgba(255, 255, 255, 0.74) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(210%) !important;
+  backdrop-filter: blur(12px) saturate(210%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.96) !important;
+  box-shadow:
+    0 10px 28px rgba(15, 23, 42, 0.16),
+    inset 0 2px 3px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.06) !important;
+  z-index: 1 !important;
+}
+html.dark nav.bottom-nav.v248-lens-on #v239-liquid-pill,
+html.dark.amoled nav.bottom-nav.v248-lens-on #v239-liquid-pill {
+  background: rgba(34, 38, 46, 0.72) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(210%) !important;
+  backdrop-filter: blur(14px) saturate(210%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.62),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.30),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.50) !important;
+  z-index: 1 !important;
+}
+
+/* Slight magnification on the hovered/pressed icon+label while lens is active */
+html nav.bottom-nav.v248-lens-on .tab-btn.v248-zoom {
+  transform: scale(1.12) !important;
+  -webkit-transform: scale(1.12) !important;
+  transition: transform 0.16s cubic-bezier(0.22, 1.25, 0.36, 1) !important;
+  z-index: 3 !important;
+}
+</style>
+<script id="v248-auto-matrix-lens-js">
+(function() {
+  var PREFIX = "cross_country_";
+  var BUILD_VER = "v248";
+  var MX_ON_KEY  = PREFIX + "v233_matrix_on";
+  var MX_LVL_KEY = PREFIX + "v236_matrix_level";
+
+  function syncBadge() {
+    var b = document.getElementById("v237-build-badge");
+    if (b) b.textContent = "Build " + BUILD_VER;
+  }
+
+  /* ═══ Automotive Matrix Digital Rain (vertical falling columns of cars, wheels, keys, wrenches & VIN hex!) ═══ */
+  var PROFILES = {
+    subtle: { colW: 26, stepH: 18, scale: 0.78, speedMin: 0.38, speedSpan: 0.42, fade: 0.16 },
+    normal: { colW: 21, stepH: 16, scale: 0.90, speedMin: 0.58, speedSpan: 0.62, fade: 0.11 },
+    bold:   { colW: 17, stepH: 15, scale: 1.02, speedMin: 0.85, speedSpan: 0.85, fade: 0.08 }
+  };
+  var SHAPES = ["car", "wheel", "key", "wrench", "bolt", "hex"];
+  var HEX = "0123456789ABCDEFVIN";
+
+  var cv = null, ctx = null, drops = [], speeds = [], timer = null, w = 0, h = 340;
+
+  function isOn() {
+    try {
+      var v = localStorage.getItem(MX_ON_KEY);
+      return v === null ? true : v === "1";
+    } catch (e) { return true; }
+  }
+  function getLevel() {
+    try {
+      var s = localStorage.getItem(MX_LVL_KEY);
+      return PROFILES[s] ? s : "normal";
+    } catch (e) { return "normal"; }
+  }
+  function isInvVis() {
+    var inv = document.getElementById("tab-inventory");
+    if (!inv || inv.classList.contains("hidden")) return false;
+    return getComputedStyle(inv).display !== "none";
+  }
+  function getColor() {
+    var isDark = document.documentElement.classList.contains("dark");
+    var acc = (getComputedStyle(document.documentElement).getPropertyValue("--accent") || "").trim();
+    if (acc && acc.charAt(0) === "#") return acc;
+    return isDark ? "#38BDF8" : "#2563EB";
+  }
+
+  function ensureCanvas() {
+    cv = document.getElementById("v248-auto-matrix-canvas");
+    if (!cv) {
+      cv = document.createElement("canvas");
+      cv.id = "v248-auto-matrix-canvas";
+      cv.setAttribute("aria-hidden", "true");
+      document.body.insertBefore(cv, document.body.firstChild);
+    }
+    ctx = cv.getContext("2d");
+  }
+
+  function setupGrid() {
+    ensureCanvas();
+    if (!cv || !ctx) return;
+    var p = PROFILES[getLevel()];
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.max(window.innerWidth || 390, 320);
+    h = 340;
+    cv.width = Math.floor(w * dpr);
+    cv.height = Math.floor(h * dpr);
+    cv.style.width = w + "px";
+    cv.style.height = h + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    var n = Math.max(14, Math.floor(w / p.colW));
+    drops = [];
+    speeds = [];
+    var rows = Math.ceil(h / p.stepH);
+    for (var i = 0; i < n; i++) {
+      drops.push(Math.random() * rows);
+      speeds.push(p.speedMin + Math.random() * p.speedSpan);
+    }
+  }
+
+  function drawAutoGlyph(kind, cx, cy, s, col, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(s, s);
+    ctx.strokeStyle = col;
+    ctx.fillStyle = col;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = 1.3;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    if (kind === "car") {
+      ctx.beginPath();
+      ctx.moveTo(-6, 2); ctx.lineTo(-4.8, -1.2); ctx.lineTo(-2.4, -3.6);
+      ctx.lineTo(2.4, -3.6); ctx.lineTo(4.8, -1.2); ctx.lineTo(6, 2);
+      ctx.closePath(); ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(-3.2, 2.2, 1.3, 0, Math.PI * 2);
+      ctx.arc(3.2, 2.2, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (kind === "wheel") {
+      ctx.beginPath();
+      ctx.arc(0, 0, 4.4, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-3.2, 0); ctx.lineTo(3.2, 0);
+      ctx.moveTo(0, -3.2); ctx.lineTo(0, 3.2);
+      ctx.stroke();
+    } else if (kind === "key") {
+      ctx.beginPath();
+      ctx.arc(-2.5, 0, 2.4, 0, Math.PI * 2);
+      ctx.moveTo(-0.1, 0); ctx.lineTo(5.2, 0);
+      ctx.moveTo(3.4, 0); ctx.lineTo(3.4, 2.2);
+      ctx.stroke();
+    } else if (kind === "wrench") {
+      ctx.beginPath();
+      ctx.moveTo(-4, 4); ctx.lineTo(2.5, -2.5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(3.2, -3.2, 2.0, 0.4, Math.PI * 1.9);
+      ctx.stroke();
+    } else if (kind === "bolt") {
+      ctx.beginPath();
+      ctx.moveTo(1.2, -4.8); ctx.lineTo(-2.6, 0.4); ctx.lineTo(0.2, 0.4);
+      ctx.lineTo(-1.2, 4.8); ctx.lineTo(2.6, -0.4); ctx.lineTo(-0.2, -0.4);
+      ctx.closePath(); ctx.fill();
+    } else {
+      ctx.font = "700 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(HEX.charAt(Math.floor(Math.random() * HEX.length)), 0, 0);
+    }
+    ctx.restore();
+  }
+
+  function tick() {
+    if (!cv || !ctx) return;
+    if (document.hidden || !isOn() || !isInvVis()) {
+      cv.classList.remove("v248-on");
+      return;
+    }
+    cv.classList.add("v248-on");
+    var p = PROFILES[getLevel()];
+    var isDark = document.documentElement.classList.contains("dark");
+    var col = getColor();
+
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0, 0, 0, " + p.fade + ")";
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "source-over";
+
+    for (var i = 0; i < drops.length; i++) {
+      var cx = (i + 0.5) * p.colW;
+      var cy = drops[i] * p.stepH;
+      var shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+
+      /* Trail automotive glyph in app theme color */
+      drawAutoGlyph(shape, cx, cy - p.stepH, p.scale, col, isDark ? 0.85 : 0.68);
+      /* Glowing head automotive glyph */
+      drawAutoGlyph(shape, cx, cy, p.scale * 1.06, isDark ? "#FFFFFF" : "#0F172A", isDark ? 0.96 : 0.82);
+
+      drops[i] += speeds[i];
+      if (cy > h + 24 && Math.random() > 0.93) {
+        drops[i] = -Math.random() * 5;
+      }
+    }
+  }
+
+  function startLoop() {
+    if (timer) clearInterval(timer);
+    setupGrid();
+    tick();
+    timer = setInterval(tick, 62);
+  }
+
+  /* ═══ Exact Picture-1 Press-Zoom Magnifier Lens on Bottom Dock ═══ */
+  function initPressLens() {
+    var nav = document.querySelector("nav.bottom-nav");
+    if (!nav || nav.getAttribute("data-v248-lens")) return;
+    nav.setAttribute("data-v248-lens", "1");
+
+    var pressing = false, activeBtn = null;
+
+    function getBtns() {
+      return Array.prototype.slice.call(nav.querySelectorAll(".tab-btn"));
+    }
+    function btnAtX(clientX) {
+      var btns = getBtns();
+      var best = btns[0], bestD = Infinity;
+      for (var i = 0; i < btns.length; i++) {
+        var r = btns[i].getBoundingClientRect();
+        var d = Math.abs(clientX - ((r.left + r.right) / 2));
+        if (d < bestD) { bestD = d; best = btns[i]; }
+      }
+      return best;
+    }
+    function clearZoom() {
+      getBtns().forEach(function(b) { b.classList.remove("v248-zoom"); });
+    }
+    function showLensAt(clientX) {
+      var pill = document.getElementById("v239-liquid-pill");
+      var btns = getBtns();
+      if (!pill || !btns.length) return;
+      var nr = nav.getBoundingClientRect();
+      var bw = btns[0].getBoundingClientRect().width;
+      var rawX = (clientX - nr.left) - (bw / 2);
+      var clampedX = Math.max(0, Math.min(nr.width - bw, rawX));
+      pill.style.transition = "transform 0.08s ease-out, width 0.12s ease";
+      pill.style.width = bw.toFixed(1) + "px";
+      /* Pop OUTSIDE the bar bounds just like Picture 1! */
+      pill.style.transform = "translate3d(" + clampedX.toFixed(1) + "px,0,0) scale(1.22,1.28)";
+      pill.style.opacity = "1";
+
+      var hovered = btnAtX(clientX);
+      if (hovered !== activeBtn) {
+        clearZoom();
+        activeBtn = hovered;
+        if (activeBtn) activeBtn.classList.add("v248-zoom");
+      }
+    }
+    function releaseLens(target) {
+      nav.classList.remove("v248-lens-on");
+      clearZoom();
+      var pill = document.getElementById("v239-liquid-pill");
+      var btn = target || nav.querySelector(".tab-btn.active") || activeBtn;
+      if (pill && btn) {
+        var nr = nav.getBoundingClientRect();
+        var br = btn.getBoundingClientRect();
+        pill.style.transition = "transform 0.30s cubic-bezier(0.22, 1.24, 0.36, 1), width 0.22s ease";
+        pill.style.width = br.width.toFixed(1) + "px";
+        pill.style.transform = "translate3d(" + (br.left - nr.left).toFixed(1) + "px,0,0) scale(1,1)";
+      }
+      activeBtn = null;
+    }
+
+    nav.addEventListener("touchstart", function(e) {
+      if (!e.touches || !e.touches.length) return;
+      pressing = true;
+      nav.classList.add("v248-lens-on");
+      showLensAt(e.touches[0].clientX);
+    }, { passive: true });
+
+    nav.addEventListener("touchmove", function(e) {
+      if (!pressing || !e.touches || !e.touches.length) return;
+      showLensAt(e.touches[0].clientX);
+    }, { passive: true });
+
+    nav.addEventListener("touchend", function(e) {
+      if (!pressing) return;
+      pressing = false;
+      var target = (e.changedTouches && e.changedTouches.length)
+        ? btnAtX(e.changedTouches[0].clientX)
+        : activeBtn;
+      releaseLens(target);
+    }, { passive: true });
+
+    nav.addEventListener("touchcancel", function() {
+      pressing = false;
+      releaseLens(null);
+    }, { passive: true });
+  }
+
+  document.addEventListener("click", function(e) {
+    if (!e.target) return;
+    if (e.target.closest("#v236-matrix-seg button, #v233-matrix-toggle, #v233-header-toggles input, #v233-header-toggles button")) {
+      setTimeout(startLoop, 40);
+    }
+  }, true);
+  window.addEventListener("resize", function() { setupGrid(); }, { passive: true });
+  window.addEventListener("pageshow", function() { startLoop(); }, { passive: true });
+  document.addEventListener("visibilitychange", function() { if (!document.hidden) startLoop(); });
+
+  function boot() {
+    syncBadge();
+    startLoop();
+    initPressLens();
     setTimeout(syncBadge, 300);
   }
   if (document.readyState === "loading") {
