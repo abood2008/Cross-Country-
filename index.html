@@ -32834,5 +32834,532 @@ html[data-header-art="on"] #v210-header-bg {
   obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
 })();
 </script>
+<style id="v232-width-layer-style">
+/* ═══ 1) Exact horizontal width alignment + hide vertical scrollbar line on cards ═══ */
+#vehicle-list {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+#vehicle-list::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* ═══ 2) Kill extra rounded wrapper layer peeking behind cards (Light + Dark) ═══ */
+#tab-inventory .swipe-row,
+#tab-inventory .swipe-row:not(.in-ledger),
+#tab-inventory .v107-swipe-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-bottom: 8px !important;
+  padding: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+#tab-inventory .swipe-row .vehicle-card.v115-rendered,
+#tab-inventory .v107-swipe-wrap > .vehicle-card.v115-rendered {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-radius: 14px !important;
+  box-sizing: border-box !important;
+}
+#tab-inventory .swipe-row:not(.swiping):not(.open) .swipe-actions {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#tab-inventory .swipe-row.swiping .swipe-actions,
+#tab-inventory .swipe-row.open .swipe-actions {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+</style>
+<style id="v233-vignette-matrix-style">
+/* ═══ Option 2: Soft Left-Edge Vignette behind dealer logo & name ═══ */
+#v233-brand-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: none;
+  background: radial-gradient(
+    ellipse 62% 130% at 14% 48%,
+    rgba(6, 10, 18, 0.80) 0%,
+    rgba(6, 10, 18, 0.48) 46%,
+    rgba(6, 10, 18, 0.0) 100%
+  );
+}
+html[data-header-art="on"] #v233-brand-vignette {
+  display: block;
+}
+html[data-header-art="on"] header.header .brand {
+  position: relative;
+  z-index: 6;
+}
+html[data-header-art="on"] header.header .brand .header-title,
+html[data-header-art="on"] header.header .brand .cc-logo,
+html[data-header-art="on"] header.header .brand h1 {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.82), 0 1px 3px rgba(0, 0, 0, 0.90) !important;
+  letter-spacing: 0.02em;
+}
+
+/* ═══ Optional High-Contrast Controls — Dark Mode (Option A) ═══ */
+html.v233-hc-on.dark[data-header-art="on"] header.header button:not(#btn-add-top):not(.btn-add) {
+  background: rgba(8, 14, 26, 0.76) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.36) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+}
+html.v233-hc-on.dark #tab-inventory .status-seg button,
+html.v233-hc-on.dark #tab-inventory .filter-chip,
+html.v233-hc-on.dark #tab-inventory .seg-btn {
+  background: rgba(11, 18, 32, 0.78) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+}
+html.v233-hc-on.dark #tab-inventory .status-seg button.active,
+html.v233-hc-on.dark #tab-inventory .filter-chip.active,
+html.v233-hc-on.dark #tab-inventory .seg-btn.active {
+  background: var(--accent, #2563EB) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+}
+html.v233-hc-on.dark #tab-inventory .inv-sticky-bar .search-input,
+html.v233-hc-on.dark #tab-inventory .toolbar-row button {
+  background: rgba(11, 18, 32, 0.84) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+/* ═══ Optional High-Contrast Controls — Light Mode (Option B) ═══ */
+html.v233-hc-on:not(.dark)[data-header-art="on"] header.header button:not(#btn-add-top):not(.btn-add) {
+  background: rgba(10, 16, 28, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.30) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+}
+html.v233-hc-on:not(.dark) #tab-inventory .status-seg button,
+html.v233-hc-on:not(.dark) #tab-inventory .filter-chip,
+html.v233-hc-on:not(.dark) #tab-inventory .seg-btn {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+}
+html.v233-hc-on:not(.dark) #tab-inventory .status-seg button.active,
+html.v233-hc-on:not(.dark) #tab-inventory .filter-chip.active,
+html.v233-hc-on:not(.dark) #tab-inventory .seg-btn.active {
+  background: var(--accent, #2563EB) !important;
+  border-color: var(--accent, #2563EB) !important;
+  color: #FFFFFF !important;
+}
+html.v233-hc-on:not(.dark) #tab-inventory .inv-sticky-bar .search-input,
+html.v233-hc-on:not(.dark) #tab-inventory .toolbar-row button {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* ═══ Live Animated Automotive Matrix Rain Canvas ═══ */
+#v233-matrix-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 330px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.82) 56%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.82) 56%, rgba(0,0,0,0) 100%);
+}
+html.v233-matrix-on #v233-matrix-canvas.v233-visible {
+  opacity: 0.72;
+}
+html.v233-matrix-on:not(.dark) #v233-matrix-canvas.v233-visible {
+  opacity: 0.42;
+}
+
+/* ═══ Settings Toggle Rows inside Header Design section ═══ */
+#v233-header-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+.v233-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.08);
+}
+.v233-toggle-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.v233-toggle-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.v233-toggle-sub {
+  font-size: 11px;
+  opacity: 0.68;
+  line-height: 1.2;
+}
+.v233-switch {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(148, 163, 184, 0.34);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.18s ease;
+  padding: 0;
+}
+.v233-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.v233-switch[aria-checked="true"] {
+  background: var(--accent, #2563EB);
+}
+.v233-switch[aria-checked="true"]::after {
+  transform: translateX(18px);
+}
+</style>
+<script id="v233-vignette-matrix-js">
+(function() {
+  var PREFIX = "cross_country_";
+  var HC_KEY = PREFIX + "v233_hdr_contrast";
+  var MX_KEY = PREFIX + "v233_matrix_on";
+
+  function readFlag(k, defVal) {
+    try {
+      var v = localStorage.getItem(k);
+      if (v === null) return defVal;
+      return v === "1";
+    } catch (e) { return defVal; }
+  }
+  function saveFlag(k, on) {
+    try { localStorage.setItem(k, on ? "1" : "0"); } catch (e) {}
+  }
+
+  var hcOn = readFlag(HC_KEY, true);
+  var mxOn = readFlag(MX_KEY, true);
+
+  function applyClasses() {
+    document.documentElement.classList.toggle("v233-hc-on", hcOn);
+    document.documentElement.classList.toggle("v233-matrix-on", mxOn);
+  }
+  applyClasses();
+
+  /* ═══ Option 2: Ensure soft left-edge vignette sits inside header.header ═══ */
+  function ensureBrandVignette() {
+    var hdr = document.querySelector("header.header");
+    if (!hdr) return;
+    if (!document.getElementById("v233-brand-vignette")) {
+      var v = document.createElement("div");
+      v.id = "v233-brand-vignette";
+      v.setAttribute("aria-hidden", "true");
+      hdr.appendChild(v);
+    }
+  }
+
+  /* ═══ Optional Settings toggles inside #v210-header-design-sec ═══ */
+  function ensureSettingsToggles() {
+    var sec = document.getElementById("v210-header-design-sec");
+    if (!sec || document.getElementById("v233-header-toggles")) return;
+    var wrap = document.createElement("div");
+    wrap.id = "v233-header-toggles";
+    wrap.innerHTML =
+      '<div class="v233-toggle-row">' +
+        '<div class="v233-toggle-meta">' +
+          '<span class="v233-toggle-title">High-Contrast Controls</span>' +
+          '<span class="v233-toggle-sub">Crisp pills &amp; rims over headers (A / B)</span>' +
+        '</div>' +
+        '<button id="v233-sw-hc" type="button" role="switch" class="v233-switch" aria-checked="' + (hcOn ? "true" : "false") + '"></button>' +
+      '</div>' +
+      '<div class="v233-toggle-row">' +
+        '<div class="v233-toggle-meta">' +
+          '<span class="v233-toggle-title">Matrix Auto Rain</span>' +
+          '<span class="v233-toggle-sub">Cars, steering wheels, keys &amp; tires</span>' +
+        '</div>' +
+        '<button id="v233-sw-mx" type="button" role="switch" class="v233-switch" aria-checked="' + (mxOn ? "true" : "false") + '"></button>' +
+      '</div>';
+    sec.appendChild(wrap);
+
+    var swHc = document.getElementById("v233-sw-hc");
+    var swMx = document.getElementById("v233-sw-mx");
+    if (swHc) {
+      swHc.addEventListener("click", function() {
+        hcOn = !hcOn;
+        saveFlag(HC_KEY, hcOn);
+        swHc.setAttribute("aria-checked", hcOn ? "true" : "false");
+        applyClasses();
+      });
+    }
+    if (swMx) {
+      swMx.addEventListener("click", function() {
+        mxOn = !mxOn;
+        saveFlag(MX_KEY, mxOn);
+        swMx.setAttribute("aria-checked", mxOn ? "true" : "false");
+        applyClasses();
+        syncCanvasVisibility();
+      });
+    }
+  }
+
+  /* ═══ Animated Canvas Automotive Matrix Rain ═══ */
+  var canvas = null, ctx = null, cols = [], rafId = null, lastTs = 0;
+  var ICON_TYPES = ["car", "wheel", "key", "steer", "dot"];
+  var reduceMotion = false;
+  try {
+    reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) {}
+
+  function getAccentHex() {
+    var v = (getComputedStyle(document.documentElement).getPropertyValue("--accent") || "").trim();
+    if (!v) return "#38BDF8";
+    return v;
+  }
+
+  function ensureCanvas() {
+    if (canvas) return canvas;
+    canvas = document.createElement("canvas");
+    canvas.id = "v233-matrix-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(canvas, document.body.firstChild);
+    ctx = canvas.getContext("2d");
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+    return canvas;
+  }
+
+  function resizeCanvas() {
+    if (!canvas || !ctx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = window.innerWidth;
+    var h = 330;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var spacing = 30;
+    var count = Math.max(8, Math.floor(w / spacing));
+    cols = [];
+    for (var i = 0; i < count; i++) {
+      cols.push({
+        x: (i + 0.5) * (w / count),
+        y: Math.random() * h,
+        speed: 0.45 + Math.random() * 0.72,
+        len: 4 + Math.floor(Math.random() * 4),
+        phase: Math.floor(Math.random() * ICON_TYPES.length),
+        alpha: 0.22 + Math.random() * 0.48
+      });
+    }
+  }
+
+  function drawIcon(type, x, y, r, color, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = 1.15;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    if (type === "car") {
+      ctx.beginPath();
+      ctx.moveTo(-r, r * 0.25);
+      ctx.lineTo(-r * 0.85, -r * 0.15);
+      ctx.lineTo(-r * 0.45, -r * 0.55);
+      ctx.lineTo(r * 0.45, -r * 0.55);
+      ctx.lineTo(r * 0.85, -r * 0.15);
+      ctx.lineTo(r, r * 0.25);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(-r * 0.52, r * 0.35, r * 0.20, 0, Math.PI * 2);
+      ctx.arc(r * 0.52, r * 0.35, r * 0.20, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (type === "steer") {
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.72, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.70, 0);
+      ctx.lineTo(r * 0.70, 0);
+      ctx.moveTo(0, r * 0.16);
+      ctx.lineTo(0, r * 0.70);
+      ctx.stroke();
+    } else if (type === "wheel") {
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.72, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.32, 0, Math.PI * 2);
+      ctx.stroke();
+      for (var s = 0; s < 5; s++) {
+        var ang = (s * Math.PI * 2) / 5;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(ang) * r * 0.32, Math.sin(ang) * r * 0.32);
+        ctx.lineTo(Math.cos(ang) * r * 0.72, Math.sin(ang) * r * 0.72);
+        ctx.stroke();
+      }
+    } else if (type === "key") {
+      ctx.beginPath();
+      ctx.arc(-r * 0.35, 0, r * 0.34, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(r * 0.78, 0);
+      ctx.moveTo(r * 0.45, 0);
+      ctx.lineTo(r * 0.45, r * 0.34);
+      ctx.moveTo(r * 0.72, 0);
+      ctx.lineTo(r * 0.72, r * 0.28);
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.arc(0, 0, 1.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function isInventoryVisible() {
+    var inv = document.getElementById("tab-inventory");
+    if (!inv) return false;
+    var cs = getComputedStyle(inv);
+    return cs.display !== "none" && cs.visibility !== "hidden" && !inv.classList.contains("hidden");
+  }
+
+  function drawFrame(ts) {
+    if (!mxOn || !isInventoryVisible() || document.hidden) {
+      rafId = null;
+      return;
+    }
+    if (ts - lastTs >= 34) { /* ~30fps for smooth battery-friendly motion */
+      lastTs = ts;
+      var w = window.innerWidth;
+      var h = 330;
+      ctx.clearRect(0, 0, w, h);
+      var accent = getAccentHex();
+
+      for (var i = 0; i < cols.length; i++) {
+        var c = cols[i];
+        /* Thin faint vertical Matrix streak */
+        var grad = ctx.createLinearGradient(c.x, c.y - c.len * 24, c.x, c.y + 8);
+        grad.addColorStop(0, "transparent");
+        grad.addColorStop(1, accent);
+        ctx.save();
+        ctx.globalAlpha = c.alpha * 0.22;
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(c.x, c.y - c.len * 24);
+        ctx.lineTo(c.x, c.y + 4);
+        ctx.stroke();
+        ctx.restore();
+
+        for (var j = 0; j < c.len; j++) {
+          var iy = c.y - j * 24;
+          if (iy < -16 || iy > h + 16) continue;
+          var icon = ICON_TYPES[(c.phase + j) % ICON_TYPES.length];
+          var fade = (1 - j / c.len) * c.alpha;
+          drawIcon(icon, c.x, iy, 6.2, accent, fade);
+        }
+
+        if (!reduceMotion) {
+          c.y += c.speed * 1.15;
+          if (c.y - c.len * 24 > h) {
+            c.y = -18;
+            c.speed = 0.45 + Math.random() * 0.72;
+            c.phase = Math.floor(Math.random() * ICON_TYPES.length);
+          }
+        }
+      }
+    }
+    if (!reduceMotion) {
+      rafId = requestAnimationFrame(drawFrame);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function syncCanvasVisibility() {
+    ensureCanvas();
+    var show = mxOn && isInventoryVisible();
+    canvas.classList.toggle("v233-visible", show);
+    if (show && !rafId) {
+      lastTs = 0;
+      rafId = requestAnimationFrame(drawFrame);
+    }
+  }
+
+  function boot() {
+    applyClasses();
+    ensureBrandVignette();
+    ensureSettingsToggles();
+    ensureCanvas();
+    syncCanvasVisibility();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+  document.addEventListener("visibilitychange", syncCanvasVisibility, { passive: true });
+  var obs = new MutationObserver(function() {
+    ensureBrandVignette();
+    ensureSettingsToggles();
+    syncCanvasVisibility();
+  });
+  obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+})();
+</script>
 </body>
 </html>
