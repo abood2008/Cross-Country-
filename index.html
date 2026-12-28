@@ -33358,7 +33358,7 @@ html.v233-matrix-on:not(.dark) #v233-matrix-canvas.v233-visible {
     ensureSettingsToggles();
     syncCanvasVisibility();
   });
-  obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  /* v240: observer disabled to prevent UI freeze */
 })();
 </script>
 <script id="v235-scroll-memory-js">
@@ -33725,7 +33725,7 @@ html:not(.dark) .to-top-btn {
     ensureMxSeg();
     bindTopPill();
   });
-  obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  /* v240: observer disabled to prevent UI freeze */
 })();
 </script>
 <style id="v237-noflick-top-style">
@@ -33848,7 +33848,7 @@ html:not(.dark) #v217-back-top {
     bindRealTopBtn();
     ensureBuildBadge();
   });
-  obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  /* v240: observer disabled to prevent UI freeze */
 })();
 </script>
 <style id="v238-real-touches-style">
@@ -34146,7 +34146,7 @@ html:not(.dark) #v217-back-top {
     updateBadge();
     ensureLiveCanvas();
   });
-  obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  /* v240: observer disabled to prevent UI freeze */
 })();
 </script>
 <style id="v239-ios-liquid-dock-style">
@@ -34270,7 +34270,7 @@ nav.bottom-nav [class*="badge"] {
 </style>
 <script id="v239-ios-liquid-dock-js">
 (function() {
-  var BUILD_VER = "v239";
+  var BUILD_VER = "v240";
 
   function updateBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34312,8 +34312,7 @@ nav.bottom-nav [class*="badge"] {
       pill.style.width = w.toFixed(1) + "px";
       pill.style.transform = "translate3d(" + x.toFixed(1) + "px, 0, 0)";
       pill.style.opacity = "1";
-      pill.offsetWidth; /* safe single frame snap for initial paint */
-      pill.style.transition = prev || "";
+      requestAnimationFrame(function() { pill.style.transition = prev || ""; });
     } else {
       pill.style.width = w.toFixed(1) + "px";
       pill.style.transform = "translate3d(" + x.toFixed(1) + "px, 0, 0)";
@@ -34324,7 +34323,7 @@ nav.bottom-nav [class*="badge"] {
   document.addEventListener("click", function(e) {
     if (e.target && e.target.closest("nav.bottom-nav .tab-btn, nav.bottom-nav button")) {
       requestAnimationFrame(function() { movePillToActive(false); });
-      setTimeout(function() { movePillToActive(false); }, 60);
+      setTimeout(function() { movePillToActive(false); }, 70);
     }
   }, true);
 
@@ -34334,19 +34333,28 @@ nav.bottom-nav [class*="badge"] {
     updateBadge();
     ensureLiquidPill();
     movePillToActive(true);
-    setTimeout(function() { movePillToActive(true); }, 180);
+    setTimeout(function() { movePillToActive(true); }, 200);
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
   } else {
     boot();
   }
-  var obs = new MutationObserver(function() {
-    updateBadge();
-    movePillToActive(false);
-  });
-  var nav = document.querySelector("nav.bottom-nav");
-  if (nav) obs.observe(nav, { attributes: true, subtree: true, attributeFilter: ["class"] });
+})();
+</script>
+<script id="v240-unfreeze-js">
+(function() {
+  var BUILD_VER = "v240";
+  function setBadge() {
+    var b = document.getElementById("v237-build-badge");
+    if (b) b.textContent = "Build " + BUILD_VER;
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setBadge);
+  } else {
+    setBadge();
+  }
+  setTimeout(setBadge, 300);
 })();
 </script>
 </body>
