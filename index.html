@@ -33774,7 +33774,7 @@ html:not(.dark) #v217-back-top {
 </style>
 <script id="v237-noflick-top-js">
 (function() {
-  var BUILD_VER = "v243";
+  var BUILD_VER = "v244";
 
   /* 1) Disable v236 tab animation hook completely so switching tabs never flickers */
   function stripTabFlicker() {
@@ -33893,7 +33893,7 @@ html:not(.dark) #v217-back-top {
 <script id="v238-real-touches-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v243";
+  var BUILD_VER = "v244";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
 
@@ -34252,7 +34252,7 @@ nav.bottom-nav [class*="badge"] {
 </style>
 <script id="v239-ios-liquid-dock-js">
 (function() {
-  var BUILD_VER = "v243";
+  var BUILD_VER = "v244";
 
   function updateBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34494,7 +34494,7 @@ html.dark.amoled #v241-filter-pill {
 </style>
 <script id="v241-bundle-js">
 (function() {
-  var BUILD_VER = "v243";
+  var BUILD_VER = "v244";
 
   function setBuildBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34754,7 +34754,7 @@ html.dark.amoled .inv-sticky-bar.v241-search-focus #search-input {
 </style>
 <script id="v243-visibility-fixes-js">
 (function() {
-  var BUILD_VER = "v243";
+  var BUILD_VER = "v244";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34854,6 +34854,301 @@ html.dark.amoled .inv-sticky-bar.v241-search-focus #search-input {
   } else {
     boot();
   }
+})();
+</script>
+<style id="v244-dock-search-parallax-style">
+/* ═══ 1) EXACT iOS 26 Liquid Glass Bottom Dock — Kills ALL legacy blue box & scale(0.92) zoom-out ═══ */
+html:not(.dark) nav.bottom-nav,
+html:not(.dark)[data-palette] nav.bottom-nav {
+  background: rgba(255, 255, 255, 0.90) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+  border-radius: 999px !important;
+  padding: 5px !important;
+  overflow: hidden !important;
+}
+html.dark nav.bottom-nav,
+html.dark[data-palette] nav.bottom-nav,
+html.dark.amoled nav.bottom-nav,
+html.dark.amoled[data-palette] nav.bottom-nav {
+  background: rgba(28, 30, 34, 0.88) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(170%) !important;
+  backdrop-filter: blur(28px) saturate(170%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  border-radius: 999px !important;
+  padding: 5px !important;
+  overflow: hidden !important;
+}
+
+/* Strip EVERY legacy blue background, border, shadow, and shrink/zoom-out on tab buttons */
+html nav.bottom-nav .tab-btn,
+html nav.bottom-nav .tab-btn.active,
+html nav.bottom-nav .tab-btn:active,
+html.dark nav.bottom-nav .tab-btn,
+html.dark nav.bottom-nav .tab-btn.active,
+html.dark nav.bottom-nav .tab-btn:active,
+html[data-palette] nav.bottom-nav .tab-btn,
+html[data-palette] nav.bottom-nav .tab-btn.active,
+html[data-palette] nav.bottom-nav .tab-btn:active,
+html.dark[data-palette] nav.bottom-nav .tab-btn,
+html.dark[data-palette] nav.bottom-nav .tab-btn.active,
+html.dark[data-palette] nav.bottom-nav .tab-btn:active,
+html.dark.amoled nav.bottom-nav .tab-btn,
+html.dark.amoled nav.bottom-nav .tab-btn.active,
+html.dark.amoled nav.bottom-nav .tab-btn:active,
+html .bottom-nav .tab-btn.active {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  position: relative !important;
+  z-index: 2 !important;
+  border-radius: 999px !important;
+}
+html nav.bottom-nav .tab-btn:active,
+html.dark nav.bottom-nav .tab-btn:active {
+  opacity: 0.78 !important;
+}
+
+/* Inactive icons + labels: solid near-black in Light, crisp white in Dark */
+html:not(.dark) nav.bottom-nav .tab-btn:not(.active),
+html:not(.dark) nav.bottom-nav .tab-btn:not(.active) *,
+html:not(.dark)[data-palette] nav.bottom-nav .tab-btn:not(.active),
+html:not(.dark)[data-palette] nav.bottom-nav .tab-btn:not(.active) * {
+  color: #0B0F17 !important;
+}
+html:not(.dark) nav.bottom-nav .tab-btn:not(.active) svg,
+html:not(.dark)[data-palette] nav.bottom-nav .tab-btn:not(.active) svg {
+  color: #0B0F17 !important;
+  stroke: #0B0F17 !important;
+}
+html.dark nav.bottom-nav .tab-btn:not(.active),
+html.dark nav.bottom-nav .tab-btn:not(.active) *,
+html.dark[data-palette] nav.bottom-nav .tab-btn:not(.active),
+html.dark[data-palette] nav.bottom-nav .tab-btn:not(.active) *,
+html.dark.amoled nav.bottom-nav .tab-btn:not(.active),
+html.dark.amoled nav.bottom-nav .tab-btn:not(.active) * {
+  color: #FFFFFF !important;
+}
+html.dark nav.bottom-nav .tab-btn:not(.active) svg,
+html.dark[data-palette] nav.bottom-nav .tab-btn:not(.active) svg,
+html.dark.amoled nav.bottom-nav .tab-btn:not(.active) svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+/* Active icon + label: theme accent color (changes with theme/palette!) */
+html nav.bottom-nav .tab-btn.active,
+html nav.bottom-nav .tab-btn.active *,
+html.dark nav.bottom-nav .tab-btn.active,
+html.dark nav.bottom-nav .tab-btn.active *,
+html[data-palette] nav.bottom-nav .tab-btn.active,
+html[data-palette] nav.bottom-nav .tab-btn.active *,
+html.dark[data-palette] nav.bottom-nav .tab-btn.active,
+html.dark[data-palette] nav.bottom-nav .tab-btn.active *,
+html.dark[data-palette="champagne"] nav.bottom-nav .tab-btn.active,
+html.dark[data-palette="champagne"] nav.bottom-nav .tab-btn.active *,
+html.dark[data-palette="cyan"] nav.bottom-nav .tab-btn.active,
+html.dark[data-palette="cyan"] nav.bottom-nav .tab-btn.active *,
+html.dark[data-palette="titanium"] nav.bottom-nav .tab-btn.active,
+html.dark[data-palette="titanium"] nav.bottom-nav .tab-btn.active * {
+  color: var(--accent, #007AFF) !important;
+}
+html nav.bottom-nav .tab-btn.active svg,
+html.dark nav.bottom-nav .tab-btn.active svg,
+html[data-palette] nav.bottom-nav .tab-btn.active svg,
+html.dark[data-palette] nav.bottom-nav .tab-btn.active svg,
+html.dark.amoled nav.bottom-nav .tab-btn.active svg {
+  color: var(--accent, #007AFF) !important;
+  stroke: var(--accent, #007AFF) !important;
+}
+
+/* Sliding capsule pill matching exact uploaded Light & Dark screenshots */
+html nav.bottom-nav #v239-liquid-pill {
+  position: absolute !important;
+  left: 0 !important;
+  top: 5px !important;
+  bottom: 5px !important;
+  border-radius: 999px !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  transition: transform 0.26s cubic-bezier(0.22, 1.12, 0.36, 1), width 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html:not(.dark) nav.bottom-nav #v239-liquid-pill {
+  background: rgba(15, 23, 42, 0.08) !important;
+  box-shadow: none !important;
+}
+html.dark nav.bottom-nav #v239-liquid-pill,
+html.dark.amoled nav.bottom-nav #v239-liquid-pill {
+  background: rgba(0, 0, 0, 0.88) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+}
+
+/* ═══ 2) High-specificity Liquid Glass Spotlight Search (#6) ═══ */
+#tab-inventory .inv-sticky-bar .toolbar-row .search-wrap {
+  transition: transform 0.20s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#tab-inventory .inv-sticky-bar.v241-search-focus .toolbar-row .search-wrap,
+#tab-inventory .inv-sticky-bar .toolbar-row .search-wrap:focus-within {
+  transform: scale(1.018) !important;
+}
+html:not(.dark) #tab-inventory .inv-sticky-bar .toolbar-row #search-input:focus,
+html:not(.dark).v233-hc-on #tab-inventory .inv-sticky-bar .toolbar-row #search-input:focus,
+html:not(.dark) #tab-inventory .inv-sticky-bar.v241-search-focus .toolbar-row #search-input {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-color: var(--accent, #2563EB) !important;
+  box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--accent, #2563EB) 26%, transparent), 0 8px 22px rgba(15, 23, 42, 0.14) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+}
+html.dark #tab-inventory .inv-sticky-bar .toolbar-row #search-input:focus,
+html.dark.v233-hc-on #tab-inventory .inv-sticky-bar .toolbar-row #search-input:focus,
+html.dark #tab-inventory .inv-sticky-bar.v241-search-focus .toolbar-row #search-input,
+html.dark.amoled #tab-inventory .inv-sticky-bar .toolbar-row #search-input:focus {
+  background: rgba(18, 22, 32, 0.96) !important;
+  border-color: var(--accent, #60A5FA) !important;
+  box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--accent, #60A5FA) 32%, transparent), 0 10px 26px rgba(0, 0, 0, 0.48) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+}
+
+/* ═══ 3) Parallax Scroll Header (#3) — smooth GPU transform + soft fade ═══ */
+header.header {
+  overflow: hidden !important;
+}
+header.header #v210-header-bg {
+  will-change: transform, filter, opacity;
+  transform-origin: center center;
+}
+</style>
+<script id="v244-dock-search-parallax-js">
+(function() {
+  var BUILD_VER = "v244";
+
+  function syncBadge() {
+    var b = document.getElementById("v237-build-badge");
+    if (b) b.textContent = "Build " + BUILD_VER;
+  }
+
+  function ensureDockPill() {
+    var nav = document.querySelector("nav.bottom-nav");
+    if (!nav) return null;
+    var pill = document.getElementById("v239-liquid-pill");
+    if (!pill) {
+      pill = document.createElement("div");
+      pill.id = "v239-liquid-pill";
+      pill.setAttribute("aria-hidden", "true");
+      nav.insertBefore(pill, nav.firstChild);
+    }
+    return { nav: nav, pill: pill };
+  }
+
+  function moveDockPill(instant) {
+    var ctx = ensureDockPill();
+    if (!ctx) return;
+    var active = ctx.nav.querySelector(".tab-btn.active, button.active");
+    if (!active) return;
+    var nr = ctx.nav.getBoundingClientRect();
+    var br = active.getBoundingClientRect();
+    if (br.width <= 0) return;
+    ctx.pill.style.transition = instant
+      ? "none"
+      : "transform 0.26s cubic-bezier(0.22, 1.12, 0.36, 1), width 0.24s cubic-bezier(0.22, 1, 0.36, 1)";
+    ctx.pill.style.width = br.width.toFixed(1) + "px";
+    ctx.pill.style.transform = "translate3d(" + (br.left - nr.left).toFixed(1) + "px,0,0)";
+    ctx.pill.style.opacity = "1";
+  }
+
+  function getScrollY() {
+    var list = document.getElementById("vehicle-list");
+    var inv = document.getElementById("tab-inventory");
+    return Math.max(
+      list ? list.scrollTop : 0,
+      inv ? inv.scrollTop : 0,
+      window.scrollY || 0,
+      document.documentElement ? document.documentElement.scrollTop : 0
+    );
+  }
+
+  function applyParallax() {
+    var y = getScrollY();
+    var bg = document.getElementById("v210-header-bg");
+    if (bg) {
+      var clamped = Math.min(220, Math.max(0, y));
+      var shift = -(clamped * 0.22);
+      var scale = 1.06 + (clamped / 220) * 0.04;
+      var bright = Math.max(0.45, 1 - (clamped / 220) * 0.52);
+      var op = Math.max(0.60, 1 - (clamped / 220) * 0.38);
+      bg.style.transform = "translate3d(0," + shift.toFixed(1) + "px,0) scale(" + scale.toFixed(3) + ")";
+      bg.style.filter = "brightness(" + bright.toFixed(2) + ") contrast(1.06)";
+      bg.style.opacity = op.toFixed(2);
+    }
+    var topBtn = document.getElementById("v217-back-top");
+    if (topBtn) {
+      var inv = document.getElementById("tab-inventory");
+      var show = inv && !inv.classList.contains("hidden") && y > 160;
+      topBtn.style.opacity = show ? "1" : "0";
+      topBtn.style.pointerEvents = show ? "auto" : "none";
+      topBtn.style.transform = show ? "translate3d(0,0,0) scale(1)" : "translate3d(0,10px,0) scale(0.92)";
+    }
+  }
+
+  document.addEventListener("click", function(e) {
+    if (e.target && e.target.closest("nav.bottom-nav .tab-btn, nav.bottom-nav button")) {
+      requestAnimationFrame(function() { moveDockPill(false); });
+      setTimeout(function() { moveDockPill(false); }, 60);
+    }
+  }, true);
+
+  function bindAllScrolls() {
+    window.addEventListener("scroll", applyParallax, { passive: true });
+    ["vehicle-list", "tab-inventory"].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && !el.getAttribute("data-v244-sc")) {
+        el.setAttribute("data-v244-sc", "1");
+        el.addEventListener("scroll", applyParallax, { passive: true });
+      }
+    });
+  }
+
+  function hookSwitchTab() {
+    if (typeof window.switchTab === "function" && !window.switchTab._v244Wrapped) {
+      var orig = window.switchTab;
+      var wrapped = function() {
+        var res = orig.apply(this, arguments);
+        requestAnimationFrame(function() { moveDockPill(false); });
+        setTimeout(function() { moveDockPill(false); applyParallax(); }, 80);
+        return res;
+      };
+      wrapped._v244Wrapped = true;
+      window.switchTab = wrapped;
+    }
+  }
+
+  function boot() {
+    syncBadge();
+    hookSwitchTab();
+    bindAllScrolls();
+    moveDockPill(true);
+    applyParallax();
+    setTimeout(function() {
+      syncBadge();
+      moveDockPill(true);
+      applyParallax();
+    }, 260);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+  window.addEventListener("resize", function() { moveDockPill(true); }, { passive: true });
 })();
 </script>
 </body>
