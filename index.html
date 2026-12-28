@@ -33774,7 +33774,7 @@ html:not(.dark) #v217-back-top {
 </style>
 <script id="v237-noflick-top-js">
 (function() {
-  var BUILD_VER = "v250";
+  var BUILD_VER = "v251";
 
   /* 1) Disable v236 tab animation hook completely so switching tabs never flickers */
   function stripTabFlicker() {
@@ -33893,7 +33893,7 @@ html:not(.dark) #v217-back-top {
 <script id="v238-real-touches-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v250";
+  var BUILD_VER = "v251";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
 
@@ -34252,7 +34252,7 @@ nav.bottom-nav [class*="badge"] {
 </style>
 <script id="v239-ios-liquid-dock-js">
 (function() {
-  var BUILD_VER = "v250";
+  var BUILD_VER = "v251";
 
   function updateBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34494,7 +34494,7 @@ html.dark.amoled #v241-filter-pill {
 </style>
 <script id="v241-bundle-js">
 (function() {
-  var BUILD_VER = "v250";
+  var BUILD_VER = "v251";
 
   function setBuildBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34754,7 +34754,7 @@ html.dark.amoled .inv-sticky-bar.v241-search-focus #search-input {
 </style>
 <script id="v243-visibility-fixes-js">
 (function() {
-  var BUILD_VER = "v250";
+  var BUILD_VER = "v251";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35029,7 +35029,7 @@ header.header #v210-header-bg {
 </style>
 <script id="v244-dock-search-parallax-js">
 (function() {
-  var BUILD_VER = "v250";
+  var BUILD_VER = "v251";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35230,7 +35230,7 @@ html.dark.amoled nav.bottom-nav #v239-liquid-pill {
 </style>
 <script id="v245-icon-stroke-liquid-js">
 (function() {
-  var BUILD_VER = "v250";
+  var BUILD_VER = "v251";
   var settleTimer = null;
 
   function syncBadge() {
@@ -35334,7 +35334,7 @@ html.dark.amoled nav.bottom-nav.v246-scrubbing #v239-liquid-pill {
 </style>
 <script id="v246-cascade-scrub-js">
 (function() {
-  var BUILD_VER = "v250";
+  var BUILD_VER = "v251";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35554,7 +35554,7 @@ html nav.bottom-nav.v247-dragging #v239-liquid-pill {
 <script id="v247-matrix-liquid-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v250";
+  var BUILD_VER = "v251";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -35876,7 +35876,7 @@ html nav.bottom-nav.v248-lens-on .tab-btn.v248-zoom {
 <script id="v248-auto-matrix-lens-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v250";
+  var BUILD_VER = "v251";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -36232,7 +36232,7 @@ html.v233-matrix-on:not(.dark)[data-v236-mx="bold"]   #v249-calm-matrix-canvas.v
 <script id="v249-calm-matrix-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v250";
+  var BUILD_VER = "v251";
   var MX_ON_KEY    = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY   = PREFIX + "v236_matrix_level";
   var MX_STYLE_KEY = PREFIX + "v249_matrix_style";
@@ -36521,7 +36521,7 @@ html.dark.amoled #v217-back-top {
 </style>
 <script id="v250-signature-touches-js">
 (function() {
-  var BUILD_VER = "v250";
+  var BUILD_VER = "v251";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -36594,6 +36594,556 @@ html.dark.amoled #v217-back-top {
     bindAll();
     updateScrollLine();
     setTimeout(syncBadge, 300);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+<style id="v251-header-fx-style">
+/* Hide legacy Matrix canvases so only the selected v251 Header Motion Theme runs */
+#v233-matrix-canvas,
+#v247-matrix-canvas,
+#v248-auto-matrix-canvas,
+#v249-calm-matrix-canvas {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+#v251-header-fx-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 230px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.78) 58%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.78) 58%, rgba(0,0,0,0) 100%);
+}
+html #v251-header-fx-canvas.v251-on { opacity: 0.56; }
+html.dark #v251-header-fx-canvas.v251-on { opacity: 0.78; }
+html[data-v236-mx="subtle"] #v251-header-fx-canvas.v251-on { opacity: 0.34 !important; }
+html.dark[data-v236-mx="subtle"] #v251-header-fx-canvas.v251-on { opacity: 0.48 !important; }
+html[data-v236-mx="normal"] #v251-header-fx-canvas.v251-on { opacity: 0.56 !important; }
+html.dark[data-v236-mx="normal"] #v251-header-fx-canvas.v251-on { opacity: 0.78 !important; }
+html[data-v236-mx="bold"] #v251-header-fx-canvas.v251-on { opacity: 0.80 !important; }
+html.dark[data-v236-mx="bold"] #v251-header-fx-canvas.v251-on { opacity: 0.96 !important; }
+
+/* Settings Header Motion Theme Picker */
+#v251-fx-picker {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+#v251-fx-title {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  opacity: 0.9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#v251-fx-title span {
+  font-size: 10.5px;
+  font-weight: 500;
+  opacity: 0.6;
+}
+#v251-fx-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+#v251-fx-grid button {
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(148, 163, 184, 0.08);
+  color: inherit;
+  border-radius: 10px;
+  padding: 7px 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+#v251-fx-grid button:active {
+  transform: scale(0.96);
+}
+#v251-fx-grid button.active {
+  background: var(--accent, #2563EB);
+  border-color: var(--accent, #2563EB);
+  color: #FFFFFF;
+}
+</style>
+<script id="v251-header-fx-js">
+(function() {
+  var PREFIX = "cross_country_";
+  var BUILD_VER = "v251";
+  var FX_KEY = PREFIX + "v251_header_fx";
+  var MX_LVL_KEY = PREFIX + "v236_matrix_level";
+
+  var THEMES = [
+    ["off",       "Off"],
+    ["matrix",    "1 · Matrix Lanes"],
+    ["aero",      "2 · Aero Ribbons"],
+    ["telemetry", "3 · Telemetry Grid"],
+    ["sweep",     "4 · Light Sweep"],
+    ["horizon",   "5 · Cockpit Horizon"],
+    ["rain",      "6 · Glass Rain"],
+    ["rim",       "7 · Spinning Rim"],
+    ["rpm",       "8 · RPM Sweep"],
+    ["apex",      "9 · Apex Lines"],
+    ["boost",     "10 · Boost Gauge"],
+    ["shift",     "11 · Shift Lights"],
+    ["carbon",    "12 · Carbon Sheen"]
+  ];
+
+  var cv = null, ctx = null, timer = null, w = 390, h = 230, t = 0;
+  var lanes = [], drops = [], particles = [], rainDrops = [];
+  var HEX = "0123456789ABCDEF";
+
+  function syncBadge() {
+    var b = document.getElementById("v237-build-badge");
+    if (b) b.textContent = "Build " + BUILD_VER;
+  }
+
+  function getTheme() {
+    try {
+      var v = localStorage.getItem(FX_KEY);
+      for (var i = 0; i < THEMES.length; i++) if (THEMES[i][0] === v) return v;
+    } catch (e) {}
+    return "matrix";
+  }
+  function setTheme(id) {
+    try { localStorage.setItem(FX_KEY, id); } catch (e) {}
+    syncPickerUI();
+    initScene();
+    drawFrame();
+  }
+  function getSpeedMul() {
+    try {
+      var lv = localStorage.getItem(MX_LVL_KEY);
+      if (lv === "subtle") return 0.65;
+      if (lv === "bold") return 1.45;
+    } catch (e) {}
+    return 1.0;
+  }
+  function isDark() {
+    return document.documentElement.classList.contains("dark");
+  }
+  function getAccent() {
+    var a = (getComputedStyle(document.documentElement).getPropertyValue("--accent") || "").trim();
+    return (a && a.charAt(0) === "#") ? a : (isDark() ? "#60A5FA" : "#2563EB");
+  }
+  function isInvVis() {
+    var inv = document.getElementById("tab-inventory");
+    if (!inv || inv.classList.contains("hidden")) return false;
+    return getComputedStyle(inv).display !== "none";
+  }
+
+  function ensureCanvas() {
+    cv = document.getElementById("v251-header-fx-canvas");
+    if (!cv) {
+      cv = document.createElement("canvas");
+      cv.id = "v251-header-fx-canvas";
+      cv.setAttribute("aria-hidden", "true");
+      document.body.insertBefore(cv, document.body.firstChild);
+    }
+    ctx = cv.getContext("2d");
+  }
+
+  function initScene() {
+    ensureCanvas();
+    if (!cv || !ctx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.max(window.innerWidth || 390, 320);
+    h = 230;
+    cv.width = Math.floor(w * dpr);
+    cv.height = Math.floor(h * dpr);
+    cv.style.width = w + "px";
+    cv.style.height = h + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    lanes = [];
+    var laneCount = Math.max(5, Math.min(7, Math.floor(w / 62)));
+    for (var i = 0; i < laneCount; i++) {
+      var up = (i % 2 === 0);
+      lanes.push({
+        x: (i + 0.5) * (w / laneCount),
+        y: Math.random() * h,
+        dir: up ? -1 : 1,
+        spd: (0.85 + Math.random() * 0.85),
+        alt: (i % 3 === 1)
+      });
+    }
+    drops = [];
+    var dc = Math.max(10, Math.floor(w / 32));
+    for (var d = 0; d < dc; d++) {
+      drops.push({ x: (d + 0.5) * (w / dc), y: Math.random() * h, spd: 0.7 + Math.random() * 0.9 });
+    }
+    rainDrops = [];
+    for (var r = 0; r < 14; r++) {
+      rainDrops.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        len: 12 + Math.random() * 18,
+        rad: 1.4 + Math.random() * 1.4,
+        spd: 0.7 + Math.random() * 1.1
+      });
+    }
+  }
+
+  function drawTopCar(x, y, dir, col, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    if (dir > 0) ctx.rotate(Math.PI);
+
+    /* Matrix light trail ribbon behind car */
+    var grad = ctx.createLinearGradient(0, 12, 0, 56);
+    grad.addColorStop(0, col);
+    grad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = alpha * 0.30;
+    ctx.fillStyle = grad;
+    ctx.fillRect(-5.5, 11, 11, 44);
+
+    /* Headlight glow ahead */
+    var hg = ctx.createLinearGradient(0, -11, 0, -28);
+    hg.addColorStop(0, dir < 0 ? "#93C5FD" : "#FCA5A5");
+    hg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = alpha * 0.38;
+    ctx.fillStyle = hg;
+    ctx.fillRect(-4.5, -28, 3, 17);
+    ctx.fillRect(1.5, -28, 3, 17);
+
+    /* Sleek top-down car silhouette */
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.roundRect(-6.5, -12, 13, 24, 4.5);
+    ctx.fill();
+
+    /* Windshield / cabin glass */
+    ctx.fillStyle = isDark() ? "rgba(15,23,42,0.58)" : "rgba(255,255,255,0.52)";
+    ctx.beginPath();
+    ctx.roundRect(-4.4, -5.5, 8.8, 10.5, 2.2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFrame() {
+    if (!cv || !ctx) return;
+    var mode = getTheme();
+    if (document.hidden || mode === "off" || !isInvVis()) {
+      cv.classList.remove("v251-on");
+      return;
+    }
+    cv.classList.add("v251-on");
+    var acc = getAccent();
+    var dk = isDark();
+    var sm = getSpeedMul();
+    t += 0.032 * sm;
+
+    ctx.clearRect(0, 0, w, h);
+
+    if (mode === "matrix") {
+      /* 1) Two-Way Matrix Lanes: opposing vertical lanes + falling VIN hex ticks */
+      ctx.strokeStyle = acc;
+      ctx.lineWidth = 1;
+      for (var i = 0; i < lanes.length; i++) {
+        ctx.globalAlpha = dk ? 0.14 : 0.10;
+        ctx.beginPath();
+        ctx.moveTo(lanes[i].x, 0);
+        ctx.lineTo(lanes[i].x, h);
+        ctx.stroke();
+      }
+      ctx.font = "600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "center";
+      ctx.fillStyle = acc;
+      for (var d = 0; d < drops.length; d++) {
+        var dr = drops[d];
+        ctx.globalAlpha = dk ? 0.24 : 0.16;
+        ctx.fillText(HEX.charAt((d * 3 + Math.floor(t * 2.5)) % HEX.length), dr.x, dr.y);
+        dr.y += dr.spd * sm;
+        if (dr.y > h + 10) dr.y = -10;
+      }
+      for (var k = 0; k < lanes.length; k++) {
+        var ln = lanes[k];
+        var carCol = ln.alt ? (dk ? "#94A3B8" : "#64748B") : acc;
+        drawTopCar(ln.x, ln.y, ln.dir, carCol, dk ? 0.85 : 0.78);
+        ln.y += ln.dir * ln.spd * sm;
+        if (ln.dir < 0 && ln.y < -58) ln.y = h + 40;
+        if (ln.dir > 0 && ln.y > h + 58) ln.y = -40;
+      }
+    } else if (mode === "aero") {
+      /* 2) Aero Speed Ribbons */
+      ctx.strokeStyle = acc;
+      for (var s = 0; s < 6; s++) {
+        var baseY = 36 + s * 28;
+        ctx.globalAlpha = (dk ? 0.34 : 0.24) - s * 0.025;
+        ctx.lineWidth = s === 2 ? 1.8 : 1.1;
+        ctx.beginPath();
+        for (var x = 0; x <= w; x += 12) {
+          var wave = Math.sin((x * 0.014) - t * 1.4 + s * 0.7) * (10 + s * 1.5);
+          var arch = -16 * Math.exp(-Math.pow((x - w * 0.5) / 88, 2));
+          var yy = baseY + wave + arch;
+          if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+        }
+        ctx.stroke();
+      }
+      /* Minimal sleek coupe outline */
+      ctx.save();
+      ctx.translate(w * 0.5, 118);
+      ctx.strokeStyle = acc;
+      ctx.globalAlpha = dk ? 0.55 : 0.42;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-64, 8); ctx.quadraticCurveTo(-40, -14, -8, -18);
+      ctx.quadraticCurveTo(26, -20, 56, 2); ctx.lineTo(66, 8);
+      ctx.stroke();
+      ctx.restore();
+    } else if (mode === "telemetry") {
+      /* 3) Telemetry Grid */
+      ctx.strokeStyle = acc;
+      ctx.lineWidth = 0.8;
+      ctx.globalAlpha = dk ? 0.16 : 0.11;
+      for (var gx = -h; gx < w + h; gx += 46) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx + h, h); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(gx + h, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      var px = w * 0.5 + Math.sin(t * 0.4) * 32;
+      var py = 96 + Math.cos(t * 0.35) * 16;
+      var pulseR = 6 + ((t * 24) % 44);
+      ctx.globalAlpha = Math.max(0, 0.42 - pulseR / 110);
+      ctx.beginPath(); ctx.arc(px, py, pulseR, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 0.78;
+      ctx.fillStyle = acc;
+      ctx.beginPath(); ctx.arc(px, py, 3.6, 0, Math.PI * 2); ctx.fill();
+    } else if (mode === "sweep") {
+      /* 4) Showroom Light Sweep */
+      var sx = ((t * 85) % (w + 260)) - 130;
+      var lg = ctx.createLinearGradient(sx - 90, 0, sx + 90, 140);
+      lg.addColorStop(0, "rgba(0,0,0,0)");
+      lg.addColorStop(0.5, dk ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.85)");
+      lg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = lg;
+      ctx.globalAlpha = 1;
+      ctx.fillRect(0, 0, w, h);
+    } else if (mode === "horizon") {
+      /* 5) Cockpit Horizon */
+      var hy = 104;
+      var hg = ctx.createLinearGradient(w * 0.08, 0, w * 0.92, 0);
+      hg.addColorStop(0, "rgba(0,0,0,0)");
+      hg.addColorStop(0.5, acc);
+      hg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.strokeStyle = hg;
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = 0.65;
+      ctx.beginPath(); ctx.moveTo(w * 0.05, hy); ctx.lineTo(w * 0.95, hy); ctx.stroke();
+      var glowX = w * 0.5 + Math.sin(t * 0.9) * (w * 0.28);
+      ctx.fillStyle = acc;
+      ctx.globalAlpha = 0.35;
+      ctx.beginPath(); ctx.ellipse(glowX, hy, 56, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+    } else if (mode === "rain") {
+      /* 6) Glass Rain */
+      ctx.strokeStyle = acc;
+      ctx.fillStyle = dk ? "rgba(255,255,255,0.55)" : acc;
+      for (var ri = 0; ri < rainDrops.length; ri++) {
+        var rd = rainDrops[ri];
+        ctx.globalAlpha = dk ? 0.28 : 0.20;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(rd.x, rd.y - rd.len); ctx.lineTo(rd.x, rd.y); ctx.stroke();
+        ctx.globalAlpha = dk ? 0.52 : 0.38;
+        ctx.beginPath(); ctx.arc(rd.x, rd.y, rd.rad, 0, Math.PI * 2); ctx.fill();
+        rd.y += rd.spd * sm;
+        if (rd.y > h + 20) { rd.y = -20; rd.x = Math.random() * w; }
+      }
+    } else if (mode === "rim") {
+      /* 7) Spinning Alloy Rim */
+      ctx.save();
+      ctx.translate(w - 72, 92);
+      ctx.strokeStyle = acc;
+      ctx.globalAlpha = dk ? 0.48 : 0.36;
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, 52, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.stroke();
+      /* Brake caliper arc */
+      ctx.lineWidth = 6;
+      ctx.globalAlpha = dk ? 0.56 : 0.42;
+      ctx.beginPath(); ctx.arc(0, 0, 32, -0.7, 0.7); ctx.stroke();
+      /* Spinning spokes */
+      ctx.rotate(t * 2.2);
+      ctx.lineWidth = 2.2;
+      ctx.globalAlpha = dk ? 0.42 : 0.30;
+      for (var sp = 0; sp < 10; sp++) {
+        ctx.rotate((Math.PI * 2) / 10);
+        ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(44, 0); ctx.stroke();
+      }
+      ctx.restore();
+    } else if (mode === "rpm") {
+      /* 8) Digital RPM Sweep */
+      ctx.save();
+      ctx.translate(w * 0.5, 168);
+      var R = 104, startA = Math.PI * 1.16, endA = Math.PI * 1.84;
+      ctx.strokeStyle = dk ? "rgba(255,255,255,0.22)" : "rgba(15,23,42,0.18)";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(0, 0, R, startA, endA); ctx.stroke();
+      var pct = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.95));
+      var curA = startA + (endA - startA) * pct;
+      ctx.strokeStyle = acc;
+      ctx.lineWidth = 4;
+      ctx.globalAlpha = 0.72;
+      ctx.beginPath(); ctx.arc(0, 0, R, startA, curA); ctx.stroke();
+      for (var tk = 0; tk <= 12; tk++) {
+        var ta = startA + (endA - startA) * (tk / 12);
+        ctx.globalAlpha = tk / 12 <= pct ? 0.85 : 0.25;
+        ctx.lineWidth = tk % 3 === 0 ? 2 : 1;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(ta) * (R - 10), Math.sin(ta) * (R - 10));
+        ctx.lineTo(Math.cos(ta) * (R - 2), Math.sin(ta) * (R - 2));
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 0.92;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(Math.cos(curA) * 42, Math.sin(curA) * 42); ctx.lineTo(Math.cos(curA) * (R - 6), Math.sin(curA) * (R - 6)); ctx.stroke();
+      ctx.restore();
+    } else if (mode === "apex") {
+      /* 9) Apex Speed Lines */
+      var sz = 16;
+      for (var cy = 0; cy < 6; cy++) {
+        for (var cx = 0; cx < 6; cx++) {
+          if ((cx + cy) % 2 === 0) {
+            ctx.fillStyle = dk ? "#FFFFFF" : "#0F172A";
+            ctx.globalAlpha = (1 - cx / 6) * (dk ? 0.14 : 0.08);
+            ctx.fillRect(cx * sz, 12 + cy * sz, sz, sz);
+          }
+        }
+      }
+      ctx.strokeStyle = acc;
+      for (var sl = 0; sl < 5; sl++) {
+        var ly = 34 + sl * 30;
+        var lx = ((t * (120 + sl * 25)) % (w + 180)) - 120;
+        ctx.globalAlpha = dk ? 0.45 : 0.30;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx + 90, ly); ctx.stroke();
+      }
+    } else if (mode === "boost") {
+      /* 10) Turbo Boost Gauge */
+      ctx.save();
+      ctx.translate(w - 72, 92);
+      var br = 40;
+      ctx.strokeStyle = dk ? "rgba(255,255,255,0.20)" : "rgba(15,23,42,0.16)";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(0, 0, br, Math.PI * 0.75, Math.PI * 2.25); ctx.stroke();
+      var bp = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.15));
+      ctx.strokeStyle = acc;
+      ctx.lineWidth = 4;
+      ctx.globalAlpha = 0.78;
+      ctx.beginPath(); ctx.arc(0, 0, br, Math.PI * 0.75, Math.PI * 0.75 + Math.PI * 1.5 * bp); ctx.stroke();
+      ctx.font = "700 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = acc;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(Math.round(bp * 22) + " PSI", 0, 2);
+      ctx.restore();
+    } else if (mode === "shift") {
+      /* 11) F1 Shift-Light Bar */
+      var dots = 12;
+      var activeCount = Math.floor((0.5 + 0.5 * Math.sin(t * 1.5)) * (dots + 1));
+      var totalW = dots * 16;
+      var ox = (w - totalW) * 0.5 + 8;
+      for (var sd = 0; sd < dots; sd++) {
+        var on = sd < activeCount;
+        ctx.fillStyle = sd >= 9 ? "#EF4444" : (sd >= 6 ? "#10B981" : acc);
+        ctx.globalAlpha = on ? 0.85 : (dk ? 0.16 : 0.12);
+        ctx.beginPath(); ctx.arc(ox + sd * 16, 48, 3.6, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (mode === "carbon") {
+      /* 12) Carbon Weave Shimmer */
+      ctx.strokeStyle = dk ? "rgba(255,255,255,0.10)" : "rgba(15,23,42,0.08)";
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = 1;
+      for (var cf = -h; cf < w + h; cf += 12) {
+        ctx.beginPath(); ctx.moveTo(cf, 0); ctx.lineTo(cf + h, h); ctx.stroke();
+      }
+      var cs = ((t * 70) % (w + 220)) - 110;
+      var cg = ctx.createLinearGradient(cs - 70, 0, cs + 70, 140);
+      cg.addColorStop(0, "rgba(0,0,0,0)");
+      cg.addColorStop(0.5, acc);
+      cg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.globalAlpha = dk ? 0.20 : 0.13;
+      ctx.fillStyle = cg;
+      ctx.fillRect(0, 0, w, h);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function startLoop() {
+    if (timer) clearInterval(timer);
+    initScene();
+    drawFrame();
+    timer = setInterval(drawFrame, 42);
+  }
+
+  function syncPickerUI() {
+    var cur = getTheme();
+    var grid = document.getElementById("v251-fx-grid");
+    if (!grid) return;
+    grid.querySelectorAll("button").forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-fx") === cur);
+    });
+  }
+
+  function injectPicker() {
+    if (document.getElementById("v251-fx-picker")) {
+      syncPickerUI();
+      return;
+    }
+    var host = document.getElementById("v210-header-design-sec") || document.getElementById("v233-header-toggles");
+    if (!host) return;
+    var wrap = document.createElement("div");
+    wrap.id = "v251-fx-picker";
+    wrap.innerHTML =
+      '<div id="v251-fx-title">Header Motion Theme <span>12 live styles</span></div>' +
+      '<div id="v251-fx-grid">' +
+      THEMES.map(function(item) {
+        return '<button type="button" data-fx="' + item[0] + '">' + item[1] + '</button>';
+      }).join("") +
+      '</div>';
+    host.appendChild(wrap);
+    wrap.querySelectorAll("button").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        setTheme(btn.getAttribute("data-fx"));
+      });
+    });
+    syncPickerUI();
+  }
+
+  document.addEventListener("click", function(e) {
+    if (!e.target) return;
+    if (e.target.closest("nav.bottom-nav .tab-btn[data-tab='data'], #btn-settings, [aria-label*='Settings' i]")) {
+      setTimeout(injectPicker, 120);
+      setTimeout(injectPicker, 360);
+    }
+  }, true);
+  window.addEventListener("resize", function() { initScene(); }, { passive: true });
+  window.addEventListener("pageshow", function() { startLoop(); }, { passive: true });
+  document.addEventListener("visibilitychange", function() { if (!document.hidden) startLoop(); });
+
+  function boot() {
+    syncBadge();
+    startLoop();
+    injectPicker();
+    setTimeout(function() {
+      syncBadge();
+      injectPicker();
+    }, 320);
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
