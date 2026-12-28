@@ -33774,7 +33774,7 @@ html:not(.dark) #v217-back-top {
 </style>
 <script id="v237-noflick-top-js">
 (function() {
-  var BUILD_VER = "v245";
+  var BUILD_VER = "v246";
 
   /* 1) Disable v236 tab animation hook completely so switching tabs never flickers */
   function stripTabFlicker() {
@@ -33893,7 +33893,7 @@ html:not(.dark) #v217-back-top {
 <script id="v238-real-touches-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v245";
+  var BUILD_VER = "v246";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
 
@@ -34252,7 +34252,7 @@ nav.bottom-nav [class*="badge"] {
 </style>
 <script id="v239-ios-liquid-dock-js">
 (function() {
-  var BUILD_VER = "v245";
+  var BUILD_VER = "v246";
 
   function updateBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34494,7 +34494,7 @@ html.dark.amoled #v241-filter-pill {
 </style>
 <script id="v241-bundle-js">
 (function() {
-  var BUILD_VER = "v245";
+  var BUILD_VER = "v246";
 
   function setBuildBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34754,7 +34754,7 @@ html.dark.amoled .inv-sticky-bar.v241-search-focus #search-input {
 </style>
 <script id="v243-visibility-fixes-js">
 (function() {
-  var BUILD_VER = "v245";
+  var BUILD_VER = "v246";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35029,7 +35029,7 @@ header.header #v210-header-bg {
 </style>
 <script id="v244-dock-search-parallax-js">
 (function() {
-  var BUILD_VER = "v245";
+  var BUILD_VER = "v246";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35230,7 +35230,7 @@ html.dark.amoled nav.bottom-nav #v239-liquid-pill {
 </style>
 <script id="v245-icon-stroke-liquid-js">
 (function() {
-  var BUILD_VER = "v245";
+  var BUILD_VER = "v246";
   var settleTimer = null;
 
   function syncBadge() {
@@ -35295,6 +35295,197 @@ html.dark.amoled nav.bottom-nav #v239-liquid-pill {
       syncBadge();
       glideLiquidPill(true);
     }, 280);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+<style id="v246-cascade-scrub-style">
+/* ═══ #4 REAL Card Entry Cascade (transform + subtle scale, ZERO blank opacity flash) ═══ */
+@keyframes v246-card-spring {
+  0%   { transform: translate3d(0, 20px, 0) scale(0.982); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+.v246-casc-0 { animation: v246-card-spring 0.34s cubic-bezier(0.22, 1.08, 0.36, 1) 0ms both !important; }
+.v246-casc-1 { animation: v246-card-spring 0.34s cubic-bezier(0.22, 1.08, 0.36, 1) 55ms both !important; }
+.v246-casc-2 { animation: v246-card-spring 0.34s cubic-bezier(0.22, 1.08, 0.36, 1) 110ms both !important; }
+.v246-casc-3 { animation: v246-card-spring 0.34s cubic-bezier(0.22, 1.08, 0.36, 1) 165ms both !important; }
+
+/* ═══ iOS 26 Liquid Glass Scrub-Drag Pill State ═══ */
+nav.bottom-nav.v246-scrubbing {
+  touch-action: none !important;
+}
+html:not(.dark) nav.bottom-nav.v246-scrubbing #v239-liquid-pill {
+  background: rgba(15, 23, 42, 0.11) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 6px 18px rgba(15, 23, 42, 0.14) !important;
+}
+html.dark nav.bottom-nav.v246-scrubbing #v239-liquid-pill,
+html.dark.amoled nav.bottom-nav.v246-scrubbing #v239-liquid-pill {
+  background: rgba(0, 0, 0, 0.94) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 8px 22px rgba(0, 0, 0, 0.56) !important;
+}
+</style>
+<script id="v246-cascade-scrub-js">
+(function() {
+  var BUILD_VER = "v246";
+
+  function syncBadge() {
+    var b = document.getElementById("v237-build-badge");
+    if (b) b.textContent = "Build " + BUILD_VER;
+  }
+
+  /* ═══ #4: REAL Card Entry Cascade on top 4 visible cards (direct OR nested!) ═══ */
+  function runCascade() {
+    var list = document.getElementById("vehicle-list");
+    if (!list) return;
+    var cards = list.querySelectorAll(".vehicle-card");
+    if (!cards || !cards.length) return;
+    var targets = [];
+    for (var i = 0; i < cards.length && targets.length < 4; i++) {
+      var c = cards[i];
+      var r = c.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > 0 && r.top < window.innerHeight + 120) {
+        var host = c.closest(".v107-swipe-wrap, .swipe-row") || c;
+        if (targets.indexOf(host) === -1) targets.push(host);
+      }
+    }
+    if (!targets.length) {
+      for (var k = 0; k < Math.min(4, cards.length); k++) {
+        targets.push(cards[k].closest(".v107-swipe-wrap, .swipe-row") || cards[k]);
+      }
+    }
+    targets.forEach(function(el, idx) {
+      var cls = "v246-casc-" + idx;
+      el.classList.remove("v246-casc-0", "v246-casc-1", "v246-casc-2", "v246-casc-3");
+      void el.offsetWidth;
+      el.classList.add(cls);
+      setTimeout(function() { el.classList.remove(cls); }, 600);
+    });
+  }
+
+  /* ═══ iOS 26 Liquid Glass Finger-Drag / Scrub on Bottom Dock ═══ */
+  function initDockScrub() {
+    var nav = document.querySelector("nav.bottom-nav");
+    if (!nav || nav.getAttribute("data-v246-scrub")) return;
+    nav.setAttribute("data-v246-scrub", "1");
+
+    var dragging = false;
+    var startX = 0;
+    var moved = false;
+    var hoverBtn = null;
+
+    function getBtns() {
+      return Array.prototype.slice.call(nav.querySelectorAll(".tab-btn"));
+    }
+
+    function btnAtX(clientX) {
+      var btns = getBtns();
+      for (var i = 0; i < btns.length; i++) {
+        var r = btns[i].getBoundingClientRect();
+        if (clientX >= r.left && clientX <= r.right) return btns[i];
+      }
+      if (!btns.length) return null;
+      var first = btns[0].getBoundingClientRect();
+      return clientX < first.left ? btns[0] : btns[btns.length - 1];
+    }
+
+    function movePillToBtn(btn, inflated) {
+      var pill = document.getElementById("v239-liquid-pill");
+      if (!pill || !btn) return;
+      var nr = nav.getBoundingClientRect();
+      var br = btn.getBoundingClientRect();
+      var x = br.left - nr.left;
+      pill.style.transition = inflated
+        ? "transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), width 0.14s ease"
+        : "transform 0.28s cubic-bezier(0.22, 1.16, 0.36, 1), width 0.24s cubic-bezier(0.22, 1, 0.36, 1)";
+      pill.style.width = br.width.toFixed(1) + "px";
+      pill.style.transform = "translate3d(" + x.toFixed(1) + "px,0,0) " + (inflated ? "scale(1.08,1.12)" : "scale(1,1)");
+      pill.style.opacity = "1";
+    }
+
+    nav.addEventListener("touchstart", function(e) {
+      if (!e.touches || !e.touches.length) return;
+      dragging = true;
+      moved = false;
+      startX = e.touches[0].clientX;
+      hoverBtn = btnAtX(startX);
+    }, { passive: true });
+
+    nav.addEventListener("touchmove", function(e) {
+      if (!dragging || !e.touches || !e.touches.length) return;
+      var cx = e.touches[0].clientX;
+      if (Math.abs(cx - startX) > 6) {
+        moved = true;
+        nav.classList.add("v246-scrubbing");
+      }
+      if (moved) {
+        var b = btnAtX(cx);
+        if (b && b !== hoverBtn) {
+          hoverBtn = b;
+          movePillToBtn(b, true);
+        } else if (b) {
+          movePillToBtn(b, true);
+        }
+      }
+    }, { passive: true });
+
+    nav.addEventListener("touchend", function() {
+      if (!dragging) return;
+      dragging = false;
+      nav.classList.remove("v246-scrubbing");
+      if (moved && hoverBtn) {
+        var tab = hoverBtn.getAttribute("data-tab");
+        if (tab && typeof window.switchTab === "function") {
+          window.switchTab(tab);
+        } else {
+          hoverBtn.click();
+        }
+        setTimeout(function() { movePillToBtn(hoverBtn, false); }, 20);
+      }
+      moved = false;
+      hoverBtn = null;
+    }, { passive: true });
+  }
+
+  /* Trigger cascade on tab switch -> inventory, filter clicks, and sync */
+  function hookSwitchTab() {
+    if (typeof window.switchTab === "function" && !window.switchTab._v246Wrapped) {
+      var orig = window.switchTab;
+      var wrapped = function(tab) {
+        var res = orig.apply(this, arguments);
+        if (tab === "inventory") {
+          setTimeout(runCascade, 35);
+        }
+        return res;
+      };
+      wrapped._v246Wrapped = true;
+      window.switchTab = wrapped;
+    }
+  }
+
+  document.addEventListener("click", function(e) {
+    if (!e.target) return;
+    if (e.target.closest("#quick-pills button")) {
+      setTimeout(runCascade, 55);
+    }
+    var btn = e.target.closest("nav.bottom-nav .tab-btn[data-tab='inventory']");
+    if (btn) {
+      setTimeout(runCascade, 50);
+    }
+  }, true);
+
+  function boot() {
+    syncBadge();
+    initDockScrub();
+    hookSwitchTab();
+    setTimeout(syncBadge, 300);
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
