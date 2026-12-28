@@ -33361,5 +33361,130 @@ html.v233-matrix-on:not(.dark) #v233-matrix-canvas.v233-visible {
   obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
 })();
 </script>
+<script id="v235-scroll-memory-js">
+(function() {
+  var KEY = "cross_country_inv_scroll_y_v2";
+  var savedY = 0;
+  try {
+    var s = parseFloat(sessionStorage.getItem(KEY) || "0");
+    if (!isNaN(s) && s > 0) savedY = s;
+  } catch (e) {}
+
+  var restoring = false;
+  var unlockTimer = null;
+  var currentTab = "inventory";
+
+  function getList() {
+    return document.getElementById("vehicle-list");
+  }
+  function isInvActive() {
+    if (typeof state !== "undefined" && state && state.tab) {
+      return state.tab === "inventory";
+    }
+    var inv = document.getElementById("tab-inventory");
+    return !!(inv && !inv.classList.contains("hidden"));
+  }
+  function persist(y) {
+    savedY = Math.max(0, y);
+    try { sessionStorage.setItem(KEY, String(Math.round(savedY))); } catch (e) {}
+  }
+
+  function applyRestore(target) {
+    if (unlockTimer) clearTimeout(unlockTimer);
+    restoring = true;
+    var tick = function() {
+      var list = getList();
+      if (list && isInvActive()) {
+        list.scrollTop = target;
+      }
+    };
+    tick();
+    requestAnimationFrame(tick);
+    setTimeout(tick, 35);
+    setTimeout(tick, 100);
+    setTimeout(tick, 200);
+    setTimeout(tick, 320);
+    unlockTimer = setTimeout(function() {
+      restoring = false;
+      unlockTimer = null;
+    }, 390);
+  }
+
+  function bindList() {
+    var list = getList();
+    if (list && !list.getAttribute("data-v235-mem")) {
+      list.setAttribute("data-v235-mem", "1");
+      list.addEventListener("scroll", function() {
+        /* NEVER let restore-phase or hidden-tab scroll=0 overwrite savedY! */
+        if (restoring || !isInvActive()) return;
+        var inv = document.getElementById("tab-inventory");
+        if (!inv || inv.classList.contains("hidden")) return;
+        if (list.scrollHeight <= list.clientHeight + 2) return;
+        persist(list.scrollTop);
+      }, { passive: true });
+    }
+  }
+
+  /* Hook window.switchTab directly so we snapshot BEFORE hide & lock BEFORE show */
+  function hookSwitchTab() {
+    if (typeof window.switchTab !== "function" || window.switchTab._v235Wrapped) return;
+    var orig = window.switchTab;
+    var wrapped = function(tab) {
+      var prev = (typeof state !== "undefined" && state && state.tab) ? state.tab : currentTab;
+      if (prev === "inventory" && tab !== "inventory") {
+        var list = getList();
+        if (list && list.scrollTop > 0) {
+          persist(list.scrollTop);
+        }
+      }
+      if (tab === "inventory" && prev !== "inventory") {
+        /* Lock restoring BEFORE orig runs so iOS scroll=0 event is completely ignored */
+        restoring = true;
+        if (unlockTimer) clearTimeout(unlockTimer);
+        var target = savedY;
+        var res = orig.apply(this, arguments);
+        currentTab = tab;
+        bindList();
+        if (target > 0) {
+          applyRestore(target);
+        } else {
+          unlockTimer = setTimeout(function() { restoring = false; unlockTimer = null; }, 120);
+        }
+        return res;
+      }
+      currentTab = tab;
+      return orig.apply(this, arguments);
+    };
+    wrapped._v235Wrapped = true;
+    window.switchTab = wrapped;
+  }
+
+  /* Reset savedY only when user explicitly taps the floating Top button */
+  document.addEventListener("click", function(e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.closest("#v212-scroll-top, .scroll-top-btn, .to-top-btn, [id*='top-btn']")) {
+      persist(0);
+    }
+  }, true);
+
+  function boot() {
+    bindList();
+    hookSwitchTab();
+    if (isInvActive() && savedY > 0) {
+      applyRestore(savedY);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+  /* Retry hooking switchTab after later inline scripts load */
+  setTimeout(hookSwitchTab, 120);
+  setTimeout(hookSwitchTab, 500);
+})();
+</script>
 </body>
 </html>
