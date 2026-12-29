@@ -32671,9 +32671,7 @@ html[data-header-art="on"] #v210-header-bg {
         card.setAttribute('data-v144-status', st);
       }
       var col = st === 'old' ? '#EF4444' : (st === 'mid' ? '#F59E0B' : (st === 'sold' ? 'var(--accent, #2563EB)' : '#10B981'));
-      card.style.setProperty('border-left-color', col, 'important');
-      card.style.setProperty('border-left-width', '4px', 'important');
-      card.style.setProperty('border-left-style', 'solid', 'important');
+      card.style.setProperty('border-left', '0', 'important');
     }
   }
 
@@ -33774,7 +33772,7 @@ html:not(.dark) #v217-back-top {
 </style>
 <script id="v237-noflick-top-js">
 (function() {
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
 
   /* 1) Disable v236 tab animation hook completely so switching tabs never flickers */
   function stripTabFlicker() {
@@ -33893,7 +33891,7 @@ html:not(.dark) #v217-back-top {
 <script id="v238-real-touches-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
 
@@ -34252,7 +34250,7 @@ nav.bottom-nav [class*="badge"] {
 </style>
 <script id="v239-ios-liquid-dock-js">
 (function() {
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
 
   function updateBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34494,7 +34492,7 @@ html.dark.amoled #v241-filter-pill {
 </style>
 <script id="v241-bundle-js">
 (function() {
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
 
   function setBuildBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34754,7 +34752,7 @@ html.dark.amoled .inv-sticky-bar.v241-search-focus #search-input {
 </style>
 <script id="v243-visibility-fixes-js">
 (function() {
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35029,7 +35027,7 @@ header.header #v210-header-bg {
 </style>
 <script id="v244-dock-search-parallax-js">
 (function() {
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35230,7 +35228,7 @@ html.dark.amoled nav.bottom-nav #v239-liquid-pill {
 </style>
 <script id="v245-icon-stroke-liquid-js">
 (function() {
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   var settleTimer = null;
 
   function syncBadge() {
@@ -35334,7 +35332,7 @@ html.dark.amoled nav.bottom-nav.v246-scrubbing #v239-liquid-pill {
 </style>
 <script id="v246-cascade-scrub-js">
 (function() {
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35554,7 +35552,7 @@ html nav.bottom-nav.v247-dragging #v239-liquid-pill {
 <script id="v247-matrix-liquid-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -35876,7 +35874,7 @@ html nav.bottom-nav.v248-lens-on .tab-btn.v248-zoom {
 <script id="v248-auto-matrix-lens-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -36232,7 +36230,7 @@ html.v233-matrix-on:not(.dark)[data-v236-mx="bold"]   #v249-calm-matrix-canvas.v
 <script id="v249-calm-matrix-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   var MX_ON_KEY    = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY   = PREFIX + "v236_matrix_level";
   var MX_STYLE_KEY = PREFIX + "v249_matrix_style";
@@ -36521,7 +36519,7 @@ html.dark.amoled #v217-back-top {
 </style>
 <script id="v250-signature-touches-js">
 (function() {
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -36684,7 +36682,7 @@ html.dark[data-v236-mx="bold"] #v251-header-fx-canvas.v251-on { opacity: 0.96 !i
 <script id="v251-header-fx-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   var FX_KEY = PREFIX + "v251_header_fx";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -37445,7 +37443,7 @@ html:not(.dark) #tab-inventory .vehicle-card.v115-rendered {
 </style>
 <script id="v252-concentric-gradient-js">
 (function() {
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -37542,7 +37540,7 @@ html.v253-launching #tab-inventory .inv-summary {
 <script id="v253-launch-reveal-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   var LR_KEY = PREFIX + "v253_launch_reveal";
 
   function syncBadge() {
@@ -37700,7 +37698,7 @@ html.v255-launching #tab-inventory #v86-inv-summary.v145-summary-card {
 <script id="v255-card-edge-launch-fix-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   var LR_KEY = PREFIX + "v253_launch_reveal";
   var pendingReveal = false;
 
@@ -37875,7 +37873,7 @@ html:not(.dark) body #tab-inventory .vehicle-card button[class*="v86-act"] {
 </style>
 <script id="v256-calm-ui-cleanup-js">
 (function() {
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
     if (b) b.textContent = "Build " + BUILD_VER;
@@ -38137,7 +38135,7 @@ html[data-v257-layout="board"] #tab-inventory .vehicle-card .v115-footer {
 <script id="v257-layouts-lotpulse-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   var LAYOUT_KEY = PREFIX + "v257_inv_layout";
   var PULSE_KEY  = PREFIX + "v257_summary_mode";
   var activeChip = "all";
@@ -38448,7 +38446,7 @@ html body #tab-inventory .toolbar-row .search-wrap {
 </style>
 <script id="v258-toolbar-edge-polish-js">
 (function() {
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
     if (b) b.textContent = "Build " + BUILD_VER;
@@ -38716,7 +38714,7 @@ html:not(.dark) #v259-tp-search-bar {
 <script id="v259-restore-grid-thumbzone-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   var TZ_KEY = PREFIX + "v259_thumb_zone";
 
   function syncBadge() {
@@ -38974,7 +38972,7 @@ html:not(.dark) #v260-layout-pop {
 <script id="v260-thumb-spacing-layout-menu-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   var LAYOUT_KEY = PREFIX + "v257_inv_layout";
 
   function syncBadge() {
@@ -39278,7 +39276,7 @@ html:not(.dark) #v259-thumb-pill .v259-tp-add {
 </style>
 <script id="v261-thumb-pic2-modal-fix-js">
 (function() {
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -39391,7 +39389,7 @@ html.v262-modal-open #v259-tp-search-bar {
 <script id="v262-thumb-real-fix-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   var TZ_KEY = PREFIX + "v259_thumb_zone";
 
   function syncBadge() {
@@ -39544,7 +39542,7 @@ html:not(.dark) #v259-thumb-pill {
 <script id="v263-hide-v86-pillbar-sizing-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   var TZ_KEY = PREFIX + "v259_thumb_zone";
 
   function syncBadge() {
@@ -39699,7 +39697,7 @@ html.v259-thumb-on #v217-back-top {
 </style>
 <script id="v264-search-icon-backtop-fix-js">
 (function() {
-  var BUILD_VER = "v264";
+  var BUILD_VER = "v265";
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
     if (b) b.textContent = "Build " + BUILD_VER;
@@ -39734,6 +39732,121 @@ html.v259-thumb-on #v217-back-top {
     syncBadge();
     enhanceSearchPopup();
     setTimeout(function() { syncBadge(); enhanceSearchPopup(); }, 360);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+<style id="v265-single-bar-search-lock-style">
+/* ═══ v265: Rock-solid Thumb-Zone Search Pop-Up stay-open lock ═══ */
+#v259-tp-search-bar.v265-open {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  z-index: 65 !important;
+}
+</style>
+<script id="v265-single-bar-search-lock-js">
+(function() {
+  var BUILD_VER = "v265";
+  window.__v265SearchOpen = false;
+
+  function syncBadge() {
+    var b = document.getElementById("v237-build-badge");
+    if (b) b.textContent = "Build " + BUILD_VER;
+  }
+
+  /* Also strip any leftover inline border-left so ONLY ONE gradient ::before bar exists */
+  function stripInlineBorders() {
+    document.querySelectorAll("#tab-inventory .vehicle-card.v115-rendered").forEach(function(card) {
+      card.style.setProperty("border-left", "0", "important");
+      card.style.removeProperty("border-left-color");
+      card.style.removeProperty("border-left-width");
+      card.style.removeProperty("border-left-style");
+    });
+  }
+
+  function setSearchOpen(open) {
+    window.__v265SearchOpen = !!open;
+    var sbar = document.getElementById("v259-tp-search-bar");
+    if (!sbar) return;
+    sbar.classList.toggle("open", !!open);
+    sbar.classList.toggle("v265-open", !!open);
+    if (open) {
+      sbar.style.setProperty("display", "flex", "important");
+      var inp = document.getElementById("v259-tp-search-input");
+      var real = document.getElementById("search-input");
+      if (inp && real) inp.value = real.value || "";
+      setTimeout(function() {
+        var i2 = document.getElementById("v259-tp-search-input");
+        if (i2 && window.__v265SearchOpen) i2.focus();
+      }, 80);
+    } else {
+      sbar.style.setProperty("display", "none", "important");
+    }
+  }
+
+  function bindSearchLock() {
+    var btn = document.getElementById("v259-tp-search-btn");
+    if (btn && !btn.getAttribute("data-v265-lock")) {
+      btn.setAttribute("data-v265-lock", "1");
+      btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        setSearchOpen(!window.__v265SearchOpen);
+      }, true);
+    }
+    var closeBtn = document.getElementById("v259-tp-search-close");
+    if (closeBtn && !closeBtn.getAttribute("data-v265-lock")) {
+      closeBtn.setAttribute("data-v265-lock", "1");
+      closeBtn.addEventListener("click", function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        var inp = document.getElementById("v259-tp-search-input");
+        var real = document.getElementById("search-input");
+        if (inp) inp.value = "";
+        if (real && real.value) {
+          real.value = "";
+          real.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        setSearchOpen(false);
+      }, true);
+    }
+  }
+
+  /* Close search only when switching away from Inventory or opening a real modal */
+  document.addEventListener("click", function(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest("nav.bottom-nav .tab-btn:not([data-tab='inventory'])")) {
+      setSearchOpen(false);
+    }
+    if (t.closest("#v259-tp-add-btn, #btn-settings-top")) {
+      setSearchOpen(false);
+    }
+    setTimeout(stripInlineBorders, 120);
+  }, true);
+
+  function boot() {
+    syncBadge();
+    stripInlineBorders();
+    bindSearchLock();
+    setTimeout(function() { syncBadge(); stripInlineBorders(); bindSearchLock(); }, 380);
+    setInterval(function() {
+      if (window.__v265SearchOpen) {
+        var sbar = document.getElementById("v259-tp-search-bar");
+        if (sbar && document.documentElement.classList.contains("v259-inv-active") && !document.documentElement.classList.contains("v262-modal-open")) {
+          sbar.classList.add("open", "v265-open");
+          sbar.style.setProperty("display", "flex", "important");
+        }
+      }
+    }, 200);
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
