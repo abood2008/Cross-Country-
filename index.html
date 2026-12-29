@@ -33774,7 +33774,7 @@ html:not(.dark) #v217-back-top {
 </style>
 <script id="v237-noflick-top-js">
 (function() {
-  var BUILD_VER = "v252";
+  var BUILD_VER = "v253";
 
   /* 1) Disable v236 tab animation hook completely so switching tabs never flickers */
   function stripTabFlicker() {
@@ -33893,7 +33893,7 @@ html:not(.dark) #v217-back-top {
 <script id="v238-real-touches-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v252";
+  var BUILD_VER = "v253";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
 
@@ -34252,7 +34252,7 @@ nav.bottom-nav [class*="badge"] {
 </style>
 <script id="v239-ios-liquid-dock-js">
 (function() {
-  var BUILD_VER = "v252";
+  var BUILD_VER = "v253";
 
   function updateBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34494,7 +34494,7 @@ html.dark.amoled #v241-filter-pill {
 </style>
 <script id="v241-bundle-js">
 (function() {
-  var BUILD_VER = "v252";
+  var BUILD_VER = "v253";
 
   function setBuildBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34754,7 +34754,7 @@ html.dark.amoled .inv-sticky-bar.v241-search-focus #search-input {
 </style>
 <script id="v243-visibility-fixes-js">
 (function() {
-  var BUILD_VER = "v252";
+  var BUILD_VER = "v253";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35029,7 +35029,7 @@ header.header #v210-header-bg {
 </style>
 <script id="v244-dock-search-parallax-js">
 (function() {
-  var BUILD_VER = "v252";
+  var BUILD_VER = "v253";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35230,7 +35230,7 @@ html.dark.amoled nav.bottom-nav #v239-liquid-pill {
 </style>
 <script id="v245-icon-stroke-liquid-js">
 (function() {
-  var BUILD_VER = "v252";
+  var BUILD_VER = "v253";
   var settleTimer = null;
 
   function syncBadge() {
@@ -35334,7 +35334,7 @@ html.dark.amoled nav.bottom-nav.v246-scrubbing #v239-liquid-pill {
 </style>
 <script id="v246-cascade-scrub-js">
 (function() {
-  var BUILD_VER = "v252";
+  var BUILD_VER = "v253";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35554,7 +35554,7 @@ html nav.bottom-nav.v247-dragging #v239-liquid-pill {
 <script id="v247-matrix-liquid-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v252";
+  var BUILD_VER = "v253";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -35876,7 +35876,7 @@ html nav.bottom-nav.v248-lens-on .tab-btn.v248-zoom {
 <script id="v248-auto-matrix-lens-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v252";
+  var BUILD_VER = "v253";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -36232,7 +36232,7 @@ html.v233-matrix-on:not(.dark)[data-v236-mx="bold"]   #v249-calm-matrix-canvas.v
 <script id="v249-calm-matrix-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v252";
+  var BUILD_VER = "v253";
   var MX_ON_KEY    = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY   = PREFIX + "v236_matrix_level";
   var MX_STYLE_KEY = PREFIX + "v249_matrix_style";
@@ -36521,7 +36521,7 @@ html.dark.amoled #v217-back-top {
 </style>
 <script id="v250-signature-touches-js">
 (function() {
-  var BUILD_VER = "v252";
+  var BUILD_VER = "v253";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -36684,7 +36684,7 @@ html.dark[data-v236-mx="bold"] #v251-header-fx-canvas.v251-on { opacity: 0.96 !i
 <script id="v251-header-fx-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v252";
+  var BUILD_VER = "v253";
   var FX_KEY = PREFIX + "v251_header_fx";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -36701,7 +36701,9 @@ html.dark[data-v236-mx="bold"] #v251-header-fx-canvas.v251-on { opacity: 0.96 !i
     ["apex",      "9 · Apex Lines"],
     ["boost",     "10 · Boost Gauge"],
     ["shift",     "11 · Shift Lights"],
-    ["carbon",    "12 · Carbon Sheen"]
+    ["carbon",    "12 · Carbon Sheen"],
+    ["ledmatrix", "13 · LED + Matrix"],
+    ["crest",     "14 · Crest Matrix"]
   ];
 
   var cv = null, ctx = null, timer = null, w = 390, h = 230, t = 0;
@@ -37080,6 +37082,116 @@ html.dark[data-v236-mx="bold"] #v251-header-fx-canvas.v251-on { opacity: 0.96 !i
       ctx.globalAlpha = dk ? 0.20 : 0.13;
       ctx.fillStyle = cg;
       ctx.fillRect(0, 0, w, h);
+    } else if (mode === "ledmatrix") {
+      /* 13) Neon LED Headlight Signature + Calm Matrix Lanes on edges */
+      ctx.strokeStyle = acc;
+      ctx.lineWidth = 1;
+      for (var li = 0; li < lanes.length; li++) {
+        if (Math.abs(lanes[li].x - w * 0.5) < w * 0.24) continue;
+        ctx.globalAlpha = dk ? 0.14 : 0.09;
+        ctx.beginPath(); ctx.moveTo(lanes[li].x, 0); ctx.lineTo(lanes[li].x, h); ctx.stroke();
+        var mln = lanes[li];
+        drawTopCar(mln.x, mln.y, mln.dir, mln.alt ? (dk ? "#94A3B8" : "#64748B") : acc, dk ? 0.72 : 0.62);
+        mln.y += mln.dir * mln.spd * sm;
+        if (mln.dir < 0 && mln.y < -58) mln.y = h + 40;
+        if (mln.dir > 0 && mln.y > h + 58) mln.y = -40;
+      }
+      /* Breathing angular LED Y-chevron blades in dark header center */
+      var pulse = 0.78 + 0.22 * Math.sin(t * 1.4);
+      var sc = 0.94 + 0.07 * Math.sin(t * 1.4);
+      ctx.save();
+      ctx.translate(w * 0.5, 60);
+      ctx.scale(sc, sc);
+      /* Soft radial bloom */
+      var bg = ctx.createRadialGradient(0, 0, 4, 0, 0, 108);
+      bg.addColorStop(0, dk ? "rgba(96,165,250,0.22)" : "rgba(37,99,235,0.12)");
+      bg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.globalAlpha = pulse;
+      ctx.fillStyle = bg;
+      ctx.fillRect(-120, -45, 240, 90);
+
+      /* Faint neon hood crease lines */
+      ctx.strokeStyle = acc;
+      ctx.lineWidth = 1.1;
+      ctx.globalAlpha = (dk ? 0.34 : 0.24) * pulse;
+      ctx.beginPath(); ctx.moveTo(-26, -24); ctx.lineTo(-42, 16); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(26, -24); ctx.lineTo(42, 16); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-64, 22); ctx.quadraticCurveTo(0, 28, 64, 22); ctx.stroke();
+
+      /* Sharp symmetrical angular Y-chevron LED headlight blades */
+      [-1, 1].forEach(function(side) {
+        ctx.save();
+        ctx.scale(side, 1);
+        ctx.strokeStyle = dk ? "#F8FAFC" : acc;
+        ctx.shadowColor = acc;
+        ctx.shadowBlur = dk ? 14 : 6;
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.globalAlpha = pulse;
+        ctx.beginPath();
+        ctx.moveTo(42, 8);
+        ctx.lineTo(58, -4);
+        ctx.lineTo(80, -10);
+        ctx.stroke();
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(58, -4);
+        ctx.lineTo(66, 8);
+        ctx.lineTo(42, 8);
+        ctx.stroke();
+        ctx.restore();
+      });
+      ctx.restore();
+    } else if (mode === "crest") {
+      /* 14) Crest Matrix Rain: generic unbranded geometric automotive emblems */
+      var eShapes = ["crest", "shield", "wing", "hex", "wheel"];
+      for (var ei = 0; ei < drops.length; ei++) {
+        var ed = drops[ei];
+        var ex = ed.x, ey = ed.y;
+        var kind = eShapes[ei % eShapes.length];
+        /* Subtle vertical Matrix trail */
+        var eg = ctx.createLinearGradient(ex, ey - 38, ex, ey);
+        eg.addColorStop(0, "rgba(0,0,0,0)");
+        eg.addColorStop(1, acc);
+        ctx.strokeStyle = eg;
+        ctx.lineWidth = 1;
+        ctx.globalAlpha = dk ? 0.24 : 0.16;
+        ctx.beginPath(); ctx.moveTo(ex, ey - 38); ctx.lineTo(ex, ey - 6); ctx.stroke();
+
+        ctx.save();
+        ctx.translate(ex, ey);
+        ctx.strokeStyle = acc;
+        ctx.fillStyle = acc;
+        ctx.lineWidth = 1.25;
+        ctx.globalAlpha = dk ? 0.72 : 0.56;
+        ctx.beginPath();
+        if (kind === "crest") {
+          ctx.moveTo(0, -6); ctx.lineTo(5.5, -2.5); ctx.lineTo(4, 3.5); ctx.lineTo(0, 6);
+          ctx.lineTo(-4, 3.5); ctx.lineTo(-5.5, -2.5); ctx.closePath(); ctx.stroke();
+        } else if (kind === "shield") {
+          ctx.moveTo(-5, -5); ctx.lineTo(5, -5); ctx.lineTo(4.5, 1.5);
+          ctx.quadraticCurveTo(0, 6.2, 0, 6.2); ctx.quadraticCurveTo(0, 6.2, -4.5, 1.5);
+          ctx.closePath(); ctx.stroke();
+        } else if (kind === "wing") {
+          ctx.moveTo(-8, -2); ctx.lineTo(0, 2); ctx.lineTo(8, -2);
+          ctx.moveTo(-5.5, 1.5); ctx.lineTo(0, 4.2); ctx.lineTo(5.5, 1.5); ctx.stroke();
+        } else if (kind === "hex") {
+          for (var hi = 0; hi < 6; hi++) {
+            var ha = (Math.PI / 3) * hi - Math.PI / 6;
+            if (hi === 0) ctx.moveTo(Math.cos(ha) * 5.2, Math.sin(ha) * 5.2);
+            else ctx.lineTo(Math.cos(ha) * 5.2, Math.sin(ha) * 5.2);
+          }
+          ctx.closePath(); ctx.stroke();
+        } else {
+          ctx.arc(0, 0, 5, 0, Math.PI * 2);
+          ctx.moveTo(-3.8, 0); ctx.lineTo(3.8, 0);
+          ctx.moveTo(0, -3.8); ctx.lineTo(0, 3.8); ctx.stroke();
+        }
+        ctx.restore();
+        ed.y += ed.spd * 0.62 * sm;
+        if (ed.y > h + 14) ed.y = -18;
+      }
     }
     ctx.globalAlpha = 1;
   }
@@ -37110,7 +37222,7 @@ html.dark[data-v236-mx="bold"] #v251-header-fx-canvas.v251-on { opacity: 0.96 !i
     var wrap = document.createElement("div");
     wrap.id = "v251-fx-picker";
     wrap.innerHTML =
-      '<div id="v251-fx-title">Header Motion Theme <span>12 live styles</span></div>' +
+      '<div id="v251-fx-title">Header Motion Theme <span>14 live styles</span></div>' +
       '<div id="v251-fx-grid">' +
       THEMES.map(function(item) {
         return '<button type="button" data-fx="' + item[0] + '">' + item[1] + '</button>';
@@ -37203,7 +37315,7 @@ html:not(.dark) #tab-inventory .vehicle-card.v115-rendered {
 </style>
 <script id="v252-concentric-gradient-js">
 (function() {
-  var BUILD_VER = "v252";
+  var BUILD_VER = "v253";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -37249,6 +37361,121 @@ html:not(.dark) #tab-inventory .vehicle-card.v115-rendered {
     paintEdgeGradients();
     setTimeout(paintEdgeGradients, 250);
     setTimeout(paintEdgeGradients, 700);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+<style id="v253-led-crest-launch-style">
+/* ═══ Optional Launch Reveal (runs once per open when enabled) ═══ */
+@keyframes v253-summary-reveal {
+  0%   { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.98); }
+  52%  { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.98); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+html.v253-launching #tab-inventory .summary-card,
+html.v253-launching #tab-inventory .kpi-card,
+html.v253-launching #tab-inventory .inv-summary {
+  animation: v253-summary-reveal 1.15s cubic-bezier(0.22, 1.08, 0.36, 1) both;
+}
+
+#v253-launch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+#v253-launch-row button {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(148, 163, 184, 0.12);
+  color: inherit;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#v253-launch-row button.active {
+  background: var(--accent, #2563EB);
+  border-color: var(--accent, #2563EB);
+  color: #FFFFFF;
+}
+</style>
+<script id="v253-launch-reveal-js">
+(function() {
+  var PREFIX = "cross_country_";
+  var BUILD_VER = "v253";
+  var LR_KEY = PREFIX + "v253_launch_reveal";
+
+  function syncBadge() {
+    var b = document.getElementById("v237-build-badge");
+    if (b) b.textContent = "Build " + BUILD_VER;
+  }
+
+  function isLaunchOn() {
+    try {
+      var v = localStorage.getItem(LR_KEY);
+      return v === null ? true : v === "1";
+    } catch (e) { return true; }
+  }
+
+  function runLaunchReveal() {
+    if (!isLaunchOn()) return;
+    document.documentElement.classList.add("v253-launching");
+    setTimeout(function() {
+      document.documentElement.classList.remove("v253-launching");
+    }, 1250);
+  }
+
+  function syncToggleUI() {
+    var btn = document.getElementById("v253-launch-btn");
+    if (!btn) return;
+    var on = isLaunchOn();
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "On" : "Off";
+  }
+
+  function injectToggle() {
+    if (document.getElementById("v253-launch-row")) {
+      syncToggleUI();
+      return;
+    }
+    var host = document.getElementById("v251-fx-picker") || document.getElementById("v210-header-design-sec");
+    if (!host) return;
+    var row = document.createElement("div");
+    row.id = "v253-launch-row";
+    row.innerHTML =
+      '<span>Header Launch Reveal</span>' +
+      '<button id="v253-launch-btn" type="button"></button>';
+    host.appendChild(row);
+    row.querySelector("button").addEventListener("click", function() {
+      try { localStorage.setItem(LR_KEY, isLaunchOn() ? "0" : "1"); } catch (e) {}
+      syncToggleUI();
+      if (isLaunchOn()) runLaunchReveal();
+    });
+    syncToggleUI();
+  }
+
+  document.addEventListener("click", function(e) {
+    if (e.target && e.target.closest("nav.bottom-nav .tab-btn[data-tab='data'], #btn-settings, [aria-label*='Settings' i]")) {
+      setTimeout(injectToggle, 140);
+      setTimeout(injectToggle, 380);
+    }
+  }, true);
+
+  function boot() {
+    syncBadge();
+    runLaunchReveal();
+    injectToggle();
+    setTimeout(function() { syncBadge(); injectToggle(); }, 340);
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
