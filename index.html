@@ -33774,7 +33774,7 @@ html:not(.dark) #v217-back-top {
 </style>
 <script id="v237-noflick-top-js">
 (function() {
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
 
   /* 1) Disable v236 tab animation hook completely so switching tabs never flickers */
   function stripTabFlicker() {
@@ -33893,7 +33893,7 @@ html:not(.dark) #v217-back-top {
 <script id="v238-real-touches-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
 
@@ -34252,7 +34252,7 @@ nav.bottom-nav [class*="badge"] {
 </style>
 <script id="v239-ios-liquid-dock-js">
 (function() {
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
 
   function updateBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34494,7 +34494,7 @@ html.dark.amoled #v241-filter-pill {
 </style>
 <script id="v241-bundle-js">
 (function() {
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
 
   function setBuildBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34754,7 +34754,7 @@ html.dark.amoled .inv-sticky-bar.v241-search-focus #search-input {
 </style>
 <script id="v243-visibility-fixes-js">
 (function() {
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35029,7 +35029,7 @@ header.header #v210-header-bg {
 </style>
 <script id="v244-dock-search-parallax-js">
 (function() {
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35230,7 +35230,7 @@ html.dark.amoled nav.bottom-nav #v239-liquid-pill {
 </style>
 <script id="v245-icon-stroke-liquid-js">
 (function() {
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
   var settleTimer = null;
 
   function syncBadge() {
@@ -35334,7 +35334,7 @@ html.dark.amoled nav.bottom-nav.v246-scrubbing #v239-liquid-pill {
 </style>
 <script id="v246-cascade-scrub-js">
 (function() {
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35554,7 +35554,7 @@ html nav.bottom-nav.v247-dragging #v239-liquid-pill {
 <script id="v247-matrix-liquid-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -35876,7 +35876,7 @@ html nav.bottom-nav.v248-lens-on .tab-btn.v248-zoom {
 <script id="v248-auto-matrix-lens-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -36232,7 +36232,7 @@ html.v233-matrix-on:not(.dark)[data-v236-mx="bold"]   #v249-calm-matrix-canvas.v
 <script id="v249-calm-matrix-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
   var MX_ON_KEY    = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY   = PREFIX + "v236_matrix_level";
   var MX_STYLE_KEY = PREFIX + "v249_matrix_style";
@@ -36521,7 +36521,7 @@ html.dark.amoled #v217-back-top {
 </style>
 <script id="v250-signature-touches-js">
 (function() {
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -36684,7 +36684,7 @@ html.dark[data-v236-mx="bold"] #v251-header-fx-canvas.v251-on { opacity: 0.96 !i
 <script id="v251-header-fx-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
   var FX_KEY = PREFIX + "v251_header_fx";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -36703,7 +36703,9 @@ html.dark[data-v236-mx="bold"] #v251-header-fx-canvas.v251-on { opacity: 0.96 !i
     ["shift",     "11 · Shift Lights"],
     ["carbon",    "12 · Carbon Sheen"],
     ["ledmatrix", "13 · LED + Matrix"],
-    ["crest",     "14 · Crest Matrix"]
+    ["crest",     "14 · Crest Matrix"],
+    ["softwash",  "15 · Soft Wash"],
+    ["truematrix","16 · True Matrix"]
   ];
 
   var cv = null, ctx = null, timer = null, w = 390, h = 230, t = 0;
@@ -37143,6 +37145,55 @@ html.dark[data-v236-mx="bold"] #v251-header-fx-canvas.v251-on { opacity: 0.96 !i
         ctx.restore();
       });
       ctx.restore();
+    } else if (mode === "softwash") {
+      /* 15) Ultra-calm Soft Wash: whisper-soft slow-breathing atmospheric glow */
+      var pulse = 0.5 + 0.5 * Math.sin(t * 0.45);
+      var gx1 = w * (0.28 + 0.14 * Math.sin(t * 0.22));
+      var gy1 = h * (0.18 + 0.08 * Math.cos(t * 0.19));
+      var g1 = ctx.createRadialGradient(gx1, gy1, 4, gx1, gy1, Math.max(w * 0.65, 220));
+      g1.addColorStop(0, dk ? "rgba(59,130,246," + (0.14 + 0.06 * pulse).toFixed(3) + ")" : "rgba(59,130,246," + (0.09 + 0.04 * pulse).toFixed(3) + ")");
+      g1.addColorStop(0.55, dk ? "rgba(99,102,241," + (0.06 + 0.03 * pulse).toFixed(3) + ")" : "rgba(99,102,241," + (0.03 + 0.02 * pulse).toFixed(3) + ")");
+      g1.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, w, h);
+
+      var gx2 = w * (0.76 - 0.12 * Math.cos(t * 0.18));
+      var gy2 = h * (0.12 + 0.06 * Math.sin(t * 0.25));
+      var g2 = ctx.createRadialGradient(gx2, gy2, 4, gx2, gy2, Math.max(w * 0.52, 180));
+      g2.addColorStop(0, dk ? "rgba(14,165,233," + (0.09 + 0.04 * (1 - pulse)).toFixed(3) + ")" : "rgba(14,165,233," + (0.05 + 0.03 * (1 - pulse)).toFixed(3) + ")");
+      g2.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, w, h);
+    } else if (mode === "truematrix") {
+      /* 16) True Matrix Rain: dense vertical VIN hex columns with bright leading heads */
+      var colW = 16;
+      var cols = Math.max(12, Math.floor(w / colW));
+      ctx.save();
+      ctx.font = "600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "center";
+      var spd = getSpeedMul();
+      for (var mc = 0; mc < cols; mc++) {
+        var speed = (0.55 + ((mc * 37) % 10) * 0.085) * spd;
+        var offset = ((mc * 73) % 180);
+        var headY = ((t * 36 * speed + offset) % (h + 110)) - 20;
+        var xPos = mc * colW + colW * 0.5;
+        var trailLen = 7 + (mc % 5);
+        for (var tr = 0; tr < trailLen; tr++) {
+          var cy = headY - tr * 13;
+          if (cy < -10 || cy > h + 10) continue;
+          var chIdx = (mc * 13 + tr * 7 + Math.floor(t * 2.5 + mc)) % HEX.length;
+          var fade = 1 - tr / trailLen;
+          if (tr === 0) {
+            ctx.fillStyle = dk ? "rgba(224,242,254,0.92)" : acc;
+          } else {
+            ctx.fillStyle = dk
+              ? "rgba(56,189,248," + (fade * 0.52).toFixed(3) + ")"
+              : "rgba(37,99,235," + (fade * 0.32).toFixed(3) + ")";
+          }
+          ctx.fillText(HEX[chIdx], xPos, cy);
+        }
+      }
+      ctx.restore();
     } else if (mode === "crest") {
       /* 14) Bold Picture-2-style Matrix: stacked unbranded detailed crests + glowing dot streaks */
       var colSpacing = 44;
@@ -37394,7 +37445,7 @@ html:not(.dark) #tab-inventory .vehicle-card.v115-rendered {
 </style>
 <script id="v252-concentric-gradient-js">
 (function() {
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -37491,7 +37542,7 @@ html.v253-launching #tab-inventory .inv-summary {
 <script id="v253-launch-reveal-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
   var LR_KEY = PREFIX + "v253_launch_reveal";
 
   function syncBadge() {
@@ -37649,7 +37700,7 @@ html.v255-launching #tab-inventory #v86-inv-summary.v145-summary-card {
 <script id="v255-card-edge-launch-fix-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
   var LR_KEY = PREFIX + "v253_launch_reveal";
   var pendingReveal = false;
 
@@ -37824,7 +37875,7 @@ html:not(.dark) body #tab-inventory .vehicle-card button[class*="v86-act"] {
 </style>
 <script id="v256-calm-ui-cleanup-js">
 (function() {
-  var BUILD_VER = "v256";
+  var BUILD_VER = "v257";
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
     if (b) b.textContent = "Build " + BUILD_VER;
@@ -37835,6 +37886,532 @@ html:not(.dark) body #tab-inventory .vehicle-card button[class*="v86-act"] {
     syncBadge();
   }
   setTimeout(syncBadge, 380);
+})();
+</script>
+<style id="v257-layouts-lotpulse-style">
+/* ═══ v257: One-tap Layout Switcher button in toolbar ═══ */
+#v257-layout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 9px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+}
+#v257-layout-btn:active { transform: scale(0.94); }
+html.dark #v257-layout-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #E2E8F0;
+}
+html:not(.dark) #v257-layout-btn {
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  color: #0F172A;
+}
+#v257-layout-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ═══ v257: Optional Lot Pulse Slim Summary Strip + Quick-Spot Filter Chips ═══ */
+#v257-lot-pulse {
+  display: none;
+  padding: 10px 4px 8px 4px;
+  margin: 0 0 8px 0;
+}
+html.v257-pulse-on #tab-inventory #v86-inv-summary,
+html.v257-pulse-on #tab-inventory #v86-inv-summary.v145-summary-card {
+  display: none !important;
+}
+html.v257-pulse-on #v257-lot-pulse {
+  display: block !important;
+}
+.v257-lp-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.v257-lp-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+.v257-lp-num {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.v257-lp-sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0.74;
+}
+.v257-lp-net {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+}
+.v257-lp-bar {
+  display: flex;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 2px;
+  background: rgba(148, 163, 184, 0.14);
+  margin-bottom: 9px;
+}
+.v257-lp-seg-fresh { background: #10B981; transition: flex 0.25s ease; }
+.v257-lp-seg-mid   { background: #F59E0B; transition: flex 0.25s ease; }
+.v257-lp-seg-old   { background: #EF4444; transition: flex 0.25s ease; }
+.v257-lp-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.v257-lp-chips::-webkit-scrollbar { display: none; }
+.v257-lp-chip {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(148, 163, 184, 0.10);
+  color: inherit;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.v257-lp-chip.active {
+  background: var(--accent, #2563EB);
+  border-color: var(--accent, #2563EB);
+  color: #FFFFFF;
+}
+.v257-hidden-by-chip {
+  display: none !important;
+}
+
+/* ═══ v257: Layout 2 — Showroom 2-Column Photo-First Grid ═══ */
+html[data-v257-layout="grid"] #tab-inventory #vehicle-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  align-items: stretch !important;
+}
+html[data-v257-layout="grid"] #tab-inventory #vehicle-list > *:not(.v107-swipe-wrap):not(.swipe-row):not(.vehicle-card) {
+  grid-column: 1 / -1 !important;
+}
+html[data-v257-layout="grid"] #tab-inventory .vehicle-card.v115-rendered {
+  padding: 8px 9px 9px 11px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  min-height: 100% !important;
+}
+html[data-v257-layout="grid"] #tab-inventory .vehicle-card.v115-rendered .v115-top,
+html[data-v257-layout="grid"] #tab-inventory .vehicle-card.v115-rendered .v115-main,
+html[data-v257-layout="grid"] #tab-inventory .vehicle-card.v115-rendered .v86-row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+}
+html[data-v257-layout="grid"] #tab-inventory .vehicle-card .v115-thumb,
+html[data-v257-layout="grid"] #tab-inventory .vehicle-card .v86-thumb {
+  width: 100% !important;
+  height: 92px !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+}
+html[data-v257-layout="grid"] #tab-inventory .vehicle-card .v115-title {
+  font-size: 13.5px !important;
+  line-height: 1.2 !important;
+}
+html[data-v257-layout="grid"] #tab-inventory .vehicle-card .v115-actions,
+html[data-v257-layout="grid"] #tab-inventory .vehicle-card .v115-bar-wrap,
+html[data-v257-layout="grid"] #tab-inventory .vehicle-card .v115-vin-row {
+  display: none !important;
+}
+html[data-v257-layout="grid"] #tab-inventory .vehicle-card .v115-foot,
+html[data-v257-layout="grid"] #tab-inventory .vehicle-card .v115-footer {
+  margin-top: auto !important;
+  padding-top: 6px !important;
+  font-size: 11px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px 8px !important;
+}
+
+/* ═══ v257: Layout 3 — Compact Lot Board (High-Density Hairline Rows) ═══ */
+html[data-v257-layout="board"] #tab-inventory #vehicle-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+html[data-v257-layout="board"] #tab-inventory .vehicle-card.v115-rendered {
+  border-radius: 12px !important;
+  padding: 8px 10px 8px 14px !important;
+  box-shadow: none !important;
+}
+html[data-v257-layout="board"] #tab-inventory .vehicle-card.v115-rendered::before {
+  width: 3.5px !important;
+}
+html[data-v257-layout="board"] #tab-inventory .vehicle-card .v115-thumb,
+html[data-v257-layout="board"] #tab-inventory .vehicle-card .v86-thumb,
+html[data-v257-layout="board"] #tab-inventory .vehicle-card .v115-bar-wrap,
+html[data-v257-layout="board"] #tab-inventory .vehicle-card .v115-actions {
+  display: none !important;
+}
+html[data-v257-layout="board"] #tab-inventory .vehicle-card .v115-title {
+  font-size: 13.5px !important;
+  line-height: 1.2 !important;
+}
+html[data-v257-layout="board"] #tab-inventory .vehicle-card .v115-foot,
+html[data-v257-layout="board"] #tab-inventory .vehicle-card .v115-footer {
+  border-top: 0 !important;
+  padding-top: 2px !important;
+  margin-top: 2px !important;
+  font-size: 11px !important;
+  opacity: 0.85 !important;
+}
+
+/* ═══ v257: Settings rows for Layout Switcher + Summary Mode ═══ */
+.v257-set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.v257-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  gap: 2px;
+}
+.v257-seg button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.v257-seg button.active {
+  background: var(--accent, #2563EB);
+  color: #FFFFFF;
+}
+</style>
+<script id="v257-layouts-lotpulse-js">
+(function() {
+  var PREFIX = "cross_country_";
+  var BUILD_VER = "v257";
+  var LAYOUT_KEY = PREFIX + "v257_inv_layout";
+  var PULSE_KEY  = PREFIX + "v257_summary_mode";
+  var activeChip = "all";
+
+  var LAYOUTS = [
+    ["classic", "Classic"],
+    ["grid",    "Grid"],
+    ["board",   "Board"]
+  ];
+
+  function syncBadge() {
+    var b = document.getElementById("v237-build-badge");
+    if (b) b.textContent = "Build " + BUILD_VER;
+  }
+
+  function getLayout() {
+    try {
+      var v = localStorage.getItem(LAYOUT_KEY);
+      if (v === "grid" || v === "board" || v === "classic") return v;
+    } catch (e) {}
+    return "classic";
+  }
+  function setLayout(mode) {
+    try { localStorage.setItem(LAYOUT_KEY, mode); } catch (e) {}
+    document.documentElement.setAttribute("data-v257-layout", mode);
+    syncUI();
+  }
+  function cycleLayout() {
+    var cur = getLayout();
+    var idx = 0;
+    for (var i = 0; i < LAYOUTS.length; i++) if (LAYOUTS[i][0] === cur) idx = i;
+    setLayout(LAYOUTS[(idx + 1) % LAYOUTS.length][0]);
+  }
+
+  function getPulseMode() {
+    try {
+      var v = localStorage.getItem(PULSE_KEY);
+      if (v === "pulse" || v === "card") return v;
+    } catch (e) {}
+    return "card";
+  }
+  function setPulseMode(mode) {
+    try { localStorage.setItem(PULSE_KEY, mode); } catch (e) {}
+    document.documentElement.classList.toggle("v257-pulse-on", mode === "pulse");
+    if (mode !== "pulse") {
+      activeChip = "all";
+      applyChipFilter();
+    } else {
+      updateLotPulseStats();
+    }
+    syncUI();
+  }
+
+  function iconFor(mode) {
+    if (mode === "grid") {
+      return '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Grid</span>';
+    }
+    if (mode === "board") {
+      return '<svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg><span>Board</span>';
+    }
+    return '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg><span>List</span>';
+  }
+
+  function syncUI() {
+    var lay = getLayout();
+    var btn = document.getElementById("v257-layout-btn");
+    if (btn) btn.innerHTML = iconFor(lay);
+    var lSeg = document.getElementById("v257-layout-seg");
+    if (lSeg) lSeg.querySelectorAll("button").forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-v257-lay") === lay);
+    });
+    var pm = getPulseMode();
+    var pSeg = document.getElementById("v257-pulse-seg");
+    if (pSeg) pSeg.querySelectorAll("button").forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-v257-pm") === pm);
+    });
+    var chips = document.querySelectorAll("#v257-lot-pulse .v257-lp-chip");
+    chips.forEach(function(c) {
+      c.classList.toggle("active", c.getAttribute("data-chip") === activeChip);
+    });
+  }
+
+  function getCardWrapper(card) {
+    return card.closest(".v107-swipe-wrap, .swipe-row") || card;
+  }
+
+  function cardHasNoPhoto(card) {
+    return !!card.querySelector(".v169-empty");
+  }
+
+  function cardDays(card) {
+    var b = card.querySelector(".v115-days-badge, .days-badge, [class*='day']");
+    var src = (b ? b.textContent : "") || (card.textContent || "");
+    var m = src.match(/\b(\d+)\s*d\b/i);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+
+  function applyChipFilter() {
+    var cards = document.querySelectorAll("#tab-inventory .vehicle-card.v115-rendered");
+    cards.forEach(function(card) {
+      var wrap = getCardWrapper(card);
+      var show = true;
+      if (activeChip === "aging") {
+        show = !card.classList.contains("sold-card") && (card.getAttribute("data-v144-status") === "old" || cardDays(card) >= 30);
+      } else if (activeChip === "nophoto") {
+        show = cardHasNoPhoto(card);
+      }
+      wrap.classList.toggle("v257-hidden-by-chip", !show);
+    });
+  }
+
+  function updateLotPulseStats() {
+    var el = document.getElementById("v257-lot-pulse");
+    if (!el) return;
+    var cards = document.querySelectorAll("#tab-inventory .vehicle-card.v115-rendered");
+    var fresh = 0, mid = 0, old = 0, noPhoto = 0, sumDays = 0, cnt = 0;
+    cards.forEach(function(card) {
+      if (card.classList.contains("sold-card")) return;
+      var d = cardDays(card);
+      sumDays += d; cnt++;
+      if (d >= 30) old++;
+      else if (d >= 15) mid++;
+      else fresh++;
+      if (cardHasNoPhoto(card)) noPhoto++;
+    });
+    var avg = cnt ? Math.round(sumDays / cnt) : 0;
+    var numEl = el.querySelector(".v257-lp-num");
+    var subEl = el.querySelector(".v257-lp-sub");
+    if (numEl) numEl.textContent = String(cnt);
+    if (subEl) subEl.textContent = "In Stock · " + avg + "d avg";
+    var fBar = el.querySelector(".v257-lp-seg-fresh");
+    var mBar = el.querySelector(".v257-lp-seg-mid");
+    var oBar = el.querySelector(".v257-lp-seg-old");
+    if (fBar) fBar.style.flex = String(fresh || 0.001);
+    if (mBar) mBar.style.flex = String(mid || 0);
+    if (oBar) oBar.style.flex = String(old || 0);
+
+    var netEl = el.querySelector(".v257-lp-net");
+    var srcNet = document.querySelector("#tab-inventory .inv-group-total, #tab-inventory [class*='group-net'], #tab-inventory .v115-group-sum");
+    if (netEl && srcNet && srcNet.textContent.trim()) {
+      netEl.textContent = srcNet.textContent.trim();
+      netEl.style.display = "";
+    } else if (netEl) {
+      netEl.style.display = "none";
+    }
+
+    var cAll = el.querySelector('[data-chip="all"]');
+    var cAge = el.querySelector('[data-chip="aging"]');
+    var cPho = el.querySelector('[data-chip="nophoto"]');
+    if (cAll) cAll.textContent = "All " + cnt;
+    if (cAge) cAge.textContent = "30d+ Aging (" + old + ")";
+    if (cPho) cPho.textContent = "No Photo (" + noPhoto + ")";
+  }
+
+  function injectToolbarButton() {
+    if (document.getElementById("v257-layout-btn")) { syncUI(); return; }
+    var bar = document.querySelector("#tab-inventory .toolbar-row");
+    if (!bar) return;
+    var btn = document.createElement("button");
+    btn.id = "v257-layout-btn";
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Switch inventory layout");
+    btn.innerHTML = iconFor(getLayout());
+    btn.addEventListener("click", cycleLayout);
+    bar.appendChild(btn);
+  }
+
+  function injectLotPulse() {
+    if (document.getElementById("v257-lot-pulse")) { updateLotPulseStats(); return; }
+    var sum = document.getElementById("v86-inv-summary");
+    if (!sum || !sum.parentNode) return;
+    var box = document.createElement("div");
+    box.id = "v257-lot-pulse";
+    box.innerHTML =
+      '<div class="v257-lp-top">' +
+        '<div class="v257-lp-stat"><span class="v257-lp-num">0</span><span class="v257-lp-sub">In Stock</span></div>' +
+        '<span class="v257-lp-net" style="display:none"></span>' +
+      '</div>' +
+      '<div class="v257-lp-bar">' +
+        '<div class="v257-lp-seg-fresh" style="flex:1"></div>' +
+        '<div class="v257-lp-seg-mid" style="flex:0"></div>' +
+        '<div class="v257-lp-seg-old" style="flex:0"></div>' +
+      '</div>' +
+      '<div class="v257-lp-chips">' +
+        '<button type="button" class="v257-lp-chip active" data-chip="all">All</button>' +
+        '<button type="button" class="v257-lp-chip" data-chip="aging">30d+ Aging</button>' +
+        '<button type="button" class="v257-lp-chip" data-chip="nophoto">No Photo</button>' +
+      '</div>';
+    sum.parentNode.insertBefore(box, sum.nextSibling);
+    box.querySelectorAll(".v257-lp-chip").forEach(function(ch) {
+      ch.addEventListener("click", function() {
+        activeChip = ch.getAttribute("data-chip") || "all";
+        applyChipFilter();
+        syncUI();
+      });
+    });
+    updateLotPulseStats();
+  }
+
+  function injectSettingsRows() {
+    var host = document.getElementById("v251-fx-picker") || document.getElementById("v210-header-design-sec");
+    if (!host) return;
+    if (!document.getElementById("v257-layout-row")) {
+      var r1 = document.createElement("div");
+      r1.id = "v257-layout-row";
+      r1.className = "v257-set-row";
+      r1.innerHTML =
+        '<span>Inventory Layout</span>' +
+        '<div id="v257-layout-seg" class="v257-seg">' +
+          '<button type="button" data-v257-lay="classic">Classic</button>' +
+          '<button type="button" data-v257-lay="grid">Grid</button>' +
+          '<button type="button" data-v257-lay="board">Board</button>' +
+        '</div>';
+      host.appendChild(r1);
+      r1.querySelectorAll("button").forEach(function(b) {
+        b.addEventListener("click", function() { setLayout(b.getAttribute("data-v257-lay")); });
+      });
+    }
+    if (!document.getElementById("v257-pulse-row")) {
+      var r2 = document.createElement("div");
+      r2.id = "v257-pulse-row";
+      r2.className = "v257-set-row";
+      r2.innerHTML =
+        '<span>Summary Style</span>' +
+        '<div id="v257-pulse-seg" class="v257-seg">' +
+          '<button type="button" data-v257-pm="card">Card</button>' +
+          '<button type="button" data-v257-pm="pulse">Lot Pulse</button>' +
+        '</div>';
+      host.appendChild(r2);
+      r2.querySelectorAll("button").forEach(function(b) {
+        b.addEventListener("click", function() { setPulseMode(b.getAttribute("data-v257-pm")); });
+      });
+    }
+    syncUI();
+  }
+
+  document.addEventListener("click", function(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest("nav.bottom-nav .tab-btn[data-tab='data'], #btn-settings-top, [aria-label*='Settings' i]")) {
+      setTimeout(injectSettingsRows, 160);
+      setTimeout(injectSettingsRows, 420);
+    }
+    if (t.closest("nav.bottom-nav .tab-btn[data-tab='inventory'], .status-seg button, .filter-pill, [data-filter]")) {
+      setTimeout(function() {
+        injectToolbarButton();
+        injectLotPulse();
+        updateLotPulseStats();
+        applyChipFilter();
+      }, 160);
+    }
+  }, true);
+
+  function boot() {
+    syncBadge();
+    document.documentElement.setAttribute("data-v257-layout", getLayout());
+    document.documentElement.classList.toggle("v257-pulse-on", getPulseMode() === "pulse");
+    injectToolbarButton();
+    injectLotPulse();
+    injectSettingsRows();
+    setTimeout(function() {
+      syncBadge();
+      injectToolbarButton();
+      injectLotPulse();
+      injectSettingsRows();
+      updateLotPulseStats();
+      applyChipFilter();
+    }, 420);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();
 </script>
 </body>
