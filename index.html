@@ -15744,10 +15744,10 @@ html.dark .v184-badge.review { color: #FCD34D; }
       const sec = document.getElementById('tab-inventory');
       if (!ind || !txt || !sec) return;
       let startY = 0, pulling = false, dist = 0, refreshing = false;
-      const THRESH = 64;
+      const THRESH = 155;
 
       function isAtTop() {
-        return (window.scrollY || document.documentElement.scrollTop || 0) <= 2;
+        return (sec.scrollTop || 0) <= 2 && (window.scrollY || document.documentElement.scrollTop || 0) <= 2;
       }
 
       document.addEventListener('touchstart', (e) => {
@@ -15764,7 +15764,7 @@ html.dark .v184-badge.review { color: #FCD34D; }
         if (!pulling || refreshing || !e.touches || e.touches.length !== 1) return;
         const dy = e.touches[0].clientY - startY;
         if (dy > 8 && isAtTop()) {
-          dist = Math.min(dy * 0.5, 76);
+          dist = Math.min(dy * 0.5, 118);
           ind.style.height = Math.round(dist) + 'px';
           ind.classList.add('show');
           txt.textContent = dist >= THRESH * 0.65 ? 'Release to refresh' : 'Pull to refresh';
@@ -31551,7 +31551,7 @@ html.v224-inv-locked:not(.v226-empty) #vehicle-list {
     var dist = 0;
 
     list.addEventListener('touchstart', function(e) {
-      if (list.scrollTop <= 0 && e.touches.length === 1) {
+      var _invPtr = document.getElementById('tab-inventory'); if ((_invPtr ? _invPtr.scrollTop : list.scrollTop) <= 1 && e.touches.length === 1) {
         startY = e.touches[0].clientY;
         pulling = true;
         dist = 0;
@@ -31561,23 +31561,23 @@ html.v224-inv-locked:not(.v226-empty) #vehicle-list {
     }, { passive: true });
 
     list.addEventListener('touchmove', function(e) {
-      if (!pulling || list.scrollTop > 0) { pulling = false; return; }
+      var _invPtr2 = document.getElementById('tab-inventory'); if (!pulling || (_invPtr2 ? _invPtr2.scrollTop : list.scrollTop) > 1) { pulling = false; return; }
       var d = e.touches[0].clientY - startY;
       if (d > 8) {
-        dist = Math.min(84, d * 0.55);
+        dist = Math.min(110, d * 0.55);
         if (ind) {
           ind.classList.add('v227-active');
           ind.style.height = dist + 'px';
           ind.style.opacity = Math.min(1, dist / 46).toFixed(2);
         }
-        if (txt) txt.textContent = dist >= 48 ? 'Release to refresh' : 'Pull to refresh';
+        if (txt) txt.textContent = dist >= 92 ? 'Release to refresh' : 'Pull to refresh';
       }
     }, { passive: true });
 
     function finishPull() {
       if (!pulling) return;
       pulling = false;
-      if (dist >= 48) {
+      if (dist >= 92) {
         if (txt) txt.textContent = 'Refreshing...';
         if (ind) { ind.style.height = '40px'; ind.style.opacity = '1'; }
         setTimeout(function() {
@@ -33769,7 +33769,7 @@ html:not(.dark) #v217-back-top {
 </style>
 <script id="v237-noflick-top-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   /* 1) Disable v236 tab animation hook completely so switching tabs never flickers */
   function stripTabFlicker() {
@@ -33888,7 +33888,7 @@ html:not(.dark) #v217-back-top {
 <script id="v238-real-touches-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
 
@@ -34247,7 +34247,7 @@ nav.bottom-nav [class*="badge"] {
 </style>
 <script id="v239-ios-liquid-dock-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   function updateBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34489,7 +34489,7 @@ html.dark.amoled #v241-filter-pill {
 </style>
 <script id="v241-bundle-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   function setBuildBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34749,7 +34749,7 @@ html.dark.amoled .inv-sticky-bar.v241-search-focus #search-input {
 </style>
 <script id="v243-visibility-fixes-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35024,7 +35024,7 @@ header.header #v210-header-bg {
 </style>
 <script id="v244-dock-search-parallax-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35225,7 +35225,7 @@ html.dark.amoled nav.bottom-nav #v239-liquid-pill {
 </style>
 <script id="v245-icon-stroke-liquid-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var settleTimer = null;
 
   function syncBadge() {
@@ -35329,7 +35329,7 @@ html.dark.amoled nav.bottom-nav.v246-scrubbing #v239-liquid-pill {
 </style>
 <script id="v246-cascade-scrub-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35549,7 +35549,7 @@ html nav.bottom-nav.v247-dragging #v239-liquid-pill {
 <script id="v247-matrix-liquid-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -35871,7 +35871,7 @@ html nav.bottom-nav.v248-lens-on .tab-btn.v248-zoom {
 <script id="v248-auto-matrix-lens-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -36227,7 +36227,7 @@ html.v233-matrix-on:not(.dark)[data-v236-mx="bold"]   #v249-calm-matrix-canvas.v
 <script id="v249-calm-matrix-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var MX_ON_KEY    = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY   = PREFIX + "v236_matrix_level";
   var MX_STYLE_KEY = PREFIX + "v249_matrix_style";
@@ -36516,7 +36516,7 @@ html.dark.amoled #v217-back-top {
 </style>
 <script id="v250-signature-touches-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -36679,7 +36679,7 @@ html.dark[data-v236-mx="bold"] #v251-header-fx-canvas.v251-on { opacity: 0.96 !i
 <script id="v251-header-fx-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var FX_KEY = PREFIX + "v251_header_fx";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -37440,7 +37440,7 @@ html:not(.dark) #tab-inventory .vehicle-card.v115-rendered {
 </style>
 <script id="v252-concentric-gradient-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -37537,7 +37537,7 @@ html.v253-launching #tab-inventory .inv-summary {
 <script id="v253-launch-reveal-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var LR_KEY = PREFIX + "v253_launch_reveal";
 
   function syncBadge() {
@@ -37695,7 +37695,7 @@ html.v255-launching #tab-inventory #v86-inv-summary.v145-summary-card {
 <script id="v255-card-edge-launch-fix-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var LR_KEY = PREFIX + "v253_launch_reveal";
   var pendingReveal = false;
 
@@ -37870,7 +37870,7 @@ html:not(.dark) body #tab-inventory .vehicle-card button[class*="v86-act"] {
 </style>
 <script id="v256-calm-ui-cleanup-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
     if (b) b.textContent = "Build " + BUILD_VER;
@@ -38132,7 +38132,7 @@ html[data-v257-layout="board"] #tab-inventory .vehicle-card .v115-footer {
 <script id="v257-layouts-lotpulse-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var LAYOUT_KEY = PREFIX + "v257_inv_layout";
   var PULSE_KEY  = PREFIX + "v257_summary_mode";
   var activeChip = "all";
@@ -38443,7 +38443,7 @@ html body #tab-inventory .toolbar-row .search-wrap {
 </style>
 <script id="v258-toolbar-edge-polish-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
     if (b) b.textContent = "Build " + BUILD_VER;
@@ -38711,7 +38711,7 @@ html:not(.dark) #v259-tp-search-bar {
 <script id="v259-restore-grid-thumbzone-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var TZ_KEY = PREFIX + "v259_thumb_zone";
 
   function syncBadge() {
@@ -38969,7 +38969,7 @@ html:not(.dark) #v260-layout-pop {
 <script id="v260-thumb-spacing-layout-menu-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var LAYOUT_KEY = PREFIX + "v257_inv_layout";
 
   function syncBadge() {
@@ -39273,7 +39273,7 @@ html:not(.dark) #v259-thumb-pill .v259-tp-add {
 </style>
 <script id="v261-thumb-pic2-modal-fix-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -39386,7 +39386,7 @@ html.v262-modal-open #v259-tp-search-bar {
 <script id="v262-thumb-real-fix-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var TZ_KEY = PREFIX + "v259_thumb_zone";
 
   function syncBadge() {
@@ -39535,7 +39535,7 @@ html:not(.dark) #v259-thumb-pill {
 <script id="v263-hide-v86-pillbar-sizing-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var TZ_KEY = PREFIX + "v259_thumb_zone";
 
   function syncBadge() {
@@ -39690,7 +39690,7 @@ html.v259-thumb-on #v217-back-top {
 </style>
 <script id="v264-search-icon-backtop-fix-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
     if (b) b.textContent = "Build " + BUILD_VER;
@@ -39745,7 +39745,7 @@ html.v259-thumb-on #v217-back-top {
 </style>
 <script id="v265-single-bar-search-lock-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   window.__v265SearchOpen = false;
 
   function syncBadge() {
@@ -39976,7 +39976,7 @@ header.header .brand svg:first-child {
 </style>
 <script id="v266-compact-card-unboxed-specs-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   var ICO_ENG = '<svg viewBox="0 0 24 24"><path d="M2 10v6"/><path d="M2 13h3"/><path d="M8 5h6"/><path d="M11 5v3"/><path d="M5 9.5A1.5 1.5 0 0 1 6.5 8H15a1.5 1.5 0 0 1 1.5 1.5V11h2v-1h1.5A1.5 1.5 0 0 1 21.5 11.5v5a1.5 1.5 0 0 1-1.5 1.5H18.5v-1H16v1a1.5 1.5 0 0 1-1.5 1.5H9.2l-1.7-2H6.5A1.5 1.5 0 0 1 5 16z"/></svg>';
   var ICO_TRN = '<svg viewBox="0 0 24 24"><path d="M8 4v16"/><path d="M16 4v16"/><circle cx="8" cy="14" r="2.2"/><circle cx="16" cy="9" r="2.2"/></svg>';
@@ -40272,7 +40272,7 @@ html.v267-compact-hdr #tab-inventory #v86-inv-summary {
 <script id="v267-compact-collapsing-header-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var HM_KEY = PREFIX + "v267_header_mode";
 
   function syncBadge() {
@@ -40458,7 +40458,7 @@ html.v267-compact-hdr.v267-scrolled #tab-inventory #v86-inv-summary {
 </style>
 <script id="v268-card-order-scroll-bulk-fix-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -40638,7 +40638,7 @@ html.v267-compact-hdr.v267-scrolled #tab-inventory .toolbar-row {
 </style>
 <script id="v270-inline-toolbar-and-icons-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var ICO_MI = '<svg class="v266-mi-ico" viewBox="0 0 24 24"><path d="M4.2 17.5a8.5 8.5 0 1 1 15.6 0"/><path d="M6.5 17.5h11"/><path d="M12 14.5l3.5-4"/><circle cx="12" cy="14.5" r="1.2"/><path d="M12 6.5v1.5M7.2 8.8l1 1M16.8 8.8l-1 1"/></svg>';
 
   function syncBadge() {
@@ -40819,7 +40819,7 @@ html.v267-compact-hdr header.header {
 </style>
 <script id="v271-ctrl-bar-card-order-scroll-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -41082,7 +41082,7 @@ html.dark .v266-mi-ico {
 </style>
 <script id="v272-fix-chips-and-real-bar-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -41308,7 +41308,7 @@ html:not(.dark):not([data-v257-layout="grid"]):not([data-v257-layout="board"]) #
 </style>
 <script id="v273-pillbar-card-outline-rows-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -41488,7 +41488,7 @@ html body #tab-inventory .vehicle-card.v115-rendered .v266-title-row .v115-title
 </style>
 <script id="v274-single-scroll-controller-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var isScrolled = false;
   var rafId = 0;
   var v290LockUntil = 0;
@@ -41645,7 +41645,7 @@ html:not(.dark).v259-thumb-on body #tab-inventory #v271-ctrl-bar #v86-pill-bar {
 </style>
 <script id="v275-exact-picture-fixes-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -41804,7 +41804,7 @@ html body #tab-inventory #v271-ctrl-bar #v86-pill-bar .v86-fpill {
 </style>
 <script id="v277-corners-mileage-pills-lock-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -41949,7 +41949,7 @@ html:not(.dark) .v279-pill:not(.active) .v279-cnt {
 </style>
 <script id="v279-guaranteed-inline-pills-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -42235,7 +42235,7 @@ html body #tab-inventory .vehicle-card.v115-rendered::before {
 </style>
 <script id="v282-final-polish-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
     if (b) b.textContent = "Build " + BUILD_VER;
@@ -43231,7 +43231,7 @@ html body #tab-inventory #vehicle-list > .vehicle-card.v115-rendered {
 </style>
 <script id="v302-card-fixes-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var ICO_MI = '<svg class="v266-mi-ico" viewBox="0 0 24 24"><path d="M4.2 17.5a8.5 8.5 0 1 1 15.6 0"/><path d="M6.5 17.5h11"/><path d="M12 14.5l3.5-4"/><circle cx="12" cy="14.5" r="1.2"/><path d="M12 6.5v1.5M7.2 8.8l1 1M16.8 8.8l-1 1"/></svg>';
   var ICO_TRN = '<svg viewBox="0 0 24 24"><path d="M8 4v16"/><path d="M16 4v16"/><circle cx="8" cy="14" r="2.2"/><circle cx="16" cy="9" r="2.2"/></svg>';
 
@@ -43638,7 +43638,7 @@ html.dark #v303-quick-picker {
 </style>
 <script id="v303-quick-edit-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   var COLORS = [
     ["Black", "#111827"], ["White", "#F8FAFC"], ["Silver", "#CBD5E1"], ["Gray", "#6B7280"],
     ["Blue", "#2563EB"], ["Navy", "#1E3A8A"], ["Red", "#DC2626"], ["Burgundy", "#7F1D1D"],
@@ -43979,7 +43979,7 @@ html.dark body.bulk-select-mode #tab-inventory .vehicle-card.v115-rendered[data-
 </style>
 <script id="v304-native-scroll-js">
 (function() {
-  var BUILD_VER = "v304";
+  var BUILD_VER = "v305";
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
     if (b) b.textContent = "Build " + BUILD_VER;
@@ -44010,6 +44010,185 @@ html.dark body.bulk-select-mode #tab-inventory .vehicle-card.v115-rendered[data-
       }
     }, true);
     syncScrolledClass();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+
+<style id="v305-polish-style">
+/* ═══ v305: (1) Lot pulse reveal on scroll transition, (2) Slightly thicker 0.5px hairline outline, (3) Lock Compact Board color above VIN ═══ */
+
+/* 1) Reveal Lot Pulse smoothly inside sticky bar once scrolled past Inventory Summary */
+html.v267-compact-hdr:not(.v257-pulse-on) #tab-inventory #v257-lot-pulse {
+  display: block !important;
+  max-height: 0 !important;
+  opacity: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  transition: max-height 0.22s ease, opacity 0.18s ease, padding 0.22s ease !important;
+}
+html.v267-compact-hdr.v267-scrolled:not(.v257-pulse-on) #tab-inventory #v257-lot-pulse {
+  display: block !important;
+  height: auto !important;
+  max-height: 54px !important;
+  opacity: 1 !important;
+  padding-top: 2px !important;
+  padding-bottom: 6px !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  pointer-events: auto !important;
+}
+
+/* 2) Card outline slightly thicker than v304 (clean 0.5px Retina hairline) */
+html body:not(.bulk-select-mode) #tab-inventory .vehicle-card.v115-rendered::after {
+  width: 200% !important;
+  height: 200% !important;
+  border-radius: 28px !important;
+  transform: scale(0.5) !important;
+  transform-origin: 0 0 !important;
+}
+html.dark body:not(.bulk-select-mode) #tab-inventory .vehicle-card.v115-rendered::after {
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+}
+html:not(.dark) body:not(.bulk-select-mode) #tab-inventory .vehicle-card.v115-rendered::after {
+  border: 1px solid rgba(100, 116, 139, 0.26) !important;
+}
+
+/* 3) Lock Compact Board order: Title (1) -> Color (2) -> VIN (3) so they NEVER swap */
+html[data-v257-layout="board"] body #tab-inventory .vehicle-card.v115-rendered .v115-body {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+}
+html[data-v257-layout="board"] body #tab-inventory .vehicle-card.v115-rendered .v266-title-row,
+html[data-v257-layout="board"] body #tab-inventory .vehicle-card.v115-rendered .v115-title {
+  order: 1 !important;
+}
+html[data-v257-layout="board"] body #tab-inventory .vehicle-card.v115-rendered .v302-color-row {
+  order: 2 !important;
+}
+html[data-v257-layout="board"] body #tab-inventory .vehicle-card.v115-rendered .v115-vin-row {
+  order: 3 !important;
+}
+html[data-v257-layout="board"] body #tab-inventory .vehicle-card.v115-rendered .v273-spec-action-row {
+  order: 4 !important;
+}
+</style>
+<script id="v305-scroll-memory-top-js">
+(function() {
+  var BUILD_VER = "v305";
+  var MEM_KEY = "v305_inv_scroll_y";
+  var savedY = 0;
+
+  try {
+    var raw = sessionStorage.getItem(MEM_KEY);
+    if (raw) savedY = Math.max(0, Number(raw) || 0);
+  } catch (e) {}
+
+  function syncBadge() {
+    var b = document.getElementById("v237-build-badge");
+    if (b) b.textContent = "Build " + BUILD_VER;
+  }
+
+  function getInv() {
+    return document.getElementById("tab-inventory");
+  }
+
+  function saveScroll(y) {
+    savedY = Math.max(0, y || 0);
+    try { sessionStorage.setItem(MEM_KEY, String(Math.round(savedY))); } catch (e) {}
+  }
+
+  function syncTopAndPulse() {
+    var inv = getInv();
+    if (!inv) return;
+    var vis = !inv.classList.contains("hidden");
+    var y = inv.scrollTop || 0;
+    document.documentElement.classList.toggle("v267-scrolled", vis && y > 105);
+
+    var btns = document.querySelectorAll("#v217-back-top, #v212-scroll-top, .scroll-top-btn, .to-top-btn");
+    for (var i = 0; i < btns.length; i++) {
+      var show = vis && y > 220;
+      btns[i].classList.toggle("show", show);
+      btns[i].classList.toggle("visible", show);
+      btns[i].style.setProperty("opacity", show ? "1" : "0", "important");
+      btns[i].style.setProperty("pointer-events", show ? "auto" : "none", "important");
+    }
+  }
+
+  function restoreScroll() {
+    var inv = getInv();
+    if (!inv || inv.classList.contains("hidden")) return;
+    if (savedY > 2) {
+      inv.scrollTop = savedY;
+      setTimeout(function() { if (!inv.classList.contains("hidden")) inv.scrollTop = savedY; syncTopAndPulse(); }, 60);
+      setTimeout(function() { if (!inv.classList.contains("hidden")) inv.scrollTop = savedY; syncTopAndPulse(); }, 180);
+    }
+    syncTopAndPulse();
+  }
+
+  /* Fix ↑ Top button click: scroll #tab-inventory smoothly to 0 */
+  document.addEventListener("click", function(e) {
+    var btn = e.target && e.target.closest && e.target.closest("#v217-back-top, #v212-scroll-top, .scroll-top-btn, .to-top-btn");
+    if (btn) {
+      e.preventDefault();
+      e.stopPropagation();
+      saveScroll(0);
+      var inv = getInv();
+      var list = document.getElementById("vehicle-list");
+      if (list) list.scrollTop = 0;
+      if (inv) {
+        try { inv.scrollTo({ top: 0, behavior: "smooth" }); } catch (err) { inv.scrollTop = 0; }
+      }
+      setTimeout(syncTopAndPulse, 120);
+      return;
+    }
+
+    /* When switching tabs, save current Inventory scroll & restore when coming back */
+    if (e.target && e.target.closest && e.target.closest("nav, .bottom-nav, [data-tab]")) {
+      var invNow = getInv();
+      if (invNow && !invNow.classList.contains("hidden")) {
+        saveScroll(invNow.scrollTop);
+      }
+      setTimeout(restoreScroll, 50);
+      setTimeout(restoreScroll, 200);
+    }
+  }, true);
+
+  function boot() {
+    syncBadge();
+    var inv = getInv();
+    if (inv) {
+      inv.addEventListener("scroll", function() {
+        if (!inv.classList.contains("hidden")) {
+          saveScroll(inv.scrollTop);
+        }
+        syncTopAndPulse();
+      }, { passive: true });
+    }
+    /* Also observe #tab-inventory class changes (hidden removed when returning from edit or another tab) */
+    if (inv && typeof MutationObserver !== "undefined") {
+      var wasHidden = inv.classList.contains("hidden");
+      var mo = new MutationObserver(function() {
+        var isHidden = inv.classList.contains("hidden");
+        if (wasHidden && !isHidden) {
+          restoreScroll();
+        }
+        wasHidden = isHidden;
+      });
+      mo.observe(inv, { attributes: true, attributeFilter: ["class"] });
+    }
+    syncTopAndPulse();
+    setTimeout(syncTopAndPulse, 300);
   }
 
   if (document.readyState === "loading") {
