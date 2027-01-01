@@ -31852,9 +31852,10 @@ body.v228-modal-open nav.bottom-nav {
   } else {
     boot();
   }
+  var _moT1 = 0;
   var obs = new MutationObserver(function() {
-    syncModalBodyClass();
-    bindListCloseSwipe();
+    if (_moT1) return;
+    _moT1 = setTimeout(function() { _moT1 = 0; syncModalBodyClass(); bindListCloseSwipe(); }, 60);
   });
   obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
 })();
@@ -32250,8 +32251,10 @@ html[data-theme="light"] .v229-skel-pill {
   } else {
     boot();
   }
+  var _moT2 = 0;
   var obs = new MutationObserver(function() {
-    ensureStickySaveBar();
+    if (_moT2) return;
+    _moT2 = setTimeout(function() { _moT2 = 0; ensureStickySaveBar(); }, 60);
   });
   obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
 })();
@@ -32533,7 +32536,11 @@ html:not(.dark) #tab-inventory .vehicle-card.v115-rendered[data-v144-status="sol
       saveBtn.textContent = /edit/i.test(titleEl.textContent || '') ? 'Save Changes' : 'Save Vehicle';
     }
   }
-  var obs = new MutationObserver(syncStickyLabel);
+  var _moT3 = 0;
+  var obs = new MutationObserver(function() {
+    if (_moT3) return;
+    _moT3 = setTimeout(function() { _moT3 = 0; syncStickyLabel(); }, 60);
+  });
   if (document.body) obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
 })();
 </script>
@@ -33362,131 +33369,6 @@ html.v233-matrix-on:not(.dark) #v233-matrix-canvas.v233-visible {
   /* v240: observer disabled to prevent UI freeze */
 })();
 </script>
-<script id="v235-scroll-memory-js">
-(function() {
-  var KEY = "cross_country_inv_scroll_y_v2";
-  var savedY = 0;
-  try {
-    var s = parseFloat(sessionStorage.getItem(KEY) || "0");
-    if (!isNaN(s) && s > 0) savedY = s;
-  } catch (e) {}
-
-  var restoring = false;
-  var unlockTimer = null;
-  var currentTab = "inventory";
-
-  function getList() {
-    return document.getElementById("vehicle-list");
-  }
-  function isInvActive() {
-    if (typeof state !== "undefined" && state && state.tab) {
-      return state.tab === "inventory";
-    }
-    var inv = document.getElementById("tab-inventory");
-    return !!(inv && !inv.classList.contains("hidden"));
-  }
-  function persist(y) {
-    savedY = Math.max(0, y);
-    try { sessionStorage.setItem(KEY, String(Math.round(savedY))); } catch (e) {}
-  }
-
-  function applyRestore(target) {
-    if (unlockTimer) clearTimeout(unlockTimer);
-    restoring = true;
-    var tick = function() {
-      var list = getList();
-      if (list && isInvActive()) {
-        list.scrollTop = target;
-      }
-    };
-    tick();
-    requestAnimationFrame(tick);
-    setTimeout(tick, 35);
-    setTimeout(tick, 100);
-    setTimeout(tick, 200);
-    setTimeout(tick, 320);
-    unlockTimer = setTimeout(function() {
-      restoring = false;
-      unlockTimer = null;
-    }, 390);
-  }
-
-  function bindList() {
-    var list = getList();
-    if (list && !list.getAttribute("data-v235-mem")) {
-      list.setAttribute("data-v235-mem", "1");
-      list.addEventListener("scroll", function() {
-        /* NEVER let restore-phase or hidden-tab scroll=0 overwrite savedY! */
-        if (restoring || !isInvActive()) return;
-        var inv = document.getElementById("tab-inventory");
-        if (!inv || inv.classList.contains("hidden")) return;
-        if (list.scrollHeight <= list.clientHeight + 2) return;
-        persist(list.scrollTop);
-      }, { passive: true });
-    }
-  }
-
-  /* Hook window.switchTab directly so we snapshot BEFORE hide & lock BEFORE show */
-  function hookSwitchTab() {
-    if (typeof window.switchTab !== "function" || window.switchTab._v235Wrapped) return;
-    var orig = window.switchTab;
-    var wrapped = function(tab) {
-      var prev = (typeof state !== "undefined" && state && state.tab) ? state.tab : currentTab;
-      if (prev === "inventory" && tab !== "inventory") {
-        var list = getList();
-        if (list && list.scrollTop > 0) {
-          persist(list.scrollTop);
-        }
-      }
-      if (tab === "inventory" && prev !== "inventory") {
-        /* Lock restoring BEFORE orig runs so iOS scroll=0 event is completely ignored */
-        restoring = true;
-        if (unlockTimer) clearTimeout(unlockTimer);
-        var target = savedY;
-        var res = orig.apply(this, arguments);
-        currentTab = tab;
-        bindList();
-        if (target > 0) {
-          applyRestore(target);
-        } else {
-          unlockTimer = setTimeout(function() { restoring = false; unlockTimer = null; }, 120);
-        }
-        return res;
-      }
-      currentTab = tab;
-      return orig.apply(this, arguments);
-    };
-    wrapped._v235Wrapped = true;
-    window.switchTab = wrapped;
-  }
-
-  /* Reset savedY only when user explicitly taps the floating Top button */
-  document.addEventListener("click", function(e) {
-    var t = e.target;
-    if (!t) return;
-    if (t.closest("#v212-scroll-top, .scroll-top-btn, .to-top-btn, [id*='top-btn']")) {
-      persist(0);
-    }
-  }, true);
-
-  function boot() {
-    bindList();
-    hookSwitchTab();
-    if (isInvActive() && savedY > 0) {
-      applyRestore(savedY);
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
-  /* Retry hooking switchTab after later inline scripts load */
-  setTimeout(hookSwitchTab, 120);
-  setTimeout(hookSwitchTab, 500);
-})();
-</script>
 <style id="v236-touches-style">
 /* ═══ #1: Matrix Rain Intensity Segmented Control (Subtle / Normal / Bold) ═══ */
 #v236-matrix-seg {
@@ -33775,7 +33657,7 @@ html:not(.dark) #v217-back-top {
 </style>
 <script id="v237-noflick-top-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   /* 1) Disable v236 tab animation hook completely so switching tabs never flickers */
   function stripTabFlicker() {
@@ -33894,7 +33776,7 @@ html:not(.dark) #v217-back-top {
 <script id="v238-real-touches-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
 
@@ -34253,7 +34135,7 @@ nav.bottom-nav [class*="badge"] {
 </style>
 <script id="v239-ios-liquid-dock-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function updateBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34495,7 +34377,7 @@ html.dark.amoled #v241-filter-pill {
 </style>
 <script id="v241-bundle-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function setBuildBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -34755,7 +34637,7 @@ html.dark.amoled .inv-sticky-bar.v241-search-focus #search-input {
 </style>
 <script id="v243-visibility-fixes-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35030,7 +34912,7 @@ header.header #v210-header-bg {
 </style>
 <script id="v244-dock-search-parallax-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35231,7 +35113,7 @@ html.dark.amoled nav.bottom-nav #v239-liquid-pill {
 </style>
 <script id="v245-icon-stroke-liquid-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var settleTimer = null;
 
   function syncBadge() {
@@ -35335,7 +35217,7 @@ html.dark.amoled nav.bottom-nav.v246-scrubbing #v239-liquid-pill {
 </style>
 <script id="v246-cascade-scrub-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -35555,7 +35437,7 @@ html nav.bottom-nav.v247-dragging #v239-liquid-pill {
 <script id="v247-matrix-liquid-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -35877,7 +35759,7 @@ html nav.bottom-nav.v248-lens-on .tab-btn.v248-zoom {
 <script id="v248-auto-matrix-lens-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var MX_ON_KEY  = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -36233,7 +36115,7 @@ html.v233-matrix-on:not(.dark)[data-v236-mx="bold"]   #v249-calm-matrix-canvas.v
 <script id="v249-calm-matrix-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var MX_ON_KEY    = PREFIX + "v233_matrix_on";
   var MX_LVL_KEY   = PREFIX + "v236_matrix_level";
   var MX_STYLE_KEY = PREFIX + "v249_matrix_style";
@@ -36522,7 +36404,7 @@ html.dark.amoled #v217-back-top {
 </style>
 <script id="v250-signature-touches-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -36685,7 +36567,7 @@ html.dark[data-v236-mx="bold"] #v251-header-fx-canvas.v251-on { opacity: 0.96 !i
 <script id="v251-header-fx-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var FX_KEY = PREFIX + "v251_header_fx";
   var MX_LVL_KEY = PREFIX + "v236_matrix_level";
 
@@ -37446,7 +37328,7 @@ html:not(.dark) #tab-inventory .vehicle-card.v115-rendered {
 </style>
 <script id="v252-concentric-gradient-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -37543,7 +37425,7 @@ html.v253-launching #tab-inventory .inv-summary {
 <script id="v253-launch-reveal-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var LR_KEY = PREFIX + "v253_launch_reveal";
 
   function syncBadge() {
@@ -37701,7 +37583,7 @@ html.v255-launching #tab-inventory #v86-inv-summary.v145-summary-card {
 <script id="v255-card-edge-launch-fix-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var LR_KEY = PREFIX + "v253_launch_reveal";
   var pendingReveal = false;
 
@@ -37876,7 +37758,7 @@ html:not(.dark) body #tab-inventory .vehicle-card button[class*="v86-act"] {
 </style>
 <script id="v256-calm-ui-cleanup-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
     if (b) b.textContent = "Build " + BUILD_VER;
@@ -38138,7 +38020,7 @@ html[data-v257-layout="board"] #tab-inventory .vehicle-card .v115-footer {
 <script id="v257-layouts-lotpulse-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var LAYOUT_KEY = PREFIX + "v257_inv_layout";
   var PULSE_KEY  = PREFIX + "v257_summary_mode";
   var activeChip = "all";
@@ -38449,7 +38331,7 @@ html body #tab-inventory .toolbar-row .search-wrap {
 </style>
 <script id="v258-toolbar-edge-polish-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
     if (b) b.textContent = "Build " + BUILD_VER;
@@ -38717,7 +38599,7 @@ html:not(.dark) #v259-tp-search-bar {
 <script id="v259-restore-grid-thumbzone-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var TZ_KEY = PREFIX + "v259_thumb_zone";
 
   function syncBadge() {
@@ -38975,7 +38857,7 @@ html:not(.dark) #v260-layout-pop {
 <script id="v260-thumb-spacing-layout-menu-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var LAYOUT_KEY = PREFIX + "v257_inv_layout";
 
   function syncBadge() {
@@ -39280,7 +39162,7 @@ html:not(.dark) #v259-thumb-pill .v259-tp-add {
 </style>
 <script id="v261-thumb-pic2-modal-fix-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -39393,7 +39275,7 @@ html.v262-modal-open #v259-tp-search-bar {
 <script id="v262-thumb-real-fix-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var TZ_KEY = PREFIX + "v259_thumb_zone";
 
   function syncBadge() {
@@ -39542,7 +39424,7 @@ html:not(.dark) #v259-thumb-pill {
 <script id="v263-hide-v86-pillbar-sizing-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var TZ_KEY = PREFIX + "v259_thumb_zone";
 
   function syncBadge() {
@@ -39697,7 +39579,7 @@ html.v259-thumb-on #v217-back-top {
 </style>
 <script id="v264-search-icon-backtop-fix-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
     if (b) b.textContent = "Build " + BUILD_VER;
@@ -39752,7 +39634,7 @@ html.v259-thumb-on #v217-back-top {
 </style>
 <script id="v265-single-bar-search-lock-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   window.__v265SearchOpen = false;
 
   function syncBadge() {
@@ -39983,7 +39865,7 @@ header.header .brand svg:first-child {
 </style>
 <script id="v266-compact-card-unboxed-specs-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   var ICO_ENG = '<svg viewBox="0 0 24 24"><path d="M2 10v6"/><path d="M2 13h3"/><path d="M8 5h6"/><path d="M11 5v3"/><path d="M5 9.5A1.5 1.5 0 0 1 6.5 8H15a1.5 1.5 0 0 1 1.5 1.5V11h2v-1h1.5A1.5 1.5 0 0 1 21.5 11.5v5a1.5 1.5 0 0 1-1.5 1.5H18.5v-1H16v1a1.5 1.5 0 0 1-1.5 1.5H9.2l-1.7-2H6.5A1.5 1.5 0 0 1 5 16z"/></svg>';
   var ICO_TRN = '<svg viewBox="0 0 24 24"><path d="M8 4v16"/><path d="M16 4v16"/><circle cx="8" cy="14" r="2.2"/><circle cx="16" cy="9" r="2.2"/></svg>';
@@ -40279,7 +40161,7 @@ html.v267-compact-hdr #tab-inventory #v86-inv-summary {
 <script id="v267-compact-collapsing-header-js">
 (function() {
   var PREFIX = "cross_country_";
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var HM_KEY = PREFIX + "v267_header_mode";
 
   function syncBadge() {
@@ -40465,7 +40347,7 @@ html.v267-compact-hdr.v267-scrolled #tab-inventory #v86-inv-summary {
 </style>
 <script id="v268-card-order-scroll-bulk-fix-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -40645,7 +40527,7 @@ html.v267-compact-hdr.v267-scrolled #tab-inventory .toolbar-row {
 </style>
 <script id="v270-inline-toolbar-and-icons-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var ICO_MI = '<svg class="v266-mi-ico" viewBox="0 0 24 24"><path d="M4.2 17.5a8.5 8.5 0 1 1 15.6 0"/><path d="M6.5 17.5h11"/><path d="M12 14.5l3.5-4"/><circle cx="12" cy="14.5" r="1.2"/><path d="M12 6.5v1.5M7.2 8.8l1 1M16.8 8.8l-1 1"/></svg>';
 
   function syncBadge() {
@@ -40826,7 +40708,7 @@ html.v267-compact-hdr header.header {
 </style>
 <script id="v271-ctrl-bar-card-order-scroll-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -41089,7 +40971,7 @@ html.dark .v266-mi-ico {
 </style>
 <script id="v272-fix-chips-and-real-bar-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -41315,7 +41197,7 @@ html:not(.dark):not([data-v257-layout="grid"]):not([data-v257-layout="board"]) #
 </style>
 <script id="v273-pillbar-card-outline-rows-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -41495,7 +41377,7 @@ html body #tab-inventory .vehicle-card.v115-rendered .v266-title-row .v115-title
 </style>
 <script id="v274-single-scroll-controller-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var isScrolled = false;
   var rafId = 0;
   var v290LockUntil = 0;
@@ -41652,7 +41534,7 @@ html:not(.dark).v259-thumb-on body #tab-inventory #v271-ctrl-bar #v86-pill-bar {
 </style>
 <script id="v275-exact-picture-fixes-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -41811,7 +41693,7 @@ html body #tab-inventory #v271-ctrl-bar #v86-pill-bar .v86-fpill {
 </style>
 <script id="v277-corners-mileage-pills-lock-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -41956,7 +41838,7 @@ html:not(.dark) .v279-pill:not(.active) .v279-cnt {
 </style>
 <script id="v279-guaranteed-inline-pills-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -42242,7 +42124,7 @@ html body #tab-inventory .vehicle-card.v115-rendered::before {
 </style>
 <script id="v282-final-polish-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
     if (b) b.textContent = "Build " + BUILD_VER;
@@ -43238,7 +43120,7 @@ html body #tab-inventory #vehicle-list > .vehicle-card.v115-rendered {
 </style>
 <script id="v302-card-fixes-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var ICO_MI = '<svg class="v266-mi-ico" viewBox="0 0 24 24"><path d="M4.2 17.5a8.5 8.5 0 1 1 15.6 0"/><path d="M6.5 17.5h11"/><path d="M12 14.5l3.5-4"/><circle cx="12" cy="14.5" r="1.2"/><path d="M12 6.5v1.5M7.2 8.8l1 1M16.8 8.8l-1 1"/></svg>';
   var ICO_TRN = '<svg viewBox="0 0 24 24"><path d="M8 4v16"/><path d="M16 4v16"/><circle cx="8" cy="14" r="2.2"/><circle cx="16" cy="9" r="2.2"/></svg>';
 
@@ -43645,7 +43527,7 @@ html.dark #v303-quick-picker {
 </style>
 <script id="v303-quick-edit-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var COLORS = [
     ["Black", "#111827"], ["White", "#F8FAFC"], ["Silver", "#CBD5E1"], ["Gray", "#6B7280"],
     ["Blue", "#2563EB"], ["Navy", "#1E3A8A"], ["Red", "#DC2626"], ["Burgundy", "#7F1D1D"],
@@ -43986,7 +43868,7 @@ html.dark body.bulk-select-mode #tab-inventory .vehicle-card.v115-rendered[data-
 </style>
 <script id="v304-native-scroll-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
     if (b) b.textContent = "Build " + BUILD_VER;
@@ -44092,7 +43974,7 @@ html[data-v257-layout="board"] body #tab-inventory .vehicle-card.v115-rendered .
 </style>
 <script id="v305-scroll-memory-top-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var MEM_KEY = "v305_inv_scroll_y";
   var savedY = 0;
 
@@ -44248,7 +44130,7 @@ html.v267-compact-hdr.v257-pulse-on #tab-inventory .inv-sticky-bar #v257-lot-pul
 </style>
 <script id="v306-pulse-memory-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var MEM_KEY = "v306_inv_scroll_y";
   var savedY = 0;
   var isRestoring = false;
@@ -44507,7 +44389,7 @@ html[data-v257-layout="board"] body #tab-inventory .vehicle-card.v115-rendered .
 </style>
 <script id="v307-swipe-exit-and-layout-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
 
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
@@ -44686,7 +44568,7 @@ html body #tab-inventory .vehicle-card.v115-rendered .v302-trn-item.v308-trn-emp
 </style>
 <script id="v308-eight-fixes-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var ICO_TRN = '<svg viewBox="0 0 24 24"><path d="M8 4v16"/><path d="M16 4v16"/><circle cx="8" cy="14" r="2.2"/><circle cx="16" cy="9" r="2.2"/></svg>';
 
   function syncBadge() {
@@ -44939,7 +44821,7 @@ html.v267-compact-hdr #tab-inventory .vehicle-card.v115-rendered {
 </style>
 <script id="v309-fix-2-5-7-8-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   function syncBadge() {
     var b = document.getElementById("v237-build-badge");
     if (b) b.textContent = "Build " + BUILD_VER;
@@ -45086,7 +44968,7 @@ html:not(.dark).v267-compact-hdr.v267-scrolled #tab-inventory .inv-sticky-bar #v
 </style>
 <script id="v310-final-polish-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var BAD_TRN_RE = /not\s*appl|n\/a|none|unknown|undefined|null/i;
 
   function syncBadge() {
@@ -45241,7 +45123,7 @@ html.v267-compact-hdr #tab-inventory #vehicle-list {
 </style>
 <script id="v311-clip-memory-layout-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var PREFIX = "cross_country_";
   var MEM_KEY = PREFIX + "v311_inv_scroll";
   var savedScrollY = 0;
@@ -45443,7 +45325,7 @@ html:not(.dark) #tab-inventory .ledger-card .v181-trow .v181-tcell-veh .veh-yr {
 </style>
 <script id="v312-fixes-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var PREFIX = "cross_country_";
   var MEM_KEY = PREFIX + "v311_inv_scroll";
 
@@ -45504,7 +45386,7 @@ html:not(.dark) #tab-inventory .ledger-card .v181-trow .v181-tcell-veh .veh-yr {
 
 <script id="v313-three-fixes-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var PREFIX = "cross_country_";
   var KEY = PREFIX + "v313_inv_scroll";
   var savedY = 0;
@@ -45604,7 +45486,7 @@ html:not(.dark) #tab-inventory .ledger-card .v181-trow .v181-tcell-veh .veh-yr {
 
 <script id="v314-all-tabs-scroll-memory-js">
 (function() {
-  var BUILD_VER = "v318";
+  var BUILD_VER = "v322";
   var PREFIX = "cross_country_";
   var STORE_KEY = PREFIX + "v315_tab_scroll_v1";
   var TABS = ["inventory", "labor", "parts", "totals", "data"];
@@ -46067,5 +45949,342 @@ html.dark body #v302-trans-wrap {
   pointer-events: none !important;
 }
 </style>
+<style id="v319-ui-polish-css">
+/* 1) Frosted glass Search & Scan bar so falling matrix cars never clash behind the text */
+html.dark #tab-inventory #v267-search-strip > *,
+html.dark #tab-inventory #v267-search-strip #v267-search-input,
+html.dark #tab-inventory #v267-search-strip .v267-search-box,
+html.dark #tab-inventory #v267-search-strip #v267-scan-btn,
+html.dark #tab-inventory #v267-search-strip button {
+  background: rgba(11, 18, 34, 0.68) !important;
+  backdrop-filter: blur(14px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+html:not(.dark) #tab-inventory #v267-search-strip > *,
+html:not(.dark) #tab-inventory #v267-search-strip #v267-search-input,
+html:not(.dark) #tab-inventory #v267-search-strip .v267-search-box,
+html:not(.dark) #tab-inventory #v267-search-strip #v267-scan-btn,
+html:not(.dark) #tab-inventory #v267-search-strip button {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(14px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+/* Avoid double-frosted box inside wrapper */
+html #tab-inventory #v267-search-strip .v267-search-box input,
+html #tab-inventory #v267-search-strip > div input {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 3) Muted accent "+ Add VIN" pill cue on empty-VIN cards */
+#tab-inventory .v319-add-vin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: rgba(37, 99, 235, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.34);
+  color: #60A5FA;
+  line-height: 1.35;
+}
+html:not(.dark) #tab-inventory .v319-add-vin-pill {
+  color: #1D4ED8;
+  filter: saturate(1.1);
+}
+
+/* 4) Dim unset $0 / — footer values so real dollar amounts pop immediately */
+#tab-inventory .v319-val-zero {
+  opacity: 0.48 !important;
+}
+#tab-inventory .v319-val-zero strong,
+#tab-inventory .v319-val-zero b {
+  font-weight: 600 !important;
+}
+</style>
+<script id="v319-ui-polish-js">
+(function() {
+  var BUILD_VER = "v322";
+  var TRIM_MAP = {
+    "sle": "SLE", "slt": "SLT", "xlt": "XLT", "ltz": "LTZ",
+    "se": "SE", "le": "LE", "lx": "LX", "ex": "EX", "ex-l": "EX-L", "exl": "EX-L",
+    "gt": "GT", "gt-line": "GT-Line", "awd": "AWD", "fwd": "FWD", "rwd": "RWD", "4wd": "4WD",
+    "sxt": "SXT", "xse": "XSE", "xle": "XLE", "trd": "TRD", "phev": "PHEV",
+    "amg": "AMG", "gls": "GLS", "gle": "GLE", "srt": "SRT",
+    "ls": "LS", "lt": "LT", "rs": "RS", "ss": "SS", "sv": "SV", "sr": "SR", "sl": "SL",
+    "rt": "R/T", "si": "Si", "lx-s": "LX-S", "fx4": "FX4", "z71": "Z71", "at4": "AT4"
+  };
+
+  function syncBadge() {
+    var b = document.getElementById("v237-build-badge");
+    if (b) b.textContent = "Build " + BUILD_VER;
+  }
+
+  function fixTrimCasing(titleEl) {
+    if (!titleEl) return;
+    var raw = titleEl.textContent || "";
+    var fixed = raw.replace(/\b([A-Za-z0-9-]+)\b/g, function(tok) {
+      var low = tok.toLowerCase();
+      return Object.prototype.hasOwnProperty.call(TRIM_MAP, low) ? TRIM_MAP[low] : tok;
+    });
+    if (fixed !== raw) titleEl.textContent = fixed;
+  }
+
+  function polishCards() {
+    var cards = document.querySelectorAll("#tab-inventory .vehicle-card.v115-rendered");
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+
+      // 2) Auto-capitalize trim abbreviations
+      fixTrimCasing(card.querySelector(".v115-title"));
+
+      // 3) Replace plain "No VIN" with subtle "+ Add VIN" pill
+      var vinRow = card.querySelector(".v115-vin-row");
+      if (vinRow && !vinRow.querySelector(".v319-add-vin-pill")) {
+        var txt = (vinRow.textContent || "").trim();
+        if (/^no\s+vin$/i.test(txt)) {
+          vinRow.innerHTML = '<span class="v319-add-vin-pill">+ Add VIN</span>';
+        }
+      }
+
+      // 4) Dim unset $0 / — values in the card bottom footer
+      var footItems = card.querySelectorAll(".v115-foot-item, .v115-fin-cell, .v115-footer > div, .v115-footer > span");
+      for (var j = 0; j < footItems.length; j++) {
+        var f = footItems[j];
+        var ft = (f.textContent || "").replace(/\s+/g, " ").trim();
+        var isUnset = /(:\s*\$0(?:\.00)?$|:\s*[—–-]$)/.test(ft);
+        f.classList.toggle("v319-val-zero", isUnset);
+      }
+    }
+  }
+
+  var timer = 0;
+  function schedule() {
+    if (timer) return;
+    timer = setTimeout(function() {
+      timer = 0;
+      polishCards();
+    }, 60);
+  }
+
+  function boot() {
+    syncBadge();
+    polishCards();
+    var vl = document.getElementById("vehicle-list");
+    if (vl && typeof MutationObserver !== "undefined") {
+      new MutationObserver(schedule).observe(vl, { childList: true, subtree: true });
+    }
+    setTimeout(polishCards, 300);
+    setTimeout(polishCards, 1100);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+<style id="v320-aging-and-badge-css">
+/* 2) Subtle glowing red left-edge bar on 30+ day aging vehicles (slow movers pop immediately) */
+#tab-inventory .vehicle-card.v115-rendered[data-v144-status="old"]::before,
+#tab-inventory .vehicle-card.v115-rendered.edge-aging::before {
+  width: 5px !important;
+  background: linear-gradient(180deg, #FB7185 0%, #EF4444 50%, #DC2626 100%) !important;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.55), 2px 0 14px rgba(239, 68, 68, 0.30) !important;
+}
+html.dark #tab-inventory .vehicle-card.v115-rendered[data-v144-status="old"],
+html.dark #tab-inventory .vehicle-card.v115-rendered.edge-aging {
+  box-shadow: inset 2px 0 16px -6px rgba(239, 68, 68, 0.28) !important;
+}
+
+/* 3) Smaller, crisper circular notification badge tucked at top-right of Totals icon */
+nav.bottom-nav .tab-btn[data-tab="totals"] #v120-totals-badge,
+#v120-totals-badge {
+  top: 2px !important;
+  right: calc(50% - 17px) !important;
+  min-width: 15px !important;
+  height: 15px !important;
+  padding: 0 4px !important;
+  font-size: 9.5px !important;
+  font-weight: 800 !important;
+  line-height: 15px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid #0B1120 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important;
+}
+html:not(.dark) nav.bottom-nav .tab-btn[data-tab="totals"] #v120-totals-badge,
+html:not(.dark) #v120-totals-badge {
+  border-color: #FFFFFF !important;
+}
+</style>
+<style id="v322-touch-glow-css">
+/* #1 Spotlight Touch Glow (radial sheen + edge brightening where finger touches/glides) */
+#tab-inventory .vehicle-card.v115-rendered {
+  --v322-x: 50%;
+  --v322-y: 50%;
+  --v322-rgb: 59, 130, 246;
+}
+#tab-inventory .vehicle-card.v115-rendered.v322-touch-on {
+  background-image: radial-gradient(
+    220px circle at var(--v322-x) var(--v322-y),
+    rgba(var(--v322-rgb), 0.16) 0%,
+    rgba(var(--v322-rgb), 0.04) 45%,
+    transparent 75%
+  ) !important;
+  box-shadow:
+    0 0 0 1px rgba(var(--v322-rgb), 0.58),
+    0 0 18px -2px rgba(var(--v322-rgb), 0.32) !important;
+  transition: box-shadow 0.18s ease !important;
+}
+html:not(.dark) #tab-inventory .vehicle-card.v115-rendered.v322-touch-on {
+  background-image: radial-gradient(
+    220px circle at var(--v322-x) var(--v322-y),
+    rgba(var(--v322-rgb), 0.12) 0%,
+    rgba(var(--v322-rgb), 0.03) 45%,
+    transparent 75%
+  ) !important;
+  box-shadow:
+    0 0 0 1px rgba(var(--v322-rgb), 0.48),
+    0 4px 16px -4px rgba(var(--v322-rgb), 0.24) !important;
+}
+
+/* #3 Subtle Press Ripple + Edge aura radiating from the left aging bar on tap/press */
+@keyframes v322-edge-ripple {
+  0% {
+    opacity: 0.55;
+    transform: translateX(-8%) scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0%) scale(1.12);
+  }
+}
+#tab-inventory .vehicle-card.v115-rendered.v322-ripple-on {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
+}
+#tab-inventory .vehicle-card.v115-rendered .v322-ripple-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    260px circle at var(--v322-x) var(--v322-y),
+    rgba(var(--v322-rgb), 0.26) 0%,
+    rgba(var(--v322-rgb), 0.06) 46%,
+    transparent 72%
+  );
+  animation: v322-edge-ripple 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+#tab-inventory .vehicle-card.v115-rendered[data-v144-status="old"] .v322-ripple-layer,
+#tab-inventory .vehicle-card.v115-rendered.edge-aging .v322-ripple-layer {
+  background: radial-gradient(
+    260px circle at var(--v322-x) var(--v322-y),
+    rgba(239, 68, 68, 0.28) 0%,
+    rgba(239, 68, 68, 0.07) 46%,
+    transparent 72%
+  );
+}
+#tab-inventory .vehicle-card.v115-rendered[data-v144-status="old"].v322-touch-on,
+#tab-inventory .vehicle-card.v115-rendered.edge-aging.v322-touch-on {
+  box-shadow:
+    0 0 0 1px rgba(239, 68, 68, 0.62),
+    0 0 18px -2px rgba(239, 68, 68, 0.34) !important;
+}
+</style>
+<script id="v322-touch-glow-js">
+(function() {
+  var BUILD_VER = "v322";
+  var activeCard = null;
+  var fadeTimer = 0;
+
+  function syncBadge() {
+    var b = document.getElementById("v237-build-badge");
+    if (b) b.textContent = "Build " + BUILD_VER;
+  }
+
+  function updateCoords(card, clientX, clientY) {
+    var r = card.getBoundingClientRect();
+    var x = Math.max(0, Math.min(r.width, clientX - r.left));
+    var y = Math.max(0, Math.min(r.height, clientY - r.top));
+    card.style.setProperty("--v322-x", Math.round(x) + "px");
+    card.style.setProperty("--v322-y", Math.round(y) + "px");
+  }
+
+  function clearActive() {
+    if (activeCard) {
+      activeCard.classList.remove("v322-touch-on");
+      activeCard = null;
+    }
+  }
+
+  function spawnRipple(card, clientX, clientY) {
+    updateCoords(card, clientX, clientY);
+    var old = card.querySelector(".v322-ripple-layer");
+    if (old) old.remove();
+    var layer = document.createElement("span");
+    layer.className = "v322-ripple-layer";
+    layer.setAttribute("aria-hidden", "true");
+    card.appendChild(layer);
+    card.classList.add("v322-ripple-on");
+    setTimeout(function() {
+      if (layer.parentNode) layer.parentNode.removeChild(layer);
+      card.classList.remove("v322-ripple-on");
+    }, 520);
+  }
+
+  function onStart(e) {
+    var pt = e.touches ? e.touches[0] : e;
+    if (!pt || !e.target || !e.target.closest) return;
+    var card = e.target.closest("#tab-inventory .vehicle-card.v115-rendered");
+    if (!card) return;
+    clearTimeout(fadeTimer);
+    if (activeCard && activeCard !== card) clearActive();
+    activeCard = card;
+    card.classList.add("v322-touch-on");
+    updateCoords(card, pt.clientX, pt.clientY);
+    spawnRipple(card, pt.clientX, pt.clientY);
+  }
+
+  function onMove(e) {
+    var pt = e.touches ? e.touches[0] : e;
+    if (!pt) return;
+    var el = document.elementFromPoint(pt.clientX, pt.clientY);
+    var card = el && el.closest ? el.closest("#tab-inventory .vehicle-card.v115-rendered") : null;
+    if (!card) {
+      if (activeCard) clearActive();
+      return;
+    }
+    clearTimeout(fadeTimer);
+    if (activeCard && activeCard !== card) clearActive();
+    activeCard = card;
+    card.classList.add("v322-touch-on");
+    updateCoords(card, pt.clientX, pt.clientY);
+  }
+
+  function onEnd() {
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(clearActive, 160);
+  }
+
+  document.addEventListener("touchstart", onStart, { passive: true });
+  document.addEventListener("touchmove", onMove, { passive: true });
+  document.addEventListener("touchend", onEnd, { passive: true });
+  document.addEventListener("touchcancel", onEnd, { passive: true });
+  document.addEventListener("pointerdown", function(e) {
+    if (e.pointerType !== "touch") onStart(e);
+  }, { passive: true });
+  document.addEventListener("pointerup", onEnd, { passive: true });
+
+  syncBadge();
+})();
+</script>
 </body>
 </html>
