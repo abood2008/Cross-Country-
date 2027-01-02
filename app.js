@@ -23935,7 +23935,6 @@ const STORAGE_KEY = 'cross_country_vehicles_v1';
     var done = function() {
       btn.classList.add("copied");
       btn.innerHTML = CHECK_SVG;
-      try { if (typeof showToast === "function") showToast("VIN copied!"); } catch (e) {}
       setTimeout(function() {
         btn.classList.remove("copied");
         btn.innerHTML = COPY_SVG;
