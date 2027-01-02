@@ -1,9 +1,12 @@
-const CACHE_NAME = "cross-country-v356";
+const CACHE_NAME = "cross-country-v357";
 const ZXING_URL = 'https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';
 const XLSX_URL = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
 const ASSETS = [
   './',
   './index.html',
+  './styles.css?v=v357',
+  './app-config.js?v=v357',
+  './app.js?v=v357',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -33,7 +36,7 @@ self.addEventListener('fetch', event => {
   const isZxing = url.startsWith(ZXING_URL);
   if (!isLocal && !isZxing) return;
 
-  // Network-first for HTML pages so updates take effect immediately without getting stuck on stale cache
+  // Network-first for HTML pages so updates take effect immediately
   const isHtml = event.request.mode === 'navigate' || url.endsWith('/') || url.endsWith('.html');
   if (isLocal && isHtml) {
     event.respondWith(

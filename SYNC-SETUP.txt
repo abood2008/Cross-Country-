@@ -1,0 +1,17 @@
+Cross Country — Shared Live Sync Setup (Takes ~60 seconds, 100% Free)
+
+1. Open Google Sheets and create a blank Sheet (or open your existing Cross Country Sheet).
+2. Click Extensions -> Apps Script.
+3. Delete any existing code in Code.gs and paste ALL code from "google-apps-script.js" (or tap "Copy Setup Script" inside the app).
+   (Optional: set SECRET_PIN = '1234' inside Code.gs if you want a passcode.)
+4. Click Deploy -> New deployment -> click the gear icon -> Web app:
+   - Execute as: Me
+   - Who has access: Anyone
+   - Click Deploy -> Authorize access -> Copy the Web App URL (starts with https://script.google.com/...).
+5. Open Cross Country -> Data tab -> Shared Cloud Sync:
+   - Paste the Web App URL (and optional PIN) -> tap Save & Sync.
+6. Share the same Web App URL (and PIN) with your teammate so they paste it into their Data tab once too.
+
+How Offline Sync Works:
+- No signal / Airplane Mode? Add, edit, or delete vehicles normally — they save instantly to your phone and queue for upload.
+- The second your phone reconnects to Wi-Fi or cellular, pending changes upload automatically and teammates' updates pull down.
