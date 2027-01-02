@@ -23395,3 +23395,88 @@ html.dark body #tab-totals .v86-tot-seg button:not(.active) {
   color: #CBD5E1 !important;
 }
 
+/* ── style: v360-settings-title-mini-dark-css ── */
+/* ═══ v360 #1: Hide Inventory quick icons (#v267-hdr-actions) on Parts/Labor/Totals/Data so Settings ALWAYS opens Settings ═══ */
+html.v348-non-inv body #v267-hdr-actions,
+html.v348-non-inv.v267-compact-hdr.v267-scrolled body header.header .header-actions #v267-hdr-actions,
+html.v348-non-inv body #v267-hdr-search-ico,
+html.v348-non-inv body #v267-hdr-scan-ico {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  max-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+html body #btn-settings-top {
+  position: relative !important;
+  z-index: 60 !important;
+  pointer-events: auto !important;
+}
+
+/* ═══ v360 #2: Guarantee crisp top-left page title (Labor Guide · Parts Hub · Totals · Data) in Dark & Light mode ═══ */
+html.dark body header.header .header-title,
+html.dark body #header-title,
+html.dark body #header-title *:not(svg):not(path):not(rect),
+html.dark.v348-non-inv body #header-title,
+html.dark.v348-non-inv body header.header #header-title {
+  color: #F8FAFC !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: none !important;
+}
+html:not(.dark).v348-non-inv body #header-title,
+html:not(.dark).v348-non-inv body header.header #header-title,
+html:not(.dark):not([data-header-art="on"]) body #header-title {
+  color: #0F172A !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: none !important;
+}
+/* Also ensure crisp Settings gear icon on non-Inventory tabs */
+html.dark body #btn-settings-top,
+html.dark body #btn-settings-top svg {
+  color: #F8FAFC !important;
+  stroke: #F8FAFC !important;
+  opacity: 1 !important;
+}
+html:not(.dark).v348-non-inv body #btn-settings-top,
+html:not(.dark).v348-non-inv body #btn-settings-top svg {
+  color: #0F172A !important;
+  stroke: #0F172A !important;
+  opacity: 1 !important;
+}
+
+/* ═══ v360 #3: Mini mode rows crisp & readable in Dark Mode ═══ */
+html.dark body #tab-inventory .mini-row,
+html.dark body #tab-inventory .mini-row.v181-trow,
+html.dark body #tab-inventory .ledger-card.v181-table-card .mini-row.v181-trow {
+  color: #E2E8F0 !important;
+}
+html.dark body #tab-inventory .mini-row .v181-tcell-veh,
+html.dark body #tab-inventory .mini-row .v181-tcell-veh *,
+html.dark body #tab-inventory .mini-row .mr-left,
+html.dark body #tab-inventory .mini-row .mr-left .mr-title,
+html.dark body #tab-inventory .mini-row .v181-tcell-cost,
+html.dark body #tab-inventory .mini-row .mr-right,
+html.dark body #tab-inventory .mini-row .mr-cost {
+  color: #F8FAFC !important;
+  opacity: 1 !important;
+}
+html.dark body #tab-inventory .mini-row .v181-tcell-mi,
+html.dark body #tab-inventory .mini-row .v181-tcell-color,
+html.dark body #tab-inventory .mini-row .v181-tcell-vin,
+html.dark body #tab-inventory .mini-row .mr-sub,
+html.dark body #tab-inventory .mini-row .mr-meta,
+html.dark body #tab-inventory .mini-row span.muted {
+  color: #CBD5E1 !important;
+  opacity: 1 !important;
+}
+html.dark body #tab-inventory .mini-row .v181-tcell-days .badge,
+html.dark body #tab-inventory .mini-row .days-pill {
+  opacity: 1 !important;
+}
+

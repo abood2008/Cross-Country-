@@ -1,11 +1,11 @@
 /* Shared app config & unified scroll coordinator (Cross Country) */
 window.__APP_CONFIG = {
   name: "Cross Country",
-  buildVersion: "v359",
+  buildVersion: "v360",
   storagePrefix: "cross_country_",
   brandColor: "#2563EB"
 };
-window.__APP_BUILD_VER = "v359";
+window.__APP_BUILD_VER = "v360";
 
 /* Point 2: Lightweight single-frame (rAF) scroll coordinator */
 (function() {

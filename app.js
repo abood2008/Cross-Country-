@@ -23407,6 +23407,9 @@ const STORAGE_KEY = 'cross_country_vehicles_v1';
   document.addEventListener("click", function(e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    if (t.closest("#btn-settings-top")) return;
+    var _v360Inv = document.getElementById("tab-inventory");
+    if (t.closest("#v267-hdr-scan-ico") && (!_v360Inv || _v360Inv.classList.contains("hidden"))) return;
     if (t.closest("#v267-hdr-scan-ico, #v267-scan-btn, #btn-scan-hero")) {
       e.preventDefault();
       e.stopPropagation();
