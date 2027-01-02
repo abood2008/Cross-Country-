@@ -23295,3 +23295,103 @@ html.v257-pulse-on.v267-compact-hdr.v267-scrolled body #tab-inventory .inv-stick
   transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
+/* ── style: v359-dark-mode-complete-css ── */
+/* ═══ v359 #1: Inventory Card spec chips (1.5L I4 · Trans · FWD) crisp in Dark Mode ═══ */
+html.dark body #tab-inventory .v266-spec-line,
+html.dark body #tab-inventory .v266-spec-line .v266-sp-item,
+html.dark body #tab-inventory .v266-spec-line .v266-sp-item span {
+  color: #CBD5E1 !important;
+  opacity: 1 !important;
+}
+html.dark body #tab-inventory .v266-spec-line .v266-sp-item.is-empty,
+html.dark body #tab-inventory .v266-spec-line .v266-sp-item.is-placeholder {
+  color: #94A3B8 !important;
+}
+html.dark body #tab-inventory .v94-spec-pill {
+  color: #E2E8F0 !important;
+  background: rgba(148, 163, 184, 0.16) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+/* ═══ v359 #2: Compact Board / Table view (Miles · Color · VIN Last 8) crisp in Dark Mode ═══ */
+html.dark body #tab-inventory .ledger-card .v181-trow,
+html.dark body #tab-inventory .ledger-card .v181-tcell-mi,
+html.dark body #tab-inventory .ledger-card .v181-tcell-color,
+html.dark body #tab-inventory .ledger-card .v181-tcell-vin,
+html.dark body #tab-inventory .ledger-card table td,
+html.dark body #tab-inventory .ledger-card table td span:not(.badge),
+html.dark body #tab-inventory table.compact-board td,
+html.dark body #tab-inventory table.compact-board td *,
+html.dark body #tab-inventory .cb-row,
+html.dark body #tab-inventory .cb-row *,
+html.dark body #tab-inventory [class*="tcell"],
+html.dark body #tab-inventory [class*="compact"] td {
+  color: #CBD5E1 !important;
+}
+html.dark body #tab-inventory .ledger-card .v181-tcell-veh,
+html.dark body #tab-inventory .ledger-card .v181-tcell-veh .veh-mm,
+html.dark body #tab-inventory .ledger-card .v181-tcell-cost {
+  color: #F8FAFC !important;
+}
+html.dark body #tab-inventory .ledger-card table th,
+html.dark body #tab-inventory [class*="thead"],
+html.dark body #tab-inventory [class*="col-hdr"] {
+  color: #94A3B8 !important;
+}
+/* Keep semantic blue/green/red links & pills intact inside Compact Board */
+html.dark body #tab-inventory .ledger-card a,
+html.dark body #tab-inventory .ledger-card .v181-tcell-veh a {
+  color: var(--accent, #60A5FA) !important;
+}
+
+/* ═══ v359 #3: Totals page (Sheet Totals · Profit Breakdown · Per-Vehicle · Expenses) crisp in Dark Mode ═══ */
+html.dark body #tab-totals .card,
+html.dark body #tab-totals .ledger-card,
+html.dark body #tab-totals .totals-card {
+  color: #F8FAFC !important;
+}
+html.dark body #tab-totals .card h2,
+html.dark body #tab-totals .card h3,
+html.dark body #tab-totals .card h4,
+html.dark body #tab-totals .card .list-title,
+html.dark body #tab-totals .card .tot-title,
+html.dark body #tab-totals .card strong,
+html.dark body #tab-totals .card b {
+  color: #F8FAFC !important;
+}
+html.dark body #tab-totals .card div:not(.bar):not(.badge):not([style*="color"]),
+html.dark body #tab-totals .card span:not(.badge):not([style*="color"]) {
+  color: inherit;
+}
+html.dark body #tab-totals .card .list-sub,
+html.dark body #tab-totals .card .tot-sub,
+html.dark body #tab-totals .card p,
+html.dark body #tab-totals .chart-label,
+html.dark body #tab-totals .bar-label {
+  color: #94A3B8 !important;
+}
+/* Preserve crisp semantic profit/loss/accent numbers in Totals */
+html.dark body #tab-totals .pos,
+html.dark body #tab-totals .profit-pos {
+  color: #34D399 !important;
+}
+html.dark body #tab-totals .neg,
+html.dark body #tab-totals .profit-neg {
+  color: #F87171 !important;
+}
+/* Keep row dividers crisp & subtle */
+html.dark body #tab-totals .card .row,
+html.dark body #tab-totals .card .list-row,
+html.dark body #tab-totals .card .tot-row {
+  color: #E2E8F0 !important;
+  border-color: rgba(148, 163, 184, 0.14) !important;
+}
+/* Totals segmented control (Month | Quarter | Year) matches classic dark styling */
+html.dark body #tab-totals .v86-tot-seg {
+  background: rgba(19, 27, 46, 0.92) !important;
+  border-color: rgba(148, 163, 184, 0.20) !important;
+}
+html.dark body #tab-totals .v86-tot-seg button:not(.active) {
+  color: #CBD5E1 !important;
+}
+

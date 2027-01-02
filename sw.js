@@ -1,12 +1,12 @@
-const CACHE_NAME = "cross-country-v358";
+const CACHE_NAME = "cross-country-v359";
 const ZXING_URL = 'https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';
 const XLSX_URL = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=v358',
-  './app-config.js?v=v358',
-  './app.js?v=v358',
+  './styles.css?v=v359',
+  './app-config.js?v=v359',
+  './app.js?v=v359',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
