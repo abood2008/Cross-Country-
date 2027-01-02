@@ -23152,3 +23152,146 @@ html body #tab-data > #v217-theme-auto-wrap {
 html body #tab-data > :first-child {
   margin-top: 0 !important;
 }
+
+/* ── style: v358-dark-mode-scan-and-perf-css ── */
+/* ═══ v358 #1: Native color-scheme + crisp Dark Mode text across Data, Parts & Labor ═══ */
+html.dark {
+  color-scheme: dark !important;
+}
+html:not(.dark) {
+  color-scheme: light !important;
+}
+
+/* Data tab: guarantee crisp readable titles & descriptions on EVERY card in Dark Mode */
+html.dark body #tab-data .card {
+  color: #F8FAFC !important;
+}
+html.dark body #tab-data .card h2,
+html.dark body #tab-data .card h3,
+html.dark body #tab-data .card h4,
+html.dark body #tab-data .card .list-title,
+html.dark body #tab-data .card .list-row:not(#btn-reset-data) .list-main > div:first-child,
+html.dark body #tab-data .card .list-row:not(#btn-reset-data) span:not(.badge),
+html.dark body #tab-data .card strong,
+html.dark body #tab-data .card b {
+  color: #F8FAFC !important;
+}
+html.dark body #tab-data .card .list-row:not(#btn-reset-data) {
+  color: #F8FAFC !important;
+}
+html.dark body #tab-data .card .list-sub,
+html.dark body #tab-data .card .list-row .list-main > div:nth-child(2),
+html.dark body #tab-data .card p {
+  color: #94A3B8 !important;
+}
+html.dark body #tab-data #btn-reset-data,
+html.dark body #tab-data #btn-reset-data .list-main > div:first-child {
+  color: #F87171 !important;
+}
+html.dark body #tab-data #btn-reset-data .list-sub,
+html.dark body #tab-data #btn-reset-data .list-main > div:nth-child(2) {
+  color: #FCA5A5 !important;
+}
+html.dark body #tab-data .card input,
+html.dark body #tab-data .card select {
+  color: #F8FAFC !important;
+  background-color: rgba(30, 41, 59, 0.72) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+html.dark body #tab-data .card input::placeholder {
+  color: rgba(203, 213, 225, 0.62) !important;
+}
+
+/* Parts & Labor tabs: crisp Dark Mode labels, selects, inputs & placeholders */
+html.dark body #tab-parts label,
+html.dark body #tab-parts .field-label,
+html.dark body #tab-parts h3,
+html.dark body #tab-parts h4,
+html.dark body #tab-labor label,
+html.dark body #tab-labor .field-label,
+html.dark body #tab-labor h3,
+html.dark body #tab-labor h4 {
+  color: #E2E8F0 !important;
+}
+html.dark body #tab-parts input,
+html.dark body #tab-parts select,
+html.dark body #tab-parts textarea,
+html.dark body #tab-labor input,
+html.dark body #tab-labor select,
+html.dark body #tab-labor textarea {
+  color: #F8FAFC !important;
+  background-color: rgba(30, 41, 59, 0.76) !important;
+  border-color: rgba(148, 163, 184, 0.30) !important;
+}
+html.dark body #tab-parts input::placeholder,
+html.dark body #tab-parts textarea::placeholder,
+html.dark body #tab-labor input::placeholder,
+html.dark body #tab-labor textarea::placeholder {
+  color: rgba(203, 213, 225, 0.58) !important;
+}
+html.dark body #tab-parts select option,
+html.dark body #tab-labor select option {
+  background: #0F172A !important;
+  color: #F8FAFC !important;
+}
+
+/* ═══ v358 #2: Make Search-bar Scan button crisp & always visible in Dark Mode ═══ */
+html.dark body #tab-inventory #v267-search-strip #v267-scan-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #F8FAFC !important;
+  background: rgba(30, 41, 59, 0.82) !important;
+  border: 1px solid rgba(148, 163, 184, 0.36) !important;
+}
+html.dark body #tab-inventory #v267-search-strip #v267-scan-btn svg {
+  stroke: #F8FAFC !important;
+  color: #F8FAFC !important;
+  opacity: 1 !important;
+}
+html.dark body #tab-inventory #v267-search-strip #v267-search-input {
+  color: #F8FAFC !important;
+}
+html.dark body #tab-inventory #v267-search-strip #v267-search-input::placeholder {
+  color: rgba(203, 213, 225, 0.65) !important;
+}
+html:not(.dark) body #tab-inventory #v267-search-strip #v267-scan-btn {
+  display: inline-flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #0F172A !important;
+}
+html:not(.dark) body #tab-inventory #v267-search-strip #v267-scan-btn svg {
+  stroke: #0F172A !important;
+}
+
+/* ═══ v358 #3: Smoother Inventory scrolling (less blur thrash + card layout containment) ═══ */
+html body #tab-inventory .ledger-card,
+html body #tab-inventory .veh-card,
+html body #tab-inventory .showroom-card {
+  contain: layout style !important;
+}
+html.dark body #tab-inventory #v267-search-strip .v267-search-box,
+html.dark body #tab-inventory #v267-search-strip #v267-search-input,
+html.dark body #tab-inventory #v267-search-strip #v267-scan-btn {
+  -webkit-backdrop-filter: blur(6px) !important;
+  backdrop-filter: blur(6px) !important;
+}
+html:not(.dark) body #tab-inventory #v267-search-strip .v267-search-box,
+html:not(.dark) body #tab-inventory #v267-search-strip #v267-search-input,
+html:not(.dark) body #tab-inventory #v267-search-strip #v267-scan-btn {
+  -webkit-backdrop-filter: blur(6px) !important;
+  backdrop-filter: blur(6px) !important;
+}
+/* Faster, lighter GPU-first Lot Pulse transition */
+html:not(.v257-pulse-on) body #tab-inventory #v257-lot-pulse,
+html:not(.v257-pulse-on).v267-compact-hdr.v267-scrolled body #tab-inventory .inv-sticky-bar #v257-lot-pulse {
+  transition: opacity 0.14s ease, transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), max-height 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+html.v257-pulse-on body #tab-inventory #v257-lot-pulse,
+html.v257-pulse-on.v267-compact-hdr.v267-scrolled body #tab-inventory .inv-sticky-bar #v257-lot-pulse {
+  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
