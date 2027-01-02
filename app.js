@@ -4011,21 +4011,50 @@ const STORAGE_KEY = 'cross_country_vehicles_v1';
       const MAX_OPEN = 210;
 
       function closeAllSwipes(except) {
-        document.querySelectorAll('.swipe-row.open').forEach(r => {
+        document.querySelectorAll('.swipe-row.open, .swipe-row.swiping').forEach(r => {
           if (r !== except) {
-            r.classList.remove('open');
+            r.classList.remove('open', 'swiping');
             const c = r.querySelector('.swipe-content');
             if (c) c.style.transform = '';
           }
         });
       }
 
+      function finishDrag(cancelled) {
+        if (!activeRow) {
+          dragging = false;
+          movedHoriz = false;
+          return;
+        }
+        const row = activeRow;
+        const wasHoriz = movedHoriz;
+        activeRow = null;
+        dragging = false;
+        movedHoriz = false;
+        row.classList.remove('swiping');
+        const c = row.querySelector('.swipe-content');
+        if (cancelled) {
+          if (c) c.style.transform = '';
+          row.classList.remove('open');
+          return;
+        }
+        if (wasHoriz && c) {
+          const m = /translateX\((-?[\d.]+)px\)/.exec(c.style.transform || '');
+          const tx = m ? parseFloat(m[1]) : 0;
+          c.style.transform = '';
+          row.classList.toggle('open', tx < -65);
+        } else if (c && c.style.transform) {
+          c.style.transform = '';
+        }
+      }
+
       document.addEventListener('touchstart', e => {
-        const row = e.target.closest('.swipe-row');
+        const row = e.target.closest && e.target.closest('.swipe-row');
         if (!row) { closeAllSwipes(null); return; }
-        if (e.target.closest('.swipe-actions')) return;
+        if (e.target.closest && e.target.closest('.swipe-actions')) return;
         closeAllSwipes(row);
-        const t = e.touches[0];
+        const t = e.touches && e.touches[0];
+        if (!t) return;
         startX = t.clientX;
         startY = t.clientY;
         activeRow = row;
@@ -4036,11 +4065,12 @@ const STORAGE_KEY = 'cross_country_vehicles_v1';
 
       document.addEventListener('touchmove', e => {
         if (!dragging || !activeRow) return;
-        const t = e.touches[0];
+        const t = e.touches && e.touches[0];
+        if (!t) return;
         const dx = t.clientX - startX;
         const dy = t.clientY - startY;
         if (!movedHoriz) {
-          if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { dragging = false; activeRow = null; return; }
+          if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { finishDrag(true); return; }
           if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
             movedHoriz = true;
             activeRow.classList.add('swiping');
@@ -4052,20 +4082,15 @@ const STORAGE_KEY = 'cross_country_vehicles_v1';
         if (c) c.style.transform = `translateX(${next}px)`;
       }, { passive: true });
 
-      document.addEventListener('touchend', () => {
-        if (!activeRow) return;
-        const row = activeRow;
-        activeRow = null;
-        dragging = false;
-        row.classList.remove('swiping');
-        const c = row.querySelector('.swipe-content');
-        if (movedHoriz && c) {
-          const m = /translateX\((-?[\d.]+)px\)/.exec(c.style.transform || '');
-          const tx = m ? parseFloat(m[1]) : 0;
-          c.style.transform = '';
-          row.classList.toggle('open', tx < -65);
+      document.addEventListener('touchend', () => finishDrag(false), { passive: true });
+      document.addEventListener('touchcancel', () => finishDrag(true), { passive: true });
+      // Auto-reset any open/mid-swipe card when scrolling the Inventory list
+      document.addEventListener('scroll', e => {
+        if (activeRow || document.querySelector('.swipe-row.open, .swipe-row.swiping')) {
+          finishDrag(true);
+          closeAllSwipes(null);
         }
-      }, { passive: true });
+      }, { passive: true, capture: true });
 
       document.addEventListener('click', e => {
         const editBtn = e.target.closest('[data-swipe-edit]');
