@@ -23480,3 +23480,34 @@ html.dark body #tab-inventory .mini-row .days-pill {
   opacity: 1 !important;
 }
 
+/* ── style: v361-v324-mini-table-dark-css ── */
+/* ═══ v361: Make ALL columns of v324 Mini Table (Days · Cost · Miles · Color · VIN Last 8) crisp in Dark & Light mode ═══ */
+html.dark body #tab-inventory .v181-table-card.v324-mini-scroll .v324-tbody-row,
+html.dark body #tab-inventory .v181-table-card.v324-mini-scroll .v324-tbody-row .v324-cell:not(.v324-sticky),
+html.dark body #tab-inventory .v181-table-card.v324-mini-scroll .v324-tbody-row .v324-cell:not(.v324-sticky) span:not(.badge),
+html.dark body #tab-inventory .v181-table-card.v324-mini-scroll .v324-vin-wrap,
+html.dark body #tab-inventory .v181-table-card.v324-mini-scroll .v324-vin {
+  color: #E2E8F0 !important;
+  opacity: 1 !important;
+}
+html.dark body #tab-inventory .v181-table-card.v324-mini-scroll .v324-copy-vin {
+  color: #CBD5E1 !important;
+  border-color: rgba(148, 163, 184, 0.34) !important;
+  background: rgba(148, 163, 184, 0.14) !important;
+}
+html.dark body #tab-inventory .v181-table-card.v324-mini-scroll .v324-copy-vin svg {
+  stroke: #CBD5E1 !important;
+}
+html.dark body #tab-inventory .v181-table-card.v324-mini-scroll .v324-copy-vin.copied {
+  color: #10B981 !important;
+  border-color: rgba(16, 185, 129, 0.55) !important;
+}
+html.dark body #tab-inventory .v181-table-card.v324-mini-scroll .v324-copy-vin.copied svg {
+  stroke: #10B981 !important;
+}
+html:not(.dark) body #tab-inventory .v181-table-card.v324-mini-scroll .v324-tbody-row .v324-cell:not(.v324-sticky),
+html:not(.dark) body #tab-inventory .v181-table-card.v324-mini-scroll .v324-vin-wrap,
+html:not(.dark) body #tab-inventory .v181-table-card.v324-mini-scroll .v324-vin {
+  color: #0F172A !important;
+}
+
